@@ -360,12 +360,16 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
         {/* ── Step 1 · Entry ─────────────────────────────────────── */}
         {step === 1 && (
           <div data-scan-entry className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <header className="space-y-4">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-emerald-400 font-bold">Nightwatch Quickscan</p>
-              <h1 className="text-[clamp(44px,8vw,64px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
-                {locale === 'de' ? <>Was sieht das <span className="italic">Internet</span> über dein Unternehmen?</> : <>What does the <span className="italic">internet</span> know about your business?</>}
+            <header className="space-y-3">
+              <p className="text-xs font-semibold tracking-widest text-emerald-300">Nightwatch · Security Check</p>
+              <h1 className="text-[clamp(36px,6vw,58px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                {locale === 'de' ? 'Was ist über deine Domain öffentlich sichtbar?' : 'What is publicly visible about your domain?'}
               </h1>
-              <p className="text-white/65 max-w-lg text-sm">{t("Nightwatch prüft nur öffentliche Signale. Danach übersetzt Saimôr OS die Befunde in einen isolierten HQ-Workspace.")}</p>
+              <p className="max-w-xl text-sm leading-relaxed text-white/75">
+                {locale === 'de'
+                  ? 'Nightwatch prüft öffentlich verfügbare Signale. Die Befunde kannst du anschließend in einem eigenen SAIMÔR-Vorschau-Arbeitsraum ansehen.'
+                  : 'Nightwatch checks publicly available signals. You can then review the findings in your own SAIMÔR preview workspace.'}
+              </p>
             </header>
 
             <form onSubmit={startScan} className="flex flex-col gap-4">
@@ -389,8 +393,11 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-emerald-500/50 transition-colors"
-                      required
+                      required aria-describedby="scan-email-purpose"
                     />
+                    <span id="scan-email-purpose" className="block text-xs leading-relaxed text-white/65">
+                      {locale === 'de' ? 'An diese Adresse senden wir den Link zum Vorschau-Arbeitsraum.' : 'We send the preview workspace link to this address.'}
+                    </span>
                   </label>
                   <div data-scan-optional className="md:col-span-2">
                     <ResponsiveDetails title={locale === 'de' ? 'Weitere Angaben (optional)' : 'More details (optional)'}>
@@ -466,7 +473,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                 </div>
               </div>
               {error && (
-                <div className="flex items-center gap-2 text-red-400 text-xs px-2 animate-pulse">
+                <div role="alert" className="flex items-center gap-2 px-2 text-xs text-red-300">
                   <AlertTriangle size={14} />
                   {error}
                 </div>
