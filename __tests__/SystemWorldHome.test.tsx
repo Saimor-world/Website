@@ -12,8 +12,11 @@ afterEach(cleanup);
 describe('SystemWorldHome', () => {
   it('explains the product to a first-time visitor and keeps the real entry path', () => {
     render(<SystemWorldHome locale="de" />);
-    expect(screen.getByText('Arbeitsräume, die Kontext behalten.')).toBeInTheDocument();
-    expect(screen.getByText('Kontext soll mitkommen, nicht jedes Mal neu erklärt werden.')).toBeInTheDocument();
+    const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
+    expect(hero).not.toBeNull();
+    expect(hero).toHaveTextContent('Have fun with work again.');
+    expect(hero).toHaveTextContent('SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.');
+    expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
     expect(screen.getByRole('link', { name: 'Deep View öffnen' })).toHaveAttribute('href', '/mora/deep-view');
@@ -31,6 +34,15 @@ describe('SystemWorldHome', () => {
     for (const entry of entries) {
       expect(entry).toHaveAttribute('href', '/de/einstieg/security-check');
     }
+  });
+
+  it('keeps the same brand promise with a concrete localized explanation in English', () => {
+    render(<SystemWorldHome locale="en" />);
+    const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
+    expect(hero).not.toBeNull();
+    expect(hero).toHaveTextContent('Have fun with work again.');
+    expect(hero).toHaveTextContent('SAIMÔR brings your work, knowledge and intelligent assistance together in a workspace that keeps the context.');
+    expect(screen.getByRole('link', { name: 'Start Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
   });
 
   it('presents uncertain AI signals as a Deep View rather than a public news feed in both languages', () => {
