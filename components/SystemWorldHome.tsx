@@ -20,12 +20,11 @@ type Props = { locale: Locale };
 const COPY = {
   de: {
     eyebrow: 'SAIMÔR · KLARHEIT IM WANDEL',
-    thesis: 'Arbeitsräume, die Kontext behalten.',
-    intro: 'Kein weiterer Chatbot. SAIMÔR ist eine Arbeitsumgebung, in der Intelligenz, Kontext, Infrastruktur und echte Umsetzung zusammenkommen – damit nichts zwischen Apps verloren geht.',
+    intro: 'Mehr Raum für das, was du gerne tust. SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
-    fieldEyebrow: 'KONTEXT', fieldTitle: 'Kontext soll mitkommen, nicht jedes Mal neu erklärt werden.',
-    saimor: 'SAIMÔR', saimorText: 'Manches sollte nicht verloren gehen, nur weil der Tag weiterzieht.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
+    fieldEyebrow: 'KONTEXT', fieldTitle: 'Alles, was zusammengehört, bleibt verbunden.',
+    saimor: 'SAIMÔR', saimorText: 'Aufgaben, Termine, Dateien und Entscheidungen behalten ihren Zusammenhang. So musst du nicht jedes Mal von vorne anfangen.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
     entryLabel: 'EINSTIEG / SECURITY CHECK', entryTitle: 'Mit etwas Echtem statt mit einer leeren Promptbox starten.',
     entryText: 'Du startest mit deiner Domain. Der Security Report wird zum ersten echten Objekt im OS. Damit beginnt der Raum bereits mit realem Kontext.', entryCta: 'Security Check starten',
     studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Aus einer Frage wird ein nächster Schritt.',
@@ -41,12 +40,12 @@ const COPY = {
     finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Gute Systeme beginnen mit einer guten Frage.', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
   },
   en: {
-    eyebrow: 'SAIMÔR · CLARITY THROUGH CHANGE', thesis: 'Workspaces that keep context.',
-    intro: 'Not another chatbot. SAIMÔR is an operating environment where intelligence, context, infrastructure and real-world execution come together – so nothing gets lost between apps.',
+    eyebrow: 'SAIMÔR · CLARITY THROUGH CHANGE',
+    intro: 'More room for the work you enjoy. SAIMÔR brings your work, knowledge and intelligent assistance together in a workspace that keeps the context.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
-    fieldEyebrow: 'CONTEXT', fieldTitle: 'Context should come with you instead of being explained again every time.',
-    saimor: 'SAIMÔR', saimorText: 'Some things should not get lost just because the day moves on.', mora: 'MÔRA', moraText: 'notices when something changes',
+    fieldEyebrow: 'CONTEXT', fieldTitle: 'Everything that belongs together stays connected.',
+    saimor: 'SAIMÔR', saimorText: 'Tasks, appointments, files and decisions keep their context. You do not have to start over every time.', mora: 'MÔRA', moraText: 'notices when something changes',
     entryLabel: 'ENTRY / SECURITY CHECK', entryTitle: 'Start with something real instead of an empty prompt box.',
     entryText: 'You start with your domain. The Security Report becomes the first real object inside the OS, so the space begins with real context.', entryCta: 'Start Security Check',
     studioEyebrow: 'SAIMÔR · CONSULTING / WORKSHOPS / IMPLEMENTATION', studioTitle: 'A question becomes a next step.',
@@ -73,13 +72,14 @@ export default function SystemWorldHome({ locale }: Props) {
       <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title">
         <Image src="/images/saimor-cosmos-layer.webp" alt="" fill priority quality={95} sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroShade} aria-hidden="true" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 9% 22%, rgba(78,39,66,.30), transparent 52%)' }} />
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{c.eyebrow}</p>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="world-title">Saimôr</h1>
-              <p className={styles.thesis}>{c.thesis}</p>
-              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Kein weiterer Chatbot. Intelligenz, Kontext und Umsetzung. Verbunden.' : 'Not another chatbot. Intelligence, context and execution. Connected.'}</span></p>
+              <p className={styles.thesis} lang="en">Have <span style={{ color: '#F3B1C8', fontWeight: 500 }}>fun</span> with work again.</p>
+              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Deine Arbeit, dein Wissen und intelligente Assistenz. In einer verbundenen Arbeitswelt.' : 'Your work, knowledge and intelligent assistance. In one connected workspace.'}</span></p>
               <div className={styles.actions}>
                 <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>
                 <Link href={securityHref} className={styles.textLink}><ShieldCheck size={16} aria-hidden="true" />{c.learn}<ArrowRight size={16} aria-hidden="true" /></Link>
