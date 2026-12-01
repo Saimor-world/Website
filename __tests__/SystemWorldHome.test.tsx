@@ -78,7 +78,7 @@ describe('SystemWorldHome', () => {
     expect(screen.queryByText(/Was heute über viele Tools verteilt ist/i)).not.toBeInTheDocument();
   });
 
-  it('keeps the cosmic hero, forest, product worlds and contact in one readable sequence', () => {
+  it('puts the product worlds directly after the cosmic hero, then preserves the forest and contact sequence', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
     const world = container.querySelector('[data-home-globe]');
     const sections: Element[] = [...container.querySelectorAll('section')];
@@ -90,7 +90,7 @@ describe('SystemWorldHome', () => {
     const contact = container.querySelector('#contact');
     const earthHorizon = container.querySelector('#earth-horizon');
     expect([hero, forest, earthHorizon, products, intelligence, studio, contact].every(Boolean)).toBe(true);
-    const positions = [hero, forest, earthHorizon, products, intelligence, studio, contact].map(section => sections.indexOf(section!));
+    const positions = [hero, products, forest, earthHorizon, intelligence, studio, contact].map(section => sections.indexOf(section!));
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(positions.every((index) => index >= 0)).toBe(true);
     expect(container.querySelectorAll('h1')).toHaveLength(1);
@@ -99,6 +99,9 @@ describe('SystemWorldHome', () => {
     const teaser = screen.getByRole('heading', { name: 'Überzeugend. Aber wahr?' });
     expect(earthHorizon!.compareDocumentPosition(teaser) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(forest!.nextElementSibling).toBe(earthHorizon);
+    expect(hero!.nextElementSibling).toBe(products);
+    expect(screen.getByRole('heading', { name: 'SAIMÔR OS', level: 3 })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'OS öffnen · Anmeldung' })).toHaveAttribute('href', 'https://hq.saimor.world/os');
   });
 
   it('uses one scenic photograph throughout the entire forest chapter', () => {

@@ -144,3 +144,7 @@
 @media(prefers-reduced-motion:reduce){
   .yori:hover .yoriImage{transform:none}
 }
+
+/* Keep the product name legible rather than squeezing it into the old MÔRA headline. */
+.featureCopy .osTitle{font-size:clamp(48px,5.1vw,82px);line-height:1.04;overflow-wrap:normal}
+@media(max-width:760px){.featureCopy .osTitle{font-size:clamp(42px,11vw,68px)}}

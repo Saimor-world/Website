@@ -93,9 +93,11 @@ export default function SystemWorldHome({ locale }: Props) {
             <OrbitalScene />
             <MoraFlyby />
           </div>
-          <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#blick">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
+          <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#products">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
         </div>
       </HeroMotionStage>
+
+      <SaimorShowcase locale={locale} />
 
       <section id="system" className={styles.system} aria-labelledby="inside-title">
         <div className={styles.threshold}>
@@ -141,8 +143,6 @@ export default function SystemWorldHome({ locale }: Props) {
           <div><p>{c.entryText}</p><Link href={securityHref} className={styles.textLink}>{c.entryCta}<ArrowRight size={17} aria-hidden="true" /></Link></div>
         </div>
       </section>
-
-      <SaimorShowcase locale={locale} />
 
       <section className={`${styles.daylightIntelligence} relative overflow-hidden px-5 py-20 sm:px-8 md:py-28 lg:px-10`} aria-labelledby="intelligence-title">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_32%,rgba(118,164,128,.15),transparent_28%),radial-gradient(circle_at_18%_72%,rgba(214,168,72,.12),transparent_30%)]" aria-hidden="true" />

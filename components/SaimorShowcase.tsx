@@ -10,12 +10,12 @@ type Locale = 'de' | 'en';
 const copy = {
   de: {
     eyebrow: 'SAIMÔR / DIE WELTEN',
-    heading: 'Ein Zusammenhang.\nMehr Raum für das Wesentliche.',
-    intro: 'Nicht noch ein Bildschirm voller Funktionen. Sondern Orte, an denen Gedanken, Arbeit und Entscheidungen zusammenfinden.',
-    moraCategory: '01 / MÔRA IM SAIMÔR OS · PRODUKTVORSCHAU',
-    moraTitle: 'MÔRA',
-    moraStatement: 'Ein Gedanke geht weiter.',
-    moraBody: 'Zwischen Nachrichten, Projekten und Terminen geht oft der Zusammenhang verloren. MÔRA hilft, ihn sichtbar zu halten – mit Quellen, Grenzen und deiner Freigabe vor Aktionen.',
+    heading: 'Zwei Arbeitswelten.\nMehr Raum für das Wesentliche.',
+    intro: 'Für Unternehmen, die zusammenarbeiten. Und für kreative Menschen, die ihren eigenen Weg gestalten.',
+    moraCategory: '01 / FÜR UNTERNEHMEN · PRODUKTVORSCHAU',
+    moraTitle: 'SAIMÔR OS',
+    moraStatement: 'Dein Unternehmen. Eine lebendige Arbeitswelt.',
+    moraBody: 'Ein gemeinsamer Ort für Nachrichten, Aufgaben, Termine und betriebliche Vorgänge. MÔRA begleitet dich durch den Tag und hilft, den Zusammenhang zu behalten. Das OS befindet sich in Entwicklung.',
     moraCta: 'MÔRA im Detail entdecken',
     moraArtworkLabel: 'Prinzipdarstellung · keine Live-Daten',
     moraRingTop: 'QUELLEN',
@@ -23,8 +23,8 @@ const copy = {
     moraRingBottom: 'FREIGABEN',
     yoriCategory: '02 / CREATIVE HOUSE · PILOT',
     yoriTitle: 'YORI',
-    yoriStatement: 'Arbeit braucht einen Ort.',
-    yoriBody: 'Ein Haus statt unzähliger Tabs. Für Ideen, Termine und die Menschen hinter kreativer Arbeit – mit Räumen, die sich so selbstverständlich anfühlen wie ein echter Schreibtisch.',
+    yoriStatement: 'Ein Zuhause für deine kreative Arbeit.',
+    yoriBody: 'Ankommen, Begegnungen vorbereiten, Zusagen festhalten und den Tag abschließen. Ein Haus für Selbstständige und Creator, in dem deine Arbeit ihren Platz findet. YORI ist ein Pilot.',
     yoriCta: 'Das YORI-Haus entdecken',
     yoriArtworkLabel: 'Raummotiv aus der YORI-Produktvorschau',
     studioCategory: '03 / ZUSAMMENARBEIT',
@@ -34,12 +34,12 @@ const copy = {
   },
   en: {
     eyebrow: 'SAIMÔR / THE WORLDS',
-    heading: 'One continuous thread.\nMore room for what matters.',
-    intro: 'Not another screen full of functions. Places where thought, work and decisions can come together.',
-    moraCategory: '01 / MÔRA IN SAIMÔR OS · PRODUCT PREVIEW',
-    moraTitle: 'MÔRA',
-    moraStatement: 'Keep the thought moving.',
-    moraBody: 'Context often gets lost between messages, projects and meetings. MÔRA helps keep it visible – with sources, boundaries and your approval before actions.',
+    heading: 'Two worlds of work.\nMore room for what matters.',
+    intro: 'For companies working together. And for creative people shaping their own way of working.',
+    moraCategory: '01 / FOR COMPANIES · PRODUCT PREVIEW',
+    moraTitle: 'SAIMÔR OS',
+    moraStatement: 'Your company. A living world of work.',
+    moraBody: 'One place for messages, tasks, appointments and business operations. MÔRA accompanies you through the day and helps keep the thread. The OS is in development.',
     moraCta: 'Explore MÔRA',
     moraArtworkLabel: 'Concept illustration · no live data',
     moraRingTop: 'SOURCES',
@@ -47,8 +47,8 @@ const copy = {
     moraRingBottom: 'APPROVALS',
     yoriCategory: '02 / CREATIVE HOUSE · PILOT',
     yoriTitle: 'YORI',
-    yoriStatement: 'Work deserves a place.',
-    yoriBody: 'A house instead of endless tabs. For ideas, appointments and the people behind creative work – with rooms that feel as natural as a real desk.',
+    yoriStatement: 'A home for your creative work.',
+    yoriBody: 'Arrive, prepare for meetings, keep track of commitments and close the day. A house for independent professionals and creators where your work finds its place. YORI is a pilot.',
     yoriCta: 'Explore the YORI house',
     yoriArtworkLabel: 'Room artwork from the YORI product preview',
     studioCategory: '03 / WORKING TOGETHER',
@@ -74,9 +74,10 @@ export default function SaimorShowcase({ locale }: { locale: Locale }) {
         <article className={`${styles.feature} ${styles.mora}`}>
           <div className={styles.featureCopy}>
             <span className={styles.featureNumber}>{c.moraCategory}</span>
-            <h3>{c.moraTitle}</h3>
+            <h3 className={styles.osTitle}>{c.moraTitle}</h3>
             <p className={styles.featureStatement}>{c.moraStatement}</p>
             <p className={styles.featureBody}>{c.moraBody}</p>
+            <Link href="https://hq.saimor.world/os" className={styles.featureLink}>{locale === 'de' ? 'OS öffnen · Anmeldung' : 'Open OS · sign in'}<ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link href={locale === 'de' ? '/mora' : '/en/mora'} className={styles.featureLink}>{c.moraCta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
           <div className={styles.moraArtwork} aria-label={c.moraArtworkLabel} role="img">
