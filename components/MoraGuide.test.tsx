@@ -83,6 +83,19 @@ describe('MÔRA guides the homepage', () => {
     expect(document.getElementById('os')).not.toHaveAttribute('data-mora-focus');
   });
 
+  it('jade MÔRA never leaves an empty hero: with a stored quiet choice she stays home while her spot is visible', () => {
+    window.localStorage.setItem(GUIDE_KEY, 'quiet');
+    render(<><section aria-labelledby="world-title"><h1 id="world-title">Saimôr</h1><MoraGuide locale="de" appearance="jade" /></section><section id="os">os</section></>);
+    expect(screen.getByTestId('mora-guide')).toHaveAttribute('data-docked', 'false');
+    expect(screen.queryByTestId('mora-guide-dock')).toBeNull();
+    see('hero', false);
+    expect(screen.getByTestId('mora-guide')).toHaveAttribute('data-docked', 'false');
+    see('home', false);
+    expect(screen.getByTestId('mora-guide-dock')).toBeInTheDocument();
+    see('home', true);
+    expect(screen.queryByTestId('mora-guide-dock')).toBeNull();
+  });
+
   it('stays quiet when the visitor looks around alone, and answers a tap', () => {
     const first = render(<Page />);
     fireEvent.click(screen.getByRole('button', { name: 'Ich schau selbst' }));

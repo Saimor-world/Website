@@ -39,12 +39,14 @@ export default function JadePresence({size=128,state='rest',decorative=false,lab
   <span className={styles.glow} aria-hidden="true"/>
   {alive&&<><span className={styles.ring} aria-hidden="true"/><span className={styles.ring} aria-hidden="true"/><span className={styles.ring} aria-hidden="true"/></>}
   <span className={styles.body}>
-   {/* eslint-disable-next-line @next/next/no-img-element */}
-   <img src="/brand/worlds/mora-jade-light.webp" alt="" width={size} height={size} draggable={false}/>
-   {alive&&<span className={styles.core} aria-hidden="true">
+   {/* Gemaltes Fallback-Orb darunter: bleibt der Kreis nie leer, falls das Bild (noch) nicht da ist (iOS). */}
+   <span className={styles.orb} aria-hidden="true"/>
+   <picture>
+    <source srcSet="/brand/worlds/mora-jade-light.webp" type="image/webp"/>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/brand/worlds/mora-jade-light.webp" alt="" width={size} height={size} draggable={false}/>
-   </span>}
+    <img src="/brand/worlds/mora-jade-light.png" alt="" width={size} height={size} draggable={false} decoding="async" fetchPriority={size>=150?'high':'auto'}/>
+   </picture>
+   {alive&&<span className={styles.core} aria-hidden="true"/>}
   </span>
  </span>;
 }

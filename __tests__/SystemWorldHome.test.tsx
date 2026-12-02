@@ -82,7 +82,7 @@ describe('SystemWorldHome', () => {
     expect(container.querySelector('[data-pixel-mora]')).toBeNull();
     expect(screen.queryByTestId('mora-flyby')).toBeNull();
     expect(screen.getByRole('heading', { level: 1 }).closest('section')!.querySelectorAll('[data-jade-presence]')).toHaveLength(1);
-    container.querySelectorAll('[data-jade-presence] img').forEach(img => expect(img).toHaveAttribute('src', '/brand/worlds/mora-jade-light.webp'));
+    container.querySelectorAll('[data-jade-presence] picture').forEach(pic => expect(pic.querySelector('source')).toHaveAttribute('srcset', '/brand/worlds/mora-jade-light.webp'));
     cleanup(); render(<ContextExplorer locale="de" />);
     fireEvent.click(screen.getByRole('button', { name: 'Zugriff' }));
     expect(screen.getByTestId('context-explorer')).toHaveTextContent('Verbindung bedeutet nicht grenzenlosen Zugriff.');

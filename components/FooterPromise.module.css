@@ -12,20 +12,21 @@
 .words{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:100%;transform-style:preserve-3d;
   transition:opacity 1.2s cubic-bezier(.4,0,.2,1),filter 1.2s,scale 1.6s cubic-bezier(.2,.8,.2,1)}
 .dim,.lit{margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.22em;font:800 clamp(64px,10.5vw,164px)/.92 var(--saimor-font-ui,system-ui);letter-spacing:-.065em;max-width:7.2em}
-.dim{color:#28243f14}
+.dim{color:#4a3f9a5c;text-shadow:0 1px 0 #ffffffe6,0 -1px 0 #28243f14}
+/* Prägung statt Nebel: die Schrift steht schon als Relief da, bevor das Licht sie färbt */
 .lit{position:absolute;inset:0;color:transparent;width:100%;
   background:linear-gradient(100deg,#5141ac 0%,#7b5cc8 30%,#c02e65 58%,#d98a3a 82%,#c9a14e 100%);-webkit-background-clip:text;background-clip:text;
   -webkit-mask-image:linear-gradient(90deg,#000 0 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 0 45%,transparent 55%);
   -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
 .fun{font-family:var(--saimor-font-display,"Cormorant Garamond",serif);font-style:italic;font-weight:600;letter-spacing:-.02em}
-.dim .fun{color:#c02e6522}
-.word{display:inline-block;opacity:0;transform:translateY(.45em) rotateX(62deg);filter:blur(14px);transform-origin:50% 100%;
+.dim .fun{color:#c02e6570}
+.word{display:inline-block;opacity:0;transform:translateY(.45em) rotateX(62deg);filter:blur(8px);transform-origin:50% 100%;
   transition:opacity 1s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 140ms),transform 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 140ms),filter 1s calc(var(--k) * 140ms)}
 .promise:not([data-phase="0"]) .word{opacity:1;transform:none;filter:none}
 
 /* MÔRAs Licht fährt einmal durch */
 .light{position:absolute;top:50%;left:-50%;translate:-50% -50%;display:grid;place-items:center;opacity:0;pointer-events:none}
-.cone{position:absolute;width:44vw;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffffff,#fff1c8cc 30%,#f3dcaa55 55%,transparent 72%);filter:blur(6px)}
+.cone{position:absolute;width:44vw;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff8e8dd,#fff1c8aa 30%,#f3dcaa44 55%,transparent 72%);filter:blur(6px)}
 .promise[data-phase="2"] .light{animation:sweep 1.9s cubic-bezier(.55,.05,.45,.95) forwards}
 .promise[data-phase="2"] .lit{animation:reveal 1.9s cubic-bezier(.55,.05,.45,.95) forwards}
 .promise:is([data-phase="3"],[data-phase="4"]) .lit{-webkit-mask-position:0 0;mask-position:0 0}

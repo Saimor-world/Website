@@ -68,7 +68,7 @@ export default function MoraGuide({ locale, appearance = 'pixel', size = 188 }: 
   }, []);
 
   const choose = (next: Exclude<Phase, 'greet'>) => {
-    if (next === 'quiet' && !paused && homeFigure.current) setTakeoff(homeFigure.current.getBoundingClientRect());
+    if (next === 'quiet' && appearance !== 'jade' && !paused && homeFigure.current) setTakeoff(homeFigure.current.getBoundingClientRect());
     setPhase(next); setTalking(next === 'tour'); setNight(false);
     try { window.localStorage.setItem(GUIDE_KEY, next); } catch {}
     // She greets inside the first stop already, so the tour continues with the next one.
@@ -144,7 +144,10 @@ export default function MoraGuide({ locale, appearance = 'pixel', size = 188 }: 
   // "Look myself" docks her at once and keeps her there; the tour docks once her greeting spot has scrolled away.
   // Never over the hero: there she only flies through (MoraFlyby), the corner stays empty.
   const sheetTour = appearance === 'jade' && phone && phase === 'tour';
-  const docked = !sheetTour && !heroVisible && (phase === 'quiet' || (phase === 'tour' && !homeVisible));
+  // Jade-MÔRA wohnt im Hero: solange ihr Platz zu sehen ist, bleibt sie dort. Sonst blieben die Ringe leer
+  // (iOS-Fund: „Ich schau selbst“ gespeichert → sofort angedockt → leerer Kreis im Hero).
+  const homeBound = appearance === 'jade' && homeVisible;
+  const docked = !sheetTour && !heroVisible && !homeBound && (phase === 'quiet' || (phase === 'tour' && !homeVisible));
   const speaking = docked && talking && Boolean(current);
 
   // Mark the section she is talking about, and let the page know she is docked (the achievement toast moves up).

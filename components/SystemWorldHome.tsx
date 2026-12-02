@@ -16,7 +16,6 @@ type Props = { locale: Locale };
    „Hier bekommt meine Arbeit einen ruhigen Raum. MÔRA hält den Faden, und ich entscheide.“ */
 const COPY = {
   de: {
-    kicker: 'Für alle, die ihr Geschäft selbst tragen', kickerShort: 'Für Selbstständige & kleine Teams',
     statement: ['Arbeit braucht', 'Raum.'], hello: 'Schön, dass du da bist.',
     lead: 'Mail, Termine und Aufgaben an einem ruhigen Ort. MÔRA hält den Faden. Du entscheidest.',
     cta: 'SAIMÔR OS ansehen', check: 'Kostenloser Security Check',
@@ -41,7 +40,6 @@ const COPY = {
     giftTitle: 'Lass uns über deine Arbeit reden.', giftText: 'Eine kurze Nachricht reicht. Wir antworten persönlich.', giftCta: 'Gespräch anfragen', giftAlt: 'oder schreib an contact@saimor.world',
   },
   en: {
-    kicker: 'For people who run their business themselves', kickerShort: 'For founders & small teams',
     statement: ['Work needs', 'room.'], hello: 'Good to have you here.',
     lead: 'Mail, meetings and tasks in one calm place. MÔRA keeps the thread. You decide.',
     cta: 'See SAIMÔR OS', check: 'Free security check',
@@ -83,7 +81,6 @@ export default function SystemWorldHome({ locale }: Props) {
         <div className={styles.motes} aria-hidden="true">{Array.from({ length: 9 }, (_, k) => <i key={k} style={{ ['--k' as string]: k }} />)}</div>
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <p className={styles.kicker}><span className={styles.kickerLong}>{c.kicker}</span><span className={styles.kickerShort}>{c.kickerShort}</span></p>
             <h1 id="world-title" className={styles.statement}>{c.statement[0]} <em>{c.statement[1]}</em></h1>
             <p className={styles.slogan}>Make work <span className={styles.sloganFun}>fun</span> again.</p>
             <p className={styles.lead}>{c.lead}</p>

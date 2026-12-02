@@ -1,7 +1,9 @@
 .presence{--gx:0;--gy:0;display:inline-grid;place-items:center;position:relative;width:var(--jade-size);height:var(--jade-size);max-width:100%;flex:none;vertical-align:middle;isolation:isolate}
 .presence>*{grid-area:1/1}
 .body{position:relative;width:100%;height:100%;display:block;animation:breathe 5.4s ease-in-out infinite alternate}
-.body>img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.body>picture,.body>picture>img{position:relative;width:100%;height:100%;display:block}.body>picture>img{object-fit:contain}
+/* Gemalte Jade unter dem Bild (60 % der Fläche wie im Bild) */
+.orb{position:absolute;left:50%;top:50%;width:60%;height:60%;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 38% 34%,#e9fff3 0%,#a8e6c4 18%,#5fae86 46%,#2c6b52 78%,#1c4a3a 100%);box-shadow:inset 0 0 18px #ffffff55,0 0 30px #78dcb544}
 .glow{position:absolute;inset:8%;background:radial-gradient(ellipse,#78dcb52e,transparent 70%);pointer-events:none;animation:light 5.4s ease-in-out infinite alternate}
 .presence[data-state=listen] .body,.presence[data-state=listen] .glow{animation-duration:3.5s}.presence[data-state=think] .body,.presence[data-state=think] .glow{animation-duration:2.5s}.presence[data-state=speak] .body,.presence[data-state=speak] .glow{animation-duration:1.9s}
 @keyframes breathe{from{transform:translateY(0)}to{transform:translateY(-2%)}}
@@ -12,10 +14,11 @@
 .presence[data-alive] .glow{inset:auto;left:50%;top:56%;width:86%;height:70%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(130,230,190,.42),rgba(130,230,190,.12) 55%,transparent);transition:background .6s}
 .presence[data-alive] .body{animation:float 8s ease-in-out infinite;transition:scale .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes float{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(1.2%,-2.6%) rotate(1.5deg)}65%{transform:translate(-1%,-1%) rotate(-1deg)}}
-/* Lichtkern: das Innere der Jade, kreisrund maskiert, wandert in Blickrichtung */
-.core{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle closest-side,#000 0 34%,transparent 48%);mask-image:radial-gradient(circle closest-side,#000 0 34%,transparent 48%)}
-.core img{width:100%;height:100%;display:block;transform:translate(calc(var(--gx) * 6%),calc(var(--gy) * 6%)) scale(1.06)}
-.presence[data-alive] .body>img{-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 34%,#000 48%);mask-image:radial-gradient(circle closest-side,transparent 0 34%,#000 48%)}
+/* Lichtkern: ein weiches Licht im Inneren der Jade, wandert in Blickrichtung.
+   Ohne mask-image: maskierte Bilder unter animierten Eltern verschwinden auf iOS Safari (leerer Kreis). */
+.core{position:absolute;left:50%;top:50%;width:30%;height:30%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#ffffffcc 0%,#e6fff1aa 22%,#b8f0d455 48%,transparent 70%);mix-blend-mode:screen;
+  transform:translate(calc(-50% + var(--gx) * 40%),calc(-50% + var(--gy) * 40%))}
 /* Atmende Ringe */
 .ring{position:relative;width:66%;height:66%;border-radius:50%;border:1px solid #9fe3c288;pointer-events:none;animation:ring 6s ease-out infinite}
 .ring:nth-of-type(2){animation-delay:2s}.ring:nth-of-type(3){animation-delay:4s}
@@ -31,6 +34,6 @@
 @keyframes hop-a{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9%) scale(1.06)}100%{transform:translateY(0) scale(1)}}
 @keyframes hop-b{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9%) scale(1.06)}100%{transform:translateY(0) scale(1)}}
 @keyframes flash{0%{opacity:1;scale:1.35}100%{opacity:.8;scale:1}}
-@media(prefers-reduced-motion:reduce){.body,.glow,.ring,.presence[data-alive] .body{animation:none!important}.ring{display:none}.core img{transform:none}}
+@media(prefers-reduced-motion:reduce){.body,.glow,.ring,.presence[data-alive] .body{animation:none!important}.ring{display:none}.core{transform:translate(-50%,-50%)}}
 :global(html.lite) .ring{display:none}
-@media(prefers-reduced-motion:reduce){.presence[data-alive] .body>img{-webkit-mask-image:none;mask-image:none}.core{display:none}}
+
