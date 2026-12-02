@@ -5,7 +5,8 @@ import { ArrowRight, ArrowUpRight, LogIn, Mic2, ShieldCheck, Sparkles } from 'lu
 import styles from './SystemWorldHome.module.css';
 import HeroMotionStage from './HeroMotionStage';
 import JadePresence from './JadePresence';
-import OrbitalScene from './OrbitalScene';
+import TwinAtlas from './TwinAtlas';
+import ContextExplorer from './ContextExplorer';
 import AiRealityTeaser from './AiRealityTeaser';
 import SaimorShowcase from './SaimorShowcase';
 import PortalExperience from './PortalExperience';
@@ -20,45 +21,45 @@ type Props = { locale: Locale };
 const COPY = {
   de: {
     eyebrow: 'EINE ANDERE ART ZU ARBEITEN',
-    intro: 'Mehr Raum für das, was du gerne tust. SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.',
+    intro: 'Wir bauen den lebenden Zwilling deines Unternehmens. Menschen, Wissen, Vorgänge und Entscheidungen bleiben miteinander verbunden – damit mehr Raum für die eigentliche Arbeit entsteht.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
     fieldEyebrow: 'KONTEXT', fieldTitle: 'Alles, was zusammengehört, bleibt verbunden.',
-    saimor: 'SAIMÔR', saimorText: 'Aufgaben, Termine, Dateien und Entscheidungen behalten ihren Zusammenhang. So musst du nicht jedes Mal von vorne anfangen.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
+    saimor: 'SAIMÔR', saimorText: 'Eine Nachricht gehört zu einem Kunden. Daraus kann ein Vorgang werden. Eine Aufgabe verändert seinen Stand. MÔRA soll dir diesen Zusammenhang zeigen, nicht noch eine weitere Liste.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
     entryLabel: 'EINSTIEG / SECURITY CHECK', entryTitle: 'Mit etwas Echtem statt mit einer leeren Promptbox starten.',
     entryText: 'Du startest mit deiner Domain. Der Security Report wird zum ersten echten Objekt im OS. Damit beginnt der Raum bereits mit realem Kontext.', entryCta: 'Security Check starten',
     studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Aus einer Frage wird ein nächster Schritt.',
     studioText: 'Wir beginnen nicht mit einem Tool, sondern mit dem Zusammenhang. Erst klären wir, was wirklich gebraucht wird. Dann entsteht, was hilft: ein Workshop, ein Pilot oder eine sauber integrierte Arbeitslösung.',
     offers: [['Beratung', 'Erstgespräch und Standortbestimmung: Wo entsteht Reibung, was ist schon da und wo lohnt sich ein nächster Schritt?'], ['Workshops', 'Gemeinsame Arbeitsformate, in denen Teams KI verständlich einordnen und praktisch anwenden.'], ['Umsetzung', 'Integrationen, Automatisierungen und Arbeitsräume – mit klaren Grenzen, echten Daten und nachvollziehbaren Aktionen.']],
     talk: 'Gespräch anfragen', experiments: 'Produkte', experimentsText: 'ausgewählte Experimente und Prototypen',
-    intelligenceEyebrow: 'SAIMÔR / INTELLIGENCE LAYER',
+    intelligenceEyebrow: 'SAIMÔR / DER LEBENDE ZWILLING',
     intelligenceTitle: 'Modelle ändern sich. Kontext bleibt.',
-    intelligenceText: 'Modelle und Werkzeuge werden sich verändern. Was Menschen entscheiden, wissen und freigeben, braucht einen verlässlichen Zusammenhang. Dafür bauen wir SAIMÔR.',
+    intelligenceText: 'CORE ist das Fundament: Quellen, Beziehungen, Zeit und Zugriffsrechte. MÔRA arbeitet mit diesem Zusammenhang; Modelle und Agenten können sich verändern. Die Entscheidung bleibt beim Menschen.',
     intelligenceMora: 'MÔRA hält den Zusammenhang',
-    intelligenceCore: 'CORE hält Wahrheit, Identität und Grenzen',
+    intelligenceCore: 'CORE hält Quellen, Verlauf, Identität und Rechte',
     intelligenceWorkers: 'Modelle, Agents und Tools bleiben austauschbar',
-    finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Gute Systeme beginnen mit einer guten Frage.', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
+    finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Was möchtest du wieder gerne tun?', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
   },
   en: {
     eyebrow: 'A DIFFERENT WAY TO WORK',
-    intro: 'More room for the work you enjoy. SAIMÔR brings your work, knowledge and intelligent assistance together in a workspace that keeps the context.',
+    intro: 'We are building the living twin of your company. People, knowledge, operations and decisions stay connected, leaving more room for the work that matters.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
     fieldEyebrow: 'CONTEXT', fieldTitle: 'Everything that belongs together stays connected.',
-    saimor: 'SAIMÔR', saimorText: 'Tasks, appointments, files and decisions keep their context. You do not have to start over every time.', mora: 'MÔRA', moraText: 'notices when something changes',
+    saimor: 'SAIMÔR', saimorText: 'A message belongs to a customer. It may become a process. A task changes its state. MÔRA is designed to show that connection, not another list.', mora: 'MÔRA', moraText: 'notices when something changes',
     entryLabel: 'ENTRY / SECURITY CHECK', entryTitle: 'Start with something real instead of an empty prompt box.',
     entryText: 'You start with your domain. The Security Report becomes the first real object inside the OS, so the space begins with real context.', entryCta: 'Start Security Check',
     studioEyebrow: 'SAIMÔR · CONSULTING / WORKSHOPS / IMPLEMENTATION', studioTitle: 'A question becomes a next step.',
     studioText: 'We do not begin with a tool, but with the context. First we clarify what is truly needed. Then we shape what helps: a workshop, a pilot or a cleanly integrated working solution.',
     offers: [['Consulting', 'A first conversation and clear assessment: where is the friction, what already exists and where is the next useful move?'], ['Workshops', 'Shared formats that help teams understand AI and apply it in real work.'], ['Implementation', 'Integrations, automations and workspaces with clear boundaries, real data and auditable actions.']],
     talk: 'Start a conversation', experiments: 'Products', experimentsText: 'selected experiments and prototypes',
-    intelligenceEyebrow: 'SAIMÔR / INTELLIGENCE LAYER',
+    intelligenceEyebrow: 'SAIMÔR / THE LIVING TWIN',
     intelligenceTitle: 'Models change. Context remains.',
-    intelligenceText: 'Models and tools will change. What people decide, know and approve deserves a reliable thread. That is what we are building SAIMÔR for.',
+    intelligenceText: 'CORE is the foundation: sources, relationships, time and access rights. MÔRA works with that context; models and agents may change. People retain the decision.',
     intelligenceMora: 'MÔRA keeps the thread',
-    intelligenceCore: 'CORE keeps truth, identity and boundaries',
+    intelligenceCore: 'CORE keeps sources, history, identity and permissions',
     intelligenceWorkers: 'Models, agents and tools stay replaceable',
-    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: 'Good systems start with a good question.', finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
+    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: 'What would you love to do again?', finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
   },
 } as const;
 
@@ -79,7 +80,7 @@ export default function SystemWorldHome({ locale }: Props) {
             <div className={styles.heroCopy}>
               <h1 id="world-title">Saimôr</h1>
               <p className={styles.thesis} lang="en">Make work <span className={styles.claimAccent}>fun</span> again.</p>
-              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Deine Arbeit, dein Wissen und intelligente Assistenz. In einer verbundenen Arbeitswelt.' : 'Your work, knowledge and intelligent assistance. In one connected workspace.'}</span></p>
+              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Der lebende Zwilling deines Unternehmens. Alles, was zusammengehört, bleibt verbunden.' : 'The living twin of your company. Everything that belongs together stays connected.'}</span></p>
               <div className={styles.actions}>
                 <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>
                 <Link href={locale === 'de' ? '/demo' : '/demo?lang=en'} className={styles.textLink}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowRight size={16} aria-hidden="true" /></Link>
@@ -91,7 +92,7 @@ export default function SystemWorldHome({ locale }: Props) {
                 <Link href={locale === 'de' ? '/studio' : '/en/studio'} aria-label={c.training}><Mic2 size={14} aria-hidden="true" /><span className={styles.desktopIntro}>{c.training}</span><span className={styles.mobileIntro}>Studio</span></Link>
               </div></ResponsiveDetails>
             </div>
-            <OrbitalScene />
+            <TwinAtlas locale={locale} />
 
           </div>
           <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#products">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
@@ -153,6 +154,7 @@ export default function SystemWorldHome({ locale }: Props) {
             <h2 id="intelligence-title" className="max-w-4xl font-serif text-4xl font-light leading-[.95] tracking-[-.04em] text-[#17392b] sm:text-6xl md:text-7xl">{c.intelligenceTitle}</h2>
             <p className="max-w-2xl text-sm leading-7 text-[#415c4b] sm:text-base">{c.intelligenceText}</p>
           </div>
+          <ContextExplorer locale={locale} />
           <div className="mt-12 grid border-t border-[#335343]/20 md:grid-cols-3">
             {[
               ['01', 'MÔRA', c.intelligenceMora],

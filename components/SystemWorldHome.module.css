@@ -170,3 +170,14 @@
 @media(max-width:700px){.heroInner{padding-top:104px}.heroGrid{display:block}.heroCopy h1{font-size:clamp(68px,17vw,95px)}.thesis{font-size:clamp(39px,10.3vw,54px);max-width:12ch;margin-top:16px}.heroShade{background:linear-gradient(180deg,#211c2ce8 0%,#211c2c9c 35%,#211c2c1a 72%,#191b2940)}.hero::after{background:linear-gradient(180deg,transparent,#191b29)}.system{background:#081e17}.threshold .forestShade{background:linear-gradient(180deg,#182b27a8,transparent 52%)}}
 
 .moraArrival{display:flex;align-items:center;gap:14px;max-width:390px;margin-top:27px;padding-top:18px;border-top:1px solid #d5e8dc30}.moraArrival strong{font:600 .75rem/1.5 monospace;letter-spacing:.14em;color:#b9e5cc}.moraArrival p{font-size:13px;line-height:1.55;color:#e0e9df;margin:4px 0}.moraArrival a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:12px;color:#d4eadb}
+
+/* Living world: the graph is a real composition, not a mascot flyby. */
+.heroInner{padding-top:clamp(110px,13vh,155px);padding-bottom:68px}
+.heroGrid{position:relative;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(20px,4vw,70px);padding-block:20px 34px}
+.heroCopy{max-width:31rem}.heroCopy h1{font-size:clamp(55px,5.6vw,88px);letter-spacing:-.05em}
+.thesis{font-size:clamp(52px,6.1vw,92px);max-width:10ch;line-height:.96;margin-top:22px}
+.intro{max-width:30rem;font-size:16px;line-height:1.75}
+.heroShade{background:linear-gradient(90deg,#1a182beb 0%,#201d2ca1 37%,#25203632 77%),linear-gradient(180deg,#201d2b22 52%,#202033cf 91%,#202033)}
+.daylightIntelligence{background:linear-gradient(155deg,#f9f3f0,#e9e9f4 52%,#edf2e8)}
+@media(max-width:1000px){.heroGrid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:20px}.heroCopy{max-width:none}.thesis{font-size:clamp(46px,6.6vw,68px)}}
+@media(max-width:700px){.hero,.heroInner{min-height:0}.heroInner{padding-top:100px;padding-bottom:24px}.heroGrid{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:12px 0 24px}.heroCopy h1{font-size:clamp(52px,13vw,73px)}.thesis{font-size:clamp(47px,12vw,66px);max-width:11ch;margin-top:19px}.intro{font-size:14px;line-height:1.65;margin-top:16px}.heroShade{background:linear-gradient(180deg,#201c2de6 0%,#211c2caa 35%,#211c2c60 72%,#202033 100%)}.hero::after{background:linear-gradient(180deg,transparent,#202033)}.hero .motionControl{bottom:19px;right:17px}.sceneFooter{padding-right:52px;font-size:10px}.moraArrival{margin-top:20px;gap:12px}}

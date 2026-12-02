@@ -190,3 +190,9 @@
 .studioRow{border-color:#637e6e65}
 .studioLink{background:#344f49}
 @media(max-width:760px){.section{background:linear-gradient(180deg,#191b29,#40354d 13%,#eee5ef 35%,#f8f2ed 65%,#dce9df 100%)}.feature{border-radius:8px}}
+
+.section{background:linear-gradient(180deg,#202033 0%,#393249 13%,#d6c6df 46%,#f8f2ed 73%,#dce9df 100%)}
+.feature.mora{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);background:#222736}
+.feature.yori{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.featureCopy{padding:clamp(28px,4vw,58px)}.featureCopy .osTitle{font-size:clamp(42px,4.7vw,72px)}
+@media(max-width:760px){.featureCopy{padding:28px 24px}}

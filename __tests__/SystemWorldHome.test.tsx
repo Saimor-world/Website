@@ -18,7 +18,7 @@ describe('SystemWorldHome', () => {
     const demoLinks = screen.getAllByRole('link', { name: 'Demo ausprobieren' });
     expect(demoLinks).toHaveLength(2);
     expect(demoLinks.every(link => link.getAttribute('href') === '/demo')).toBe(true);
-    expect(hero).toHaveTextContent('SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.');
+    expect(hero).toHaveTextContent('Wir bauen den lebenden Zwilling deines Unternehmens.');
     expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
@@ -44,7 +44,7 @@ describe('SystemWorldHome', () => {
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
     expect(hero).toHaveTextContent('Make work fun again.');
-    expect(hero).toHaveTextContent('SAIMÔR brings your work, knowledge and intelligent assistance together in a workspace that keeps the context.');
+    expect(hero).toHaveTextContent('We are building the living twin of your company.');
     expect(screen.getByRole('link', { name: 'Start Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
   });
 
@@ -170,6 +170,8 @@ describe('SystemWorldHome', () => {
     expect(container.querySelector('[data-pixel-mora]')).toBeNull();
     expect(screen.queryByTestId('mora-flyby')).toBeNull();
     expect(container.querySelector('[data-jade-presence]')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Zugriff', exact: true }));
+    expect(screen.getByTestId('context-explorer')).toHaveTextContent('Verbindung bedeutet nicht grenzenlosen Zugriff.');
   });
 
   it('lets visitors explore the sample workday and the YORI rooms without a backend', () => {
