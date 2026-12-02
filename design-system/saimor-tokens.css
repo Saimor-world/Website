@@ -1,0 +1,50 @@
+/* SAIMÔR Tokens – Stand 10 („gemeinsame Handschrift“, neue Farben, von Marius freigegeben).
+   Reine CSS-Variablen ohne Framework, kopierbar nach mora-ui und yori.
+   Werte stammen aus der Website auf 62c889c (SystemWorldHome, Navbar, Footer, MoraGuide).
+   Hinweis: Diese Datei wird in der Website (noch) nicht global geladen. Sie beschreibt den Stand und ändert ihn nicht. */
+
+:root {
+  /* Kern-Palette (Stand 10) */
+  --saimor-ink: #25223e;          /* Text auf Papier, Überschriften */
+  --saimor-night: #28243f;        /* dunkle Flächen, Footer-Text auf Papier */
+  --saimor-night-deep: #292844;   /* Unterseiten-Grund, Horizont des Heros */
+  --saimor-paper: #fcfaf7;        /* Tageslicht-Flächen */
+  --saimor-iris: #5141ac;         /* Primärfarbe: Links, Buttons, Fokus */
+  --saimor-iris-ink: #5344b3;     /* Claim-Akzent */
+  --saimor-fun: #c02e65;          /* das „fun“ in MWFA */
+  --saimor-lilac: #c3b6ed;        /* Himmel, ruhige Flächen */
+  --saimor-rose: #f3b1c8;         /* warmer Akzent */
+  --saimor-blush: #ffd0dd;        /* Buttons auf Nacht (MÔRA-Karte) */
+  --saimor-gold: #e4c78c;         /* Linien, Signatur */
+  --saimor-muted: #51485e;        /* Fließtext zweiter Ordnung auf Papier */
+
+  /* MÔRA: gesichtslose Jade-Lichtkugel (Asset jade-light.webp), überall gleich */
+  --saimor-mora-jade: #7fd4a8;
+  --saimor-mora-size-greet: 188px;
+  --saimor-mora-size-dock: 96px;
+
+  /* Schrift */
+  --saimor-font-display: "Cormorant Garamond", Georgia, serif;   /* Wortmarke, „fun“, Signatur */
+  --saimor-font-ui: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* Headlines und UI */
+  --saimor-font-mono: ui-monospace, "SF Mono", Menlo, monospace;  /* Eyebrows, Status */
+
+  /* Glas: feiner Rand */
+  --saimor-glass-rim: 1px solid #b6a6ff88;
+  --saimor-glass-fill: #343351;
+  --saimor-glass-shadow: 0 10px 24px #15142650;
+  --saimor-radius: 8px;
+
+  /* Kontrast-Regeln für Links auf Nacht (mindestens 4,5:1) */
+  --saimor-link-on-night: #e9e4fb;
+  --saimor-link-on-night-hover: #ffd0dd;
+}
+
+/* Welten: gleiche Kern-Tokens, eigener Raum */
+[data-saimor-world="website"] { --saimor-world-ground: var(--saimor-paper); --saimor-world-sky: var(--saimor-lilac); --saimor-world-accent: var(--saimor-iris); }
+/* OS (Flaggschiff): Universum über dem See (Cockpit M). Iris, Fun und Ink gelten, die Szene bleibt Jade und Nacht. */
+[data-saimor-world="os"] { --saimor-world-ground: #0b1a16; --saimor-world-sky: #1d3b33; --saimor-world-accent: var(--saimor-mora-jade); }
+/* YORI behält den Charakter des Hauses (Holz, Papier, Garten). Es übernimmt nur Schrift, MÔRA und Glas-Regeln, nicht die Iris-Fläche. */
+[data-saimor-world="yori"] { --saimor-world-ground: #16120e; --saimor-world-sky: #fcf6ee; --saimor-world-accent: #e5c4a4; --saimor-world-garden: #b7e5d6; }
+
+.saimor-fun { color: var(--saimor-fun); font-family: var(--saimor-font-display); font-style: italic; font-weight: 600; }
+.saimor-glass { border: var(--saimor-glass-rim); background: var(--saimor-glass-fill); box-shadow: var(--saimor-glass-shadow); border-radius: var(--saimor-radius); }
