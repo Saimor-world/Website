@@ -9,3 +9,4 @@
 .button:hover{color:#342641}.button:focus-visible{outline:2px solid #79506b;outline-offset:4px}
 .reduced{display:none}.nameStill{font-family:Georgia,serif;font-style:italic}
 @media(prefers-reduced-motion:reduce){.animated,.button{display:none!important}.reduced{display:grid;gap:1rem;font:400 clamp(1.7rem,5vw,3rem)/1.2 Georgia,serif;padding:1.4rem 0}.signed{margin-top:0}}
+.section{background:radial-gradient(ellipse at 78% 0%,#ddd9ff,transparent 65%),linear-gradient(180deg,#f9e9ee,#fcfaf7);color:#28243f}.canvas{color:#79506b}.fun{color:#c02e65}.copy,.signed{color:#534963}.button{color:#5141ac;border-color:#a29ad8}.eyebrow{color:#6550a2}

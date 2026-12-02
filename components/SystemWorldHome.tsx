@@ -79,7 +79,7 @@ export default function SystemWorldHome({ locale }: Props) {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="world-title">Saimôr</h1>
-              <p className={styles.thesis}>{locale==='de'?<>Arbeit braucht <span className={styles.claimAccent}>Raum.</span></>:<>A different <span className={styles.claimAccent}>way to work.</span></>}</p><p className={styles.missionLine} lang="en">Make work fun again.</p>
+              <p className={styles.thesis}>{locale==='de'?<>Arbeit braucht <span className={styles.claimAccent}>Raum.</span></>:<>A different <span className={styles.claimAccent}>way to work.</span></>}</p><p className={styles.missionLine} lang="en">Make work <span className={styles.funAccent}>fun</span> again.</p>
               <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Digitale Arbeitsräume für Selbstständige und kleine Unternehmen. Für Menschen und KI.' : 'Intelligent environments for independent businesses and creative work.'}</span></p>
               <div className={styles.actions}>
                 <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>

@@ -299,3 +299,17 @@
  .return{height:320px}.moraIntroduction h3{font-size:47px}
 }
 @media(prefers-reduced-motion:reduce){.hero .primary:hover{transform:none}}
+
+/* Clear periwinkle, peach and signal-pink; jade is reserved for MÔRA. */
+.world{--ink:#25223e;--paper:#fcfaf7;--fun:#c02e65;--iris:#5141ac;background:#292844}
+.hero{background:#e5e6ff}.heroImage{filter:saturate(1.05) brightness(1.15);object-position:72% 73%}
+.heroShade{background:linear-gradient(90deg,#fffbf6 0%,#f7f0fffa 21%,#e0dcffed 40%,#c9cbff9c 59%,#c3c6ff08 82%),linear-gradient(180deg,#fbd0d82e,transparent 58%,#292844b0 97%)}
+.heroInner>.eyebrow{color:#55408e}.heroCopy h1{color:#25223e}.hero .thesis{color:#27233e}.claimAccent{color:#5344b3}.missionLine{font-family:var(--editorial);font-size:clamp(23px,3vw,39px);font-weight:550;font-style:normal;letter-spacing:-.045em;color:#3e3657}.funAccent{color:var(--fun,#c02e65);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.18em;font-weight:600;font-style:italic;letter-spacing:-.045em}
+.hero .intro{color:#504660}.hero .primary{background:#5141ac;border-color:#5141ac;box-shadow:0 5px 0 #b8aceb;color:#fff}.hero .primary:hover{background:#3d2c93}.hero .textLink,.hero .utilityLinks,.hero .utilityDisclosure>summary{color:#39334f}.hero .motionControl{background:#fffaf6e8;color:#40315c;border-color:#c8c0eb}
+.signal i{background:#5141ac}.signal i:nth-child(2){background:#9e87ed}.signal i:nth-child(3){background:#ee83a6}.signal i:nth-child(4){background:#ffd3a0}
+.hero::after{background:linear-gradient(180deg,transparent,#292844)}
+.system,.threshold{background:#292844}.threshold .fieldBackdrop{background:radial-gradient(ellipse at 75% 42%,#7861c459,transparent 65%),linear-gradient(180deg,#292844,#33334e)}.threshold .forestImage{opacity:.24;filter:saturate(.8)}.contextCopy h2{color:#fff7f2}.contextCopy .eyebrow,.blickWorld .eyebrow{color:#d7c8ff}.contextBody,.moraIntroduction p:not(.eyebrow),.entry p:not(.eyebrow){color:#e8e3f7}
+.return{background:#33334e}.returnShade{background:linear-gradient(180deg,#33334edb,transparent 32%,transparent 63%,#292844e6)}.blickWorld{background:#292844}.blickWorld::after{background:linear-gradient(180deg,transparent,#292844)}.blickWorld .textLink{color:#ffd0dd}
+.daylightIntelligence{background:#fbf9ff}.daylightStudio{background:#edf0ff}.daylightContact{background:linear-gradient(125deg,#f9e9ee,#e2e3ff)}.daylightIntelligence h2,.daylightStudio h2,.daylightContact h2{color:#28243f}.daylightIntelligence p,.daylightStudio p,.daylightContact p{color:#504660}.daylightContact a{background:#5141ac;border-color:#5141ac}
+.thresholdAction{display:inline-flex!important;align-items:center;gap:10px;min-height:44px;color:#ffd0dd;border-bottom:1px solid #d6c6ff80;margin-top:12px}
+@media(max-width:700px){.heroShade{background:linear-gradient(180deg,#fffaf7 0%,#f6effffa 23%,#e5e1fff0 43%,#c5caff8c 65%,#292844b8 92%,#292844)}.hero .thesis{font-size:clamp(55px,14vw,85px);margin:15px 0 12px}.heroInner{padding-top:90px}.heroHorizon{min-height:118px}.heroHorizon [data-testid="hero-orbits"]{width:125px}.hero .intro{font-size:14px;line-height:1.5}.missionLine{margin-top:13px;font-size:27px}.hero .actions{margin-top:16px}.thresholdInner{padding:42px 23px}.contextCopy h2{font-size:40px;margin-bottom:12px}.hero .sceneFooter{padding-top:7px}.hero .motionControl{bottom:42px}}

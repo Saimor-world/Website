@@ -24,9 +24,10 @@ export default function FounderSignature({ locale }: { locale: 'de' | 'en' }) {
     <div className={styles.canvas}>
      <svg key={play} className={styles.animated} viewBox="0 0 640 220" aria-hidden="true">
       <g fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-       {SIGNATURE_STROKES.map((stroke,i)=><path key={i} data-morph-stroke d={stroke.opening}>
+       {SIGNATURE_STROKES.map((stroke,i)=><path key={i} data-morph-stroke d={stroke.opening} stroke={i>=8&&i<=10?"#c02e65":undefined}>
         {play>0&&<>
          <animate attributeName="d" dur="6.8s" fill="freeze" keyTimes={SIGNATURE_TIMES} values={[stroke.opening,stroke.opening,stroke.fusion,stroke.fusion,stroke.name,stroke.name,stroke.signature,stroke.signature].join(';')} />
+         {i>=8&&i<=10&&<animate attributeName="stroke" dur="6.8s" fill="freeze" keyTimes="0;.17;.39;1" values="#c02e65;#c02e65;#79506b;#79506b"/>}
          {!stroke.anchor&&<animate attributeName="opacity" dur="6.8s" fill="freeze" keyTimes={SIGNATURE_TIMES} values="1;1;0;0;1;1;1;1"/>}
         </>}
        </path>)}
@@ -45,7 +46,7 @@ export default function FounderSignature({ locale }: { locale: 'de' | 'en' }) {
        <path d="M85 157 Q278 144 552 151" strokeWidth="1.6" pathLength="1" strokeDasharray="1" strokeDashoffset="1">{play>0&&<animate attributeName="stroke-dashoffset" dur="6.8s" fill="freeze" keyTimes="0;.8;.96;1" values="1;1;0;0"/>}</path>
       </g>
      </svg>
-     <div className={styles.reduced}><span lang="en">Make work fun again.</span><span className={styles.nameStill}>Marius Fahrländer</span></div>
+     <div className={styles.reduced}><span lang="en">Make work <em className={styles.fun}>fun</em> again.</span><span className={styles.nameStill}>Marius Fahrländer</span></div>
      <p className={styles.signed}>Marius Fahrländer <span aria-hidden="true">·</span> SAIMÔR</p>
     </div>
     <button type="button" className={styles.button} onClick={()=>setPlay(n=>n+1)}>{de?'Verwandlung ansehen':'Watch the transformation'}</button>
