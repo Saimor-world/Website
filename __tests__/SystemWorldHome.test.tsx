@@ -170,7 +170,7 @@ describe('SystemWorldHome', () => {
     expect(container.querySelector('[data-pixel-mora]')).toBeNull();
     expect(screen.queryByTestId('mora-flyby')).toBeNull();
     expect(container.querySelector('[data-jade-presence]')).not.toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Zugriff', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Zugriff' }));
     expect(screen.getByTestId('context-explorer')).toHaveTextContent('Verbindung bedeutet nicht grenzenlosen Zugriff.');
   });
 
@@ -180,11 +180,11 @@ describe('SystemWorldHome', () => {
     fireEvent.click(screen.getByRole('button', { name: /10:15 Arbeiten/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Vorbereitung abschließen' }));
     expect(screen.getByText('Aufgabe erledigt')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Post', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Post' }));
     fireEvent.click(screen.getByRole('button', { name: 'Beispiel-Freigabe erteilen' }));
     fireEvent.click(screen.getByRole('button', { name: 'Bordbuch' }));
     expect(screen.getByTestId('workday-preview')).toHaveTextContent('Beispiel-Freigabe erteilt');
-    fireEvent.click(within(screen.getByTestId('yori-room-preview')).getByRole('button', { name: 'Finanzen', exact: true }));
+    fireEvent.click(within(screen.getByTestId('yori-room-preview')).getByRole('button', { name: 'Finanzen' }));
     expect(screen.getByTestId('yori-room-preview').querySelector('[data-room-art]')).toHaveAttribute('data-room-art', 'cash');
     fireEvent.click(screen.getByRole('button', { name: 'Kassenbuch ansehen' }));
     expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
