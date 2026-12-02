@@ -7,13 +7,15 @@ vi.mock('@/components/DemoLaunchButton', () => ({ DemoLaunchButton: ({ label }: 
 afterEach(cleanup);
 
 describe('MÔRA product page below the hero', () => {
-  it('leaves the single MÔRA presence to the hero; the signals show pixel MÔRA between nature planets', () => {
+  it('uses jade light in the context example, never the pixel mascot', () => {
     const { container } = render(<MoraProductPage locale="de" />);
     expect(container.querySelector('[data-mora-character]')).toBeNull();
+    expect(container.querySelector('[data-jade-presence]')).not.toBeNull();
+    expect(container.querySelector('[data-pixel-mora]')).toBeNull();
     expect(screen.queryByTestId('mora-companion')).toBeNull();
     expect(container.querySelector('#persona')).toBeNull();
     expect(container.querySelector('[data-mora-presence]')).toBeNull();
-    expect([...container.querySelectorAll('canvas[data-biome]')].map(c => c.getAttribute('data-biome'))).toEqual(['forest', 'water', 'light']);
+    expect([...container.querySelectorAll('[data-glass]')].map(c => c.getAttribute('data-glass'))).toEqual(['forest', 'water', 'light']);
   });
 
   it('keeps a connected, labelled example', () => {

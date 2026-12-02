@@ -168,3 +168,5 @@
 .daylightContact{background:linear-gradient(180deg,#e8eee8,#f5edf3)}
 @media(max-width:1000px){.heroGrid{grid-template-columns:minmax(0,25rem) minmax(0,1fr)}.heroCopy{max-width:25rem}}
 @media(max-width:700px){.heroInner{padding-top:104px}.heroGrid{display:block}.heroCopy h1{font-size:clamp(68px,17vw,95px)}.thesis{font-size:clamp(39px,10.3vw,54px);max-width:12ch;margin-top:16px}.heroShade{background:linear-gradient(180deg,#211c2ce8 0%,#211c2c9c 35%,#211c2c1a 72%,#191b2940)}.hero::after{background:linear-gradient(180deg,transparent,#191b29)}.system{background:#081e17}.threshold .forestShade{background:linear-gradient(180deg,#182b27a8,transparent 52%)}}
+
+.moraArrival{display:flex;align-items:center;gap:14px;max-width:390px;margin-top:27px;padding-top:18px;border-top:1px solid #d5e8dc30}.moraArrival strong{font:600 .75rem/1.5 monospace;letter-spacing:.14em;color:#b9e5cc}.moraArrival p{font-size:13px;line-height:1.55;color:#e0e9df;margin:4px 0}.moraArrival a{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:12px;color:#d4eadb}

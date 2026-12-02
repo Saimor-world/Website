@@ -30,7 +30,8 @@ describe('MÔRA Deep View: one world of forest, water and stars', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Das SAIMÔR-Universe' })).toBeInTheDocument();
     expect(screen.getByTestId('deep-universe')).toHaveAttribute('data-step', '1');
     expect(screen.getByRole('status')).toHaveTextContent('Deine Arbeit ist kein Stapel. Sie ist eine lebendige Welt.');
-    expect(document.querySelector('[data-pixel-mora]')).toHaveAttribute('data-outfit', 'default');
+    expect(document.querySelector('[data-jade-presence]')).not.toBeNull();
+    expect(document.querySelector('[data-pixel-mora]')).toBeNull();
     expect(lights()).toHaveLength(0);
     act(() => vi.advanceTimersByTime(6000));
     expect(screen.getByRole('status')).toHaveTextContent('MÔRA kennt sie und hält sie zusammen.');

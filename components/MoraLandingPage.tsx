@@ -3,8 +3,8 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { FileText, CalendarDays, MessageSquare, Pause, Play } from 'lucide-react';
 import { DemoLaunchButton } from './DemoLaunchButton';
-import PixelMora from './pixel/PixelMora';
-import { BiomePlanet, PixelSky, type Biome } from './pixel/PixelWorld';
+import JadePresence from './JadePresence';
+import GlassPlanet, { type GlassBiome } from './GlassPlanet';
 import styles from './MoraLandingPage.module.css';
 
 type Props = { locale: 'de' | 'en'; children?: ReactNode };
@@ -12,11 +12,11 @@ type Props = { locale: 'de' | 'en'; children?: ReactNode };
 const COPY = {
   de: {
     eyebrow: 'MÔRA · SAIMÔR OS',
-    hero: ['Klarheit', 'im Wandel.'],
-    heroSub: 'MÔRA kennt deinen Laden und denkt mit.',
+    hero: ['MÔRA.', 'Der Zusammenhang lebt.'],
+    heroSub: 'MÔRA begleitet dich im lebenden Zwilling deines Unternehmens. Sie verbindet, was du wissen musst, und bleibt still, wenn nichts ansteht.',
     cta: 'MÔRA im OS erleben',
     threads: ['Dateien', 'Termine', 'Nachrichten'],
-    stone: 'MÔRA im Pixel-Himmel, umkreist von Dateien, Terminen und Nachrichten',
+    stone: 'MÔRA als ruhige Jade-Präsenz',
     pause: 'Hintergrundbewegung pausieren',
     resume: 'Hintergrundbewegung fortsetzen',
     featuresTitle: 'Aus Fragmenten wird Klarheit.',
@@ -31,7 +31,7 @@ const COPY = {
       'MÔRA arbeitet nur mit Kontext, den du verbindest.',
       'MÔRA ist nicht das Modell, sie orchestriert.',
       'Aktionen laufen nur über freigegebene Fähigkeiten.',
-      'Keine versteckten Datenflüsse.',
+      'Datenflüsse und Aktionen sollen nachvollziehbar bleiben.',
     ],
     osTitle: 'MÔRA lebt im Arbeitsraum.',
     osText: 'Im Demo-Raum siehst du, wie MÔRA Kontext behält und nächste Schritte vorbereitet. Der Demo-Tenant bleibt getrennt von echten Daten.',
@@ -41,11 +41,11 @@ const COPY = {
   },
   en: {
     eyebrow: 'MÔRA · SAIMÔR OS',
-    hero: ['Clarity', 'in change.'],
-    heroSub: 'MÔRA knows your business and thinks along.',
+    hero: ['MÔRA.', 'Context comes alive.'],
+    heroSub: 'MÔRA accompanies you in the living twin of your company. She connects what you need to know and stays quiet when nothing needs attention.',
     cta: 'Experience MÔRA in the OS',
     threads: ['Files', 'Meetings', 'Messages'],
-    stone: 'MÔRA in the pixel sky, circled by files, meetings and messages',
+    stone: 'MÔRA as a calm jade presence',
     pause: 'Pause background motion',
     resume: 'Resume background motion',
     featuresTitle: 'From fragments to clarity.',
@@ -60,7 +60,7 @@ const COPY = {
       'MÔRA only works with context you connect.',
       'MÔRA is not the model, she orchestrates.',
       'Actions only run through approved capabilities.',
-      'No hidden data flows.',
+      'Data flows and actions are designed to remain traceable.',
     ],
     osTitle: 'MÔRA lives in the workspace.',
     osText: 'In the demo workspace you see how MÔRA keeps context and prepares next steps. The demo tenant stays separate from real data.',
@@ -72,7 +72,7 @@ const COPY = {
 
 const ICONS = [FileText, CalendarDays, MessageSquare];
 /** Files, meetings and messages circle MÔRA as small nature planets: forest, water and light. */
-const SIGNALS: { biome: Biome; d: number; angle: number }[] = [
+const SIGNALS: { biome: GlassBiome; d: number; angle: number }[] = [
   { biome: 'forest', d: 20, angle: -150 },
   { biome: 'water', d: 24, angle: -30 },
   { biome: 'light', d: 18, angle: 90 },
@@ -97,7 +97,7 @@ export default function MoraLandingPage({ locale, children }: Props) {
 
   return (
     <div className={styles.page} data-still={still}>
-      <div className={styles.sky} aria-hidden="true"><PixelSky still={still} /></div>
+      <div className={styles.sky} aria-hidden="true" />
 
       <section className={styles.hero} aria-labelledby="mora-hero-title">
         <div className={styles.copy}>
@@ -114,14 +114,14 @@ export default function MoraLandingPage({ locale, children }: Props) {
             The ring turns in steps and each planet turns back, so labels stay upright; transform only. */}
         <div className={styles.stage}>
           <div className={styles.presence} role="img" aria-label={c.stone} data-mora-presence>
-            <PixelMora scale={wide ? 6 : 4} mood="talk" still={still} className={styles.mora} />
+            <JadePresence size={wide ? 260 : 175} decorative state={still?'rest':'listen'} />
           </div>
           <ul className={styles.ring} data-cheap-motion aria-hidden="true">
             {c.threads.map((label, i) => {
               const signal = SIGNALS[i];
               return <li key={label} className={styles.satellite} data-cheap-motion style={{ '--angle': `${signal.angle}deg` } as CSSProperties}>
                 <span className={styles.upright} data-cheap-motion>
-                  <BiomePlanet biome={signal.biome} diameter={signal.d} px={wide ? 3 : 2} still={still} />
+                  <GlassPlanet biome={signal.biome} size={signal.d*(wide?3:2)} still={still} />
                   <span className={styles.signalLabel} style={{ top: `${(signal.d * (wide ? 3 : 2)) / 2 + 8}px` }}>{label}</span>
                 </span>
               </li>;

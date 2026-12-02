@@ -117,3 +117,5 @@
 @media(max-width:700px){.topbar{grid-template-columns:1fr auto}.title{grid-column:1/-1;grid-row:2;padding:6px 0 0}}
 @media(max-width:380px){.message p{font-size:27px}.skip{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.world *,.world *::before{animation:none!important;transition:none!important}}
+
+.mora::before{background:radial-gradient(circle,#b8f5cf30,transparent 65%)}.mora{transition:transform 2.6s ease-in-out}@media(prefers-reduced-motion:reduce){.mora{transition:none}}

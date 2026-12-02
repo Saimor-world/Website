@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react';
-import PixelMora from './pixel/PixelMora';
+import JadePresence from './JadePresence';
 import GlassPlanet, { TINT, type GlassBiome } from './GlassPlanet';
 import { UNIVERSE } from '@/lib/mora-guide-copy';
 import styles from './MoraDeepView.module.css';
@@ -237,8 +237,7 @@ export default function MoraDeepView({ locale }: Props) {
         })}
 
         <div className={styles.mora} style={{ '--mx': mx, '--my': my } as CSSProperties}>
-          <PixelMora scale={wide ? 4 : 3} mood={focus !== null ? 'idle' : step === 2 ? 'fly' : step === 3 ? 'talk' : 'idle'}
-            look={focus !== null ? 1 : 0} still={still} />
+          <JadePresence size={wide?100:75} decorative state={still?'rest':focus!==null?'listen':'rest'} />
         </div>
 
         {stop && focused ? <div key={stop.id} className={styles.focus} data-testid={`focus-${stop.id}`}>

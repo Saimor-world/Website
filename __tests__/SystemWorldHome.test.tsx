@@ -165,6 +165,13 @@ describe('SystemWorldHome', () => {
     expect(horizon.contains(cosmos[1])).toBe(true);
   });
 
+  it('has a quiet jade presence, not the old flying mascot', () => {
+    const {container}=render(<SystemWorldHome locale="de" />);
+    expect(container.querySelector('[data-pixel-mora]')).toBeNull();
+    expect(screen.queryByTestId('mora-flyby')).toBeNull();
+    expect(container.querySelector('[data-jade-presence]')).not.toBeNull();
+  });
+
   it('lets visitors explore the sample workday and the YORI rooms without a backend', () => {
     render(<SystemWorldHome locale="de" />);
     expect(screen.getByTestId('workday-preview')).toBeInTheDocument();

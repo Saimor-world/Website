@@ -4,8 +4,7 @@ import { ArrowRight, ArrowUpRight, LogIn, Mic2, ShieldCheck, Sparkles } from 'lu
 
 import styles from './SystemWorldHome.module.css';
 import HeroMotionStage from './HeroMotionStage';
-import MoraGuide from './MoraGuide';
-import MoraFlyby from './MoraFlyby';
+import JadePresence from './JadePresence';
 import OrbitalScene from './OrbitalScene';
 import AiRealityTeaser from './AiRealityTeaser';
 import SaimorShowcase from './SaimorShowcase';
@@ -93,7 +92,7 @@ export default function SystemWorldHome({ locale }: Props) {
               </div></ResponsiveDetails>
             </div>
             <OrbitalScene />
-            <MoraFlyby />
+
           </div>
           <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#products">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
         </div>
@@ -112,7 +111,7 @@ export default function SystemWorldHome({ locale }: Props) {
               <h2 id="inside-title"><span className={styles.desktopIntro}>{c.fieldTitle}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Dein Kontext. Mit dir verbunden.' : 'Your context. Always with you.'}</span></h2>
               <p className={styles.contextBody}><span className={styles.desktopIntro}>{c.saimorText}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Eine Welt für alles, was zusammengehört. Komm einen Schritt näher.' : 'A world for everything that belongs together. Take a step closer.'}</span></p>
               <Link data-testid="mobile-threshold-entry" className={styles.thresholdAction} href={`${locale === 'de' ? '' : '/en'}/mora/deep-view?from=portal`}>{locale === 'de' ? 'MÔRA begegnen' : 'Meet MÔRA'}<ArrowRight size={16} aria-hidden="true" /></Link>
-              <MoraGuide locale={locale} />
+              <div className={styles.moraArrival}><JadePresence size={72} decorative/><div><strong>MÔRA</strong><p>{locale==='de'?'Ich halte den Zusammenhang. Du gibst die Richtung vor.':'I keep the context. You set the direction.'}</p><Link href={locale==='de'?'/mora':'/en/mora'}>{locale==='de'?'MÔRA kennenlernen':'Get to know MÔRA'} <ArrowRight size={14} aria-hidden="true"/></Link></div></div>
             </div>
             <div className={styles.contextStage}>
               <div className={styles.portalCanvas}>

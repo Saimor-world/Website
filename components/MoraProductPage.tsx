@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import type { MoraMood } from './MoraCharacter';
-import PixelMora from './pixel/PixelMora';
-import { BiomePlanet, type Biome } from './pixel/PixelWorld';
+import JadePresence from './JadePresence';
+import GlassPlanet, { type GlassBiome } from './GlassPlanet';
 import styles from './MoraProductPage.module.css';
 
 type Props = { locale: 'de' | 'en' };
@@ -72,7 +72,7 @@ const COPY = {
 };
 
 /** The three signals as small nature planets, the same as in the hero and the Deep View. */
-const NODES: Biome[] = ['forest', 'water', 'light'];
+const NODES: GlassBiome[] = ['forest', 'water', 'light'];
 
 export default function MoraProductPage({ locale }: Props) {
   const c = COPY[locale];
@@ -106,11 +106,11 @@ export default function MoraProductPage({ locale }: Props) {
               <div className={styles.orbit} aria-hidden="true" />
               {/* MÔRA between the three signals, looking at the one you chose. */}
               <div className={styles.characterStage} aria-hidden="true">
-                <PixelMora scale={3} mood="talk" look={context === 0 ? -1 : 1} still={still || reduced} />
+                <JadePresence size={150} decorative state={still||reduced?'rest':'think'} />
               </div>
               {[c.file, c.calendar, c.open].map((label, i) => <ContextNode key={label} active={context === i} onClick={() => setContext(i)}
                 className={[styles.files, styles.calendar, styles.openWork][i]} label={label}
-                icon={<span className={styles.planetDot}><BiomePlanet biome={NODES[i]} diameter={12} px={2} still={still || reduced} /></span>} />)}
+                icon={<span className={styles.planetDot}><GlassPlanet biome={NODES[i]} size={24} still={still || reduced} /></span>} />)}
             </div>
             <div className={`${styles.contextReadout} ${styles.bubble}`} aria-live="polite" data-testid="mora-context-preview">
               <span>{c.sample}</span>
@@ -129,7 +129,7 @@ export default function MoraProductPage({ locale }: Props) {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(104,190,155,.12),transparent_26%)]" aria-hidden="true" />
         <div className="relative mx-auto max-w-3xl text-center [&_p]:mx-auto">
           <div>
-            <div className={styles.deepMora} aria-hidden="true"><PixelMora scale={3} outfit="captain" mood="fly" still={still || reduced} /></div>
+            <div className={styles.deepMora} aria-hidden="true"><JadePresence size={96} decorative /></div>
             <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#e0bd67]/85">{c.deepEyebrow}</p>
             <h2 className="mt-5 font-serif text-5xl font-light leading-[.92] tracking-[-.045em] sm:text-7xl">{c.deepTitle}</h2>
             <p className="mt-6 max-w-xl text-sm leading-7 text-[#dce9e0]/80 sm:text-base">{c.deepText}</p>
