@@ -1,0 +1,21 @@
+.section{background:#101b17;color:#f5eee1;padding:clamp(4rem,9vw,8rem) 1.5rem;text-align:center;border-top:1px solid #ffffff18}
+.inner{max-width:760px;margin:auto}
+.eyebrow{font:600 .72rem/1.5 monospace;letter-spacing:.18em;color:#a8c3ad}
+.heading{font:400 clamp(2.2rem,6vw,4.6rem)/1.04 Georgia,serif;letter-spacing:-.04em;margin:1.2rem 0}
+.copy{max-width:480px;margin:auto;color:#c0cec3;line-height:1.7}
+.canvas{color:#e6c590;margin:1.5rem auto 0;max-width:570px}
+.canvas svg{display:block;width:100%;height:auto;overflow:visible}
+.statement,.fusion,.name{opacity:0}
+.signature{opacity:1}
+.signed{font-size:.77rem;letter-spacing:.09em;color:#a8c3ad;margin-top:-1rem}
+.button{margin-top:1.8rem;border:1px solid #9bb9a3;border-radius:999px;background:transparent;color:#f5eee1;padding:.8rem 1.25rem;cursor:pointer;min-height:44px}
+.button:hover{background:#ffffff12}.button:focus-visible{outline:2px solid #e6c590;outline-offset:4px}
+.play .statement{animation:statement 6s ease both}
+.play .fusion{animation:fusion 6s ease both;transform-origin:center}
+.play .name{animation:name 6s ease both}
+.play .signature{animation:signature 6s ease both}
+@keyframes statement{0%,16%{opacity:1}30%,100%{opacity:0}}
+@keyframes fusion{0%,18%{opacity:0}32%,47%{opacity:1}61%,100%{opacity:0}}
+@keyframes name{0%,48%{opacity:0}62%,73%{opacity:1}85%,100%{opacity:0}}
+@keyframes signature{0%,72%{opacity:0}88%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.play .statement,.play .fusion,.play .name,.play .signature{animation:none}.button{display:none}}

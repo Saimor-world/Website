@@ -14,7 +14,7 @@ describe('SystemWorldHome', () => {
     render(<SystemWorldHome locale="de" />);
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
-    expect(hero).toHaveTextContent('Have fun with work again.');
+    expect(hero).toHaveTextContent('Make work fun again.');
     expect(hero).toHaveTextContent('SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.');
     expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
@@ -40,7 +40,7 @@ describe('SystemWorldHome', () => {
     render(<SystemWorldHome locale="en" />);
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
-    expect(hero).toHaveTextContent('Have fun with work again.');
+    expect(hero).toHaveTextContent('Make work fun again.');
     expect(hero).toHaveTextContent('SAIMÔR brings your work, knowledge and intelligent assistance together in a workspace that keeps the context.');
     expect(screen.getByRole('link', { name: 'Start Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
   });
@@ -162,9 +162,21 @@ describe('SystemWorldHome', () => {
     expect(horizon.contains(cosmos[1])).toBe(true);
   });
 
+  it('keeps the founder signature separate from the product and studio voice', () => {
+    for (const locale of ['de', 'en'] as const) {
+      const { container } = render(<SystemWorldHome locale={locale} />);
+      const signature = container.querySelector('#signature');
+      expect(signature).toHaveTextContent('Make work fun again.');
+      expect(signature).toHaveTextContent('Marius Fahrländer');
+      expect(screen.getByRole('button', { name: locale === 'de' ? 'Verwandlung ansehen' : 'Watch the transformation' })).toBeInTheDocument();
+      expect(container.querySelector('#studio')).not.toHaveTextContent('Marius Fahrländer');
+      cleanup();
+    }
+  });
+
   it('keeps the public studio voice organizational rather than solo-founder led', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
-    const publicCopy = container.textContent ?? '';
+    const publicCopy = container.querySelector('#studio')?.textContent ?? '';
     expect(publicCopy).toContain('Wir beginnen nicht mit einem Tool, sondern mit dem Zusammenhang.');
     expect(publicCopy).toContain('Erst klären wir, was wirklich gebraucht wird.');
     expect(publicCopy).not.toMatch(/Marius Fahrländer/i);
