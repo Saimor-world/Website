@@ -55,10 +55,13 @@ describe('Hero motion control', () => {
     expect(hero()).toHaveAttribute('data-paused', 'true');
   });
 
-  it('keeps the hero as it is: orbits marked as cheap motion that survives Lite mode, MÔRA not parked there', () => {
+  it('preserves the original orbit motion while introducing MÔRA at the threshold', () => {
     render(<SystemWorldHome locale="de" />);
     expect(screen.getByTestId('hero-orbits').querySelectorAll('[data-cheap-motion]')).toHaveLength(3);
     expect(hero().querySelector('[data-testid="mora-guide"]')).toBeNull();
-    expect(document.querySelector('#system [data-testid="mora-guide"]')).not.toBeNull();
+    expect(hero().querySelector('[data-jade-presence]')).toBeNull();
+    const threshold = document.querySelector('#system');
+    expect(threshold?.querySelector('[data-jade-presence]')).not.toBeNull();
+    expect(threshold?.querySelector('a[href="/mora/deep-view?from=portal"]')).not.toBeNull();
   });
 });

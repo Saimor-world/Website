@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, LogIn, Mic2, ShieldCheck, Sparkles } from 'lu
 import styles from './SystemWorldHome.module.css';
 import HeroMotionStage from './HeroMotionStage';
 import JadePresence from './JadePresence';
+import OrbitalScene from './OrbitalScene';
 import ContextExplorer from './ContextExplorer';
 import AiRealityTeaser from './AiRealityTeaser';
 import SaimorShowcase from './SaimorShowcase';
@@ -91,7 +92,7 @@ export default function SystemWorldHome({ locale }: Props) {
                 <Link href={locale === 'de' ? '/studio' : '/en/studio'} aria-label={c.training}><Mic2 size={14} aria-hidden="true" /><span className={styles.desktopIntro}>{c.training}</span><span className={styles.mobileIntro}>Studio</span></Link>
               </div></ResponsiveDetails>
             </div>
-            <div className={styles.heroHorizon} aria-hidden="true"><svg viewBox="0 0 640 420" fill="none"><ellipse cx="320" cy="210" rx="292" ry="106" transform="rotate(-22 320 210)" stroke="#e8ce9a" strokeOpacity=".38" strokeWidth="1"/><ellipse cx="320" cy="210" rx="292" ry="106" transform="rotate(22 320 210)" stroke="#e8ce9a" strokeOpacity=".17" strokeWidth="1"/><circle cx="573" cy="130" r="3" fill="#e8ce9a"/></svg></div>
+            <div className={styles.heroHorizon} aria-hidden="true"><OrbitalScene /></div>
 
           </div>
           <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#system">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>

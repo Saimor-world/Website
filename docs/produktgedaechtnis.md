@@ -64,3 +64,7 @@ Für die Abnahme den betroffenen Weg durchspielen: Einstieg und Rückweg, Sprach
 - Verbesserung: Lila als Licht, Grün als Handlung, Gold als Verbindung; helle Signatur und Footer als zusammengehöriger Abschluss. Direkte OS-, YORI- und Kontaktlinks ergänzt.
 - Bewusster Ersatz: frühe MÔRA-Atlas-Inszenierung durch unbeschriftete Orbitlinien, damit die erste Begegnung wieder nach dem Horizont stattfindet. Keine Änderung an der zugrunde liegenden Funktion.
 - Prüfstand: Regressionstests zur Reihenfolge und zum erhaltenen Waldmotiv angepasst; visuelle iPhone/iPad/Desktop-Abnahme, Signaturstrichführung und tatsächliche Browserfunktion offen. Keine Freigabe für Produktion.
+
+### Folgeprüfung
+
+CI am Stand fed664a: 260/263 Tests bestanden; Preview HTTP 200. Der alte Orbit-Test deckte einen echten Verlust auf: ursprüngliche OrbitalScene mit drei animierten Umlaufbahnen und Originalsiegel wieder eingebunden. MÔRA bleibt aus dem Header und erscheint an der Schwelle; bisherige Pixel-Führung wird durch Jade-Begegnung und Deep-View-Zugang ersetzt (optionale geführte Tour bleibt eine offene Produktentscheidung, nicht als erhalten behauptet). Tageszeit-Schalter erhalten eindeutige zugängliche Namen; interaktive Demo bleibt geprüft. Überschriftentest auf aktuelle sichtbare Formulierung angepasst und illustrative Darstellung semantisch gekennzeichnet. Visuelle Abnahme weiterhin offen.

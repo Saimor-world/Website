@@ -177,12 +177,13 @@ describe('SystemWorldHome', () => {
   it('lets visitors explore the sample workday and the YORI rooms without a backend', () => {
     render(<SystemWorldHome locale="de" />);
     expect(screen.getByTestId('workday-preview')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /10:15 Arbeiten/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Vorbereitung abschließen' }));
-    expect(screen.getByText('Aufgabe erledigt')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Post' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Beispiel-Freigabe erteilen' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Bordbuch' }));
+    const workday = within(screen.getByTestId('workday-preview'));
+    fireEvent.click(workday.getByRole('button', { name: '10:15 Arbeiten' }));
+    fireEvent.click(workday.getByRole('button', { name: 'Vorbereitung abschließen' }));
+    expect(workday.getByText('Aufgabe erledigt')).toBeInTheDocument();
+    fireEvent.click(workday.getByRole('button', { name: 'Post' }));
+    fireEvent.click(workday.getByRole('button', { name: 'Beispiel-Freigabe erteilen' }));
+    fireEvent.click(workday.getByRole('button', { name: 'Bordbuch' }));
     expect(screen.getByTestId('workday-preview')).toHaveTextContent('Beispiel-Freigabe erteilt');
     fireEvent.click(within(screen.getByTestId('yori-room-preview')).getByRole('button', { name: 'Finanzen' }));
     expect(screen.getByTestId('yori-room-preview').querySelector('[data-room-art]')).toHaveAttribute('data-room-art', 'cash');

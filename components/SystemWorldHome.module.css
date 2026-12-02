@@ -237,3 +237,7 @@
 .daylightIntelligence{background:linear-gradient(130deg,#faf7ef,#e9e1f3 60%,#e7eee4)}
 .daylightStudio{background:#edf0e7}.daylightContact{background:linear-gradient(180deg,#edf0e7,#eee6f3)}
 @media(max-width:700px){.hero,.heroInner{min-height:100svh}.heroInner{padding-top:100px}.heroGrid{gap:0}.heroCopy h1{font-size:clamp(30px,8vw,42px)}.hero .thesis{font-size:clamp(56px,13vw,80px);margin:20px 0 15px}.heroShade{background:linear-gradient(180deg,#f3e8f4ee 0%,#e7d8f0d9 35%,#d8c6e75c 62%,#233d33b3 90%,#233d33 100%)}.heroImage{object-position:64% 77%}.heroHorizon{min-height:clamp(125px,25vh,220px);max-height:220px}.heroHorizon svg{width:min(88%,370px)}.hero::after{background:linear-gradient(180deg,transparent,#233d33)}.threshold .forestImage{-webkit-mask-image:none;mask-image:none;opacity:.45}.threshold .fieldBackdrop{background:linear-gradient(180deg,#233d33 0%,#193a31bd 22%,#193a315c 68%,#142c23 100%)}.contextCopy::before{display:none}.thresholdInner{padding-block:70px}.hero .motionControl{bottom:19px}}
+
+/* Restore the original orbital choreography, including the approved master sigil. */
+.heroHorizon [data-testid="hero-orbits"]{position:relative;right:auto;top:auto;width:min(90%,560px);margin:auto}.heroHorizon [data-testid="hero-orbits"]>div{pointer-events:none}
+@media(max-width:700px){.heroHorizon [data-testid="hero-orbits"]{width:clamp(128px,38vw,180px)}.heroHorizon{min-height:180px;max-height:none}}

@@ -55,3 +55,18 @@ describe('Footer system status', () => {
     expect(screen.getByRole('status')).toHaveAttribute('data-system-status', 'unknown');
   });
 });
+
+  it('keeps all essential product and legal links in both languages', async () => {
+    mocks.fetch.mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    for (const locale of ['de', 'en'] as const) {
+      const { container } = render(<Footer locale={locale} />);
+      const hrefs = Array.from(container.querySelectorAll('footer a')).map(a => a.getAttribute('href'));
+      expect(hrefs).toContain(`/${locale}#products`);
+      expect(hrefs).toContain(locale === 'de' ? '/yori' : '/en/yori');
+      expect(hrefs).toContain(locale === 'de' ? '/de/kontakt' : '/en/contact');
+      expect(hrefs).toContain(locale === 'de' ? '/de/rechtliches/impressum' : '/en/legal/imprint');
+      expect(hrefs).toContain(locale === 'de' ? '/de/rechtliches/datenschutz' : '/en/legal/privacy');
+      await screen.findByRole('status');
+      cleanup();
+    }
+  });
