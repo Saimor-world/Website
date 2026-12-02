@@ -30,14 +30,14 @@ describe('MÔRA product page below the hero', () => {
     expect(screen.getByTestId('mora-product')).toHaveAttribute('data-paused', 'true');
   });
 
-  it('invites from the forest into the universe', () => {
+  it('invites visitors to explore the connected world', () => {
     render(<MoraProductPage locale="de" />);
-    expect(screen.getByRole('heading', { name: 'Vom Wald ins SAIMÔR-Universe.' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Mitkommen' })).toHaveAttribute('href', '/mora/deep-view?from=mora');
+    expect(screen.getByRole('heading', { name: 'Verstehe, was dich bei der Arbeit verbindet.' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Deep View entdecken' })).toHaveAttribute('href', '/mora/deep-view?from=mora');
   });
 
   it('links the Deep View in English', () => {
     render(<MoraProductPage locale="en" />);
-    expect(screen.getAllByRole('link', { name: 'Come along' })[0]).toHaveAttribute('href', '/en/mora/deep-view?from=mora');
+    expect(screen.getAllByRole('link', { name: 'Explore Deep View' })[0]).toHaveAttribute('href', '/en/mora/deep-view?from=mora');
   });
 });

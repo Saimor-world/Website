@@ -71,7 +71,7 @@ const COPY = {
 } as const;
 
 const ICONS = [FileText, CalendarDays, MessageSquare];
-/** Files, meetings and messages circle MÔRA as small nature planets: forest, water and light. */
+/** Files, meetings and messages use the shared line-symbol system. */
 const SIGNALS: { biome: GlassBiome; d: number; angle: number }[] = [
   { biome: 'forest', d: 20, angle: -150 },
   { biome: 'water', d: 24, angle: -30 },

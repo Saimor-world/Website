@@ -17,7 +17,7 @@ const COPY = {
     open: 'Offene Dinge',
     personaEyebrow: 'WER MÔRA IST',
     personaTitle: 'Eine eigene Art, an deiner Seite zu sein.',
-    personaText: 'MÔRA ist der Jadestein im Saimôr-Zeichen. Ihre Adern stehen für die Verbindungen zwischen Wissen und Arbeit. Ihr Blick zeigt, ob sie zuhört, nachdenkt oder etwas mitteilen möchte. Du gibst die Richtung vor.',
+    personaText: 'MÔRA ist lebendiges Jadelicht. Ihre feinen Linien stehen für die Verbindungen zwischen Wissen und Arbeit. Sie reagiert ruhig auf den jeweiligen Zustand. Du gibst die Richtung vor.',
     statesLabel: 'Zustand wählen',
     states: [
       ['rest', 'Ruht', 'Nichts Neues. MÔRA hält den Stand und bleibt still.'],
@@ -36,9 +36,9 @@ const COPY = {
     exampleTitle: 'Drei Signale. Eine Arbeitslage.',
     exampleBody: 'Ein Dokument wurde geändert. Ein Termin rückt näher. Eine Freigabe fehlt. Statt drei Apps und einen Chat neu zusammenzusetzen, bleibt daraus eine gemeinsame Lage.',
     deepEyebrow: 'DEEP VIEW',
-    deepTitle: 'Vom Wald ins SAIMÔR-Universe.',
-    deepText: 'Mit MÔRA vom Wasser im Wald durch das Licht nach oben. Jeder Planet trägt ein Stück unserer Welt und zeigt einen Teil von SAIMÔR.',
-    deepCta: 'Mitkommen',
+    deepTitle: 'Verstehe, was dich bei der Arbeit verbindet.',
+    deepText: 'Erkunde, wie Arbeitsräume, Wissen, Vorgänge, Agenten und Zugriffsgrenzen zusammenspielen. MÔRA und CORE machen daraus eine verbundene Arbeitswelt.',
+    deepCta: 'Deep View entdecken',
   },
   en: {
     file: 'Files',
@@ -46,7 +46,7 @@ const COPY = {
     open: 'Open work',
     personaEyebrow: 'WHO MÔRA IS',
     personaTitle: 'Her own way of being by your side.',
-    personaText: 'MÔRA is the jade stone in the Saimôr sign. Her veins represent the connections between knowledge and work. Her expression shows when she is listening, thinking or sharing something. You set the direction.',
+    personaText: 'MÔRA is living jade light. Her fine lines represent the connections between knowledge and work. Her presence responds calmly to the current state. You set the direction.',
     statesLabel: 'Choose a state',
     states: [
       ['rest', 'Resting', 'Nothing new. MÔRA keeps the state and stays quiet.'],
@@ -65,9 +65,9 @@ const COPY = {
     exampleTitle: 'Three signals. One working state.',
     exampleBody: 'A document changed. A meeting is getting closer. An approval is missing. Instead of rebuilding the situation across three apps and a chat, it stays one coherent state.',
     deepEyebrow: 'DEEP VIEW',
-    deepTitle: 'From the forest into the SAIMÔR universe.',
-    deepText: 'With MÔRA from the water in the forest up through the light. Every planet carries a piece of our world and shows a part of SAIMÔR.',
-    deepCta: 'Come along',
+    deepTitle: 'Discover what connects your work.',
+    deepText: 'Explore how workspaces, knowledge, processes, agents and access boundaries work together. MÔRA and CORE connect them into one working world.',
+    deepCta: 'Explore Deep View',
   },
 };
 
@@ -94,12 +94,12 @@ export default function MoraProductPage({ locale }: Props) {
 
   return (
     <div className={styles.page} data-testid="mora-product" data-paused={still}>
-      <section className="border-y border-white/[.08] bg-[#0b1c15] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+      <section className="border-y border-white/[.08] bg-[#303443] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.78fr_1.22fr] lg:items-center">
           <div>
-            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#e0bd67]/85">{c.exampleEyebrow}</p>
+            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#d8bce6]">{c.exampleEyebrow}</p>
             <h2 className="mt-5 font-serif text-4xl font-light leading-[.96] tracking-[-.04em] text-white/95 sm:text-6xl">{c.exampleTitle}</h2>
-            <p className="mt-6 max-w-xl text-sm leading-7 text-[#dce9e0]/80 sm:text-base">{c.exampleBody}</p>
+            <p className="mt-6 max-w-xl text-sm leading-7 text-[#e5dfea]/90 sm:text-base">{c.exampleBody}</p>
           </div>
           <div className={styles.contextBlock}>
             <div className={styles.contextMap} role="group" aria-label={c.contextHint}>
@@ -130,10 +130,10 @@ export default function MoraProductPage({ locale }: Props) {
         <div className="relative mx-auto max-w-3xl text-center [&_p]:mx-auto">
           <div>
             <div className={styles.deepMora} aria-hidden="true"><JadePresence size={96} decorative /></div>
-            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#e0bd67]/85">{c.deepEyebrow}</p>
+            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#d8bce6]">{c.deepEyebrow}</p>
             <h2 className="mt-5 font-serif text-5xl font-light leading-[.92] tracking-[-.045em] sm:text-7xl">{c.deepTitle}</h2>
-            <p className="mt-6 max-w-xl text-sm leading-7 text-[#dce9e0]/80 sm:text-base">{c.deepText}</p>
-            <Link href={deepHref} className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#f0d38c] transition hover:text-[#ffe3a0]">{c.deepCta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+            <p className="mt-6 max-w-xl text-sm leading-7 text-[#e5dfea]/90 sm:text-base">{c.deepText}</p>
+            <Link href={deepHref} className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#ffc1d1] transition hover:text-[#ffe4ee]">{c.deepCta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>
         </div>
       </section>
