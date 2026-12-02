@@ -137,7 +137,7 @@ export default function MoraDeepView({ locale }: Props) {
         })}
 
         <div className={styles.mora}>
-          <JadePresence size={wide?156:100} decorative state={still?'rest':focus!==null?'listen':'rest'} />
+          <JadePresence size={wide?156:100} decorative alive={!still} state={still?'rest':focus!==null?'listen':'rest'} />
         </div>
 
         {stop && focused ? <div key={stop.id} className={styles.focus} data-testid={`focus-${stop.id}`}>

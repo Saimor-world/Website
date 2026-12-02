@@ -1,1 +1,36 @@
-.presence{display:inline-grid;place-items:center;position:relative;width:var(--jade-size);height:var(--jade-size);max-width:100%;flex:none;vertical-align:middle;isolation:isolate}.presence img{position:relative;width:100%;height:100%;object-fit:contain;display:block;animation:breathe 5.4s ease-in-out infinite alternate}.glow{position:absolute;inset:8%;background:radial-gradient(ellipse,#78dcb52e,transparent 70%);pointer-events:none;animation:light 5.4s ease-in-out infinite alternate}.presence[data-state=listen] img,.presence[data-state=listen] .glow{animation-duration:3.5s}.presence[data-state=think] img,.presence[data-state=think] .glow{animation-duration:2.5s}.presence[data-state=speak] img,.presence[data-state=speak] .glow{animation-duration:1.9s}@keyframes breathe{from{transform:translateY(0)}to{transform:translateY(-2%)}}@keyframes light{from{opacity:.55}to{opacity:1}}@media(prefers-reduced-motion:reduce){.presence img,.glow{animation:none}}
+.presence{--gx:0;--gy:0;display:inline-grid;place-items:center;position:relative;width:var(--jade-size);height:var(--jade-size);max-width:100%;flex:none;vertical-align:middle;isolation:isolate}
+.presence>*{grid-area:1/1}
+.body{position:relative;width:100%;height:100%;display:block;animation:breathe 5.4s ease-in-out infinite alternate}
+.body>img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.glow{position:absolute;inset:8%;background:radial-gradient(ellipse,#78dcb52e,transparent 70%);pointer-events:none;animation:light 5.4s ease-in-out infinite alternate}
+.presence[data-state=listen] .body,.presence[data-state=listen] .glow{animation-duration:3.5s}.presence[data-state=think] .body,.presence[data-state=think] .glow{animation-duration:2.5s}.presence[data-state=speak] .body,.presence[data-state=speak] .glow{animation-duration:1.9s}
+@keyframes breathe{from{transform:translateY(0)}to{transform:translateY(-2%)}}
+@keyframes light{from{opacity:.55}to{opacity:1}}
+
+/* ── Charakter (alive) ── wie im OS: Glühen unter der Kugel, Gold beim Aufmerken */
+.presence[data-alive]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.presence[data-alive] .glow{inset:auto;left:50%;top:56%;width:86%;height:70%;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(130,230,190,.42),rgba(130,230,190,.12) 55%,transparent);transition:background .6s}
+.presence[data-alive] .body{animation:float 8s ease-in-out infinite;transition:scale .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(1.2%,-2.6%) rotate(1.5deg)}65%{transform:translate(-1%,-1%) rotate(-1deg)}}
+/* Lichtkern: das Innere der Jade, kreisrund maskiert, wandert in Blickrichtung */
+.core{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:radial-gradient(circle closest-side,#000 0 34%,transparent 48%);mask-image:radial-gradient(circle closest-side,#000 0 34%,transparent 48%)}
+.core img{width:100%;height:100%;display:block;transform:translate(calc(var(--gx) * 6%),calc(var(--gy) * 6%)) scale(1.06)}
+.presence[data-alive] .body>img{-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 34%,#000 48%);mask-image:radial-gradient(circle closest-side,transparent 0 34%,#000 48%)}
+/* Atmende Ringe */
+.ring{position:relative;width:66%;height:66%;border-radius:50%;border:1px solid #9fe3c288;pointer-events:none;animation:ring 6s ease-out infinite}
+.ring:nth-of-type(2){animation-delay:2s}.ring:nth-of-type(3){animation-delay:4s}
+@keyframes ring{0%{transform:scale(.95);opacity:0}15%{opacity:.75}100%{transform:scale(2.3);opacity:0}}
+/* Aufmerken */
+.presence[data-alive]:hover .glow{background:radial-gradient(closest-side,rgba(242,210,140,.45),rgba(130,230,190,.16) 55%,transparent)}
+.presence[data-alive]:hover .body{scale:1.05}
+.presence[data-alive]:hover .ring{border-color:#e4c78c77;animation-duration:3.4s}
+/* Antippen: ein Puls und ein kleiner Hüpfer */
+.presence[data-pulse=a] .body{animation:hop-a .7s cubic-bezier(.3,1.7,.5,1),float 8s ease-in-out .7s infinite}
+.presence[data-pulse=b] .body{animation:hop-b .7s cubic-bezier(.3,1.7,.5,1),float 8s ease-in-out .7s infinite}
+.presence[data-pulse] .glow{animation:flash .9s ease-out}
+@keyframes hop-a{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9%) scale(1.06)}100%{transform:translateY(0) scale(1)}}
+@keyframes hop-b{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9%) scale(1.06)}100%{transform:translateY(0) scale(1)}}
+@keyframes flash{0%{opacity:1;scale:1.35}100%{opacity:.8;scale:1}}
+@media(prefers-reduced-motion:reduce){.body,.glow,.ring,.presence[data-alive] .body{animation:none!important}.ring{display:none}.core img{transform:none}}
+:global(html.lite) .ring{display:none}
+@media(prefers-reduced-motion:reduce){.presence[data-alive] .body>img{-webkit-mask-image:none;mask-image:none}.core{display:none}}

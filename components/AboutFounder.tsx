@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SignatureMoment from './SignatureMoment';
 
 type Locale = 'de' | 'en';
 
@@ -53,13 +54,14 @@ const COPY = {
 export default function AboutFounder({ locale }: { locale: Locale }) {
   const c = COPY[locale];
   return (
-    <div data-contact-page data-about-page data-world-hero className="min-h-screen px-6 pb-24 pt-32 sm:pt-44">
-      <div className="mx-auto max-w-6xl">
+    <div data-contact-page data-about-page className="min-h-screen bg-[#fcfaf7] pb-24 text-[#28243f]">
+      <header data-world-hero className="px-6 pb-20 pt-32 sm:pb-28 sm:pt-44"><div className="mx-auto max-w-6xl">
         <p data-world-eyebrow>{c.eyebrow}</p>
         <h1 className="mt-5 max-w-4xl text-[clamp(52px,7.4vw,112px)]">{c.title} <em>{c.accent}</em></h1>
         <p data-world-lead className="mt-7 max-w-2xl text-lg leading-8">{c.intro}</p>
-
-        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-20">
+      </div></header>
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-20">
           <section aria-labelledby="about-story">
             <h2 id="about-story" className="font-sans text-4xl font-bold tracking-[-.05em]">{c.storyTitle}</h2>
             <div className="mt-6 space-y-5 border-t border-[#b9b1df]/60 pt-6 text-[15px] leading-7 text-[#51485e]">
@@ -67,7 +69,8 @@ export default function AboutFounder({ locale }: { locale: Locale }) {
             </div>
           </section>
 
-          <aside className="self-start rounded-[1.6rem] bg-[#28243f] border border-[#b6a6ff55] p-7 text-[#fcfaf7] sm:p-9">
+          <aside className="self-start rounded-[1.6rem] bg-[#0f2a22] border border-[#b6a6ff55] p-7 text-[#fcfaf7] sm:p-9">
+            <div className="mb-6"><SignatureMoment locale={locale} compact /></div>
             <dl className="divide-y divide-white/10">
               {c.facts.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[110px_1fr] gap-4 py-3.5 text-sm">

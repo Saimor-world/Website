@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import type { MoraMood } from './MoraCharacter';
 import JadePresence from './JadePresence';
-import ContextExplorer from './ContextExplorer';
 import GlassPlanet, { type GlassBiome } from './GlassPlanet';
 import styles from './MoraProductPage.module.css';
 
@@ -95,11 +94,11 @@ export default function MoraProductPage({ locale }: Props) {
 
   return (
     <div className={styles.page} data-testid="mora-product" data-paused={still}>
-      <section className="border-y border-white/[.08] bg-[#303443] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+      <section className="border-y border-white/[.08] bg-[#0f2a22] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.78fr_1.22fr] lg:items-center">
           <div>
-            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#d8bce6]">{c.exampleEyebrow}</p>
-            <h2 className="mt-5 font-serif text-4xl font-light leading-[.96] tracking-[-.04em] text-white/95 sm:text-6xl">{c.exampleTitle}</h2>
+            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#9fe3c2]">{c.exampleEyebrow}</p>
+            <h2 className="mt-5 font-sans text-4xl font-bold leading-[.96] tracking-[-.055em] text-white/95 sm:text-6xl">{c.exampleTitle}</h2>
             <p className="mt-6 max-w-xl text-sm leading-7 text-[#e5dfea]/90 sm:text-base">{c.exampleBody}</p>
           </div>
           <div className={styles.contextBlock}>
@@ -126,14 +125,13 @@ export default function MoraProductPage({ locale }: Props) {
         </div>
       </section>
 
-      <section id="kontext" className="scroll-mt-24 bg-[#f2efff] px-5 py-12 text-[#28243f] sm:px-8 md:py-16"><div className="mx-auto max-w-6xl"><p className="font-mono text-xs font-semibold tracking-widest text-[#5141ac]">CORE / {locale==='de'?'ZUSAMMENHANG':'CONTEXT'}</p><h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{locale==='de'?'Ein Vorgang. Vier Perspektiven.':'One process. Four perspectives.'}</h2><ContextExplorer locale={locale}/></div></section>
       <section id="deep-view" className="relative scroll-mt-24 overflow-hidden px-5 py-24 sm:px-8 md:py-32 lg:px-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(104,190,155,.12),transparent_26%)]" aria-hidden="true" />
         <div className="relative mx-auto max-w-3xl text-center [&_p]:mx-auto">
           <div>
             
-            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#d8bce6]">{c.deepEyebrow}</p>
-            <h2 className="mt-5 font-serif text-5xl font-light leading-[.92] tracking-[-.045em] sm:text-7xl">{c.deepTitle}</h2>
+            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#9fe3c2]">{c.deepEyebrow}</p>
+            <h2 className="mt-5 font-sans text-5xl font-bold leading-[.92] tracking-[-.06em] sm:text-7xl">{c.deepTitle}</h2>
             <p className="mt-6 max-w-xl text-sm leading-7 text-[#e5dfea]/90 sm:text-base">{c.deepText}</p>
             <Link href={deepHref} className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#ffc1d1] transition hover:text-[#ffe4ee]">{c.deepCta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>

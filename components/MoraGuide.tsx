@@ -172,7 +172,7 @@ export default function MoraGuide({ locale, appearance = 'pixel', size = 188 }: 
 
   const home = <div ref={anchor} className={styles.greet} data-testid="mora-guide" data-appearance={appearance} data-phase={phase} data-docked={docked}>
     <button ref={homeFigure} type="button" className={styles.figure} aria-label={c.poke} onClick={() => { hop(); setPoked(true); if (phase === 'greet') setTalking(true); }}>
-      {appearance==='jade' ? <JadePresence size={size} decorative state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
+      {appearance==='jade' ? <JadePresence size={size} decorative alive state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
     </button>
     {appearance==='jade' && phase==='greet' && !talking ? <button type="button" className={styles.invitation} onClick={()=>{setPoked(true);setTalking(true)}}>{locale==='de'?'Rundgang mit MÔRA':'Take a tour with MÔRA'}<ArrowRight size={14}/></button> : null}
     {mounted && phase === 'greet' && talking && (consent || poked) ? <div className={styles.bubble} role="status">

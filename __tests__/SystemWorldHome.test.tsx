@@ -13,17 +13,17 @@ vi.mock('next/image', () => ({
 afterEach(cleanup);
 
 describe('SystemWorldHome', () => {
-  it('tells one story in order: hero, difference, OS proof, but true?, ways, gift', () => {
+  it('tells one story in order: hero, signature, difference, OS proof, but true?, ways, gift', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
     const hero = container.querySelector('#world-title')?.closest('section');
-    const order = [hero, ...['#unterschied', '#os', '#wahr', '#wege', '#gabe'].map(id => container.querySelector(id))];
+    const order = [hero, ...['#signature', '#unterschied', '#os', '#wahr', '#wege', '#gabe'].map(id => container.querySelector(id))];
     expect(order.every(Boolean)).toBe(true);
     const sections = [...container.querySelectorAll('section')];
     const positions = order.map(s => sections.indexOf(s as HTMLElement));
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(container.querySelectorAll('h1')).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Arbeit braucht Raum.');
-    expect(hero).toHaveTextContent('Make work fun again.');
+    expect(hero!.nextElementSibling?.querySelector('#signature')).not.toBeNull();
   });
 
   it('has one main call to action in the hero and keeps the real entry paths', () => {
@@ -112,15 +112,16 @@ describe('SystemWorldHome', () => {
     expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
   });
 
-  it('ends with the founder signature as the gift', () => {
+  it('turns Make work fun again into MWFA and Marius’ real signature, right after the hero', () => {
     for (const locale of ['de', 'en'] as const) {
       const { container } = render(<SystemWorldHome locale={locale} />);
-      const gift = container.querySelector('#gabe')!;
-      const signature = gift.querySelector('#signature');
-      expect(signature).toHaveTextContent('Make work fun again.');
+      const signature = container.querySelector('#signature')!;
+      expect(screen.getByRole('heading', { name: 'Make work fun again.' })).toBeInTheDocument();
       expect(signature).toHaveTextContent('Marius Fahrländer');
+      expect(signature.querySelectorAll('[data-sign-stroke]')).toHaveLength(3);
       expect(screen.getByRole('button', { name: locale === 'de' ? 'Verwandlung ansehen' : 'Watch the transformation' })).toBeInTheDocument();
-      expect(signature?.querySelectorAll('[data-morph-stroke]').length).toBe(16);
+      expect(container.querySelectorAll('#signature')).toHaveLength(1);
+      expect(container.querySelector('#gabe [data-sign-stroke]')).not.toBeNull();
       cleanup();
     }
   });

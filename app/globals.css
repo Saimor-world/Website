@@ -293,22 +293,20 @@ html:has([data-home-globe]) footer[data-public-footer] {
   border-top-width: 0;
   background-color: #050706;
   /* Contact is paper; let it settle into the night instead of a hard edge. */
-  padding-top: 168px;
-  background-color: #1f1c33;
-  /* Stand-10-Palette: Papier geht über Flieder in die Iris-Nacht über, ohne grüne Altkante. */
-  background-image: linear-gradient(180deg, #fcfaf7 0%, #e9e4fb 40px, #a99fd8 90px, #3d3766 140px, #25223e 180px, #1f1c33 220px);
+  padding-top: 96px;
+  background-color: #07130f;
+  /* Neue Welt: der Iris-Jade-Abschluss sinkt in die Jade-Nacht. */
+  background-image: linear-gradient(180deg, #16302a 0%, #0b1a15 140px, #07130f 100%);
 }
-/* Lesbar auf der Nacht (mind. 4,5:1): Links und Texte im Footer der Startseite, Desktop.
-   Mobil bleibt der Footer hell (PublicMobile.css) mit dunkler Schrift. */
-@media (min-width: 768px) {
-  html:has([data-home-globe]) footer[data-public-footer] { color: #e9e4fb; }
-  html:has([data-home-globe]) footer[data-public-footer] :is(p, li, span, h2, h3, a, button) { color: #e9e4fb; }
-  html:has([data-home-globe]) footer[data-public-footer] :is(h2, h3) { color: #ffd0dd; }
-  html:has([data-home-globe]) footer[data-public-footer] a:hover,
-  html:has([data-home-globe]) footer[data-public-footer] a:focus-visible { color: #ffd0dd; text-decoration: underline; text-underline-offset: 4px; }
-  html:has([data-home-globe]) footer[data-public-footer] [class*="radial-gradient"] { display: none; }
-  html:has([data-home-globe]) footer[data-public-footer] [class*="border-"] { border-color: rgba(233, 228, 251, .18); }
-}
+/* Lesbar auf der Nacht (mind. 4,5:1): Footer der Startseite, Desktop und Telefon. */
+html:has([data-home-globe]) footer[data-public-footer] { color: #e9e4fb; }
+html:has([data-home-globe]) footer[data-public-footer] :is(p, li, span, h2, h3, a, button, summary) { color: #e9e4fb; }
+html:has([data-home-globe]) footer[data-public-footer] :is(h2, h3) { color: #9fe3c2; }
+html:has([data-home-globe]) footer[data-public-footer] a:hover,
+html:has([data-home-globe]) footer[data-public-footer] a:focus-visible { color: #ffd0dd; text-decoration: underline; text-underline-offset: 4px; }
+html:has([data-home-globe]) footer[data-public-footer] [class*="radial-gradient"] { display: none; }
+html:has([data-home-globe]) footer[data-public-footer] :is([class*="border-"], details) { border-color: rgba(233, 228, 251, .18); }
+html:has([data-home-globe]) footer[data-public-footer] :is(button, [class*="bg-white"]) { background-color: transparent; }
 
 /* ── Lite mode: set by lib/lite-mode-script.ts on weak hardware (software GPU, ≤4 cores, …).
    Same look, but no blur, no parallax, no costly endless motion, lighter shadows.

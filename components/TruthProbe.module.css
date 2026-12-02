@@ -24,3 +24,4 @@
 .footer button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#f2eefc;font:500 13px/1 inherit;cursor:pointer}
 .staged{margin:12px 0 0;font:500 11px/1.3 var(--saimor-font-mono,ui-monospace,monospace);letter-spacing:.08em;color:#a9a1cc}
 @media(prefers-reduced-motion:reduce){.answer mark,.questions li{transition:none}}
+@media(max-width:640px){.answer blockquote{font-size:19px}.finding,.decision,.footer{font-size:16px;padding-left:14px}}

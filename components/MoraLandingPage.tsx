@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import Image from 'next/image';
-import { FileText, CalendarDays, MessageSquare, Pause, Play } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { DemoLaunchButton } from './DemoLaunchButton';
 import JadePresence from './JadePresence';
 import GlassPlanet, { type GlassBiome } from './GlassPlanet';
@@ -20,14 +20,7 @@ const COPY = {
     stone: 'MÔRA als ruhige Jade-Präsenz',
     pause: 'Hintergrundbewegung pausieren',
     resume: 'Hintergrundbewegung fortsetzen',
-    featuresTitle: 'Aus Fragmenten wird Klarheit.',
-    features: [
-      { title: 'Sie hält den Zusammenhang', text: 'Dateien, Termine und Nachrichten finden zusammen. MÔRA weiß, worum es gerade geht.' },
-      { title: 'Sie bereitet vor', text: 'Nächste Schritte, Entwürfe und Fragen liegen bereit, wenn du sie brauchst. Entscheiden tust du.' },
-      { title: 'Sie bleibt ruhig', text: 'Keine Flut an Hinweisen. MÔRA meldet sich, wenn etwas wirklich zählt.' },
-    ],
     trustTitle: 'Klare Grenzen',
-    trustNote: 'MÔRA kann nur mit Kontext arbeiten, der im System vorhanden oder verbunden ist. Für Sprach- und Denkaufgaben können unterschiedliche externe Modellanbieter genutzt werden; MÔRA selbst ist nicht das Modell. Aktionen laufen über freigegebene Fähigkeiten und sollen sichtbar bleiben.',
     trust: [
       'MÔRA arbeitet nur mit Kontext, den du verbindest.',
       'MÔRA ist nicht das Modell, sie orchestriert.',
@@ -49,14 +42,7 @@ const COPY = {
     stone: 'MÔRA as a calm jade presence',
     pause: 'Pause background motion',
     resume: 'Resume background motion',
-    featuresTitle: 'From fragments to clarity.',
-    features: [
-      { title: 'She keeps the context', text: 'Files, meetings and messages come together. MÔRA knows what matters right now.' },
-      { title: 'She prepares', text: 'Next steps, drafts and questions are ready when you need them. You decide.' },
-      { title: 'She stays calm', text: 'No flood of notifications. MÔRA speaks up when something really counts.' },
-    ],
     trustTitle: 'Clear boundaries',
-    trustNote: 'MÔRA can only work with context that exists in the system or is connected to it. Different external model providers may be used for language and reasoning; MÔRA itself is not the model. Actions run through approved capabilities and are intended to remain visible.',
     trust: [
       'MÔRA only works with context you connect.',
       'MÔRA is not the model, she orchestrates.',
@@ -71,7 +57,6 @@ const COPY = {
   },
 } as const;
 
-const ICONS = [FileText, CalendarDays, MessageSquare];
 /** Files, meetings and messages use the shared line-symbol system. */
 const SIGNALS: { biome: GlassBiome; d: number; angle: number }[] = [
   { biome: 'forest', d: 20, angle: -150 },
@@ -115,7 +100,7 @@ export default function MoraLandingPage({ locale, children }: Props) {
             The ring turns in steps and each planet turns back, so labels stay upright; transform only. */}
         <div className={styles.stage}>
           <div className={styles.presence} role="img" aria-label={c.stone} data-mora-presence>
-            <JadePresence size={wide ? 260 : 175} decorative state={still?'rest':'listen'} />
+            <JadePresence size={wide ? 260 : 175} decorative alive={!still} state={still?'rest':'listen'} />
           </div>
           <ul className={styles.ring} data-cheap-motion aria-hidden="true">
             {c.threads.map((label, i) => {
@@ -135,21 +120,6 @@ export default function MoraLandingPage({ locale, children }: Props) {
         </button>
       </section>
 
-      <section className={styles.features} aria-labelledby="mora-features">
-        <h2 id="mora-features">{c.featuresTitle}</h2>
-        <div className={styles.cards}>
-          {c.features.map((f, i) => {
-            const Icon = ICONS[i];
-            return (
-              <article key={f.title} className={styles.card}>
-                <Icon size={20} aria-hidden="true" />
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
 
       {children}
 

@@ -64,10 +64,13 @@
 /* Weltseite: Himmel-Hero wie die Startseite (Muster in design-system/saimor-tokens.css) */
 .hero .ambient{display:none}
 .hero h1{font-size:clamp(56px,8vw,128px)}
-.hero .primary{background:#5141ac;color:#fff}.hero .primary:hover{background:#3f3196}
-.hero .secondary{color:#5141ac;border-bottom-color:#5141ac66}
-.hero .process strong{color:#25223e}.hero .process span{color:#5141ac}.hero .process>div{border-top-color:#5141ac40}
-.hero a:focus-visible{outline-color:#c02e65}
+.hero .primary{background:linear-gradient(135deg,#d9d0ff,#c3b6ed);color:#1c1838}.hero .primary:hover{background:#ece6ff}
+.hero .secondary{color:#e6efe9;border-bottom-color:#9fe3c266}
+.hero .process strong{color:#f6f2ff}.hero .process span{color:#9fe3c2}.hero .process>div{border-top-color:#9fe3c240}
+.hero a:focus-visible{outline-color:#ff8fb6}
+.world .note{background:linear-gradient(135deg,#efeaff,#e6f6ee)}
+.world .contact{background:radial-gradient(50% 70% at 10% 100%,#7fd4a840,transparent 70%),linear-gradient(140deg,#5141ac,#3a2f86 45%,#16302a)}
+@media(max-width:640px){.world .serviceMain h3{font-size:52px}.world .serviceLead{font-size:24px}.world .pathsIntro p{font-size:17px}.world .description{font-size:16px}}
 .world .serviceMain h3{font-family:var(--saimor-font-ui,system-ui);font-weight:700;letter-spacing:-.055em;color:#25223e}
 .world .serviceLead{font-family:var(--saimor-font-ui,system-ui);font-style:normal;font-weight:600;letter-spacing:-.02em;color:#5141ac}
 .world .pathsIntro h2,.world .note h2,.world .contact h2{font-weight:700;letter-spacing:-.055em}

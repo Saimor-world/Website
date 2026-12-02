@@ -1,0 +1,58 @@
+.moment{--sig-ink:#f6ecd2;--sig-glow:#e4c78c;position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;gap:18px;min-height:clamp(560px,82vh,820px);padding:clamp(72px,9vw,120px) 20px;text-align:center;color:#f4f0ff;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.eyebrow{margin:0;font:600 12px/1.6 var(--saimor-font-mono,monospace);letter-spacing:.24em;text-transform:uppercase;color:#9fe3c2}
+.stage{display:grid;place-items:center;width:100%;min-height:clamp(220px,30vw,400px)}
+.stage>*{grid-area:1/1}
+.slogan{margin:0;display:flex;flex-wrap:wrap;justify-content:center;font:700 clamp(46px,7.6vw,120px)/1 var(--saimor-font-ui,system-ui);letter-spacing:-.055em;color:#fbf8ff;transition:font-size 1.1s cubic-bezier(.2,.8,.2,1),letter-spacing 1.1s,opacity .9s,filter .9s,transform 1.1s}
+.word{display:inline-flex;margin:0 .13em;transition:margin 1.1s cubic-bezier(.2,.8,.2,1)}
+.initial{display:inline-block;transition:color .6s,text-shadow .6s,transform .9s}
+.rest{display:inline-block;max-width:5em;overflow:hidden;white-space:nowrap;transition:max-width 1.1s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.funWord .initial,.funWord .rest{font-family:var(--saimor-font-display,serif);font-style:italic;font-weight:600;color:#ff8fb6;letter-spacing:-.02em}
+.signature{width:clamp(250px,40vw,540px);height:auto;overflow:visible;filter:drop-shadow(0 0 18px #e4c78c55)}
+.signature path{stroke:var(--sig-ink);stroke-dasharray:1;stroke-dashoffset:1}
+.name{display:grid;gap:6px;margin:0;opacity:0;transform:translateY(10px);transition:opacity 1s .2s,transform 1s .2s}
+.motto{font:600 15px/1.3 var(--saimor-font-ui,system-ui);letter-spacing:.02em;color:#d9d0ff}
+.motto em{font-family:var(--saimor-font-display,serif);font-weight:600;color:#ff8fb6;font-size:1.15em}
+.nameHand{font:italic 500 clamp(26px,2.6vw,34px)/1.1 var(--saimor-font-display,serif);color:var(--sig-ink);letter-spacing:.01em}
+.nameRole{font:600 11px/1.4 var(--saimor-font-mono,monospace);letter-spacing:.22em;text-transform:uppercase;color:#a9c9bb}
+.promise{max-width:30rem;margin:8px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#d8d2ea;opacity:0;transition:opacity 1s .5s}
+.replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 16px;border-radius:999px;border:1px solid #b6a6ff55;background:#ffffff0d;color:#e9e4fb;font:600 13px/1 var(--saimor-font-ui,system-ui);cursor:pointer;opacity:0;transition:opacity .8s .8s,background .2s}
+.replay:hover{background:#ffffff1f}.replay:focus-visible{outline:3px solid #ff8fb6;outline-offset:3px}
+
+/* 1 · Initialen leuchten, der Rest tritt zurück */
+.moment[data-phase="1"] .initial{color:#e4c78c;text-shadow:0 0 28px #e4c78c88}
+.moment[data-phase="1"] .funWord .initial{color:#ff8fb6;text-shadow:0 0 28px #ff8fb688}
+.moment[data-phase="1"] .rest{opacity:.22}
+/* 2 · MWFA */
+.moment:is([data-phase="2"],[data-phase="3"]) .rest{max-width:0;opacity:0}
+.moment:is([data-phase="2"],[data-phase="3"]) .word{margin:0 .015em}
+.moment:is([data-phase="2"],[data-phase="3"]) .initial{text-transform:uppercase;color:#fbf8ff;text-shadow:0 0 40px #c3b6ed66}
+.moment:is([data-phase="2"],[data-phase="3"]) .funWord .initial{font-family:var(--saimor-font-ui,system-ui);font-style:normal;font-weight:700;color:#ff8fb6}
+.moment:is([data-phase="2"],[data-phase="3"]) .slogan{font-size:clamp(96px,15vw,220px);letter-spacing:-.04em}
+/* 3 · MWFA weicht, die Unterschrift schreibt sich mit Marius’ echten Strich-Zeiten */
+.moment[data-phase="3"] .word:nth-child(2n) .initial{opacity:0;filter:blur(8px);transition:opacity .5s,filter .5s}
+.moment[data-phase="3"] .word:nth-child(2n+1) .initial{opacity:0;filter:blur(12px);transform:scale(.9);transition:opacity 1.4s .7s,filter 1.4s .7s,transform 1.4s .7s}
+.moment[data-phase="3"] .signature path{animation:draw linear forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* 4 · fertig */
+.moment[data-phase="4"] .slogan{opacity:0;transition:none}
+.moment[data-phase="4"] .signature path{stroke-dashoffset:0}
+.moment[data-phase="4"] .name,.moment[data-phase="4"] .promise,.moment[data-phase="4"] .replay{opacity:1;transform:none}
+
+.compact{min-height:0;padding:0;gap:10px}
+.compact .stage{min-height:0}
+.compact .signature{width:clamp(150px,18vw,210px)}
+.compact .nameHand{font-size:24px}
+
+@media(max-width:640px){
+  .moment{min-height:640px;gap:14px}
+  .slogan{font-size:clamp(48px,13.5vw,64px);max-width:9ch;row-gap:.06em}
+  .moment:is([data-phase="2"],[data-phase="3"]) .slogan{font-size:clamp(96px,27vw,128px);max-width:none}
+  .signature{width:min(78vw,320px)}
+  .promise{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .slogan,.word,.initial,.rest,.name,.promise,.replay{transition:none}
+  .moment[data-reduced] .signature path{animation:none;stroke-dashoffset:0}
+}
+.compact .slogan{display:none}

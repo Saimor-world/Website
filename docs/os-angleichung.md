@@ -1,0 +1,35 @@
+# OS-Angleichung: was mora-ui übernehmen muss, damit OS und Website eine Welt sind
+
+Stand: 02.12.2026, Website-PR „Runde 2“ (Jade-Nacht + Lila/Iris). In dieser Runde wird mora-ui **nicht** geändert. Dieses Dokument ist die Liste für später.
+
+## 1. Tokens
+- `design-system/saimor-tokens.css` aus der Website 1:1 nach mora-ui kopieren und global laden (nicht nachbauen).
+- Neue Kern-Tokens der Nacht: `--saimor-jade-night #07130f`, `--saimor-forest #0f2a22`, `--saimor-jade-text #9fe3c2`, `--saimor-paper-on-dark #f6f2ff`, `--saimor-lilac-light #d9d0ff`, `--saimor-fun-light #ff8fb6`.
+- Bestehende Kern-Tokens bleiben: Iris `#5141ac`, Lila `#c3b6ed`, Fun `#c02e65`, Gold `#e4c78c`, Papier `#fcfaf7`, Ink `#25223e`.
+- Schrift: System-Sans für Überschriften (700, Laufweite −0,06 em), Cormorant Garamond nur für Wortmarke, „fun“ und Namenszug, Mono für Eyebrows.
+
+## 2. Grün als Partner von Lila
+- Grund jeder dunklen Fläche ist Jade-Nacht (`#07130f` → `#0f2a22`), nicht mehr Violett-Nacht (`#292844`).
+- Licht darauf kommt in zwei Farben: Lila/Iris (oben links, kühles Licht) und Jade (bei MÔRA, warm-grün). Gold nur als Punkt/Linie.
+- Cockpit M (Universum über dem See) passt bereits; Panels, Dock und Header von Violett auf Jade-Nacht umstellen.
+
+## 3. MÔRA
+- Dieselbe Datei: `public/mora/jade-light.webp` (mora-ui) = `public/brand/worlds/mora-jade-light.webp` (Website), identischer Hash. Keine zweite Gestalt, kein Gesicht.
+- Charakter wie auf der Website (`components/JadePresence.tsx`, `alive`):
+  - atmende Ringe (3 Ringe, 6 s, versetzt),
+  - Lichtkern, der dem Zeiger bzw. dem Scrollen folgt (maskierte Kopie der Jade, max. 7 % Versatz) und im Leerlauf langsam umherschaut,
+  - Aufmerken bei Hover: Glühen wird gold (wie OS-Stimmung `thinking`), Ringe schneller,
+  - Antippen: Puls + kleiner Hüpfer,
+  - `prefers-reduced-motion` und `html.lite`: alles still.
+- Im OS entspricht das `JadeMora` + `.jade-mora__glow`; dort die Ringe, den Lichtkern und die Hover-/Tap-Reaktion ergänzen. Das Schweben (`jade-fly`) und die Spiegelung bleiben.
+
+## 4. Glasrand
+- Karten, Panels, Bubbles: Rand `1px solid #b6a6ff55` (auf Nacht) bzw. `#b6a6ff88` (MÔRA-Bubble), Füllung `#ffffff0a`–`#343351`, Radius 16–22 px für Flächen, 8 px für kleine Bubbles, Schatten `0 40px 80px -40px #000`.
+- Primärer Button auf der Nacht: Lila-Verlauf `#d9d0ff → #c3b6ed`, Schrift `#1c1838`. Fokusrahmen `#ff8fb6`, 3 px.
+
+## 5. Signatur / MWFA
+- Die echte Unterschrift liegt als Pfaddaten in `components/signature-real.ts` (Quelle: yori-raum `src/js/sig-data.js`, aufgenommen 14.10.2026). Das OS kann sie für Anmelde- oder Willkommensmoment verwenden; die Verwandlung „Make work fun again → MWFA → Unterschrift“ ist `components/SignatureMoment.tsx`.
+
+## 6. Prüfen beim Umsetzen
+- Kontrast ≥ 4,5:1 für Text auf `#07130f` (Papier `#f6f2ff`, Jade-Text `#9fe3c2`, Lila `#d9d0ff` erfüllen das).
+- Vorher/Nachher-Screens 1440×900 und 390×844 wie bei der Website.

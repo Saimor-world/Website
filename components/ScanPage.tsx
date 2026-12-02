@@ -325,7 +325,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
           .rounded-3xl, .rounded-2xl { border-radius: 8px !important; }
         }
       `}</style>
-      <div data-scan-page className="min-h-screen bg-[#292844] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
+      <div data-scan-page className="min-h-screen bg-[#07130f] bg-[radial-gradient(45%_40%_at_10%_0%,#5141ac55,transparent_70%),radial-gradient(35%_35%_at_90%_20%,#7fd4a822,transparent_70%)] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
       <div className="mx-auto max-w-4xl space-y-12 print:max-w-none">
         {wallVerifyState !== 'idle' ? (
           <div className={`rounded-3xl border p-6 ${
@@ -361,7 +361,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
         {step === 1 && (
           <div data-scan-entry className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <header className="space-y-4">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-violet-300 font-bold">Nightwatch Quickscan</p>
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#9fe3c2] font-bold">Nightwatch Quickscan</p>
               <h1 className="text-[clamp(44px,7vw,84px)] font-bold leading-[1] tracking-[-.055em]" style={{ fontFamily: 'system-ui, sans-serif', textWrap: 'balance' }}>
                 {locale === 'de' ? <>Was sieht das <span className="text-[#c3b6ed]">Internet</span> über dein Unternehmen?</> : <>What does the <span className="text-[#c3b6ed]">internet</span> know about your business?</>}
               </h1>

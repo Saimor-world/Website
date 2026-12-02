@@ -49,33 +49,42 @@
 .saimor-fun { color: var(--saimor-fun); font-family: var(--saimor-font-display); font-style: italic; font-weight: 600; }
 .saimor-glass { border: var(--saimor-glass-rim); background: var(--saimor-glass-fill); box-shadow: var(--saimor-glass-shadow); border-radius: var(--saimor-radius); }
 
-/* ── Weltseiten: gemeinsamer Himmel-Hero der Unterseiten (wie die Startseite) ──
+/* ── Weltseiten: gemeinsamer Hero der Unterseiten (wie die Startseite: Jade-Nacht, Erdhorizont, Lilalicht) ──
    Markup: <section data-world-hero> … <p data-world-eyebrow> <h1> … <em> … <p data-world-lead> */
+:root {
+  --saimor-jade-night: #07130f;   /* Grund der Nacht (Hero, Header, Footer) */
+  --saimor-forest: #0f2a22;       /* tiefes Waldgrün, Flächen auf der Nacht */
+  --saimor-jade-text: #9fe3c2;    /* Eyebrows und Linien auf der Nacht */
+  --saimor-paper-on-dark: #f6f2ff;
+  --saimor-lilac-light: #d9d0ff;  /* Haupt-Button auf der Nacht */
+  --saimor-fun-light: #ff8fb6;    /* „fun“ auf der Nacht (Kontrast) */
+}
 html [data-world-hero] {
   position: relative; isolation: isolate; overflow: hidden;
-  color: var(--saimor-ink);
+  color: var(--saimor-paper-on-dark);
   background:
-    radial-gradient(55% 70% at 88% 8%, #d9d2ff 0%, transparent 70%),
-    radial-gradient(40% 50% at 8% 100%, #ffe1ea 0%, transparent 70%),
-    linear-gradient(180deg, #fdfbff 0%, #f1ecff 62%, var(--saimor-paper) 100%);
+    radial-gradient(40% 55% at 10% 12%, #5141ac55 0%, transparent 70%),
+    radial-gradient(35% 45% at 92% 18%, #c3b6ed2e 0%, transparent 70%),
+    linear-gradient(180deg, #07130fe0 0%, #07130fbf 55%, #07130f80 78%, #0a1a15 100%),
+    url(/images/saimor-cosmos-layer.webp) 60% 100% / cover no-repeat,
+    var(--saimor-jade-night);
 }
 html [data-world-hero]::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: screen;
   background:
-    linear-gradient(104deg, transparent 0 58%, rgba(255,255,255,.75) 61%, transparent 66%),
-    linear-gradient(112deg, transparent 0 70%, rgba(255,246,228,.6) 72%, transparent 76%);
+    linear-gradient(108deg, transparent 0 56%, rgba(159,227,194,.08) 58%, transparent 62%),
+    linear-gradient(114deg, transparent 0 68%, rgba(195,182,237,.09) 70%, transparent 74%);
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%);
-}
-html [data-world-hero]::after {
-  content: ""; position: absolute; inset: auto 0 0 0; height: 46%; z-index: -1; pointer-events: none; opacity: .32;
-  background: url(/brand/spuren/myzel.svg) center bottom / 1400px auto repeat-x;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%); mask-image: linear-gradient(180deg, transparent, #000 70%);
 }
 html [data-world-hero] h1 {
   font-family: var(--saimor-font-ui); font-weight: 700; font-style: normal;
-  letter-spacing: -.06em; line-height: .96; color: var(--saimor-ink); text-wrap: balance;
+  letter-spacing: -.06em; line-height: .96; color: var(--saimor-paper-on-dark); text-wrap: balance;
 }
-html [data-world-hero] h1 em { display: block; font-style: normal; color: var(--saimor-iris-ink); }
-html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--saimor-iris); }
-html [data-world-hero] [data-world-lead] { color: var(--saimor-muted); }
+html [data-world-hero] h1 em {
+  display: block; font-style: normal; color: var(--saimor-lilac-light);
+  background: linear-gradient(100deg, #c3b6ed 0%, #ece6ff 50%, #9fe3c2 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--saimor-jade-text); }
+html [data-world-hero] [data-world-lead] { color: #cfd8d3; }
+html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline: 3px solid var(--saimor-fun-light); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html [data-world-hero] * { transition: none !important; } }

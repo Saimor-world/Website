@@ -6,7 +6,7 @@ import styles from './SystemWorldHome.module.css';
 import HeroMotionStage from './HeroMotionStage';
 import MoraGuide from './MoraGuide';
 import TruthProbe from './TruthProbe';
-import FounderSignature from './FounderSignature';
+import SignatureMoment from './SignatureMoment';
 
 type Locale = 'de' | 'en';
 type Props = { locale: Locale };
@@ -41,7 +41,7 @@ const COPY = {
     waysEyebrow: 'Zwei weitere Wege',
     yoriTitle: 'YORI', yoriKanji: '縁', yoriText: 'Ein japanisches Haus für kreative Arbeit. Für Creator, Coaches und alle, die mit Menschen arbeiten.', yoriCta: 'Das Haus betreten',
     studioTitle: 'Studio', studioText: 'Lieber mit Menschen reden? Wir klären, was du wirklich brauchst, und bauen es mit dir.', studioOffers: ['Beratung', 'Workshops', 'Umsetzung'], studioCta: 'Studio kennenlernen',
-    giftCta: 'Gespräch anfragen', giftAlt: 'oder schreib an contact@saimor.world',
+    giftTitle: 'Lass uns über deine Arbeit reden.', giftText: 'Eine kurze Nachricht reicht. Wir antworten persönlich.', giftCta: 'Gespräch anfragen', giftAlt: 'oder schreib an contact@saimor.world',
   },
   en: {
     kicker: 'For people who run their business themselves',
@@ -70,7 +70,7 @@ const COPY = {
     waysEyebrow: 'Two more ways in',
     yoriTitle: 'YORI', yoriKanji: '縁', yoriText: 'A Japanese house for creative work. For creators, coaches and everyone who works with people.', yoriCta: 'Enter the house',
     studioTitle: 'Studio', studioText: 'Rather talk to people? We find out what you really need and build it with you.', studioOffers: ['Consulting', 'Workshops', 'Implementation'], studioCta: 'Meet the Studio',
-    giftCta: 'Start a conversation', giftAlt: 'or write to contact@saimor.world',
+    giftTitle: 'Let’s talk about your work.', giftText: 'A short message is enough. We answer personally.', giftCta: 'Start a conversation', giftAlt: 'or write to contact@saimor.world',
   },
 } as const;
 
@@ -83,6 +83,7 @@ export default function SystemWorldHome({ locale }: Props) {
 
   return (
     <div className={styles.world} data-home-globe data-saimor-world="website">
+      <div className={styles.opening}>
       <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title">
         <Image src="/images/saimor-cosmos-layer.webp" alt="" fill priority quality={90} sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroShade} aria-hidden="true" />
@@ -91,10 +92,9 @@ export default function SystemWorldHome({ locale }: Props) {
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>{c.kicker}</p>
             <h1 id="world-title" className={styles.statement}>{c.statement[0]} <em>{c.statement[1]}</em></h1>
-            <p className={styles.mwfa} lang="en">Make work <span className={styles.fun}>fun</span> again.</p>
             <p className={styles.lead}>{c.lead}</p>
             <div className={styles.actions}>
-              <Link href="#os" className={styles.cta}>{c.cta}<ArrowRight size={19} aria-hidden="true" /></Link>
+              <Link href="#os" className={`${styles.cta} ${styles.heroCta}`}>{c.cta}<ArrowRight size={19} aria-hidden="true" /></Link>
               <Link href={securityHref} className={styles.quietLink}><ShieldCheck size={16} aria-hidden="true" />{c.check}</Link>
             </div>
             <ul className={styles.forWhom} aria-label={de ? 'Für wen' : 'For whom'}>{c.forWhom.map(w => <li key={w}>{w}</li>)}</ul>
@@ -102,10 +102,13 @@ export default function SystemWorldHome({ locale }: Props) {
           <div className={styles.moraStage}>
             <span className={styles.halo} aria-hidden="true" />
             <span className={styles.ring} aria-hidden="true" /><span className={styles.ring} aria-hidden="true" />
-            <MoraGuide locale={locale} appearance="jade" size={240} />
+            <MoraGuide locale={locale} appearance="jade" size={260} />
           </div>
         </div>
+        <span className={styles.scrollHint} aria-hidden="true" />
       </HeroMotionStage>
+      <div className={styles.signatureBand}><SignatureMoment locale={locale} /></div>
+      </div>
 
       <section id="unterschied" className={styles.difference} aria-labelledby="difference-title">
         <div className={styles.myzel} aria-hidden="true" />
@@ -179,13 +182,15 @@ export default function SystemWorldHome({ locale }: Props) {
         </div>
       </section>
 
-      <section id="gabe" className={styles.gift} aria-label={de ? 'Unser Versprechen' : 'Our promise'}>
+      <section id="gabe" className={styles.gift} aria-labelledby="gift-title">
         <div className={styles.giftRays} aria-hidden="true" />
-        <FounderSignature locale={locale} />
+        <h2 id="gift-title" className={styles.giftTitle}>{c.giftTitle}</h2>
+        <p className={styles.giftText}>{c.giftText}</p>
         <div id="contact" className={styles.giftActions}>
           <Link href={contactHref} className={styles.cta}>{c.giftCta}<ArrowRight size={19} aria-hidden="true" /></Link>
           <a href="mailto:contact@saimor.world" className={styles.quietLink}>{c.giftAlt}</a>
         </div>
+        <div className={styles.giftSign}><SignatureMoment locale={locale} compact /></div>
       </section>
     </div>
   );
