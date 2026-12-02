@@ -185,7 +185,7 @@ describe('SystemWorldHome', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bordbuch' }));
     expect(screen.getByTestId('workday-preview')).toHaveTextContent('Beispiel-Freigabe erteilt');
     fireEvent.click(within(screen.getByTestId('yori-room-preview')).getByRole('button', { name: 'Finanzen', exact: true }));
-    expect(screen.getByTestId('yori-room-preview').querySelector('img')).toHaveAttribute('src', '/world/luana/room-cash.webp');
+    expect(screen.getByTestId('yori-room-preview').querySelector('[data-room-art]')).toHaveAttribute('data-room-art', 'cash');
     fireEvent.click(screen.getByRole('button', { name: 'Kassenbuch ansehen' }));
     expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
   });
