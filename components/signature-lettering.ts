@@ -32,7 +32,7 @@ function samples(points: Point[], count = 32): Point[] {
  const lengths = [0];
  for (let i=1;i<points.length;i++) lengths.push(lengths[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));
  const total=lengths[lengths.length-1];
- return Array.from({length:count},(_,i)=>{
+ return Array.from({length:count},(_,i):Point=>{
   const at=total*i/(count-1);
   let j=1;while(j<lengths.length-1 && lengths[j]<at)j++;
   const f=(at-lengths[j-1])/(lengths[j]-lengths[j-1]||1);
@@ -66,3 +66,12 @@ export const SIGNATURE_STROKES=source.map((_,i)=>{
  return { opening:d(opening[i]), fusion:d(middle), name:d(plain[dest]), signature:d(signed[dest]), anchor:!!anchor };
 });
 export const SIGNATURE_TIMES='0;0.17;0.39;0.50;0.72;0.80;0.94;1';
+
+const dot = (p:Point[],x:number,y:number):Point => [p[0][0]+x,p[0][1]+y];
+const period:Point=[Math.max(...opening[15].map(p=>p[0]))+10,119+36*1.52];
+export const SIGNATURE_MARKS = [
+ {opening:dot(opening[14],0,-10),name:dot(plain[3],0,-9),signature:dot(signed[3],4,-10),visibleOpening:true,visibleEnd:true},
+ {opening:[320,103] as Point,name:dot(plain[11],-20,-13),signature:dot(signed[11],-16,-14),visibleOpening:false,visibleEnd:true},
+ {opening:[320,103] as Point,name:dot(plain[11],-8,-13),signature:dot(signed[11],-4,-14),visibleOpening:false,visibleEnd:true},
+ {opening:period,name:period,signature:period,visibleOpening:true,visibleEnd:false},
+];

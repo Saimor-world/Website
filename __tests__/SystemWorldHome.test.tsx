@@ -15,7 +15,9 @@ describe('SystemWorldHome', () => {
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
     expect(hero).toHaveTextContent('Make work fun again.');
-    expect(screen.getAllByRole('link', { name: 'Demo ausprobieren' }).every(link => link.getAttribute('href') === '/demo')).toBe(true);
+    const demoLinks = screen.getAllByRole('link', { name: 'Demo ausprobieren' });
+    expect(demoLinks).toHaveLength(2);
+    expect(demoLinks.every(link => link.getAttribute('href') === '/demo')).toBe(true);
     expect(hero).toHaveTextContent('SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.');
     expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);

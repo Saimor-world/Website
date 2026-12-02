@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { SIGNATURE_STROKES, SIGNATURE_TIMES } from './signature-lettering';
+import { SIGNATURE_STROKES, SIGNATURE_TIMES, SIGNATURE_MARKS } from './signature-lettering';
 import styles from './FounderSignature.module.css';
 
 export default function FounderSignature({ locale }: { locale: 'de' | 'en' }) {
@@ -30,7 +30,13 @@ export default function FounderSignature({ locale }: { locale: 'de' | 'en' }) {
          {!stroke.anchor&&<animate attributeName="opacity" dur="6.8s" fill="freeze" keyTimes={SIGNATURE_TIMES} values="1;1;0;0;1;1;1;1"/>}
         </>}
        </path>)}
-       <path d="M398 174h.1" strokeWidth="4" opacity="1">{play>0&&<animate attributeName="opacity" dur="6.8s" fill="freeze" values="1;0;0;0" keyTimes="0;.19;.4;1"/>}</path>
+       {SIGNATURE_MARKS.map((mark,i)=><circle key={i} cx={mark.opening[0]} cy={mark.opening[1]} r="1.8" fill="currentColor" stroke="none" opacity={mark.visibleOpening?1:0}>
+        {play>0&&<>
+         <animate attributeName="cx" dur="6.8s" fill="freeze" keyTimes={SIGNATURE_TIMES} values={[mark.opening[0],mark.opening[0],320,320,mark.name[0],mark.name[0],mark.signature[0],mark.signature[0]].join(';')}/>
+         <animate attributeName="cy" dur="6.8s" fill="freeze" keyTimes={SIGNATURE_TIMES} values={[mark.opening[1],mark.opening[1],103,103,mark.name[1],mark.name[1],mark.signature[1],mark.signature[1]].join(';')}/>
+         <animate attributeName="opacity" dur="6.8s" fill="freeze" keyTimes={SIGNATURE_TIMES} values={[+mark.visibleOpening,+mark.visibleOpening,0,0,+mark.visibleEnd,+mark.visibleEnd,+mark.visibleEnd,+mark.visibleEnd].join(';')}/>
+        </>}
+       </circle>)}
        <g opacity="0">
         <path d="M233 103 H349" strokeWidth="1.5"/>
         {play>0&&<animate attributeName="opacity" dur="6.8s" fill="freeze" keyTimes="0;.26;.39;.50;.65;1" values="0;0;1;1;0;0"/>}
