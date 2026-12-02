@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SystemWorldHome from '@/components/SystemWorldHome';
 
@@ -184,7 +184,7 @@ describe('SystemWorldHome', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Beispiel-Freigabe erteilen' }));
     fireEvent.click(screen.getByRole('button', { name: 'Bordbuch' }));
     expect(screen.getByTestId('workday-preview')).toHaveTextContent('Beispiel-Freigabe erteilt');
-    fireEvent.click(screen.getByRole('button', { name: 'Finanzen', exact: true }));
+    fireEvent.click(within(screen.getByTestId('yori-room-preview')).getByRole('button', { name: 'Finanzen', exact: true }));
     expect(screen.getByTestId('yori-room-preview').querySelector('img')).toHaveAttribute('src', '/world/luana/room-cash.webp');
     fireEvent.click(screen.getByRole('button', { name: 'Kassenbuch ansehen' }));
     expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
