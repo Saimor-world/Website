@@ -1,3 +1,4 @@
+import AiRealityTeaser from '@/components/AiRealityTeaser';
 import TrustContent from '@/components/TrustContent';
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function TrustPageDE() {
 
       <main className="relative z-10 max-w-4xl mx-auto px-6">
         <TrustContent />
+      <section id="ki-vertrauen" className="mt-12 rounded-xl bg-[#292844] p-6 text-white sm:p-9"><h2 className="text-3xl font-semibold tracking-tight">KI nachvollziehbar einsetzen</h2><AiRealityTeaser locale="de"/></section>
       </main>
     </div>
   );

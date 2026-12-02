@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SystemWorldHome from '@/components/SystemWorldHome';
+import ContextExplorer from '@/components/ContextExplorer';
 import WorkdayPreview from '@/components/WorkdayPreview';
 import YoriRoomPreview from '@/components/YoriRoomPreview';
 
@@ -27,8 +28,8 @@ describe('SystemWorldHome', () => {
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
     expect(screen.getByRole('link', { name: 'Deep View öffnen' })).toHaveAttribute('href', '/mora/deep-view');
-    expect(screen.getByText('Klingt sicher.')).toBeInTheDocument();
-    expect(screen.getByText('Ist es auch belegt?')).toBeInTheDocument();
+    expect(screen.getByRole('link', {name:'Sicherheit & Transparenz'})).toHaveAttribute('href','/de/trust');
+    expect(screen.queryByText('Klingt sicher.')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Öffentliche Signale laden' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'YORI für Creator' })).toHaveAttribute('href', '/yori');
     expect(screen.queryByText('DESK')).not.toBeInTheDocument();
@@ -69,8 +70,8 @@ describe('SystemWorldHome', () => {
       const { container } = render(<SystemWorldHome locale={locale} />);
       const copy = container.textContent ?? '';
       const promptBox = locale === 'de' ? /leeren Promptbox/g : /empty prompt box/g;
-      expect(copy.match(promptBox)?.length ?? 0).toBe(1);
-      expect(screen.getByRole('link', { name: 'YORI' })).toHaveAttribute('href', locale === 'de' ? '/yori' : '/en/yori');
+      expect(copy.match(promptBox)?.length ?? 0).toBe(0);
+      expect(screen.getByRole('link', { name: locale==='de'?'Das YORI-Haus entdecken':'Explore the YORI house' })).toHaveAttribute('href', locale === 'de' ? '/yori' : '/en/yori');
       expect(screen.queryByRole('link', { name: 'Saimôr Earth' })).not.toBeInTheDocument();
       expect(screen.getByTestId('earth-horizon')).not.toHaveTextContent('powered by');
       cleanup();
@@ -104,7 +105,7 @@ describe('SystemWorldHome', () => {
     expect(container.querySelectorAll('h1')).toHaveLength(1);
     expect(screen.getByRole('link', { name: 'Produkte entdecken' })).toHaveAttribute('href', '#products');
     expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
-    const teaser = screen.getByRole('heading', { name: 'Überzeugend. Aber wahr?' });
+    const teaser = screen.getByRole('heading', { name: 'Vertrauen braucht Nachvollziehbarkeit.' });
     expect(earthHorizon!.compareDocumentPosition(teaser) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(forest!.nextElementSibling).toBe(earthHorizon);
     expect(hero!.nextElementSibling).toBe(forest);
@@ -175,6 +176,10 @@ describe('SystemWorldHome', () => {
     expect(container.querySelector('[data-pixel-mora]')).toBeNull();
     expect(screen.queryByTestId('mora-flyby')).toBeNull();
     expect(container.querySelector('[data-jade-presence]')).not.toBeNull();
+    expect(container.querySelectorAll('[data-jade-presence]')).toHaveLength(1);
+    expect(container.querySelector('[data-jade-presence] img')).toHaveAttribute('src','/brand/worlds/mora-jade-01.png');
+    expect(screen.getByRole('link',{name:'So funktioniert der Zusammenhang'})).toHaveAttribute('href','/mora#kontext');
+    cleanup(); render(<ContextExplorer locale="de"/>);
     fireEvent.click(screen.getByRole('button', { name: 'Zugriff' }));
     expect(screen.getByTestId('context-explorer')).toHaveTextContent('Verbindung bedeutet nicht grenzenlosen Zugriff.');
   });

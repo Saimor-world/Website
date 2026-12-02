@@ -1,3 +1,4 @@
+import AiRealityTeaser from '@/components/AiRealityTeaser';
 ﻿import Link from 'next/link';
 import type { Metadata } from 'next';
 
@@ -70,6 +71,7 @@ export default function TrustPageEn() {
             <strong>Note:</strong> No production claims. No personal data in the demo.
           </div>
         </section>
+      <section id="ki-vertrauen" className="mt-12 rounded-xl bg-[#292844] p-6 text-white sm:p-9"><h2 className="text-3xl font-semibold tracking-tight">Traceable AI</h2><AiRealityTeaser locale="en"/></section>
       </main>
     </div>
   );
