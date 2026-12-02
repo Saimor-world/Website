@@ -5,3 +5,5 @@
 .rooms{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.rooms button{min-height:44px;padding:7px 12px;border-radius:3px;border:1px solid #f5ddee65;background:#28213080;color:#fff4f0;font-size:.72rem;cursor:pointer}.rooms button[aria-pressed=true]{background:#f3b1c8;color:#35202e;border-color:#f3b1c8}.rooms button:focus-visible{outline:2px solid white;outline-offset:3px}
 .caption{font-size:.65rem;color:#e4d6e0;line-height:1.4;margin:10px 0 0}
 @media(max-width:760px){.preview{order:2;min-height:390px}.overlay{padding:22px}}
+
+.object{display:inline-flex;align-items:center;gap:18px;min-height:44px;margin-top:12px;padding:8px 12px;border:0;border-bottom:1px solid #f3b1c8;background:#2c233875;color:#ffedf3;font-size:12px;cursor:pointer}.objectDetail{max-width:380px;color:#f3eaf0;background:#282130bd;padding:12px;font-size:12px;line-height:1.5;margin:5px 0 0}.object:focus-visible{outline:2px solid white;outline-offset:3px}

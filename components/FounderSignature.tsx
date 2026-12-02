@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { SIGNATURE_STROKES, SIGNATURE_TIMES, SIGNATURE_MARKS } from './signature-lettering';
+import { SIGNATURE_STROKES, SIGNATURE_TIMES, SIGNATURE_MARKS, SIGNATURE_CONNECTIONS } from './signature-lettering';
 import styles from './FounderSignature.module.css';
 
 export default function FounderSignature({ locale }: { locale: 'de' | 'en' }) {
@@ -41,6 +41,7 @@ export default function FounderSignature({ locale }: { locale: 'de' | 'en' }) {
         <path d="M233 103 H349" strokeWidth="1.5"/>
         {play>0&&<animate attributeName="opacity" dur="6.8s" fill="freeze" keyTimes="0;.26;.39;.50;.65;1" values="0;0;1;1;0;0"/>}
        </g>
+       {SIGNATURE_CONNECTIONS.map((d,i)=><path key={i} d={d} strokeWidth="1.6" opacity="0">{play>0&&<animate attributeName="opacity" dur="6.8s" fill="freeze" keyTimes="0;.80;.94;1" values="0;0;1;1"/>}</path>)}
        <path d="M85 157 Q278 144 552 151" strokeWidth="1.6" pathLength="1" strokeDasharray="1" strokeDashoffset="1">{play>0&&<animate attributeName="stroke-dashoffset" dur="6.8s" fill="freeze" keyTimes="0;.8;.96;1" values="1;1;0;0"/>}</path>
       </g>
      </svg>

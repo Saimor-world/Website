@@ -180,8 +180,14 @@ describe('SystemWorldHome', () => {
     fireEvent.click(screen.getByRole('button', { name: /10:15 Arbeiten/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Vorbereitung abschließen' }));
     expect(screen.getByText('Aufgabe erledigt')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Post', exact: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Beispiel-Freigabe erteilen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Bordbuch' }));
+    expect(screen.getByTestId('workday-preview')).toHaveTextContent('Beispiel-Freigabe erteilt');
     fireEvent.click(screen.getByRole('button', { name: 'Finanzen', exact: true }));
     expect(screen.getByTestId('yori-room-preview').querySelector('img')).toHaveAttribute('src', '/world/luana/room-cash.webp');
+    fireEvent.click(screen.getByRole('button', { name: 'Kassenbuch ansehen' }));
+    expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
   });
 
   it('keeps the founder signature separate from the product and studio voice', () => {

@@ -90,3 +90,11 @@ export const SIGNATURE_MARKS = [
  {opening:[320,103] as Point,name:dot(plain[11],-8,-13),signature:dot(signed[11],-4,-14),visibleOpening:false,visibleEnd:true},
  {opening:period,name:period,signature:period,visibleOpening:true,visibleEnd:false},
 ];
+
+/** Fine joins are drawn only at the end, preserving the M/W study in the middle. */
+export const SIGNATURE_CONNECTIONS = signed.slice(0,-1).flatMap((points,i)=>{
+ if(i===5)return [];
+ const from=points[points.length-1],to=signed[i+1][0];
+ if(Math.hypot(to[0]-from[0],to[1]-from[1])>32)return [];
+ return ['M'+from[0].toFixed(2)+' '+from[1].toFixed(2)+' Q'+((from[0]+to[0])/2).toFixed(2)+' '+(Math.max(from[1],to[1])+3).toFixed(2)+' '+to[0].toFixed(2)+' '+to[1].toFixed(2)];
+});
