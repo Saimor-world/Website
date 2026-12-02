@@ -134,13 +134,13 @@ export default function Navbar({ locale }: { locale: Locale }) {
               ? 'md:border-[#3a5e46]/25 md:bg-[#f6f4ec]/95 md:shadow-[0_8px_24px_rgba(23,57,42,.10)]'
               : 'md:border-[#3a5e46]/20 md:bg-[#f6f4ec]/90 md:shadow-[0_8px_24px_rgba(23,57,42,.08)]')
             : (scrolled
-              ? 'md:border-[#b8dbc5]/[0.18] md:bg-[#10251c]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
+              ? 'md:border-[#c9b9e8]/[0.18] md:bg-[#282636]/[.95] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
               : 'md:border-transparent md:bg-transparent')
           }`}>
             <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#17392a]/15 bg-[#17392a]/90' : 'border-[#c4dfca]/25 bg-[#0d3024]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
               <span className="block h-9 w-9 shrink-0"><BrandSigil priority /></span>
               <span className="hidden sm:block">
-                <span className={`block font-serif text-lg font-light leading-none tracking-[.02em] ${isLightPage ? 'text-[#17392a]' : 'text-[#f5f3e9]'}`}>Saimôr</span>
+                <span className={`block font-sans text-sm font-semibold leading-none tracking-[.15em] ${isLightPage ? 'text-[#17392a]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
               </span>
             </Link>
 
@@ -160,7 +160,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
                 <LogIn className="h-3.5 w-3.5" />{copy.login}
               </a>
 
-              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#17392a] text-[#f6f4ec] hover:bg-[#0e2419]' : 'bg-[#eef1df] text-[#102019] hover:bg-white'}`} onClick={() => track(copy.entry)}>
+              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#17392a] text-[#f6f4ec] hover:bg-[#0e2419]' : 'bg-[#f3b1c8] text-[#352032] hover:bg-[#ffd3e0]'}`} onClick={() => track(copy.entry)}>
                 <ShieldCheck className="h-3.5 w-3.5" />{copy.entry}
               </Link>
 

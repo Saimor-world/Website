@@ -9,7 +9,7 @@ import TwinAtlas from './TwinAtlas';
 import ContextExplorer from './ContextExplorer';
 import AiRealityTeaser from './AiRealityTeaser';
 import SaimorShowcase from './SaimorShowcase';
-import PortalExperience from './PortalExperience';
+import ConnectionField from './ConnectionField';
 import ResponsiveDetails from './ResponsiveDetails';
 import EarthMycelium from './EarthMycelium';
 import YoriPath from './YoriPath';
@@ -21,20 +21,20 @@ type Props = { locale: Locale };
 const COPY = {
   de: {
     eyebrow: 'EINE ANDERE ART ZU ARBEITEN',
-    intro: 'Wir bauen den lebenden Zwilling deines Unternehmens. Menschen, Wissen, Vorgänge und Entscheidungen bleiben miteinander verbunden – damit mehr Raum für die eigentliche Arbeit entsteht.',
+    intro: 'Wir bauen den lebenden Zwilling deines Unternehmens. Damit du weniger suchen, weniger organisieren und mehr von dem tun kannst, wofür du einmal angefangen hast.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
     fieldEyebrow: 'KONTEXT', fieldTitle: 'Alles, was zusammengehört, bleibt verbunden.',
-    saimor: 'SAIMÔR', saimorText: 'Eine Nachricht gehört zu einem Kunden. Daraus kann ein Vorgang werden. Eine Aufgabe verändert seinen Stand. MÔRA soll dir diesen Zusammenhang zeigen, nicht noch eine weitere Liste.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
+    saimor: 'SAIMÔR', saimorText: 'Eine E-Mail ist nicht nur eine E-Mail. Sie gehört zu einem Menschen, einer Zusage, einem Vorhaben. MÔRA bringt diese Dinge zusammen und hilft dir, den nächsten Schritt zu sehen.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
     entryLabel: 'EINSTIEG / SECURITY CHECK', entryTitle: 'Mit etwas Echtem statt mit einer leeren Promptbox starten.',
     entryText: 'Du startest mit deiner Domain. Der Security Report wird zum ersten echten Objekt im OS. Damit beginnt der Raum bereits mit realem Kontext.', entryCta: 'Security Check starten',
-    studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Aus einer Frage wird ein nächster Schritt.',
+    studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Mach aus einer guten Idee etwas Echtes.',
     studioText: 'Wir beginnen nicht mit einem Tool, sondern mit dem Zusammenhang. Erst klären wir, was wirklich gebraucht wird. Dann entsteht, was hilft: ein Workshop, ein Pilot oder eine sauber integrierte Arbeitslösung.',
     offers: [['Beratung', 'Erstgespräch und Standortbestimmung: Wo entsteht Reibung, was ist schon da und wo lohnt sich ein nächster Schritt?'], ['Workshops', 'Gemeinsame Arbeitsformate, in denen Teams KI verständlich einordnen und praktisch anwenden.'], ['Umsetzung', 'Integrationen, Automatisierungen und Arbeitsräume – mit klaren Grenzen, echten Daten und nachvollziehbaren Aktionen.']],
     talk: 'Gespräch anfragen', experiments: 'Produkte', experimentsText: 'ausgewählte Experimente und Prototypen',
     intelligenceEyebrow: 'SAIMÔR / DER LEBENDE ZWILLING',
-    intelligenceTitle: 'Modelle ändern sich. Kontext bleibt.',
-    intelligenceText: 'CORE ist das Fundament: Quellen, Beziehungen, Zeit und Zugriffsrechte. MÔRA arbeitet mit diesem Zusammenhang; Modelle und Agenten können sich verändern. Die Entscheidung bleibt beim Menschen.',
+    intelligenceTitle: 'Dein Unternehmen ist mehr als seine Tools.',
+    intelligenceText: 'CORE verbindet Wissen, Herkunft, Verlauf und Zugriffsrechte. MÔRA arbeitet damit; Agenten und Modelle unterstützen dich. Die Entscheidung bleibt beim Menschen.',
     intelligenceMora: 'MÔRA hält den Zusammenhang',
     intelligenceCore: 'CORE hält Quellen, Verlauf, Identität und Rechte',
     intelligenceWorkers: 'Modelle, Agents und Tools bleiben austauschbar',
@@ -42,20 +42,20 @@ const COPY = {
   },
   en: {
     eyebrow: 'A DIFFERENT WAY TO WORK',
-    intro: 'We are building the living twin of your company. People, knowledge, operations and decisions stay connected, leaving more room for the work that matters.',
+    intro: 'We are building the living twin of your company. Less searching, less organising, more of the work you started out to do.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
     fieldEyebrow: 'CONTEXT', fieldTitle: 'Everything that belongs together stays connected.',
-    saimor: 'SAIMÔR', saimorText: 'A message belongs to a customer. It may become a process. A task changes its state. MÔRA is designed to show that connection, not another list.', mora: 'MÔRA', moraText: 'notices when something changes',
+    saimor: 'SAIMÔR', saimorText: 'An email is more than an email. It belongs to a person, a promise, a project. MÔRA connects those things and helps you see the next step.', mora: 'MÔRA', moraText: 'notices when something changes',
     entryLabel: 'ENTRY / SECURITY CHECK', entryTitle: 'Start with something real instead of an empty prompt box.',
     entryText: 'You start with your domain. The Security Report becomes the first real object inside the OS, so the space begins with real context.', entryCta: 'Start Security Check',
-    studioEyebrow: 'SAIMÔR · CONSULTING / WORKSHOPS / IMPLEMENTATION', studioTitle: 'A question becomes a next step.',
+    studioEyebrow: 'SAIMÔR · CONSULTING / WORKSHOPS / IMPLEMENTATION', studioTitle: 'Make something real out of a good idea.',
     studioText: 'We do not begin with a tool, but with the context. First we clarify what is truly needed. Then we shape what helps: a workshop, a pilot or a cleanly integrated working solution.',
     offers: [['Consulting', 'A first conversation and clear assessment: where is the friction, what already exists and where is the next useful move?'], ['Workshops', 'Shared formats that help teams understand AI and apply it in real work.'], ['Implementation', 'Integrations, automations and workspaces with clear boundaries, real data and auditable actions.']],
     talk: 'Start a conversation', experiments: 'Products', experimentsText: 'selected experiments and prototypes',
     intelligenceEyebrow: 'SAIMÔR / THE LIVING TWIN',
-    intelligenceTitle: 'Models change. Context remains.',
-    intelligenceText: 'CORE is the foundation: sources, relationships, time and access rights. MÔRA works with that context; models and agents may change. People retain the decision.',
+    intelligenceTitle: 'Your company is more than its tools.',
+    intelligenceText: 'CORE connects knowledge, sources, history and permissions. MÔRA works with it; agents and models support you. People retain the decision.',
     intelligenceMora: 'MÔRA keeps the thread',
     intelligenceCore: 'CORE keeps sources, history, identity and permissions',
     intelligenceWorkers: 'Models, agents and tools stay replaceable',
@@ -103,7 +103,7 @@ export default function SystemWorldHome({ locale }: Props) {
 
       <section id="system" className={styles.system} aria-labelledby="inside-title">
         <div className={styles.threshold}>
-          <Image src="/images/saimor-forest-threshold.webp" alt="" fill quality={90} sizes="100vw" className={styles.forestImage} />
+          <div className={styles.fieldBackdrop} aria-hidden="true" />
           <div className={styles.forestShade} aria-hidden="true" />
           <div className={styles.thresholdMist} aria-hidden="true" />
           <div className={styles.thresholdInner}>
@@ -116,7 +116,7 @@ export default function SystemWorldHome({ locale }: Props) {
             </div>
             <div className={styles.contextStage}>
               <div className={styles.portalCanvas}>
-                <PortalExperience locale={locale} />
+                <ConnectionField locale={locale} />
               </div>
             </div>
           </div>

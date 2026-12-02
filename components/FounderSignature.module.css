@@ -15,3 +15,5 @@
 .eyebrow{color:#d7c7f0}.copy{color:#e9dfeb}.canvas{color:#f3b1c8}.signed{color:#d9cbe7}.button{color:#f3b1c8;border-color:#c3b6ed}
 
 .section{background:radial-gradient(ellipse at 55% 0%,#63485d 0%,#342e46 43%,#1c3433 100%);padding-block:clamp(4rem,9vw,8rem)}.canvas{color:#f7c7d7;max-width:700px}.copy{font-size:clamp(1rem,2vw,1.17rem)}.eyebrow{letter-spacing:.22em}.button{border-color:#f3b1c8}
+
+.section{background:#292637;color:#fff3ee}.canvas{color:#ffc1d1}.copy{font-family:ui-sans-serif,system-ui,sans-serif}.button{border-color:#ffc1d1;color:#ffc1d1}

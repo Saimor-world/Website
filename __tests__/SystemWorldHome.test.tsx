@@ -107,14 +107,14 @@ describe('SystemWorldHome', () => {
     expect(screen.getByRole('link', { name: 'OS öffnen · Anmeldung' })).toHaveAttribute('href', 'https://hq.saimor.world/os');
   });
 
-  it('uses one scenic photograph throughout the entire forest chapter', () => {
+  it('keeps the Earth photograph but replaces the old forest art with a new connection field', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
     const cosmos = container.querySelector('img[src="/images/saimor-cosmos-layer.webp"]');
     const forest = container.querySelector('img[src="/images/saimor-forest-threshold.webp"]');
     const section = container.querySelector('#system');
     expect(cosmos).toHaveAttribute('sizes', '100vw');
-    expect(forest).toHaveAttribute('sizes', '100vw');
-    expect(section?.querySelectorAll('img[src*="forest"]')).toHaveLength(1);
+    expect(forest).toBeNull();
+    expect(section?.querySelectorAll('img[src*="forest"]')).toHaveLength(0);
     expect(section?.querySelector('img[src="/images/saimor-forest-layer.webp"]')).toBeNull();
   });
 
@@ -127,7 +127,7 @@ describe('SystemWorldHome', () => {
       expect(portal).not.toBeNull();
       expect(portal?.querySelector('a')).toHaveAttribute('href', `${locale === 'de' ? '/mora/deep-view' : '/en/mora/deep-view'}?from=portal`);
       expect(section?.querySelector('ul[aria-label*="Arbeitsraum"],ul[aria-label*="workspace"]')).toBeNull();
-      expect(container.querySelectorAll('img[src="/images/saimor-forest-threshold.webp"]')).toHaveLength(1);
+      expect(container.querySelectorAll('img[src="/images/saimor-forest-threshold.webp"]')).toHaveLength(0);
       expect(screen.getAllByRole('link', { name: locale === 'de' ? 'Studio entdecken' : 'Explore Studio' }).some(link => link.getAttribute('href') === (locale === 'de' ? '/studio' : '/en/studio'))).toBe(true);
       expect(screen.getByRole('link', { name: locale === 'de' ? 'Das YORI-Haus entdecken' : 'Explore the YORI house' })).toHaveAttribute('href', locale === 'de' ? '/yori' : '/en/yori');
       cleanup();

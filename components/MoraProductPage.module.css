@@ -73,3 +73,4 @@
 .deepMora{display:flex;justify-content:center;margin-bottom:18px;line-height:0}
 
 .page{background:#1b3030}.bubble{clip-path:none;box-shadow:none;border:1px solid #b9d8c855;border-radius:6px;background:#172b2c}.contextNode[aria-pressed="true"]{border-color:#f3b1c8;background:#4b4055;color:#fff2f5}.planetDot{display:grid;place-items:center}.orbit{border-color:#c3b6ed45}.deepMora{margin-bottom:4px}
+.page{background:#292c3b}.page h2,.contextReadout h3{font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-.05em;font-weight:600}.bubble{background:#303542;border-color:#c3b6ed45}.contextNode{border-radius:7px;background:#343343}.contextReadout>span{color:#d8bce6}

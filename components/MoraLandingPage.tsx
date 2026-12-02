@@ -12,7 +12,7 @@ type Props = { locale: 'de' | 'en'; children?: ReactNode };
 const COPY = {
   de: {
     eyebrow: 'MÔRA · SAIMÔR OS',
-    hero: ['MÔRA.', 'Der Zusammenhang lebt.'],
+    hero: ['MÔRA.', 'Sie hält den Faden.'],
     heroSub: 'MÔRA begleitet dich im lebenden Zwilling deines Unternehmens. Sie verbindet, was du wissen musst, und bleibt still, wenn nichts ansteht.',
     cta: 'MÔRA im OS erleben',
     threads: ['Dateien', 'Termine', 'Nachrichten'],
@@ -41,7 +41,7 @@ const COPY = {
   },
   en: {
     eyebrow: 'MÔRA · SAIMÔR OS',
-    hero: ['MÔRA.', 'Context comes alive.'],
+    hero: ['MÔRA.', 'She keeps the thread.'],
     heroSub: 'MÔRA accompanies you in the living twin of your company. She connects what you need to know and stays quiet when nothing needs attention.',
     cta: 'Experience MÔRA in the OS',
     threads: ['Files', 'Meetings', 'Messages'],
