@@ -21,7 +21,7 @@ type Props = { locale: Locale };
 const COPY = {
   de: {
     eyebrow: 'KLARHEIT IM WANDEL',
-    intro: 'Wir bauen den lebenden Zwilling deines Unternehmens. Damit du weniger suchen, weniger organisieren und mehr von dem tun kannst, wofür du einmal angefangen hast.',
+    intro: 'Wir bauen den lebenden Zwilling deiner Organisation. Menschen, Wissen, Prozesse und künstliche Intelligenz in einem gemeinsamen Zusammenhang.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
     fieldEyebrow: 'KONTEXT', fieldTitle: 'Alles, was zusammengehört, bleibt verbunden.',
@@ -42,7 +42,7 @@ const COPY = {
   },
   en: {
     eyebrow: 'CLARITY THROUGH CHANGE',
-    intro: 'We are building the living twin of your company. Less searching, less organising, more of the work you started out to do.',
+    intro: 'We are building the living twin of your organisation. People, knowledge, processes and artificial intelligence in one shared context.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
     fieldEyebrow: 'CONTEXT', fieldTitle: 'Everything that belongs together stays connected.',
@@ -79,8 +79,8 @@ export default function SystemWorldHome({ locale }: Props) {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="world-title">Saimôr</h1>
-              <p className={styles.thesis} lang="en">Make work <span className={styles.claimAccent}>fun</span> again.</p>
-              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Der lebende Zwilling deines Unternehmens. Alles, was zusammengehört, bleibt verbunden.' : 'The living twin of your company. Everything that belongs together stays connected.'}</span></p>
+              <p className={styles.thesis}>{locale==='de'?<>Das semantische <span className={styles.claimAccent}>Betriebssystem</span> für Organisationen.</>:<>The semantic <span className={styles.claimAccent}>operating system</span> for organisations.</>}</p><p className={styles.missionLine} lang="en">Make work fun again.</p>
+              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Der lebende Zwilling deiner Organisation. Menschen, Wissen und Arbeit im Zusammenhang.' : 'The living twin of your organisation. People, knowledge and work in context.'}</span></p>
               <div className={styles.actions}>
                 <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>
                 <Link href={locale === 'de' ? '/demo' : '/demo?lang=en'} className={styles.textLink}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowRight size={16} aria-hidden="true" /></Link>

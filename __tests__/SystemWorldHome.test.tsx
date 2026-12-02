@@ -1,6 +1,8 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SystemWorldHome from '@/components/SystemWorldHome';
+import WorkdayPreview from '@/components/WorkdayPreview';
+import YoriRoomPreview from '@/components/YoriRoomPreview';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {}, prefetch: () => {} }), usePathname: () => '/de' }));
 vi.mock('next/image', () => ({
@@ -15,10 +17,11 @@ describe('SystemWorldHome', () => {
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
     expect(hero).toHaveTextContent('Make work fun again.');
+    expect(hero).toHaveTextContent(/semantisches? Betriebssystem|semantic operating system/i);
     const demoLinks = screen.getAllByRole('link', { name: 'Demo ausprobieren' });
     expect(demoLinks).toHaveLength(2);
     expect(demoLinks.every(link => link.getAttribute('href') === '/demo')).toBe(true);
-    expect(hero).toHaveTextContent('Wir bauen den lebenden Zwilling deines Unternehmens.');
+    expect(hero).toHaveTextContent('Wir bauen den lebenden Zwilling deiner Organisation.');
     expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
@@ -44,7 +47,7 @@ describe('SystemWorldHome', () => {
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
     expect(hero).toHaveTextContent('Make work fun again.');
-    expect(hero).toHaveTextContent('We are building the living twin of your company.');
+    expect(hero).toHaveTextContent('We are building the living twin of your organisation.');
     expect(screen.getByRole('link', { name: 'Start Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
   });
 
@@ -174,8 +177,8 @@ describe('SystemWorldHome', () => {
     expect(screen.getByTestId('context-explorer')).toHaveTextContent('Verbindung bedeutet nicht grenzenlosen Zugriff.');
   });
 
-  it('lets visitors explore the sample workday and the YORI rooms without a backend', () => {
-    render(<SystemWorldHome locale="de" />);
+  it('keeps the previous standalone prototype interactions tested without presenting them as the real products on the homepage', () => {
+    render(<><WorkdayPreview locale="de"/><YoriRoomPreview locale="de"/></>);
     expect(screen.getByTestId('workday-preview')).toBeInTheDocument();
     const workday = within(screen.getByTestId('workday-preview'));
     fireEvent.click(workday.getByRole('button', { name: '10:15 Arbeiten' }));

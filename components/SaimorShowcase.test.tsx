@@ -3,15 +3,17 @@ import { render, screen } from '@testing-library/react';
 import SaimorShowcase from './SaimorShowcase';
 
 describe('SaimorShowcase', () => {
-  it('offers three working journeys and identifies artwork as illustrative', () => {
+  it('offers actual product entry paths without imitating either interface', () => {
     render(<SaimorShowcase locale="de" />);
-    expect(screen.getByRole('heading', { name: /Arbeit, wie sie\s*sich anfühlen sollte\./i })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Zwei Arbeitswelten. Ein gemeinsames Fundament./i })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'SAIMÔR OS' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'OS öffnen · Anmeldung' })).toHaveAttribute('href', 'https://hq.saimor.world/os');
     expect(screen.getByRole('link', { name: /MÔRA im Detail entdecken/ }).getAttribute('href')).toBe('/mora');
     expect(screen.getByRole('link', { name: /Das YORI-Haus entdecken/ }).getAttribute('href')).toBe('/yori');
     expect(screen.getByRole('link', { name: /Studio entdecken/ }).getAttribute('href')).toBe('/studio');
-    expect(screen.getByRole('img', { name: /Prinzipdarstellung · keine Live-Daten/ })).toBeTruthy();
+    expect(screen.getByText('Ein japanisches Haus für kreative Arbeit.')).toBeTruthy();
+    expect(screen.queryByTestId('workday-preview')).toBeNull();
+    expect(screen.queryByTestId('yori-room-preview')).toBeNull();
   });
 
   it('preserves English product routes', () => {
