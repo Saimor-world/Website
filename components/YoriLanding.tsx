@@ -297,12 +297,12 @@ export default function YoriLanding({ locale }: Props) {
   const loginHref = `${YORI_ORIGIN}/login`;
 
   return (
-    <main data-yori-public data-saimor-world="yori" className="min-h-[100svh] overflow-hidden bg-[#0c1a15] bg-[radial-gradient(45%_35%_at_8%_0%,#5141ac44,transparent_70%),radial-gradient(40%_30%_at_92%_6%,#e5c4a422,transparent_70%)] text-[#fcf6ee]">
+    <main data-yori-public data-saimor-world="yori" className="min-h-[100svh] overflow-hidden bg-[#29253c] text-[#fcf6ee]">
       {/* HERO + INTERACTIVE ROOM-FIRST HOUSE STAGE */}
       <section className="relative border-b border-[#fcf6ee]/10 pb-20 pt-6 sm:pb-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(167,149,232,.16),transparent_38%),radial-gradient(circle_at_22%_38%,rgba(255,209,187,.12),transparent_42%),linear-gradient(180deg,#0b1d18_0%,#132a23_52%,#0c1a15_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(167,149,232,.16),transparent_38%),radial-gradient(circle_at_22%_38%,rgba(255,209,187,.12),transparent_42%),linear-gradient(180deg,#29253c_0%,#37304b_52%,#29253c_100%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
@@ -550,7 +550,7 @@ export default function YoriLanding({ locale }: Props) {
       </section>
 
       {/* SECTION 2: THREE ROOMS OF THE HOUSE */}
-      <section className="relative border-b border-[#fcf6ee]/10 bg-[#07130f] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
+      <section className="relative border-b border-[#fcf6ee]/10 bg-[#101517] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
         <div className="mx-auto max-w-[1440px]">
           <div className="max-w-2xl">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[.22em] text-[#b7e5d6]">
@@ -597,7 +597,7 @@ export default function YoriLanding({ locale }: Props) {
       </section>
 
       {/* SECTION 3: REAL CONNECTIONS & CORE CONTINUITY */}
-      <section className="relative border-b border-[#fcf6ee]/10 bg-[#0f2a22] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
+      <section className="relative border-b border-[#fcf6ee]/10 bg-[#29253c] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
         <div className="mx-auto max-w-[1440px]">
           <div className="max-w-2xl">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[.22em] text-[#e5c4a4]">
@@ -624,7 +624,7 @@ export default function YoriLanding({ locale }: Props) {
       </section>
 
       {/* CLOSING CTA */}
-      <section className="relative overflow-hidden bg-[#07130f] px-5 py-24 text-center sm:px-10 lg:px-14">
+      <section className="relative overflow-hidden bg-[#101517] px-5 py-24 text-center sm:px-10 lg:px-14">
         <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
           <YoriMark className="h-12 w-12 text-[#b7e5d6]" />
           <p className="mt-5 font-mono text-[10px] uppercase tracking-[.22em] text-[#e5c4a4]">
@@ -643,7 +643,7 @@ export default function YoriLanding({ locale }: Props) {
             </a>
             <a
               href={loginHref}
-              className="inline-flex min-h-[50px] items-center rounded-full border border-[#fcf6ee]/20 bg-[#0f2a22]/60 px-7 py-3 text-sm font-medium text-[#fcf6ee]/85 transition hover:border-[#e5c4a4]/50 hover:text-[#fcf6ee]"
+              className="inline-flex min-h-[50px] items-center rounded-full border border-[#fcf6ee]/20 bg-[#29253c]/60 px-7 py-3 text-sm font-medium text-[#fcf6ee]/85 transition hover:border-[#e5c4a4]/50 hover:text-[#fcf6ee]"
             >
               {c.loginLabel}
             </a>

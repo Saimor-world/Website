@@ -94,7 +94,7 @@ export default function MoraProductPage({ locale }: Props) {
 
   return (
     <div className={styles.page} data-testid="mora-product" data-paused={still}>
-      <section className="border-y border-white/[.08] bg-[#0f2a22] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+      <section className="border-y border-white/[.08] bg-[#52468f] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.78fr_1.22fr] lg:items-center">
           <div>
             <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#9fe3c2]">{c.exampleEyebrow}</p>

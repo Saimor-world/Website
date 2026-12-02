@@ -3,7 +3,7 @@
  html[data-public-ready="true"]{scroll-padding-top:88px}
  [data-public-site]{--mobile-gutter:22px}
  [data-public-header][data-scrolled="true"]{background:linear-gradient(180deg,#0b1a15f7 0%,#0b1a15f0 46%,#0b1a15bb 74%,#0b1a1500 100%);-webkit-backdrop-filter:blur(16px) saturate(1.08);backdrop-filter:blur(16px) saturate(1.08);padding-bottom:22px}
- [data-public-header][data-scrolled="true"][data-light="true"]{background:linear-gradient(#fcfaf7,#fcfaf7ed 78%,#fcfaf700);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ [data-public-header][data-scrolled="true"][data-light="true"]{background:linear-gradient(#fffaf2,#fffaf2ed 78%,#fffaf200);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
  [data-public-site] :is(h1,h2,h3){text-wrap:balance;overflow-wrap:break-word}
  [data-public-site] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),select,textarea){font-size:16px;min-width:0;max-width:100%}
  [data-public-site] :is(button,summary){touch-action:manipulation}
@@ -12,10 +12,10 @@
  [data-public-footer]{padding-bottom:96px}
  [data-public-footer] [data-footer-grid]{gap:12px}
  [data-public-footer] [data-footer-brand]{margin-bottom:14px}
- [data-public-footer] details{border-top:1px solid #ffffff1a}
+ [data-public-footer] details{border-top:1px solid #28243f1a}
  [data-public-footer] details>div>div{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0 0 14px}
- [data-public-footer] details a{display:flex;align-items:center;min-height:44px;font-size:15px;color:#cfd8d3}
- [data-public-footer] details>summary{color:#9fe3c2;font-size:15px}
+ [data-public-footer] details a{display:flex;align-items:center;min-height:44px;font-size:15px;color:#4c4560}
+ [data-public-footer] details>summary{color:#5141ac;font-size:15px}
  [data-public-site] [data-mobile-reading]{font-size:15px;line-height:1.75}
  [data-public-site] [data-contact-page]{padding-top:0;padding-bottom:72px}
  [data-public-site] [data-contact-page] h1{font-size:48px;line-height:1.05;max-width:100%}

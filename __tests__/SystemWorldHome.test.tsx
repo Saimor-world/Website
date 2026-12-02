@@ -81,8 +81,8 @@ describe('SystemWorldHome', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
     expect(container.querySelector('[data-pixel-mora]')).toBeNull();
     expect(screen.queryByTestId('mora-flyby')).toBeNull();
-    expect(container.querySelectorAll('[data-jade-presence]')).toHaveLength(1);
-    expect(container.querySelector('[data-jade-presence] img')).toHaveAttribute('src', '/brand/worlds/mora-jade-light.webp');
+    expect(screen.getByRole('heading', { level: 1 }).closest('section')!.querySelectorAll('[data-jade-presence]')).toHaveLength(1);
+    container.querySelectorAll('[data-jade-presence] img').forEach(img => expect(img).toHaveAttribute('src', '/brand/worlds/mora-jade-light.webp'));
     cleanup(); render(<ContextExplorer locale="de" />);
     fireEvent.click(screen.getByRole('button', { name: 'Zugriff' }));
     expect(screen.getByTestId('context-explorer')).toHaveTextContent('Verbindung bedeutet nicht grenzenlosen Zugriff.');
@@ -112,13 +112,18 @@ describe('SystemWorldHome', () => {
     expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
   });
 
-  it('opens with MÔRA sorting loose work into one matter, with the pause control right beside it', () => {
+  it('opens with headline, prominent slogan and MÔRA; the sorting stage lives one section lower', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
-    const stage = container.querySelector('[data-hero-stage]')!;
+    const hero = screen.getByRole('heading', { level: 1 }).closest('section')!;
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Arbeit braucht Raum.');
+    expect(hero).toHaveTextContent('Make work fun again.');
+    expect(hero.querySelector('[data-hero-stage]')).toBeNull();
+    expect(within(hero as HTMLElement).getByRole('button', { name: 'Bewegung pausieren' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Rundgang mit MÔRA' })).toBeInTheDocument();
+    const stage = container.querySelector('#unterschied [data-hero-stage]')!;
     expect(stage).toHaveTextContent('Bestellung: 3 Torten, Sa');
     expect(stage).toHaveTextContent('Ein Vorgang');
-    expect(stage.parentElement).toContainElement(screen.getByRole('button', { name: 'Bewegung pausieren' }));
-    expect(screen.getByRole('button', { name: 'Rundgang mit MÔRA' })).toBeInTheDocument();
+    expect(stage.parentElement).toContainElement(screen.getByRole('button', { name: 'Animation pausieren' }));
     expect(container.querySelector('[data-sign-stroke]')).toBeNull();
   });
 });

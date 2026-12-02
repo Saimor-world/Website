@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import FounderSignature from './FounderSignature';
+import FounderName from './FounderName';
 
 type Locale = 'de' | 'en';
 
@@ -70,7 +70,7 @@ export default function AboutFounder({ locale }: { locale: Locale }) {
           </section>
 
           <aside className="self-start rounded-[1.6rem] bg-[#0f2a22] border border-[#b6a6ff55] p-7 text-[#fcfaf7] sm:p-9">
-            <div className="mb-7 border-b border-white/10 pb-7"><FounderSignature locale={locale} /></div>
+            <div className="mb-7 border-b border-white/10 pb-7"><FounderName locale={locale} /></div>
             <dl className="divide-y divide-white/10">
               {c.facts.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[110px_1fr] gap-4 py-3.5 text-[15px]">

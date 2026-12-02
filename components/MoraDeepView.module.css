@@ -4,6 +4,7 @@
 @media(max-width:700px){.world[data-step="3"] .message{bottom:44px}.world[data-step="3"] .message p{font-size:clamp(22px,7vw,32px)}.world[data-step="3"] .mora{top:48%}.world[data-focus=true] .mora{top:52%}.label{white-space:normal;width:110px}.topbar{gap:4px}.bubble{max-width:calc(100vw - 24px)}}
 @media(max-width:700px) and (max-height:700px){.world[data-step="3"] .mora{top:45%;transform:translate(-50%,-50%) scale(.7)}.world[data-step="3"] .message{bottom:36px}.message small{font-size:11px}.label{font-size:9px}.label small{font-size:8px}.topbar{min-height:68px}.bubble{bottom:35px}}
 /* Neue Welt: Jade-Nacht mit Lilalicht (wie Startseite, Unterseiten und OS) */
-.world{background:radial-gradient(40% 50% at 50% 42%,#7fd4a826,transparent 70%),radial-gradient(45% 55% at 12% 8%,#5141ac55,transparent 70%),linear-gradient(160deg,#0b1d18,#07130f 55%,#141331)}
-.topbar{background:#07130fcc;border-color:#b6a6ff33}
-.cta,.primary{background:linear-gradient(135deg,#d9d0ff,#c3b6ed);color:#1c1838}
+/* Morgenlicht (Runde 4): Dämmerung in Lila und Rosé statt Nacht */
+.world{background:radial-gradient(40% 50% at 50% 42%,#fff3d640,transparent 70%),radial-gradient(45% 55% at 12% 8%,#c3b6ed80,transparent 70%),radial-gradient(50% 50% at 90% 95%,#ffb8cc55,transparent 70%),linear-gradient(160deg,#8a7cd2,#6a5aa8 55%,#54479a)}
+.topbar{background:#3b3266cc;border-color:#ffffff33}
+.cta,.primary{background:#fff8ef;color:#2a2360}

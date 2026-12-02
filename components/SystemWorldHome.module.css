@@ -216,3 +216,98 @@
   .heroInner{padding-top:80px}
 }
 @media(max-width:640px){.os{scroll-margin-top:-88px}}
+
+/* ═══ Runde 4 · Morgenlicht: hell, warm, viel Licht. Tiefe Jade nur als Akzent (MÔRA, OS-Fenster). ═══ */
+.world{--cream:#fffaf2;--warm:#fff3e8;background:var(--cream)}
+.opening{background:transparent;color:var(--ink)}
+.hero{background:linear-gradient(180deg,#fffdf8 0%,#fbf4ff 46%,#fff3e8 100%);min-height:max(720px,92svh)}
+.heroInner{min-height:max(720px,92svh)}
+.heroShade{background:
+  radial-gradient(36% 44% at 76% 42%,#fff0c8 0%,#fff0c800 70%),
+  radial-gradient(42% 50% at 10% 8%,#e6ddff 0%,transparent 70%),
+  radial-gradient(38% 42% at 96% 100%,#ffdbe6 0%,transparent 70%),
+  radial-gradient(30% 30% at 40% 100%,#ffe6cc 0%,transparent 70%)}
+.lightRays{mix-blend-mode:normal;opacity:.9;background:linear-gradient(112deg,transparent 0 44%,rgba(255,255,255,.75) 47%,transparent 51%),linear-gradient(106deg,transparent 0 56%,rgba(255,226,170,.35) 58%,transparent 61%),linear-gradient(118deg,transparent 0 64%,rgba(255,255,255,.6) 66%,transparent 69%)}
+.motes{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.motes i{position:absolute;left:calc(8% + var(--k) * 10.5%);bottom:-10px;width:calc(4px + (var(--k) * 1px) % 5px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,#f3dcaa 45%,transparent 70%);opacity:0;animation:mote calc(9s + var(--k) * 1.3s) linear calc(var(--k) * -1.7s) infinite}
+.motes i:nth-child(3n){background:radial-gradient(circle,#fff 0,#d9d0ff 45%,transparent 70%)}
+@keyframes mote{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-82vh) translateX(30px);opacity:0}}
+.kicker{color:var(--iris)}
+.statement{color:var(--ink);text-shadow:none}
+.statement em{background:linear-gradient(100deg,#5141ac 0%,#7b5cc8 55%,#a65ab0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Was (Überschrift) · Gefühl (Slogan) */
+.slogan{margin-top:18px!important;font:700 clamp(30px,3.5vw,54px)/1.05 var(--sans);letter-spacing:-.045em;color:#3a3357}
+.sloganFun{position:relative;display:inline-block;padding:0 .06em;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.22em;letter-spacing:-.02em;color:#c02e65;
+  text-shadow:0 0 18px #ff8fb6aa,0 0 42px #ffb8cc88;animation:glow 3.6s ease-in-out infinite alternate}
+.sloganFun::after{content:"";position:absolute;left:4%;right:2%;bottom:.08em;height:.16em;border-radius:99px;background:linear-gradient(90deg,#ffb8cc,#f3dcaa);opacity:.75;z-index:-1;transform-origin:left;animation:swipe 1.1s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes glow{to{text-shadow:0 0 26px #ff8fb6dd,0 0 60px #ffd0ddaa}}
+@keyframes swipe{from{transform:scaleX(0)}}
+.lead{color:#4c4560}
+.heroCta{background:#5141ac;color:#fff;box-shadow:0 20px 44px -16px #5141acaa,inset 0 1px 0 #ffffff33}
+.heroCta:hover{background:#4535a0;box-shadow:0 26px 54px -16px #5141acdd}
+.moraStage{min-height:520px}
+.halo{width:min(600px,46vw);background:radial-gradient(circle,#fff4d4 0%,#ffe7b8aa 22%,#e6ddff88 46%,transparent 70%);filter:blur(6px)}
+.ring{border-color:#5141ac2e}.ring+.ring{border-color:#e4c78c66}
+.ring::after{background:#e4c78c;box-shadow:0 0 14px #f3dcaa}.ring+.ring::after{background:#c3b6ed;box-shadow:0 0 14px #c3b6ed}
+.hello{position:absolute;z-index:3;left:56%;top:12%;margin:0;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#ffffffe6;border:1px solid #5141ac22;box-shadow:0 18px 40px -18px #5141ac66;
+  font:600 14px/1.3 var(--sans);color:#3a3357;white-space:nowrap;animation:hello .7s cubic-bezier(.2,1.4,.4,1) 1.2s both}
+@keyframes hello{from{opacity:0;transform:translateY(8px) scale(.9)}}
+.heroToggle{position:absolute;z-index:3;right:6%;bottom:2%;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#ffffffcc;border:1px solid #5141ac2e;color:#3a3357;font:600 13px/1 var(--sans);cursor:pointer;backdrop-filter:blur(8px)}
+.heroToggle:hover{border-color:#5141ac}.heroToggle:focus-visible{outline:3px solid #c02e65;outline-offset:2px}
+.hero[data-paused="true"] .motes i,.hero[data-paused="true"] .sloganFun{animation-play-state:paused}
+.scrollHint{background:linear-gradient(#5141ac,transparent)}
+/* Tour-Einladung auf hellem Grund */
+.moraStage :global([data-mora-invite]){background:#ffffffdd;color:#3a3357;border-color:#5141ac44;white-space:nowrap}
+.moraStage :global([data-mora-invite]):hover{background:#5141ac;color:#fff}
+
+/* Abschnitt 2: Unterschied + lebendige Bühne */
+.difference{background:linear-gradient(180deg,#fff3e8 0%,var(--cream) 30%,#fbf6ff 100%)}
+.scattered li{color:#a99fc4}
+
+/* OS: hell, die Bildschirme im Jade-Rahmen */
+.os{background:radial-gradient(50% 40% at 50% 0%,#efe8ff 0%,transparent 70%),radial-gradient(40% 40% at 90% 90%,#ffe6d3,transparent 70%),linear-gradient(180deg,#fbf6ff 0%,#fff8ef 100%);color:var(--ink)}
+.os::before{display:none}
+.os .eyebrowLight{color:var(--iris)}
+.osHead p:last-child{color:#4c4560}
+.osFrame{background:linear-gradient(160deg,#0f2a22,#07130f);border-color:#1f5c4766;box-shadow:0 60px 120px -50px #5141ac88,0 20px 40px -24px #e4c78c88}
+.osFrame::after{background:radial-gradient(closest-side,#fff0c8,transparent)}
+.osSide img{background:#0f2a22;border-color:#1f5c4755;box-shadow:0 30px 60px -30px #5141ac77}
+.osStage figcaption{color:#6a6385}
+.ctaLight{background:#5141ac;color:#fff;box-shadow:0 18px 40px -18px #5141acaa}.ctaLight:hover{background:#4535a0}
+.ghostLight{color:var(--ink);border-color:#28243f33}.ghostLight:hover{border-color:var(--ink)}
+.textLight{color:var(--iris);border-bottom-color:#5141ac55}
+.ghostLight:focus-visible,.textLight:focus-visible{outline-color:#c02e65}
+
+/* Studio-Karte warm und satt, nicht blass */
+.studioCard{background:radial-gradient(70% 60% at 90% 0%,#ffd0dd,transparent 70%),radial-gradient(60% 60% at 0% 100%,#f3dcaa99,transparent 70%),linear-gradient(160deg,#e4dbff,#f4ecff 50%,#fff1e4);border:1px solid #5141ac2a;color:var(--ink)}
+.offers span{background:#ffffffb8;border-color:#5141ac2a;color:#3a3357}
+.studioCard .wayLink{color:var(--iris)}
+
+/* Abschluss: warmes Geschenk-Licht */
+.gift{color:var(--ink);background:linear-gradient(180deg,transparent 72%,#fff8ef 100%),radial-gradient(50% 70% at 12% 100%,#ffd0dd,transparent 70%),radial-gradient(55% 70% at 90% 0%,#f3dcaa,transparent 70%),linear-gradient(135deg,#e9e1ff 0%,#ffe9f0 55%,#fff1dd 100%)}
+.giftRays{mix-blend-mode:normal;background:linear-gradient(105deg,transparent 0 34%,rgba(255,255,255,.7) 37%,transparent 41%),linear-gradient(112deg,transparent 0 52%,rgba(255,255,255,.5) 54%,transparent 58%)}
+.giftText{color:#4c4560}
+.giftActions .cta{background:#5141ac;color:#fff;box-shadow:0 20px 50px -18px #5141acaa}
+.giftActions .cta:hover{background:#4535a0}
+.gift .quietLink{color:#3a3357;border-color:#5141ac55}.gift .quietLink:hover{color:var(--iris);border-color:var(--iris)}
+
+@media(max-width:1023px){
+  .moraStage{min-height:360px;order:-1}
+  .halo{width:380px}
+  .hello{left:auto;right:4%;top:4%}
+}
+@media(max-width:640px){
+  .hero,.heroInner{min-height:0}
+  .heroInner{padding:84px 20px 40px}
+  .moraStage{min-height:300px;margin:0 0 4px}
+  .moraStage :global([data-jade-presence]){--jade-size:176px!important}
+  .halo{width:330px}.ring{width:230px}.ring+.ring{width:310px}
+  .hello{top:6px;right:2px;font-size:13px;padding:8px 12px}
+  .heroToggle{right:0;bottom:0;min-height:40px;padding:0 12px}
+  .kicker{order:1}.statement{order:2}.slogan{order:3}.moraStage{order:4}.actions{order:5}.lead{order:6}
+  .slogan{font-size:clamp(28px,8.6vw,36px);margin-top:12px!important}
+  .actions{margin-top:22px}
+  .lead{margin-top:18px!important}
+}
+@media(prefers-reduced-motion:reduce){.motes{display:none}.sloganFun,.sloganFun::after,.hello{animation:none}}
+:global(html.lite) .motes{display:none}

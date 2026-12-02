@@ -1,80 +1,70 @@
-/* „Der Faden“ – Verwandlung im Footer. Jade-Nacht, Iris-Licht, Goldfaden. */
-.promise{position:relative;isolation:isolate;display:grid;justify-items:center;text-align:center;padding:clamp(56px,8vw,96px) 20px clamp(40px,5vw,64px);color:#f6f2ff;overflow:hidden;
-  background:radial-gradient(60% 70% at 50% 40%,#5141ac40 0%,transparent 70%),radial-gradient(40% 40% at 80% 80%,#9fe3c214 0%,transparent 70%)}
+/* „Lichtschnitt“ – Footer-Verwandlung im Morgenlicht: helle Bühne, Iris, Rosé und Gold. Nur transform/opacity/filter/mask. */
+.promise{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:clamp(64px,9vw,120px) 20px clamp(44px,6vw,72px);color:#28243f;overflow:hidden;
+  background:radial-gradient(60% 55% at 50% 40%,#fff1d2 0%,transparent 70%),radial-gradient(45% 45% at 10% 90%,#ffdbe6 0%,transparent 70%),radial-gradient(45% 45% at 92% 12%,#e6ddff 0%,transparent 70%)}
+.promise::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,#5141ac0d 0 1px,transparent 1px 120px);-webkit-mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent)}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.stage{position:relative;width:min(1100px,100%);height:clamp(340px,38vw,440px);--mono-w:clamp(220px,30vw,380px)}
+.stage{position:relative;width:100%;max-width:1200px;overflow:visible;height:clamp(360px,34vw,460px);display:grid;place-items:center;perspective:1000px}
+.bloom{position:absolute;left:50%;top:50%;width:min(900px,120%);aspect-ratio:2;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(closest-side,#fff6dc 0%,#f3dcaa66 34%,#d9d0ff55 60%,transparent 100%);opacity:0;scale:.7;filter:blur(10px);transition:opacity 1.8s,scale 2.4s cubic-bezier(.2,.8,.2,1)}
 
-/* Arbeitsfetzen */
-.noise span{position:absolute;padding:6px 10px;border-radius:8px;border:1px solid #9fe3c233;background:#0f2a22cc;color:#a9c9bb;font:600 12px/1 var(--saimor-font-mono,monospace);letter-spacing:.04em;white-space:nowrap;
-  transition:opacity .6s calc(var(--k) * 160ms + 200ms),filter .6s calc(var(--k) * 160ms + 200ms),translate .8s calc(var(--k) * 160ms + 200ms);animation:jitter 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -400ms)}
-.noise span:nth-child(1){left:6%;top:14%;rotate:-8deg}.noise span:nth-child(2){left:24%;top:78%;rotate:6deg}
-.noise span:nth-child(3){left:40%;top:6%;rotate:10deg;color:#ff8fb6}.noise span:nth-child(4){left:62%;top:84%;rotate:-5deg}
-.noise span:nth-child(5){left:80%;top:12%;rotate:7deg}.noise span:nth-child(6){left:88%;top:60%;rotate:-11deg}
-.noise span:nth-child(7){left:2%;top:58%;rotate:4deg}.noise span:nth-child(8){left:52%;top:30%;rotate:-6deg;opacity:.7}
-@keyframes jitter{to{transform:translate(4px,-5px)}}
-.promise:not([data-phase="0"]) .noise span{opacity:0;filter:blur(6px);translate:0 14px}
+/* Der Satz: zwei deckungsgleiche Ebenen, dunkel und entzündet */
+.words{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:100%;transform-style:preserve-3d;
+  transition:opacity 1.2s cubic-bezier(.4,0,.2,1),filter 1.2s,scale 1.6s cubic-bezier(.2,.8,.2,1)}
+.dim,.lit{margin:0;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.22em;font:800 clamp(64px,10.5vw,164px)/.92 var(--saimor-font-ui,system-ui);letter-spacing:-.065em;max-width:7.2em}
+.dim{color:#28243f14}
+.lit{position:absolute;inset:0;color:transparent;width:100%;
+  background:linear-gradient(100deg,#5141ac 0%,#7b5cc8 30%,#c02e65 58%,#d98a3a 82%,#c9a14e 100%);-webkit-background-clip:text;background-clip:text;
+  -webkit-mask-image:linear-gradient(90deg,#000 0 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 0 45%,transparent 55%);
+  -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
+.fun{font-family:var(--saimor-font-display,"Cormorant Garamond",serif);font-style:italic;font-weight:600;letter-spacing:-.02em}
+.dim .fun{color:#c02e6522}
+.word{display:inline-block;opacity:0;transform:translateY(.45em) rotateX(62deg);filter:blur(14px);transform-origin:50% 100%;
+  transition:opacity 1s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 140ms),transform 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--k) * 140ms),filter 1s calc(var(--k) * 140ms)}
+.promise:not([data-phase="0"]) .word{opacity:1;transform:none;filter:none}
 
-/* Goldfaden */
-.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.thread path{fill:none;stroke:#e4c78c;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #e4c78caa);transition:stroke-dashoffset 2.2s cubic-bezier(.45,.05,.4,1),opacity 1s}
-.promise:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .thread path{stroke-dashoffset:0}
-.promise[data-phase="2"] .thread path{stroke-width:3;filter:drop-shadow(0 0 12px #e4c78c)}
-.promise:is([data-phase="3"],[data-phase="4"]) .thread path{opacity:0;transition:opacity 1.2s}
-.promise[data-phase="4"] .thread path{stroke-dashoffset:0}
+/* MÔRAs Licht fährt einmal durch */
+.light{position:absolute;top:50%;left:-50%;translate:-50% -50%;display:grid;place-items:center;opacity:0;pointer-events:none}
+.cone{position:absolute;width:44vw;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffffff,#fff1c8cc 30%,#f3dcaa55 55%,transparent 72%);filter:blur(6px)}
+.promise[data-phase="2"] .light{animation:sweep 1.9s cubic-bezier(.55,.05,.45,.95) forwards}
+.promise[data-phase="2"] .lit{animation:reveal 1.9s cubic-bezier(.55,.05,.45,.95) forwards}
+.promise:is([data-phase="3"],[data-phase="4"]) .lit{-webkit-mask-position:0 0;mask-position:0 0}
+@keyframes sweep{0%{left:-50%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:150%;opacity:0}}
+@keyframes reveal{to{-webkit-mask-position:0 0;mask-position:0 0}}
 
-/* Worte → Perlen */
-.line{position:absolute;left:0;right:0;top:50%;translate:0 -50%;margin:0;display:flex;justify-content:center;align-items:baseline;gap:.26em;font:700 clamp(36px,7vw,96px)/1 var(--saimor-font-ui,system-ui);letter-spacing:-.05em;color:#f6f2ff;white-space:nowrap;transition:gap 1s cubic-bezier(.2,.8,.2,1)}
-.word{display:inline-flex;translate:var(--cx) var(--cy);rotate:var(--cr);opacity:.6;transition:translate 1.1s cubic-bezier(.2,.9,.25,1.15) calc(var(--k) * 420ms + 250ms),rotate 1.1s cubic-bezier(.2,.9,.25,1.15) calc(var(--k) * 420ms + 250ms),opacity .8s calc(var(--k) * 420ms + 250ms),scale .8s,filter .8s}
-.fun{font-family:var(--saimor-font-display,serif);font-style:italic;font-weight:600;color:#ff8fb6;letter-spacing:-.02em}
-.initial,.rest{display:inline-block}
-.rest{max-width:4em;overflow:hidden;transition:max-width 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
-.promise:not([data-phase="0"]) .word{translate:0 0;rotate:0deg;opacity:1}
-.promise[data-phase="2"] .line{gap:.9em}
-.promise[data-phase="2"] .rest{max-width:0;opacity:0}
-.promise[data-phase="2"] .initial{text-transform:uppercase;color:#e4c78c;text-shadow:0 0 30px #e4c78caa;font-family:var(--saimor-font-ui,system-ui);font-style:normal;font-weight:700}
-.promise:is([data-phase="3"],[data-phase="4"]) .rest{max-width:0;opacity:0}
-.promise:is([data-phase="3"],[data-phase="4"]) .line{gap:.1em}
-.promise:is([data-phase="3"],[data-phase="4"]) .word{opacity:0;scale:.5;filter:blur(10px);transition:opacity .9s,scale .9s,filter .9s}
-.promise:is([data-phase="3"],[data-phase="4"]) .initial{text-transform:uppercase;color:#e4c78c}
+/* Landung: der Satz wird Glas-Textur, MWFA setzt sich davor */
+.promise:is([data-phase="3"],[data-phase="4"]) .words{opacity:.14;scale:1.08;filter:blur(3px)}
+.promise:is([data-phase="3"],[data-phase="4"]) .bloom{opacity:1;scale:1}
+.mark{position:relative;margin:0;font:800 clamp(120px,19vw,290px)/.9 var(--saimor-font-ui,system-ui);letter-spacing:.34em;padding-left:.34em;opacity:0;scale:1.18;filter:blur(18px);
+  transition:opacity 1.2s cubic-bezier(.2,.8,.2,1),scale 1.6s cubic-bezier(.2,.8,.2,1),filter 1.3s,letter-spacing 1.6s cubic-bezier(.2,.8,.2,1),padding-left 1.6s cubic-bezier(.2,.8,.2,1)}
+.mark>span:first-child{color:transparent;background:linear-gradient(180deg,#6a55cf 0%,#5141ac 38%,#3a2f86 66%,#1f5c47 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 24px 40px #5141ac55) drop-shadow(0 2px 0 #ffffffcc)}
+.shine{position:absolute;inset:0;padding-left:inherit;color:transparent;background:linear-gradient(105deg,transparent 0 40%,#fff8e6 47%,#f3dcaa 51%,transparent 58%);background-size:300% 100%;background-position:120% 0;
+  -webkit-background-clip:text;background-clip:text;mix-blend-mode:normal}
+.promise:is([data-phase="3"],[data-phase="4"]) .mark{opacity:1;scale:1;filter:none;letter-spacing:.03em;padding-left:.03em}
+.promise[data-phase="3"] .shine{animation:shine 1.6s cubic-bezier(.4,0,.2,1) 1s forwards}
+@keyframes shine{to{background-position:-20% 0}}
 
-/* Das echte Monogramm */
-.mono{position:absolute;left:50%;top:50%;width:var(--mono-w);height:auto;translate:-50% -52%;overflow:visible;filter:drop-shadow(0 0 16px #e4c78c66)}
-.mono path{stroke:#e4c78c;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.promise[data-phase="3"] .mono path{animation-name:write;animation-timing-function:linear;animation-fill-mode:forwards}
-.promise[data-phase="4"] .mono path{stroke-dashoffset:0}
-@keyframes write{to{stroke-dashoffset:0}}
-
-/* MÔRA */
-.mora{position:absolute;left:-6%;top:62%;translate:-50% -50%;z-index:2;transition:left 2.2s cubic-bezier(.45,.05,.4,1),top 2.2s cubic-bezier(.45,.05,.4,1);filter:drop-shadow(0 0 18px #9fe3c288)}
-.mora>*{animation:bob 2.6s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(-8px)}}
-.promise:is([data-phase="1"],[data-phase="2"]) .mora{left:96%;top:50%}
-.promise:is([data-phase="3"],[data-phase="4"]) .mora{left:calc(50% + var(--mono-w) / 2 + 30px);top:40%;transition-duration:1.6s}
-
-/* Das Geschenk: wenn die Feder fertig ist, wird es warm hinter dem Zeichen */
-.stage::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--mono-w) * 1.9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#e4c78c3d 0%,#c3b6ed1f 38%,transparent 66%);opacity:0;scale:.6;transition:opacity 1.6s 1.4s,scale 1.6s 1.4s cubic-bezier(.2,.9,.3,1)}
-.promise:is([data-phase="3"],[data-phase="4"]) .stage::before{opacity:1;scale:1}
 /* Danach */
-.after{display:grid;justify-items:center;gap:10px;max-width:34rem;margin-top:-8px;opacity:0;transform:translateY(12px);transition:opacity .9s,transform .9s}
+.after{display:grid;justify-items:center;gap:12px;max-width:36rem;margin-top:4px;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
 .promise[data-phase="4"] .after{opacity:1;transform:none}
-.eyebrow{margin:0;font:600 12px/1.2 var(--saimor-font-mono,monospace);letter-spacing:.22em;text-transform:uppercase;color:#9fe3c2}
-.motto{margin:0;font:700 clamp(30px,3.4vw,44px)/1.05 var(--saimor-font-ui,system-ui);letter-spacing:-.04em}
+.eyebrow{margin:0;font:600 12px/1.2 var(--saimor-font-mono,monospace);letter-spacing:.24em;text-transform:uppercase;color:#5141ac}
+.motto{margin:0;font:700 clamp(30px,3.4vw,46px)/1.05 var(--saimor-font-ui,system-ui);letter-spacing:-.045em}
 .motto em{font-family:var(--saimor-font-display,serif);font-weight:600;color:#ff8fb6;font-size:1.12em}
-.text{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:#cfd8d3}
-.replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 18px;border-radius:999px;border:1px solid #b6a6ff55;background:#ffffff0d;color:#e9e4fb;font:600 14px/1 var(--saimor-font-ui,system-ui);cursor:pointer}
-.replay:hover{background:#ffffff1f}.replay:focus-visible{outline:3px solid #ff8fb6;outline-offset:3px}
+.text{margin:0;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:#4c4560}
+.replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 20px;border-radius:999px;border:1px solid #5141ac33;background:#ffffffb3;color:#3a3357;font:600 14px/1 var(--saimor-font-ui,system-ui);cursor:pointer;transition:background .2s,border-color .2s}
+.replay:hover{background:#fff;border-color:#5141ac}.replay:focus-visible{outline:3px solid #c02e65;outline-offset:3px}
 
+/* Telefon zuerst: ein Wort pro Zeile, Wortmarke füllt die Breite */
 @media(max-width:640px){
-  .stage{height:340px;--mono-w:min(62vw,250px)}
-  .line{font-size:clamp(25px,7.2vw,30px)}
-  .word{translate:calc(var(--cx) * .42) calc(var(--cy) * 1.2)}
-  .noise span{font-size:11px}
-  .noise span:nth-child(5){left:66%}.noise span:nth-child(6){left:70%;top:66%}.noise span:nth-child(3){left:36%}
-  .promise:is([data-phase="1"],[data-phase="2"]) .mora{left:88%;top:33%}
-  .promise:is([data-phase="3"],[data-phase="4"]) .mora{left:calc(50% + var(--mono-w) / 2 + 14px);top:38%}
-  .mora :global([data-jade-presence]){--jade-size:48px!important}
+  .stage{height:420px}
+  .dim,.lit{flex-direction:column;align-items:center;font-size:clamp(68px,21vw,88px);line-height:.9;max-width:none}
+  .mark{font-size:clamp(76px,23vw,98px)}
+  .cone{width:90vw}
+  .light{top:50%}
 }
+@media(max-width:640px) and (max-height:700px){.stage{height:370px}.dim,.lit{font-size:clamp(60px,18.5vw,76px)}}
 @media(prefers-reduced-motion:reduce){
   .promise *{transition:none!important;animation:none!important}
-  .promise .mono path{stroke-dashoffset:0}
+  .lit{-webkit-mask-position:0 0;mask-position:0 0}
 }

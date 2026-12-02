@@ -40,3 +40,15 @@ Stand: 02.12.2026, Website-PR „Runde 2“ (Jade-Nacht + Lila/Iris). In dieser 
 - **Unterschriften:** `signature-real.ts` ist echt (Touch-Aufnahme). `signature-drawn.ts` („Fahrländer“) ist GEZEICHNET, nicht echt (`DRAWN_NAME_IS_REAL = false`); nur im Gründerbereich. Das OS darf den gezeichneten Namen nicht als Unterschrift verwenden.
 - **Telefon-Rundgang:** Bottom Sheet ohne Abdunklung, wischbare Schrittkarten, Weiter/Zurück im Daumenbereich (`MoraGuide`, `data-testid="mora-tour-sheet"`). Gutes Muster für OS-Onboarding auf dem Telefon.
 - **Lite-Modus:** Stroke-Zeichnungen tragen `data-cheap-motion`, damit sie auch auf schwacher Hardware schreiben statt springen.
+
+## Runde 4 · Morgenlicht: hellere, wärmere Palette (auch fürs OS)
+
+Marius: „Farben HELLER überall … Wir brauchen Liebe.“ Die Website ist umgestellt, das OS zieht später nach (mora-ui in dieser Runde nicht angefasst).
+
+- **Grundton hell und warm** statt Jade-Nacht: Creme `#fffaf2`/`#fff8ef`, Pfirsich `#fff3e8`, Blush `#ffe9f0`/`#ffd0dd`, helles Lila `#f1ebff`/`#e6ddff`, Goldlicht `#fff1d2`/`#f3dcaa`.
+- **Tiefe Jade nur als Akzent** (`#0f2a22` → `#07130f`): MÔRA selbst, das OS-Fenster („MÔRA ordnet“), einzelne Karten (Direktkontakt, Gründer-Kasten). Keine Flächen mehr in Nacht.
+- **Text** dunkle Tinte `#28243f`, Fließtext `#4c4560`; Iris `#5141ac` für Aktionen (Primärbuttons iris auf hell), Rosé `#c02e65` als „fun“-Farbe und Fokusring.
+- **Produktwelten MÔRA/Deep View**: Dämmerung in Lila (`#8a7cd2` → `#54479a`) mit Pfirsichglow statt Nacht; Primärbutton creme `#fff8ef` mit Iris-Text.
+- **Footer** hell (Creme → Lila). Die Verwandlung „Lichtschnitt“ läuft auf heller Bühne: Schrift erst als Schatten, MÔRAs Licht färbt sie Iris → Rosé → Gold, dann MWFA als Wortmarke (Iris → Jade) mit Goldglanz. Kein Monogramm mehr.
+- **Gründername** typografisch (Marius · *Fahrländer* in Gold-Verlauf), keine gezeichnete Signatur.
+- Für das OS heißt das: Hintergründe der Räume auf Morgenlicht-Töne heben, Jade für MÔRA, Fokus und aktive Zustände reservieren, Kontraste (AA) neu prüfen.

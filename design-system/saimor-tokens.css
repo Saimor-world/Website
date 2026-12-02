@@ -49,42 +49,47 @@
 .saimor-fun { color: var(--saimor-fun); font-family: var(--saimor-font-display); font-style: italic; font-weight: 600; }
 .saimor-glass { border: var(--saimor-glass-rim); background: var(--saimor-glass-fill); box-shadow: var(--saimor-glass-shadow); border-radius: var(--saimor-radius); }
 
-/* ── Weltseiten: gemeinsamer Hero der Unterseiten (wie die Startseite: Jade-Nacht, Erdhorizont, Lilalicht) ──
-   Markup: <section data-world-hero> … <p data-world-eyebrow> <h1> … <em> … <p data-world-lead> */
+/* ── Morgenlicht (Runde 4): hell, warm, viel Licht. Tiefe Jade nur noch als Akzent. ──
+   Weltseiten-Hero der Unterseiten. Markup: <section data-world-hero> … <p data-world-eyebrow> <h1> … <em> … <p data-world-lead> */
 :root {
-  --saimor-jade-night: #07130f;   /* Grund der Nacht (Hero, Header, Footer) */
-  --saimor-forest: #0f2a22;       /* tiefes Waldgrün, Flächen auf der Nacht */
-  --saimor-jade-text: #9fe3c2;    /* Eyebrows und Linien auf der Nacht */
+  --saimor-cream: #fffaf2;        /* warmer Grund */
+  --saimor-peach: #ffe6d3;        /* Morgenlicht */
+  --saimor-blush-light: #ffe1ea;
+  --saimor-lilac-mist: #ece6ff;
+  --saimor-gold-light: #f3dcaa;
+  --saimor-jade-deep: #1f5c47;    /* Akzent: MÔRA-Nähe, kleine Marker, Fokus */
+  --saimor-jade-night: #07130f;   /* nur noch für Bildschirm-Rahmen (OS-Einblicke) */
+  --saimor-forest: #0f2a22;
+  --saimor-jade-text: #9fe3c2;
   --saimor-paper-on-dark: #f6f2ff;
-  --saimor-lilac-light: #d9d0ff;  /* Haupt-Button auf der Nacht */
-  --saimor-fun-light: #ff8fb6;    /* „fun“ auf der Nacht (Kontrast) */
+  --saimor-lilac-light: #d9d0ff;
+  --saimor-fun-light: #ff8fb6;
 }
 html [data-world-hero] {
   position: relative; isolation: isolate; overflow: hidden;
-  color: var(--saimor-paper-on-dark);
+  color: var(--saimor-ink);
   background:
-    radial-gradient(40% 55% at 10% 12%, #5141ac55 0%, transparent 70%),
-    radial-gradient(35% 45% at 92% 18%, #c3b6ed2e 0%, transparent 70%),
-    linear-gradient(180deg, #07130fe0 0%, #07130fbf 55%, #07130f80 78%, #0a1a15 100%),
-    url(/images/saimor-cosmos-layer.webp) 60% 100% / cover no-repeat,
-    var(--saimor-jade-night);
+    radial-gradient(45% 60% at 88% 6%, #e4dcff 0%, transparent 70%),
+    radial-gradient(40% 50% at 6% 96%, #ffe1ea 0%, transparent 70%),
+    radial-gradient(50% 60% at 60% 110%, #ffe6d3 0%, transparent 70%),
+    linear-gradient(180deg, #fffdf8 0%, #fbf4ff 55%, var(--saimor-cream) 100%);
 }
 html [data-world-hero]::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: screen;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(108deg, transparent 0 56%, rgba(159,227,194,.08) 58%, transparent 62%),
-    linear-gradient(114deg, transparent 0 68%, rgba(195,182,237,.09) 70%, transparent 74%);
+    linear-gradient(104deg, transparent 0 58%, rgba(255,255,255,.8) 61%, transparent 66%),
+    linear-gradient(112deg, transparent 0 70%, rgba(255,233,190,.55) 72%, transparent 76%);
   -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%);
 }
 html [data-world-hero] h1 {
   font-family: var(--saimor-font-ui); font-weight: 700; font-style: normal;
-  letter-spacing: -.06em; line-height: .96; color: var(--saimor-paper-on-dark); text-wrap: balance;
+  letter-spacing: -.06em; line-height: .96; color: var(--saimor-ink); text-wrap: balance;
 }
 html [data-world-hero] h1 em {
-  display: block; font-style: normal; color: var(--saimor-lilac-light);
-  background: linear-gradient(100deg, #c3b6ed 0%, #ece6ff 50%, #9fe3c2 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  display: block; font-style: normal; color: var(--saimor-iris);
+  background: linear-gradient(100deg, #5141ac 0%, #8a5cc4 55%, #c02e65 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--saimor-jade-text); }
-html [data-world-hero] [data-world-lead] { color: #cfd8d3; }
-html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline: 3px solid var(--saimor-fun-light); outline-offset: 3px; }
+html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--saimor-iris); }
+html [data-world-hero] [data-world-lead] { color: #4c4560; }
+html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline: 3px solid var(--saimor-fun); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html [data-world-hero] * { transition: none !important; } }

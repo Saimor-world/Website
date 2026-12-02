@@ -17,8 +17,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  // Neue Welt: alle Seiten beginnen in der Jade-Nacht; nur Earth bleibt hell.
-  const isLightPage = pathname === '/earth' || pathname === '/en/earth';
+  // Morgenlicht (Runde 4): alle öffentlichen Seiten sind hell; der Kopf ist es auch.
+  const isLightPage = Boolean(pathname) || true;
   const otherLocale = locale === 'de' ? 'en' : 'de';
 
   // globals.css gibt html UND body height:100% plus overflow-x:hidden - dadurch
@@ -138,7 +138,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
               ? 'md:border-[#b6a6ff]/[0.28] md:bg-[#0b1a15]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
               : 'md:border-transparent md:bg-transparent')
           }`}>
-            <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/15 bg-[#0b1a15]/90' : 'border-[#c4dfca]/25 bg-[#0b1a15]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
+            <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/12 bg-[#fffaf2]/95' : 'border-[#c4dfca]/25 bg-[#0b1a15]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
               <span className="block h-9 w-9 shrink-0"><BrandSigil priority /></span>
               <span className="hidden sm:block">
                 <span className={`block font-sans text-sm font-semibold leading-none tracking-[.15em] ${isLightPage ? 'text-[#28243f]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
@@ -165,7 +165,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
                 <ShieldCheck className="h-3.5 w-3.5" />{copy.entry}
               </Link>
 
-              <button ref={toggleRef} type="button" onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#0b1a15]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
+              <button ref={toggleRef} type="button" onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#28243f]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
                 {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
               </button>
             </div>
@@ -174,7 +174,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
       </header>
 
       {menuOpen && (
-        <div ref={menuRef} id="saimor-mobile-menu" role="dialog" aria-modal="true" aria-label={copy.menu} className="fixed inset-0 z-40 overflow-y-auto bg-[#0b1a15] px-5 pb-8 pt-24 md:hidden">
+        <div ref={menuRef} id="saimor-mobile-menu" role="dialog" aria-modal="true" aria-label={copy.menu} className="fixed inset-0 z-40 overflow-y-auto bg-[#30233e] px-5 pb-8 pt-24 md:hidden">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_4%_12%,rgba(192,139,194,.25),transparent_34%),radial-gradient(ellipse_at_96%_18%,rgba(157,111,182,.24),transparent_35%),radial-gradient(ellipse_at_50%_88%,rgba(203,158,195,.18),transparent_42%),linear-gradient(180deg,#392b4a_0%,#30233e_52%,#4b355b_100%)]" />
           <div className="pointer-events-none absolute left-1/2 top-[35%] h-72 w-72 -translate-x-1/2 rounded-full border border-[#e8d394]/30" />
           <div className="pointer-events-none absolute left-1/2 top-[35%] h-48 w-48 -translate-x-1/2 translate-y-12 rounded-full border border-[#9ad4bc]/25" />

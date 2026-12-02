@@ -1,13 +1,12 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { CalendarClock, ListTodo, Mail, MessageCircle, StickyNote, Check } from 'lucide-react';
-import { HeroMotionToggle, useHeroPaused } from './HeroMotionStage';
+import { CalendarClock, ListTodo, Mail, MessageCircle, StickyNote, Check, Pause, Play } from 'lucide-react';
 import styles from './HeroWorkStage.module.css';
 
 type Locale = 'de' | 'en';
 /*
- * Hero „MÔRA ordnet“: ein lebender Blick ins OS. Lose Arbeit liegt verstreut um MÔRA (0), sie zieht Fäden zu dem,
+ * „MÔRA ordnet“ (zweiter Abschnitt der Startseite): ein lebender Blick ins OS. Lose Arbeit liegt verstreut um MÔRA (0), sie zieht Fäden zu dem,
  * was zusammengehört (1), die drei Teile werden ein Vorgang (2), sie bereitet vor und wartet auf deine Freigabe (3).
  * Dann von vorn. Pausiert oder mit reduzierter Bewegung steht das Ergebnis still da (3). Beispieldaten, kein Live-Konto.
  */
@@ -34,7 +33,8 @@ const COPY = {
 const HOLD = [2400, 1300, 1500, 4200];
 
 export default function HeroWorkStage({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const paused = useHeroPaused();
+  const [paused, setPaused] = useState(false);
+  useEffect(() => { if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setPaused(true); }, []);
   const [step, setStep] = useState(0);
   const [started, setStarted] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -64,7 +64,7 @@ export default function HeroWorkStage({ locale, children }: { locale: Locale; ch
   }, [paused, step, started]);
   const items = ITEMS[locale]; const c = COPY[locale];
   return <div className={styles.wrap}>
-    <div ref={stageRef} className={styles.stage} data-step={step} data-hero-stage>
+    <div ref={stageRef} className={styles.stage} data-step={step} data-paused={paused || undefined} data-hero-stage>
       <p className={styles.srOnly}>{c.sr}</p>
       <div className={styles.layer} aria-hidden="true">
         <span className={styles.halo} />
@@ -79,6 +79,7 @@ export default function HeroWorkStage({ locale, children }: { locale: Locale; ch
       </div>
       <div className={styles.mora}>{children}</div>
     </div>
-    <div className={styles.caption}><span className={styles.live}><i />{c.live}</span><HeroMotionToggle className={styles.toggle} /></div>
+    <div className={styles.caption}><span className={styles.live}><i />{c.live}</span><button type="button" className={styles.toggle} aria-pressed={paused} aria-label={locale === 'de' ? 'Animation pausieren' : 'Pause animation'} onClick={() => setPaused(v => !v)}>
+      {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}<span aria-hidden="true">{paused ? (locale === 'de' ? 'Abspielen' : 'Play') : 'Pause'}</span></button></div>
   </div>;
 }

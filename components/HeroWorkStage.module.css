@@ -6,8 +6,6 @@
 .halo{position:absolute;left:50%;top:29%;width:72%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#7fd4a838 0%,#5141ac2e 40%,transparent 68%);filter:blur(8px);animation:breathe 7s ease-in-out infinite}
 @keyframes breathe{50%{scale:1.07;opacity:.85}}
 .mora{position:absolute;left:50%;top:29%;translate:-50% -50%;z-index:4}
-.mora :global([data-testid="mora-guide"]){min-height:0!important;gap:10px!important}
-.mora :global([data-mora-invite]){white-space:nowrap}
 
 /* Fäden */
 .threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
@@ -86,4 +84,11 @@
 }
 @media(max-height:700px) and (max-width:640px){.stage{height:320px}.mora :global([data-jade-presence]){--jade-size:112px!important}}
 @media(prefers-reduced-motion:reduce){.stage *,.caption *{animation:none!important;transition:none!important}}
-:global([data-paused="true"]) .stage *{animation-play-state:paused!important}
+.stage[data-paused] *{animation-play-state:paused!important}
+
+/* Runde 4: eigene Bühne im zweiten Abschnitt – ein OS-Fenster in tiefer Jade (der Akzent der hellen Seite) */
+.wrap{padding:18px 18px 12px;border-radius:32px;background:radial-gradient(60% 50% at 50% 20%,#1d3b33 0%,transparent 70%),radial-gradient(40% 40% at 90% 100%,#5141ac55,transparent 70%),linear-gradient(170deg,#0f2a22,#07130f);
+  box-shadow:0 50px 100px -40px #5141ac66,0 30px 60px -30px #f3dcaa66,inset 0 1px 0 #ffffff1f;border:1px solid #b6a6ff44}
+@media(max-width:640px){.wrap{padding:12px 10px 8px;border-radius:26px}.stage{height:360px}}
+.wrap{overflow:hidden}
+@media(max-width:640px){.wrap{padding:8px 0 8px}.caption{padding:0 12px}}
