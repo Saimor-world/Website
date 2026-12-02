@@ -20,7 +20,7 @@ type Props = { locale: Locale };
 
 const COPY = {
   de: {
-    eyebrow: 'SAIMÔR · KLARHEIT IM WANDEL',
+    eyebrow: 'KLARHEIT IM WANDEL',
     intro: 'Mehr Raum für das, was du gerne tust. SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
@@ -41,7 +41,7 @@ const COPY = {
     finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Gute Systeme beginnen mit einer guten Frage.', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
   },
   en: {
-    eyebrow: 'SAIMÔR · CLARITY THROUGH CHANGE',
+    eyebrow: 'CLARITY THROUGH CHANGE',
     intro: 'More room for the work you enjoy. SAIMÔR brings your work, knowledge and intelligent assistance together in a workspace that keeps the context.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
@@ -79,14 +79,15 @@ export default function SystemWorldHome({ locale }: Props) {
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="world-title">Saimôr</h1>
-              <p className={styles.thesis} lang="en">Make work <span style={{ color: '#F3B1C8', fontWeight: 500 }}>fun</span> again.</p>
+              <p className={styles.thesis} lang="en">Make work <span className={styles.claimAccent}>fun</span> again.</p>
               <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Deine Arbeit, dein Wissen und intelligente Assistenz. In einer verbundenen Arbeitswelt.' : 'Your work, knowledge and intelligent assistance. In one connected workspace.'}</span></p>
               <div className={styles.actions}>
                 <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>
-                <Link href={securityHref} className={styles.textLink}><ShieldCheck size={16} aria-hidden="true" />{c.learn}<ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link href={locale === 'de' ? '/demo' : '/demo?lang=en'} className={styles.textLink}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
               <ResponsiveDetails className={styles.utilityDisclosure} title={locale === 'de' ? 'Weitere Wege' : 'More ways in'}><div className={styles.utilityLinks}>
                 <Link href={`/login?callbackUrl=%2Faccount%2Fbridge${locale === "en" ? "&lang=en" : ""}`}><LogIn size={14} aria-hidden="true" />{c.login}</Link>
+                <Link href={securityHref}><ShieldCheck size={14} aria-hidden="true" />{c.learn}</Link>
                 <Link href={locale === 'de' ? '/yori' : '/en/yori'}><Sparkles size={14} aria-hidden="true" />{c.yori}</Link>
                 <Link href={locale === 'de' ? '/studio' : '/en/studio'} aria-label={c.training}><Mic2 size={14} aria-hidden="true" /><span className={styles.desktopIntro}>{c.training}</span><span className={styles.mobileIntro}>Studio</span></Link>
               </div></ResponsiveDetails>

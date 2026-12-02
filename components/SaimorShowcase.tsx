@@ -77,6 +77,7 @@ export default function SaimorShowcase({ locale }: { locale: Locale }) {
             <h3 className={styles.osTitle}>{c.moraTitle}</h3>
             <p className={styles.featureStatement}>{c.moraStatement}</p>
             <p className={styles.featureBody}>{c.moraBody}</p>
+            <Link href={locale === 'de' ? '/demo' : '/demo?lang=en'} className={`${styles.featureLink} ${styles.demoLink}`}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link href="https://hq.saimor.world/os" className={styles.featureLink}>{locale === 'de' ? 'OS öffnen · Anmeldung' : 'Open OS · sign in'}<ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link href={locale === 'de' ? '/mora' : '/en/mora'} className={styles.featureLink}>{c.moraCta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>

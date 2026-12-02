@@ -15,6 +15,7 @@ describe('SystemWorldHome', () => {
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
     expect(hero).toHaveTextContent('Make work fun again.');
+    expect(screen.getAllByRole('link', { name: 'Demo ausprobieren' }).every(link => link.getAttribute('href') === '/demo')).toBe(true);
     expect(hero).toHaveTextContent('SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.');
     expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
@@ -169,6 +170,7 @@ describe('SystemWorldHome', () => {
       expect(signature).toHaveTextContent('Make work fun again.');
       expect(signature).toHaveTextContent('Marius Fahrländer');
       expect(screen.getByRole('button', { name: locale === 'de' ? 'Verwandlung ansehen' : 'Watch the transformation' })).toBeInTheDocument();
+      expect(signature?.querySelectorAll('[data-morph-stroke]').length).toBe(16);
       expect(container.querySelector('#studio')).not.toHaveTextContent('Marius Fahrländer');
       cleanup();
     }
