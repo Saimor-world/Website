@@ -13,19 +13,15 @@ const steps = [
 
 export default function Page() {
   return (
-    <div data-contact-page className="min-h-screen bg-[#fcfaf7] px-6 pb-24 pt-28 text-[#28243f] sm:pt-36">
+    <div data-contact-page data-world-hero className="min-h-screen px-6 pb-24 pt-32 sm:pt-44">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-[11px] font-semibold tracking-[.22em] text-[#5141ac]">SAIMÔR / KONTAKT</p>
-        <h1 className="mt-5 max-w-4xl font-sans text-5xl font-normal leading-[1.02] tracking-[-.04em] sm:text-7xl">
-          <span data-contact-desktop>Aus einer offenen Frage kann etwas Konkretes werden.</span><span data-contact-mobile className="hidden">Was beschäftigt dich?</span>
-        </h1>
-        <p data-contact-intro className="mt-7 max-w-2xl text-base leading-8 text-[#51485e] sm:text-lg"><span data-contact-desktop>
-          Vielleicht geht in deinem Arbeitsalltag zu viel Kontext verloren. Vielleicht soll ein Werkzeug mit dem anderen sprechen. Oder du hast eine Idee und suchst jemanden, der sie mit dir durchdenkt und umsetzt.
-        </span><span data-contact-mobile className="hidden">Eine Idee, ein Problem oder ein nächster Schritt. Erzähl uns kurz davon.</span></p>
+        <p data-world-eyebrow>SAIMÔR / KONTAKT</p>
+        <h1 className="mt-5 max-w-4xl text-[clamp(56px,8vw,120px)]">Was beschäftigt <em>dich?</em></h1>
+        <p data-contact-intro data-world-lead className="mt-7 max-w-2xl text-lg leading-8">Eine Idee, ein Problem oder ein nächster Schritt. Erzähl uns kurz davon. Ein fertiges Briefing brauchst du nicht.</p>
 
         <div data-contact-layout className="mt-16 grid gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-20">
           <section data-contact-process aria-labelledby="contact-process">
-            <h2 id="contact-process" className="font-sans text-4xl tracking-[-.025em]">So beginnen wir.</h2>
+            <h2 id="contact-process" className="font-sans text-4xl font-bold tracking-[-.05em]">So beginnen wir.</h2>
             <ol className="mt-6 border-t border-[#b9b1df]/60">
               {steps.map(([number, title, description]) => (
                 <li key={number} className="grid grid-cols-[40px_1fr] gap-4 border-b border-[#b9b1df]/50 py-6">
@@ -38,9 +34,9 @@ export default function Page() {
               ))}
             </ol>
           </section>
-          <section data-contact-direct aria-labelledby="contact-direct" className="self-start rounded-[28px] bg-[#36315b] p-7 text-[#fff7fb] shadow-[0_22px_60px_rgba(25,58,43,.14)] sm:p-10">
+          <section data-contact-direct aria-labelledby="contact-direct" className="self-start rounded-[28px] bg-[#28243f] p-7 text-[#fff7fb] shadow-[0_40px_80px_-40px_rgba(37,34,62,.6)] border border-[#b6a6ff55] sm:p-10">
             <p className="font-mono text-[10px] tracking-[.2em] text-[#ffd0dd]">DIREKTER KONTAKT</p>
-            <h2 id="contact-direct" className="mb-5 mt-4 font-sans text-4xl font-normal leading-tight"><span data-contact-desktop>Ein Gespräch beginnt mit einer Nachricht.</span><span data-contact-mobile className="hidden">Schreib uns.</span></h2>
+            <h2 id="contact-direct" className="mb-5 mt-4 font-sans text-4xl font-bold tracking-[-.04em] leading-tight">Schreib uns.</h2>
             <ContactForm locale="de" />
           </section>
         </div>

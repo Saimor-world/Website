@@ -14,7 +14,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe('MÔRA hero', () => {
   it('shows one calm jade presence with three glass planets', () => {
     const { container } = render(<MoraLandingPage locale="de" />);
-    expect(screen.getByText('MÔRA begleitet dich im lebenden Zwilling deines Unternehmens. Sie verbindet, was du wissen musst, und bleibt still, wenn nichts ansteht.')).toBeInTheDocument();
+    expect(screen.getByText('MÔRA ist die Begleiterin im SAIMÔR OS. Sie hält zusammen, was zusammengehört, und bleibt still, wenn nichts ansteht.')).toBeInTheDocument();
     expect(container.querySelectorAll('[data-mora-presence]')).toHaveLength(1);
     expect(screen.getByRole('img', { name: /MÔRA als ruhige Jade-Präsenz/ }).querySelector('[data-jade-presence]')).not.toBeNull();
     expect(container.querySelector('[data-pixel-mora]')).toBeNull();
@@ -25,6 +25,6 @@ describe('MÔRA hero', () => {
 
   it('speaks English', () => {
     render(<MoraLandingPage locale="en" />);
-    expect(screen.getByText('MÔRA accompanies you in the living twin of your company. She connects what you need to know and stays quiet when nothing needs attention.')).toBeInTheDocument();
+    expect(screen.getByText('MÔRA is the companion inside SAIMÔR OS. She keeps together what belongs together and stays quiet when nothing needs attention.')).toBeInTheDocument();
   });
 });

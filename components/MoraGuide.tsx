@@ -21,7 +21,7 @@ const isNight = () => { const hour = new Date().getHours(); return hour >= 22 ||
  * or "look myself", so no page control is covered. "Look myself" sends her flying to the bottom-left corner,
  * where she stays (above the cookie banner, clear of the discoveries), except over the hero, where she only flies through. Reduced motion keeps her still; no frame loop runs.
  */
-export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'de' | 'en'; appearance?: 'pixel' | 'jade' }) {
+export default function MoraGuide({ locale, appearance = 'pixel', size = 188 }: { locale: 'de' | 'en'; appearance?: 'pixel' | 'jade'; size?: number }) {
   const c = GUIDE[locale];
   const [paused, setPaused] = useState(false);
   const [phase, setPhase] = useState<Phase>('greet');
@@ -63,7 +63,7 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
     setPhase(next); setTalking(next === 'tour'); setNight(false);
     try { window.localStorage.setItem(GUIDE_KEY, next); } catch {}
     // She greets inside the first stop already, so the tour continues with the next one.
-    if (next === 'tour') goTo(1);
+    if (next === 'tour') goTo(0);
   };
 
   const goTo = useCallback((index: number) => {
@@ -172,7 +172,7 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
 
   const home = <div ref={anchor} className={styles.greet} data-testid="mora-guide" data-appearance={appearance} data-phase={phase} data-docked={docked}>
     <button ref={homeFigure} type="button" className={styles.figure} aria-label={c.poke} onClick={() => { hop(); setPoked(true); if (phase === 'greet') setTalking(true); }}>
-      {appearance==='jade' ? <JadePresence size={188} decorative state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
+      {appearance==='jade' ? <JadePresence size={size} decorative state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
     </button>
     {appearance==='jade' && phase==='greet' && !talking ? <button type="button" className={styles.invitation} onClick={()=>{setPoked(true);setTalking(true)}}>{locale==='de'?'Rundgang mit MÔRA':'Take a tour with MÔRA'}<ArrowRight size={14}/></button> : null}
     {mounted && phase === 'greet' && talking && (consent || poked) ? <div className={styles.bubble} role="status">

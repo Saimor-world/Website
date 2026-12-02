@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LivingForestWorld from '@/components/LivingForestWorld';
 
 const PAGE_TITLE = 'SAIMÔR – Make work fun again.';
-const PAGE_DESCRIPTION = 'SAIMÔR baut den lebenden Zwilling deines Unternehmens. Entdecke CORE, MÔRA, SAIMÔR OS und YORI – verbundene Arbeitswelten für Menschen.';
+const PAGE_DESCRIPTION = 'Arbeit braucht Raum. SAIMÔR OS bringt Mail, Termine und Aufgaben für Gründer:innen, Cafés und Freelancer an einen ruhigen Ort. MÔRA hält den Faden, du entscheidest.';
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

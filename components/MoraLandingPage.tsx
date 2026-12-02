@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import Image from 'next/image';
 import { FileText, CalendarDays, MessageSquare, Pause, Play } from 'lucide-react';
 import { DemoLaunchButton } from './DemoLaunchButton';
 import JadePresence from './JadePresence';
@@ -13,7 +14,7 @@ const COPY = {
   de: {
     eyebrow: 'MÔRA · SAIMÔR OS',
     hero: ['MÔRA.', 'Sie hält den Faden.'],
-    heroSub: 'MÔRA begleitet dich im lebenden Zwilling deines Unternehmens. Sie verbindet, was du wissen musst, und bleibt still, wenn nichts ansteht.',
+    heroSub: 'MÔRA ist die Begleiterin im SAIMÔR OS. Sie hält zusammen, was zusammengehört, und bleibt still, wenn nichts ansteht.',
     cta: 'MÔRA im OS erleben',
     threads: ['Dateien', 'Termine', 'Nachrichten'],
     stone: 'MÔRA als ruhige Jade-Präsenz',
@@ -34,15 +35,15 @@ const COPY = {
       'Datenflüsse und Aktionen sollen nachvollziehbar bleiben.',
     ],
     osTitle: 'MÔRA lebt im Arbeitsraum.',
-    osText: 'Im Demo-Raum siehst du, wie MÔRA Kontext behält und nächste Schritte vorbereitet. Der Demo-Tenant bleibt getrennt von echten Daten.',
-    note: 'Produktvorschau · keine Live-Daten',
+    osText: 'In der Mitte des Arbeitsplatzes: MÔRA. Probier es in der Demo aus, sie läuft mit Beispieldaten und getrennt von echten Daten.',
+    note: 'Echte Oberfläche · Demo-Café „Morgenrot“ mit Beispieldaten',
     glanceTitle: 'MÔRA, heute früh',
     glance: ['Zwei Dateien gehören zum Angebot Nordsee.', 'Um 14:00 wartet das Teamgespräch, alles liegt bereit.', 'Eine Nachricht braucht nur ein Ja.'],
   },
   en: {
     eyebrow: 'MÔRA · SAIMÔR OS',
     hero: ['MÔRA.', 'She keeps the thread.'],
-    heroSub: 'MÔRA accompanies you in the living twin of your company. She connects what you need to know and stays quiet when nothing needs attention.',
+    heroSub: 'MÔRA is the companion inside SAIMÔR OS. She keeps together what belongs together and stays quiet when nothing needs attention.',
     cta: 'Experience MÔRA in the OS',
     threads: ['Files', 'Meetings', 'Messages'],
     stone: 'MÔRA as a calm jade presence',
@@ -63,8 +64,8 @@ const COPY = {
       'Data flows and actions are designed to remain traceable.',
     ],
     osTitle: 'MÔRA lives in the workspace.',
-    osText: 'In the demo workspace you see how MÔRA keeps context and prepares next steps. The demo tenant stays separate from real data.',
-    note: 'Product preview · no live data',
+    osText: 'At the centre of the workspace: MÔRA. Try it in the demo, it runs on sample data, separate from real data.',
+    note: 'Real interface · demo café “Morgenrot” with sample data',
     glanceTitle: 'MÔRA, this morning',
     glance: ['Two files belong to the North Sea offer.', 'Your 2 pm team call is prepared.', 'One message only needs a yes.'],
   },
@@ -155,12 +156,12 @@ export default function MoraLandingPage({ locale, children }: Props) {
       <section className={styles.trust} aria-labelledby="mora-trust">
         <h2 id="mora-trust">{c.trustTitle}</h2>
         <ul>{c.trust.map(t => <li key={t}>{t}</li>)}</ul>
-        <p className={styles.trustNote}>{c.trustNote}</p>
       </section>
 
       <section id="im-os" className={styles.os} aria-labelledby="mora-os">
         <h2 id="mora-os">{c.osTitle}</h2>
         <p>{c.osText}</p>
+        <figure className={styles.osShot}><Image src="/brand/views/os-cafe.webp" alt={locale === 'de' ? 'SAIMÔR OS mit MÔRA in der Mitte des Arbeitsplatzes' : 'SAIMÔR OS with MÔRA at the centre of the workspace'} width={2400} height={1460} sizes="(max-width: 900px) 100vw, 1100px" /></figure>
         <DemoLaunchButton locale={locale} label={c.cta} className={styles.cta} />
         <small>{c.note}</small>
       </section>

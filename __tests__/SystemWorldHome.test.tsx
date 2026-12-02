@@ -13,175 +13,86 @@ vi.mock('next/image', () => ({
 afterEach(cleanup);
 
 describe('SystemWorldHome', () => {
-  it('explains the product to a first-time visitor and keeps the real entry path', () => {
-    render(<SystemWorldHome locale="de" />);
-    const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
-    expect(hero).not.toBeNull();
+  it('tells one story in order: hero, difference, OS proof, but true?, ways, gift', () => {
+    const { container } = render(<SystemWorldHome locale="de" />);
+    const hero = container.querySelector('#world-title')?.closest('section');
+    const order = [hero, ...['#unterschied', '#os', '#wahr', '#wege', '#gabe'].map(id => container.querySelector(id))];
+    expect(order.every(Boolean)).toBe(true);
+    const sections = [...container.querySelectorAll('section')];
+    const positions = order.map(s => sections.indexOf(s as HTMLElement));
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(container.querySelectorAll('h1')).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Arbeit braucht Raum.');
     expect(hero).toHaveTextContent('Make work fun again.');
-    expect(hero).toHaveTextContent('Arbeit braucht Raum.');
-    expect(screen.getByText('Das semantische Betriebssystem')).toBeInTheDocument();
-    const demoLinks = screen.getAllByRole('link', { name: 'Demo ausprobieren' });
-    expect(demoLinks).toHaveLength(2);
-    expect(demoLinks.every(link => link.getAttribute('href') === '/demo')).toBe(true);
-    expect(hero).toHaveTextContent('Wir entwickeln digitale Arbeitsräume für Selbstständige und kleine Unternehmen.');
-    expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
-    expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
-    expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
-    expect(screen.getByRole('link', { name: 'Deep View öffnen' })).toHaveAttribute('href', '/mora/deep-view');
-    expect(screen.getByRole('link', {name:'Sicherheit & Transparenz'})).toHaveAttribute('href','/de/trust');
-    expect(screen.queryByText('Klingt sicher.')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Öffentliche Signale laden' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'YORI für Creator' })).toHaveAttribute('href', '/yori');
-    expect(screen.queryByText('DESK')).not.toBeInTheDocument();
-    expect(screen.queryByText(/Saimôr Desk/i)).not.toBeInTheDocument();
-    expect(screen.getByText('Beratung')).toBeInTheDocument();
-    expect(screen.getByText('Workshops')).toBeInTheDocument();
-    expect(screen.getByText('Umsetzung')).toBeInTheDocument();
-    const entries = screen.getAllByRole('link', { name: /Security Check starten/i });
-    expect(entries.length).toBeGreaterThanOrEqual(1);
-    for (const entry of entries) {
+  });
+
+  it('has one main call to action in the hero and keeps the real entry paths', () => {
+    const { container } = render(<SystemWorldHome locale="de" />);
+    const hero = container.querySelector('#world-title')!.closest('section')!;
+    expect(within(hero as unknown as HTMLElement).getByRole('link', { name: 'SAIMÔR OS ansehen' })).toHaveAttribute('href', '#os');
+    expect(screen.getByRole('link', { name: 'Demo ausprobieren' })).toHaveAttribute('href', '/demo');
+    expect(screen.getByRole('link', { name: 'Anmelden' }).getAttribute('href')).toContain('/login');
+    for (const entry of screen.getAllByRole('link', { name: /Security Check/i })) {
       expect(entry).toHaveAttribute('href', '/de/einstieg/security-check');
     }
+    expect(screen.getByRole('link', { name: 'Sicherheit & Transparenz' })).toHaveAttribute('href', '/de/trust');
+    expect(screen.getByRole('link', { name: 'Gespräch anfragen' })).toHaveAttribute('href', '/de/kontakt');
   });
 
-  it('keeps the same brand promise with a concrete localized explanation in English', () => {
-    render(<SystemWorldHome locale="en" />);
-    const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
-    expect(hero).not.toBeNull();
-    expect(hero).toHaveTextContent('Make work fun again.');
-    expect(hero).toHaveTextContent('A different way to work.');
-    expect(hero).toHaveTextContent('We build intelligent environments for independent businesses and creative work.');
-    expect(screen.getByRole('link', { name: 'Start Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
+  it('shows the real OS interface and labels it honestly, without captions about image origin', () => {
+    const { container } = render(<SystemWorldHome locale="de" />);
+    const os = container.querySelector('#os')!;
+    const shots = [...os.querySelectorAll('img')].map(i => i.getAttribute('src'));
+    expect(shots).toEqual(['/brand/views/os-cafe.webp', '/brand/views/os-post.webp', '/brand/views/os-werkstatt.webp']);
+    expect(os).toHaveTextContent('Echte Oberfläche · Demo-Café „Morgenrot“ mit Beispieldaten');
+    expect(container.textContent).not.toMatch(/Originalmotiv|keine Bildschirmaufnahme|Raumfotografie/);
   });
 
-  it('presents uncertain AI signals as a Deep View rather than a public news feed in both languages', () => {
-    for (const locale of ['de', 'en'] as const) {
-      render(<SystemWorldHome locale={locale} />);
-      expect(screen.getByRole('link', { name: locale === 'de' ? 'Deep View öffnen' : 'Open Deep View' }))
-        .toHaveAttribute('href', locale === 'de' ? '/mora/deep-view' : '/en/mora/deep-view');
-      expect(screen.queryByText(/öffentliche Nachrichtenquellen|public news sources/i)).not.toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /public signals|öffentliche Signale/i })).not.toBeInTheDocument();
-      cleanup();
-    }
-  });
-
-  it('says each entry idea once and links the named products', () => {
+  it('links the three products: OS flagship, YORI and Studio', () => {
     for (const locale of ['de', 'en'] as const) {
       const { container } = render(<SystemWorldHome locale={locale} />);
-      const copy = container.textContent ?? '';
-      const promptBox = locale === 'de' ? /leeren Promptbox/g : /empty prompt box/g;
-      expect(copy.match(promptBox)?.length ?? 0).toBe(0);
-      expect(screen.getByRole('link', { name: locale==='de'?'Das YORI-Haus entdecken':'Explore the YORI house' })).toHaveAttribute('href', locale === 'de' ? '/yori' : '/en/yori');
-      expect(screen.queryByRole('link', { name: 'Saimôr Earth' })).not.toBeInTheDocument();
-      expect(screen.getByTestId('earth-horizon')).not.toHaveTextContent('powered by');
-      cleanup();
-    }
-  });
-
-  it('does not regress to the old card or orbit-like system framing', () => {
-    render(<SystemWorldHome locale="de" />);
-    expect(screen.queryByText('Ein Raum, in dem Dinge zueinander finden.')).not.toBeInTheDocument();
-    expect(screen.queryByText('Der Raum, der Kontext hält.')).not.toBeInTheDocument();
-    expect(screen.queryByText('Die Präsenz, die Veränderungen bemerkt.')).not.toBeInTheDocument();
-    expect(screen.queryByText(/Vier Ebenen derselben Idee/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Was heute über viele Tools verteilt ist/i)).not.toBeInTheDocument();
-  });
-
-  it('preserves the cosmic journey through the threshold, Earth, trust and product worlds', () => {
-    const { container } = render(<SystemWorldHome locale="de" />);
-    const world = container.querySelector('[data-home-globe]');
-    const sections: Element[] = [...container.querySelectorAll('section')];
-    const hero = container.querySelector('#world-title')?.closest('section');
-    const forest = container.querySelector('#system');
-    const products = container.querySelector('#products');
-    const intelligence = container.querySelector('#intelligence-title')?.closest('section');
-    const studio = container.querySelector('#studio');
-    const contact = container.querySelector('#contact');
-    const earthHorizon = container.querySelector('#earth-horizon');
-    expect([hero, forest, earthHorizon, products, intelligence, studio, contact].every(Boolean)).toBe(true);
-    const positions = [hero, forest, earthHorizon, products, intelligence, studio, contact].map(section => sections.indexOf(section!));
-    expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    expect(positions.every((index) => index >= 0)).toBe(true);
-    expect(container.querySelectorAll('h1')).toHaveLength(1);
-    expect(screen.getByRole('link', { name: 'Produkte entdecken' })).toHaveAttribute('href', '#products');
-    expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
-    const teaser = screen.getByRole('heading', { name: 'Vertrauen braucht Nachvollziehbarkeit.' });
-    expect(earthHorizon!.compareDocumentPosition(teaser) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(forest!.nextElementSibling).toBe(earthHorizon);
-    expect(hero!.nextElementSibling).toBe(forest);
-    expect(screen.getByRole('heading', { name: 'SAIMÔR OS', level: 3 })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'OS öffnen · Anmeldung' })).toHaveAttribute('href', 'https://hq.saimor.world/os');
-  });
-
-  it('keeps the Earth photograph and the forest atmosphere alongside the connection field', () => {
-    const { container } = render(<SystemWorldHome locale="de" />);
-    const cosmos = container.querySelector('img[src="/images/saimor-cosmos-layer.webp"]');
-    const forest = container.querySelector('img[src="/images/saimor-forest-threshold.webp"]');
-    const section = container.querySelector('#system');
-    expect(cosmos).toHaveAttribute('sizes', '100vw');
-    expect(forest).toBeInTheDocument();
-    expect(section?.querySelectorAll('img[src*="forest"]')).toHaveLength(1);
-    expect(section?.querySelector('img[src="/images/saimor-forest-layer.webp"]')).toBeNull();
-  });
-
-  it('connects the forest to Deep View, while product and Studio links stay discoverable', () => {
-    for (const locale of ['de', 'en'] as const) {
-      const { container } = render(<SystemWorldHome locale={locale} />);
-      const section = container.querySelector('#system');
-      expect(section).not.toBeNull();
-      const portal = section?.querySelector('[class*="portalCanvas"]');
-      expect(portal).not.toBeNull();
-      expect(portal?.querySelector('a')).toHaveAttribute('href', `${locale === 'de' ? '/mora/deep-view' : '/en/mora/deep-view'}?from=portal`);
-      expect(section?.querySelector('ul[aria-label*="Arbeitsraum"],ul[aria-label*="workspace"]')).toBeNull();
-      expect(container.querySelectorAll('img[src="/images/saimor-forest-threshold.webp"]')).toHaveLength(1);
-      expect(screen.getAllByRole('link', { name: locale === 'de' ? 'Studio entdecken' : 'Explore Studio' }).some(link => link.getAttribute('href') === (locale === 'de' ? '/studio' : '/en/studio'))).toBe(true);
       expect(screen.getByRole('link', { name: locale === 'de' ? 'Das YORI-Haus entdecken' : 'Explore the YORI house' })).toHaveAttribute('href', locale === 'de' ? '/yori' : '/en/yori');
+      expect(container.querySelector('#studio')).toHaveAttribute('href', locale === 'de' ? '/studio' : '/en/studio');
+      expect(container.querySelector('#studio')).not.toHaveTextContent('Marius Fahrländer');
+      expect(screen.getByRole('link', { name: locale === 'de' ? /Mehr über MÔRA/ : /More about MÔRA/ })).toHaveAttribute('href', locale === 'de' ? '/mora' : '/en/mora');
       cleanup();
     }
   });
 
-  it('keeps Earth unnamed in the hero and reveals it only after the scroll', () => {
+  it('keeps the old framing and removed sections off the page', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
-    const hero = container.querySelector('#world-title')?.closest('section');
-    const forest = container.querySelector('#system');
-    const footer = Array.from(hero?.querySelectorAll('div') ?? []).find((node) =>
-      node.textContent?.includes('EIN ORT · ALLES IM KONTEXT') && node.children.length <= 2,
-    );
-    expect(footer).toBeTruthy();
-    expect(hero?.contains(footer!)).toBe(true);
-    expect(hero?.textContent).not.toMatch(/SAIMÔR Earth/);
-    // The only control in the hero is the motion toggle; Earth stays unnamed and not clickable.
-    expect(hero?.querySelector('button:not([aria-pressed])')).toBeFalsy();
-    expect(screen.queryByRole('button', { name: /SAIMÔR Earth|Erde erkunden/ })).not.toBeInTheDocument();
-    const horizon = screen.getByTestId('earth-horizon');
-    expect(hero?.contains(horizon)).toBe(false);
-    expect(horizon).not.toHaveTextContent('powered by');
-    expect(horizon).toHaveAttribute('aria-label', 'Earth');
-    expect(horizon).not.toHaveTextContent('Die andere Seite der Welt.');
-    expect(horizon).not.toHaveTextContent('Konzept · keine Live-Karte');
-    expect(horizon.querySelector('a[href="/earth"]')).toBeNull();
-    expect(horizon.querySelector('[data-testid="earth-mycelium"]')).not.toBeNull();
-    // The underside is mycelium with a hidden YORI spark; MÔRA guides elsewhere, not from this photo.
-    expect(horizon.querySelector('[aria-label="MÔRA"]')).toBeNull();
-    expect(horizon.querySelector('[data-testid="yori-path"]')).not.toBeNull();
-    expect(forest?.contains(horizon)).toBe(false);
-    const cosmos = container.querySelectorAll('img[src="/images/saimor-cosmos-layer.webp"]');
-    expect(cosmos).toHaveLength(2);
-    expect(hero?.contains(cosmos[0])).toBe(true);
-    expect(horizon.contains(cosmos[1])).toBe(true);
+    for (const gone of ['#system', '#earth-horizon', '#products', '[data-testid="earth-horizon"]']) {
+      expect(container.querySelector(gone)).toBeNull();
+    }
+    expect(screen.queryByText(/Zwei Arbeitswelten/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Eine gemeinsame Grundlage/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Schwelle betreten/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Saimôr Desk/i)).not.toBeInTheDocument();
   });
 
-  it('has a quiet jade presence, not the old flying mascot', () => {
-    const {container}=render(<SystemWorldHome locale="de" />);
+  it('lets visitors test “but true?” with a labelled example, not a live analysis', () => {
+    render(<SystemWorldHome locale="de" />);
+    const probe = screen.getByTestId('truth-probe');
+    expect(probe).toHaveTextContent('Beispiel · keine Live-Analyse');
+    expect(screen.getByRole('heading', { name: 'Überzeugend. Aber wahr?' })).toBeInTheDocument();
+  });
+
+  it('has one quiet jade MÔRA, not the old flying mascot', () => {
+    const { container } = render(<SystemWorldHome locale="de" />);
     expect(container.querySelector('[data-pixel-mora]')).toBeNull();
     expect(screen.queryByTestId('mora-flyby')).toBeNull();
-    expect(container.querySelector('[data-jade-presence]')).not.toBeNull();
     expect(container.querySelectorAll('[data-jade-presence]')).toHaveLength(1);
-    expect(container.querySelector('[data-jade-presence] img')).toHaveAttribute('src','/brand/worlds/mora-jade-light.webp');
-    expect(screen.getByRole('link',{name:'So funktioniert der Zusammenhang'})).toHaveAttribute('href','/mora#kontext');
-    cleanup(); render(<ContextExplorer locale="de"/>);
+    expect(container.querySelector('[data-jade-presence] img')).toHaveAttribute('src', '/brand/worlds/mora-jade-light.webp');
+    cleanup(); render(<ContextExplorer locale="de" />);
     fireEvent.click(screen.getByRole('button', { name: 'Zugriff' }));
     expect(screen.getByTestId('context-explorer')).toHaveTextContent('Verbindung bedeutet nicht grenzenlosen Zugriff.');
+  });
+
+  it('keeps the same promise in English', () => {
+    render(<SystemWorldHome locale="en" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Work needs room.');
+    expect(screen.getByRole('link', { name: 'Start Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
+    expect(screen.getByRole('link', { name: 'Start a conversation' })).toHaveAttribute('href', '/en/contact');
   });
 
   it('keeps the previous standalone prototype interactions tested without presenting them as the real products on the homepage', () => {
@@ -201,28 +112,16 @@ describe('SystemWorldHome', () => {
     expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
   });
 
-  it('keeps the founder signature separate from the product and studio voice', () => {
+  it('ends with the founder signature as the gift', () => {
     for (const locale of ['de', 'en'] as const) {
       const { container } = render(<SystemWorldHome locale={locale} />);
-      const signature = container.querySelector('#signature');
+      const gift = container.querySelector('#gabe')!;
+      const signature = gift.querySelector('#signature');
       expect(signature).toHaveTextContent('Make work fun again.');
       expect(signature).toHaveTextContent('Marius Fahrländer');
       expect(screen.getByRole('button', { name: locale === 'de' ? 'Verwandlung ansehen' : 'Watch the transformation' })).toBeInTheDocument();
       expect(signature?.querySelectorAll('[data-morph-stroke]').length).toBe(16);
-      expect(container.querySelector('#studio')).not.toHaveTextContent('Marius Fahrländer');
       cleanup();
     }
-  });
-
-  it('keeps the public studio voice organizational rather than solo-founder led', () => {
-    const { container } = render(<SystemWorldHome locale="de" />);
-    const publicCopy = container.querySelector('#studio')?.textContent ?? '';
-    expect(publicCopy).toContain('Wir beginnen nicht mit einem Tool, sondern mit dem Zusammenhang.');
-    expect(publicCopy).toContain('Erst klären wir, was wirklich gebraucht wird.');
-    expect(publicCopy).not.toMatch(/Marius Fahrländer/i);
-    expect(publicCopy).not.toMatch(/Solo[- ]?Founder/i);
-    expect(publicCopy).not.toMatch(/Gründer(?:in)?/i);
-    expect(publicCopy).not.toMatch(/Founder/i);
-    expect(publicCopy).not.toMatch(/ORBIT|PULSE|SYSTEMS/i);
   });
 });

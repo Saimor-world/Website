@@ -1,7 +1,7 @@
 /* SAIMÔR Tokens – Stand 10 („gemeinsame Handschrift“, neue Farben, von Marius freigegeben).
    Reine CSS-Variablen ohne Framework, kopierbar nach mora-ui und yori.
    Werte stammen aus der Website auf 62c889c (SystemWorldHome, Navbar, Footer, MoraGuide).
-   Hinweis: Diese Datei wird in der Website (noch) nicht global geladen. Sie beschreibt den Stand und ändert ihn nicht. */
+   Die Website lädt diese Datei global (app/layout.tsx). Unten: das gemeinsame Muster der Unterseiten (Himmel-Hero). */
 
 :root {
   /* Kern-Palette (Stand 10) */
@@ -48,3 +48,34 @@
 
 .saimor-fun { color: var(--saimor-fun); font-family: var(--saimor-font-display); font-style: italic; font-weight: 600; }
 .saimor-glass { border: var(--saimor-glass-rim); background: var(--saimor-glass-fill); box-shadow: var(--saimor-glass-shadow); border-radius: var(--saimor-radius); }
+
+/* ── Weltseiten: gemeinsamer Himmel-Hero der Unterseiten (wie die Startseite) ──
+   Markup: <section data-world-hero> … <p data-world-eyebrow> <h1> … <em> … <p data-world-lead> */
+html [data-world-hero] {
+  position: relative; isolation: isolate; overflow: hidden;
+  color: var(--saimor-ink);
+  background:
+    radial-gradient(55% 70% at 88% 8%, #d9d2ff 0%, transparent 70%),
+    radial-gradient(40% 50% at 8% 100%, #ffe1ea 0%, transparent 70%),
+    linear-gradient(180deg, #fdfbff 0%, #f1ecff 62%, var(--saimor-paper) 100%);
+}
+html [data-world-hero]::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(104deg, transparent 0 58%, rgba(255,255,255,.75) 61%, transparent 66%),
+    linear-gradient(112deg, transparent 0 70%, rgba(255,246,228,.6) 72%, transparent 76%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%);
+}
+html [data-world-hero]::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 46%; z-index: -1; pointer-events: none; opacity: .32;
+  background: url(/brand/spuren/myzel.svg) center bottom / 1400px auto repeat-x;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 70%); mask-image: linear-gradient(180deg, transparent, #000 70%);
+}
+html [data-world-hero] h1 {
+  font-family: var(--saimor-font-ui); font-weight: 700; font-style: normal;
+  letter-spacing: -.06em; line-height: .96; color: var(--saimor-ink); text-wrap: balance;
+}
+html [data-world-hero] h1 em { display: block; font-style: normal; color: var(--saimor-iris-ink); }
+html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--saimor-iris); }
+html [data-world-hero] [data-world-lead] { color: var(--saimor-muted); }
+@media (prefers-reduced-motion: reduce) { html [data-world-hero] * { transition: none !important; } }

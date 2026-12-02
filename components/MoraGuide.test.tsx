@@ -16,7 +16,7 @@ function Page({ locale = 'de' }: { locale?: 'de' | 'en' }) {
   return <>
     <section aria-labelledby="world-title"><h1 id="world-title">Saimôr</h1></section>
     <section id="system">system<MoraGuide locale={locale} /></section>
-    {['earth-horizon', 'blick', 'products', 'studio', 'contact'].map(id => <section key={id} id={id}>{id}</section>)}
+    {['unterschied', 'os', 'wahr', 'wege', 'gabe'].map(id => <section key={id} id={id}>{id}</section>)}
   </>;
 }
 
@@ -62,25 +62,25 @@ describe('MÔRA guides the homepage', () => {
     render(<Page />);
     fireEvent.click(screen.getByRole('button', { name: 'Ja, zeig mal' }));
     expect(window.localStorage.getItem(GUIDE_KEY)).toBe('tour');
-    expect(scrolled).toHaveBeenCalledWith('earth-horizon');
-    see('home', false); see('products', true);
+    expect(scrolled).toHaveBeenCalledWith('unterschied');
+    see('home', false); see('os', true);
     const dock = screen.getByTestId('mora-guide-dock');
-    expect(dock).toHaveTextContent('ZU: PRODUKTE');
-    expect(dock).toHaveTextContent('Das sind die Welten');
-    expect(screen.getByRole('link', { name: 'MÔRA im Detail' })).toHaveAttribute('href', '/mora');
+    expect(dock).toHaveTextContent('ZU: SAIMÔR OS');
+    expect(dock).toHaveTextContent('Das ist die echte Oberfläche');
+    expect(screen.getByRole('link', { name: 'Demo' })).toHaveAttribute('href', '/demo');
     // The section she talks about is marked; leaving the reading line clears both marker and talk.
-    expect(document.getElementById('products')).toHaveAttribute('data-mora-focus', 'true');
+    expect(document.getElementById('os')).toHaveAttribute('data-mora-focus', 'true');
     expect(document.body).toHaveAttribute('data-mora-dock', 'true');
-    see('products', false);
-    expect(document.getElementById('products')).not.toHaveAttribute('data-mora-focus');
-    expect(dock).not.toHaveTextContent('Das sind die Welten');
-    see('products', true);
+    see('os', false);
+    expect(document.getElementById('os')).not.toHaveAttribute('data-mora-focus');
+    expect(dock).not.toHaveTextContent('Das ist die echte Oberfläche');
+    see('os', true);
     fireEvent.click(screen.getByRole('button', { name: 'Weiter' }));
-    expect(scrolled).toHaveBeenLastCalledWith('studio');
+    expect(scrolled).toHaveBeenLastCalledWith('wahr');
     fireEvent.click(screen.getByRole('button', { name: 'Hinweise schließen' }));
     expect(window.localStorage.getItem(GUIDE_KEY)).toBe('quiet');
-    expect(dock).not.toHaveTextContent('Das sind die Welten');
-    expect(document.getElementById('products')).not.toHaveAttribute('data-mora-focus');
+    expect(dock).not.toHaveTextContent('Das ist die echte Oberfläche');
+    expect(document.getElementById('os')).not.toHaveAttribute('data-mora-focus');
   });
 
   it('stays quiet when the visitor looks around alone, and answers a tap', () => {
@@ -101,12 +101,12 @@ describe('MÔRA guides the homepage', () => {
     first.unmount();
     render(<Page />);
     expect(screen.queryByText(/Hallo, ich bin MÔRA/)).toBeNull();
-    see('home', false); see('blick', true);
+    see('home', false); see('wahr', true);
     const poke = screen.getAllByRole('button', { name: 'MÔRA antippen' }).at(-1)!;
     expect(poke).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(poke);
     expect(poke).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByTestId('mora-guide-dock')).toHaveTextContent('ob sie auch belegt sind');
+    expect(screen.getByTestId('mora-guide-dock')).toHaveTextContent('Quelle, Lücke');
     expect(document.querySelector('[data-mood="hop"]')).not.toBeNull();
   });
 

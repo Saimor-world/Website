@@ -362,10 +362,10 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
           <div data-scan-entry className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <header className="space-y-4">
               <p className="text-[10px] uppercase tracking-[0.3em] text-violet-300 font-bold">Nightwatch Quickscan</p>
-              <h1 className="text-[clamp(44px,8vw,64px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'system-ui, sans-serif' }}>
-                {locale === 'de' ? <>Was sieht das <span className="italic">Internet</span> über dein Unternehmen?</> : <>What does the <span className="italic">internet</span> know about your business?</>}
+              <h1 className="text-[clamp(44px,7vw,84px)] font-bold leading-[1] tracking-[-.055em]" style={{ fontFamily: 'system-ui, sans-serif', textWrap: 'balance' }}>
+                {locale === 'de' ? <>Was sieht das <span className="text-[#c3b6ed]">Internet</span> über dein Unternehmen?</> : <>What does the <span className="text-[#c3b6ed]">internet</span> know about your business?</>}
               </h1>
-              <p className="text-white/65 max-w-lg text-sm">{t("Nightwatch prüft nur öffentliche Signale. Danach übersetzt Saimôr OS die Befunde in einen isolierten HQ-Workspace.")}</p>
+              <p className="text-white/75 max-w-xl text-base leading-relaxed">{t("Wir prüfen nur öffentliche Signale deiner Domain. Der Bericht wird dein erstes Objekt im Saimôr OS.")}</p>
             </header>
 
             <form onSubmit={startScan} className="flex flex-col gap-4">
