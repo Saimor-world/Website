@@ -245,3 +245,57 @@
 /* Product-first arrival: no competing headline or pastel overlays. The Earth image remains atmospheric, not a clickable object. */
 .hero{background:#171f2d}.heroShade{background:linear-gradient(90deg,#181c2cef 0%,#1d2131dc 31%,#24243745 67%,transparent 100%),linear-gradient(180deg,#30233c3d 30%,#243b3590 86%,#233d33)}.heroCopy h1{color:#f7f2e8;font-size:clamp(34px,4vw,60px)}.hero .eyebrow{color:#dbc5ec}.hero .thesis{max-width:16ch;font-size:clamp(45px,5.7vw,80px);letter-spacing:-.065em;line-height:1.04;color:#faf6ed}.claimAccent{color:#d8b8ec;font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit}.missionLine{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(22px,3vw,39px);line-height:1.2;color:#e4c78c;margin:18px 0 0}.hero .intro{color:#e1e6e2;font-size:16px}.hero .primary{background:#e4c78c;color:#243b32}.hero .primary:hover{background:#f1d8a8}.hero .textLink,.hero .utilityLinks,.hero .utilityDisclosure>summary{color:#f1e8f4}.heroImage{filter:saturate(.95) brightness(1.05)}
 @media(max-width:700px){.hero .thesis{font-size:clamp(38px,9.7vw,64px);max-width:16ch;line-height:1.02}.heroShade{background:linear-gradient(180deg,#1d2031ec 0%,#272338d9 35%,#39304b40 72%,#233d33)}.hero .intro{font-size:14px}.missionLine{font-size:26px;margin-top:12px}.heroHorizon{min-height:145px}.heroHorizon [data-testid="hero-orbits"]{width:128px}}
+
+/* December 02: a distinct visual language, independent of the legacy decorative palette.
+   Existing scene, pause control, threshold, mycelium and discovery logic remain mounted. */
+.world{--ink:#221c2e;--paper:#f8f3f5;--gold:#e4c78c;--editorial:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#221c2e}
+.world ::selection{background:#e2b6d2;color:#29213b}
+.hero{background:#e3c9e6;min-height:max(760px,100svh);overflow:hidden}
+.heroImage{object-position:72% 75%;filter:saturate(.72) brightness(1.13) contrast(.96)}
+.heroShade{background:linear-gradient(90deg,#f4e3efff 0%,#eddaedfa 23%,#dfc4e5e8 40%,#cbb0e0a0 58%,#ab8dcc12 80%),linear-gradient(180deg,#c5a7dc38 0%,transparent 48%,#362b48ad 91%,#2d253c 100%)}
+.heroInner{min-height:max(760px,100svh);padding:clamp(115px,15vh,168px) clamp(24px,5vw,68px) 36px;max-width:1440px}
+.heroInner>.eyebrow{display:flex;align-items:center;gap:14px;color:#614362;text-shadow:none;font-size:11px;letter-spacing:.16em}
+.signal{display:inline-grid;grid-template-columns:repeat(4,5px);gap:3px}.signal i{width:5px;height:5px;background:#a274a9}.signal i:nth-child(2){background:#b88cbb}.signal i:nth-child(3){background:#d1a2c7}.signal i:nth-child(4){background:#e7c7d9}
+.heroGrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;padding:25px 0 42px;gap:0}
+.heroCopy{max-width:660px}
+.heroCopy h1{font:650 clamp(27px,3.8vw,56px)/1 var(--editorial);letter-spacing:.12em;text-transform:uppercase;color:#33263f;text-shadow:none}
+.hero .thesis{font:600 clamp(72px,8.5vw,132px)/.88 var(--editorial);max-width:8.7ch;letter-spacing:-.083em;color:#302339;margin:29px 0 25px;text-shadow:none;text-wrap:balance}
+.claimAccent{color:#8f507f;font-style:normal}
+.missionLine{font:400 italic clamp(24px,3vw,40px)/1.15 "Cormorant Garamond",Georgia,serif;color:#633f74;margin:22px 0 0}
+.hero .intro{font-size:clamp(15px,1.4vw,19px);line-height:1.55;color:#4b3b57;max-width:470px;text-shadow:none;margin-top:16px}
+.hero .actions{margin-top:27px;gap:20px;flex-wrap:wrap}
+.hero .primary{background:#342641;color:#fff4f7;border:1px solid #342641;min-height:53px;padding:12px 24px;border-radius:4px;box-shadow:0 6px 0 #b5a0c1;font-size:14px}
+.hero .primary:hover{background:#624575;transform:translateY(-2px)}
+.hero .textLink,.hero .utilityLinks,.hero .utilityDisclosure>summary{color:#46344f;text-shadow:none}
+.hero .utilityLinks{margin-top:15px}.hero .utilityLinks a:hover{color:#8f507f}
+.heroHorizon{min-height:360px;align-self:center;opacity:.88}.heroHorizon [data-testid="hero-orbits"]{width:min(100%,520px)}
+.hero .motionControl{color:#49374e;background:#f3e5e9d9;border:1px solid #bca3c4;top:auto;bottom:91px}
+.hero .sceneFooter{color:#f4edf8;text-shadow:0 1px 5px #292038}
+.hero::after{background:linear-gradient(180deg,transparent,#2d253c)}
+.system{margin-top:0;background:#2d253c}
+.threshold{background:#2d253c}.threshold .forestImage{opacity:.17;filter:grayscale(.4) saturate(.55)}
+.threshold .fieldBackdrop{background:radial-gradient(ellipse at 75% 40%,#69476e66,transparent 58%),linear-gradient(180deg,#2d253c,#282538)}
+.thresholdInner{min-height:0;padding:clamp(72px,10vw,145px) var(--gutter);align-items:center}
+.contextCopy h2,.moraIntroduction h3,.entry h3{font-family:var(--editorial);font-weight:550;letter-spacing:-.06em;line-height:1.04}
+.contextCopy h2{color:#f7ecf4}.contextCopy .eyebrow,.blickWorld .eyebrow{color:#d9b2d8;text-shadow:none}.contextBody,.moraIntroduction p:not(.eyebrow),.entry p:not(.eyebrow){color:#e0d4e4}
+.return{margin-top:0;background:#282538}.returnShade{background:linear-gradient(180deg,#282538d9 0%,transparent 30%,transparent 58%,#2d253ce6 100%)}
+.blickWorld{background:#2d253c;color:#f4e7ef}.blickWorld::after{background:linear-gradient(180deg,transparent,#2d253c)}
+.daylightIntelligence{background:#f4edf5}.daylightStudio{background:#efe3ee}.daylightContact{background:#e2cee8}
+.daylightIntelligence h2,.daylightStudio h2,.daylightContact h2{font-family:var(--editorial);font-weight:550;letter-spacing:-.065em;line-height:1.02;color:#342641}
+.daylightIntelligence p,.daylightStudio p,.daylightContact p{color:#574860}
+.daylightStudio a,.daylightContact a{color:#624575}.daylightContact a{background:#342641;border-color:#342641;color:#fff4f7;border-radius:4px}
+@media(min-width:1001px){.hero .heroCopy{max-width:660px}}
+@media(max-width:1000px){.heroGrid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.hero .thesis{font-size:clamp(65px,9vw,100px)}}
+@media(max-width:700px){
+ .hero,.heroInner{min-height:100svh}.heroInner{padding:104px 23px 24px}.heroInner>.eyebrow{font-size:10px}
+ .heroGrid{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:16px 0 0}.heroCopy{max-width:none}
+ .heroCopy h1{font-size:29px}.hero .thesis{font-size:clamp(63px,15vw,91px);line-height:.91;max-width:9ch;margin:21px 0 15px}
+ .hero .intro{font-size:15px;max-width:340px}.missionLine{font-size:29px;margin-top:15px}
+ .heroShade{background:linear-gradient(180deg,#f3e1f0fa 0%,#e7d0eaf7 25%,#dfc5e5e8 45%,#c9addb68 65%,#332a45b0 89%,#2d253c)}
+ .heroImage{object-position:66% 80%}.hero .actions{gap:9px 16px;margin-top:19px}.hero .primary{font-size:13px;min-height:49px}
+ .heroHorizon{min-height:170px;max-height:none;align-self:stretch}.heroHorizon [data-testid="hero-orbits"]{width:150px}
+ .hero .motionControl{bottom:59px;right:17px}.hero .sceneFooter{padding-right:0;font-size:10px;padding-block:15px 3px}
+ .hero .utilityDisclosure{margin-top:8px}.thresholdInner{padding:65px 23px}.contextCopy h2{font-size:45px}
+ .return{height:320px}.moraIntroduction h3{font-size:47px}
+}
+@media(prefers-reduced-motion:reduce){.hero .primary:hover{transform:none}}

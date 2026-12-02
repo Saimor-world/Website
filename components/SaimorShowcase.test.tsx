@@ -12,6 +12,8 @@ describe('SaimorShowcase', () => {
     expect(screen.getByRole('link', { name: /Das YORI-Haus entdecken/ }).getAttribute('href')).toBe('/yori');
     expect(screen.getByRole('link', { name: /Studio entdecken/ }).getAttribute('href')).toBe('/studio');
     expect(screen.getByText('Ein japanisches Haus für kreative Arbeit.')).toBeTruthy();
+    expect(screen.getByRole('img', {name: /Landschaft aus dem SAIMÔR OS Universum/})).toHaveAttribute('src','/brand/worlds/os-universe.webp');
+    expect(screen.getByRole('img', {name: /Japanischer Teeraum/})).toHaveAttribute('src','/brand/worlds/yori-kyoto.jpg');
     expect(screen.queryByTestId('workday-preview')).toBeNull();
     expect(screen.queryByTestId('yori-room-preview')).toBeNull();
   });

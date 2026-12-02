@@ -17,11 +17,12 @@ describe('SystemWorldHome', () => {
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
     expect(hero).toHaveTextContent('Make work fun again.');
-    expect(hero).toHaveTextContent(/semantisches? Betriebssystem|semantic operating system/i);
+    expect(hero).toHaveTextContent('Arbeit braucht Raum.');
+    expect(screen.getByText('Das semantische Betriebssystem')).toBeInTheDocument();
     const demoLinks = screen.getAllByRole('link', { name: 'Demo ausprobieren' });
     expect(demoLinks).toHaveLength(2);
     expect(demoLinks.every(link => link.getAttribute('href') === '/demo')).toBe(true);
-    expect(hero).toHaveTextContent('Wir bauen den lebenden Zwilling deiner Organisation.');
+    expect(hero).toHaveTextContent('Wir entwickeln digitale Arbeitsräume für Selbstständige und kleine Unternehmen.');
     expect(screen.getByRole('heading', { name: /Alles, was zusammengehört, bleibt verbunden/ })).toBeInTheDocument();
     expect(screen.getAllByText('MÔRA').length).toBeGreaterThan(0);
     expect(screen.getByRole('link', { name: 'MÔRA im Detail entdecken' })).toHaveAttribute('href', '/mora');
@@ -47,7 +48,8 @@ describe('SystemWorldHome', () => {
     const hero = screen.getByRole('heading', { name: 'Saimôr', level: 1 }).closest('section');
     expect(hero).not.toBeNull();
     expect(hero).toHaveTextContent('Make work fun again.');
-    expect(hero).toHaveTextContent('We are building the living twin of your organisation.');
+    expect(hero).toHaveTextContent('A different way to work.');
+    expect(hero).toHaveTextContent('We build intelligent environments for independent businesses and creative work.');
     expect(screen.getByRole('link', { name: 'Start Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
   });
 

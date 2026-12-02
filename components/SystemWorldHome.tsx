@@ -21,28 +21,28 @@ type Props = { locale: Locale };
 const COPY = {
   de: {
     eyebrow: 'KLARHEIT IM WANDEL',
-    intro: 'Wir bauen den lebenden Zwilling deiner Organisation. Menschen, Wissen, Prozesse und künstliche Intelligenz in einem gemeinsamen Zusammenhang.',
+    intro: 'Wir entwickeln digitale Arbeitsräume für Selbstständige und kleine Unternehmen. Für Menschen, die selbst gestalten – und für die KI, die mit ihnen arbeitet.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
     fieldEyebrow: 'KONTEXT', fieldTitle: 'Alles, was zusammengehört, bleibt verbunden.',
     saimor: 'SAIMÔR', saimorText: 'Eine E-Mail ist nicht nur eine E-Mail. Sie gehört zu einem Menschen, einer Zusage, einem Vorhaben. MÔRA bringt diese Dinge zusammen und hilft dir, den nächsten Schritt zu sehen.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
     entryLabel: 'EINSTIEG / SECURITY CHECK', entryTitle: 'Mit etwas Echtem statt mit einer leeren Promptbox starten.',
     entryText: 'Du startest mit deiner Domain. Der Security Report wird zum ersten echten Objekt im OS. Damit beginnt der Raum bereits mit realem Kontext.', entryCta: 'Security Check starten',
-    studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Mach aus einer guten Idee etwas Echtes.',
+    studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Technik, die zu deiner Arbeit passt.',
     studioText: 'Wir beginnen nicht mit einem Tool, sondern mit dem Zusammenhang. Erst klären wir, was wirklich gebraucht wird. Dann entsteht, was hilft: ein Workshop, ein Pilot oder eine sauber integrierte Arbeitslösung.',
     offers: [['Beratung', 'Erstgespräch und Standortbestimmung: Wo entsteht Reibung, was ist schon da und wo lohnt sich ein nächster Schritt?'], ['Workshops', 'Gemeinsame Arbeitsformate, in denen Teams KI verständlich einordnen und praktisch anwenden.'], ['Umsetzung', 'Integrationen, Automatisierungen und Arbeitsräume – mit klaren Grenzen, echten Daten und nachvollziehbaren Aktionen.']],
     talk: 'Gespräch anfragen', experiments: 'Produkte', experimentsText: 'ausgewählte Experimente und Prototypen',
     intelligenceEyebrow: 'SAIMÔR / DER LEBENDE ZWILLING',
-    intelligenceTitle: 'Dein Unternehmen ist mehr als seine Tools.',
+    intelligenceTitle: 'Das Wissen bleibt. Die Technik entwickelt sich weiter.',
     intelligenceText: 'CORE verbindet Wissen, Herkunft, Verlauf und Zugriffsrechte. MÔRA arbeitet damit; Agenten und Modelle unterstützen dich. Die Entscheidung bleibt beim Menschen.',
     intelligenceMora: 'MÔRA hält den Zusammenhang',
     intelligenceCore: 'CORE hält Quellen, Verlauf, Identität und Rechte',
     intelligenceWorkers: 'Modelle, Agents und Tools bleiben austauschbar',
-    finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Was möchtest du wieder gerne tun?', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
+    finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Lass uns ins Gespräch kommen.', finalText: 'Ob ein eigener Arbeitsraum, eine konkrete Integration oder der Einstieg in KI: Wir schauen gemeinsam, was sinnvoll ist.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
   },
   en: {
     eyebrow: 'CLARITY THROUGH CHANGE',
-    intro: 'We are building the living twin of your organisation. People, knowledge, processes and artificial intelligence in one shared context.',
+    intro: 'We build intelligent environments for independent businesses and creative work. One shared context for people, knowledge and AI.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
     fieldEyebrow: 'CONTEXT', fieldTitle: 'Everything that belongs together stays connected.',
@@ -54,12 +54,12 @@ const COPY = {
     offers: [['Consulting', 'A first conversation and clear assessment: where is the friction, what already exists and where is the next useful move?'], ['Workshops', 'Shared formats that help teams understand AI and apply it in real work.'], ['Implementation', 'Integrations, automations and workspaces with clear boundaries, real data and auditable actions.']],
     talk: 'Start a conversation', experiments: 'Products', experimentsText: 'selected experiments and prototypes',
     intelligenceEyebrow: 'SAIMÔR / THE LIVING TWIN',
-    intelligenceTitle: 'Your company is more than its tools.',
+    intelligenceTitle: 'Technology changes. Your knowledge stays.',
     intelligenceText: 'CORE connects knowledge, sources, history and permissions. MÔRA works with it; agents and models support you. People retain the decision.',
     intelligenceMora: 'MÔRA keeps the thread',
     intelligenceCore: 'CORE keeps sources, history, identity and permissions',
     intelligenceWorkers: 'Models, agents and tools stay replaceable',
-    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: 'What would you love to do again?', finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
+    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: 'Let's talk about your work.', finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
   },
 } as const;
 
@@ -75,12 +75,12 @@ export default function SystemWorldHome({ locale }: Props) {
         <div className={styles.heroShade} aria-hidden="true" />
         
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>{c.eyebrow}</p>
+          <p className={styles.eyebrow}>{locale==='de'?'DIGITALE ARBEITSWELTEN':'INDEPENDENT BY DESIGN'} <span className={styles.signal} aria-hidden="true"><i/><i/><i/><i/></span></p>
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 id="world-title">Saimôr</h1>
-              <p className={styles.thesis}>{locale==='de'?<>Das semantische <span className={styles.claimAccent}>Betriebssystem</span> für Organisationen.</>:<>The semantic <span className={styles.claimAccent}>operating system</span> for organisations.</>}</p><p className={styles.missionLine} lang="en">Make work fun again.</p>
-              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Der lebende Zwilling deiner Organisation. Menschen, Wissen und Arbeit im Zusammenhang.' : 'The living twin of your organisation. People, knowledge and work in context.'}</span></p>
+              <p className={styles.thesis}>{locale==='de'?<>Arbeit braucht <span className={styles.claimAccent}>Raum.</span></>:<>A different <span className={styles.claimAccent}>way to work.</span></>}</p><p className={styles.missionLine} lang="en">Make work fun again.</p>
+              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Digitale Arbeitsräume für Selbstständige und kleine Unternehmen. Für Menschen und KI.' : 'Intelligent environments for independent businesses and creative work.'}</span></p>
               <div className={styles.actions}>
                 <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>
                 <Link href={locale === 'de' ? '/demo' : '/demo?lang=en'} className={styles.textLink}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowRight size={16} aria-hidden="true" /></Link>
