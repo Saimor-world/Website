@@ -319,3 +319,23 @@
 .thresholdInner{padding-block:clamp(48px,6vw,82px);gap:clamp(22px,5vw,70px)}.contextStage{height:auto;max-width:560px;align-self:center}.portalCanvas{height:auto}.contextCopy h2{font-size:clamp(40px,4.7vw,68px);margin:12px 0 18px}.contextBody{max-width:440px}.moraLink{margin-top:8px;font-size:13px;color:#ddd4ff}.moraLink a{display:inline-flex;align-items:center;gap:6px;min-height:44px}.return{height:clamp(225px,32vw,420px)}
 .trustStrip,.foundation,.studioCompact,.contactCompact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,5vw,70px);align-items:center;padding:clamp(35px,5.5vw,80px) max(var(--gutter),calc((100vw - 1304px)/2));scroll-margin-top:95px}.trustStrip{background:#292844;color:#fff4fb;border-top:1px solid #d6ccff24}.trustStrip h2,.foundation h2,.studioCompact h2,.contactCompact h2{font:550 clamp(31px,4.1vw,56px)/1.04 var(--editorial);letter-spacing:-.055em;max-width:20ch;margin:12px 0 12px;text-wrap:balance}.trustStrip p:not(.eyebrow),.foundation p:not(.eyebrow),.studioCompact p:not(.eyebrow){font-size:15px;line-height:1.65;max-width:540px;margin:0;color:inherit;opacity:.86}.trustStrip .eyebrow{color:#d7c8ff}.stripLinks{display:grid;align-content:center;justify-items:stretch}.stripLinks a,.foundation>a{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px;font-weight:600;min-height:44px;border-bottom:1px solid #b5a6ed60;padding:8px 0}.trustStrip .stripLinks a{color:#ffd0dd}.foundation{background:#f2efff;color:#28243f}.foundation .eyebrow,.studioCompact .eyebrow,.contactCompact .eyebrow{color:#5141ac;text-shadow:none}.foundation>a,.studioCompact .stripLinks a{color:#5141ac}.studioCompact{background:#fffaf6;color:#28243f}.contactCompact{background:linear-gradient(120deg,#fbe9ef,#e7e5ff);color:#28243f;border-top:1px solid #d7ceec}.contactCompact>a{justify-self:end;background:#5141ac;color:white;border-radius:4px}.contactCompact h2{margin-bottom:0}.contactCompact .primary:hover{background:#3d2c93}
 @media(max-width:700px){.hero,.heroInner{min-height:0}.heroInner{padding-top:90px;padding-bottom:17px}.hero .thesis{font-size:clamp(50px,13vw,74px);margin:12px 0}.hero .intro{margin-top:10px}.heroGrid{padding-bottom:0}.heroHorizon{min-height:104px}.heroHorizon [data-testid="hero-orbits"]{width:102px}.hero .motionControl{bottom:38px}.thresholdInner{padding:36px 23px;gap:12px}.contextCopy h2{font-size:38px;margin:10px 0 10px}.contextStage{width:100%;margin:0}.portalCanvas{height:auto}.return{height:245px}.trustStrip,.foundation,.studioCompact,.contactCompact{grid-template-columns:1fr;padding:32px 23px;gap:15px}.trustStrip h2,.foundation h2,.studioCompact h2,.contactCompact h2{font-size:34px}.contactCompact>a{justify-self:start}}
+
+/* ── Variante „Waldspur“ (optional, zur Auswahl): Spuren des alten Waldgefühls, frisch und ruhig.
+   Feine Lichtstrahlen fallen von oben rechts durch den Fliederhimmel; Myzel-Linien wachsen unten links
+   aus dem Horizont. Nur Licht und Linie, keine dunkle Waldfläche. ── */
+.lightRays{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.9;
+  background:
+    linear-gradient(112deg,transparent 0 40%,rgba(255,252,242,.20) 42%,rgba(255,252,242,.05) 45%,transparent 46%),
+    linear-gradient(108deg,transparent 0 50%,rgba(255,246,226,.16) 51.5%,transparent 54%),
+    linear-gradient(116deg,transparent 0 58%,rgba(255,250,236,.14) 59.5%,transparent 62%),
+    linear-gradient(110deg,transparent 0 63%,rgba(228,199,140,.14) 64.5%,transparent 67%);
+  -webkit-mask-image:linear-gradient(200deg,#000 0%,rgba(0,0,0,.6) 38%,transparent 72%);mask-image:linear-gradient(200deg,#000 0%,rgba(0,0,0,.6) 38%,transparent 72%);
+  animation:waldspurLicht 26s ease-in-out infinite alternate}
+.myzel{position:absolute;left:0;right:0;bottom:0;height:min(46vh,420px);z-index:1;pointer-events:none;opacity:.8;
+  background:url("/brand/spuren/myzel.svg") left bottom/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 46%,transparent 70%);mask-image:linear-gradient(90deg,#000 0%,#000 46%,transparent 70%)}
+@keyframes waldspurLicht{from{transform:translateX(-1.5%);opacity:.7}to{transform:translateX(1.5%);opacity:.95}}
+.hero[data-paused="true"] .lightRays{animation:none}
+@media(prefers-reduced-motion:reduce){.lightRays{animation:none}}
+@media(max-width:767px){.myzel{height:28vh;opacity:.45;-webkit-mask-image:none;mask-image:none}.lightRays{opacity:.6}}
+html.lite .lightRays{animation:none}

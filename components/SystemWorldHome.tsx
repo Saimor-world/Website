@@ -70,6 +70,9 @@ export default function SystemWorldHome({ locale }: Props) {
       <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title">
         <Image src="/images/saimor-cosmos-layer.webp" alt="" fill priority quality={95} sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroShade} aria-hidden="true" />
+        {/* Variante „Waldspur“: feine Lichtstrahlen und Myzel-Linien als leise Erinnerung an den Wald, in der Stand-10-Palette. */}
+        <div className={styles.lightRays} aria-hidden="true" data-waldspur="licht" />
+        <div className={styles.myzel} aria-hidden="true" data-waldspur="myzel" />
         
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{locale==='de'?'DIGITALE ARBEITSWELTEN':'INDEPENDENT BY DESIGN'} <span className={styles.signal} aria-hidden="true"><i/><i/><i/><i/></span></p>
