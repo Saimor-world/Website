@@ -39,11 +39,26 @@ function samples(points: Point[], count = 32): Point[] {
   return [points[j-1][0]+(points[j][0]-points[j-1][0])*f,points[j-1][1]+(points[j][1]-points[j-1][1])*f];
  });
 }
+function soften(points:Point[], passes:number):Point[] {
+ let result=points;
+ for(let pass=0;pass<passes;pass++){
+  const next:Point[]=[result[0]];
+  for(let i=0;i<result.length-1;i++){
+   const a=result[i],b=result[i+1];
+   next.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]);
+  }
+  next.push(result[result.length-1]);result=next;
+ }
+ return result;
+}
 function layout(letters: string[], y: number, scale: number, gap: number, wordGap: number, after: number, slant=0) {
  const width=letters.reduce((sum,c)=>sum+G[c].w*scale+gap,0)-gap+wordGap;
  let x=(640-width)/2;
  return letters.map((c,i)=>{
-  const pts=G[c].p.map(([px,py]):Point=>[x+(px+(38-py)*slant)*scale,y+py*scale]);
+  const script = slant > 0;
+  const raw:Point[]=script && c==='M' ? [[-12,44],[0,38],[1,0],[13,24],[27,0],[28,38],[34,35]] : script && c==='F' ? [[-5,43],[0,38],[0,3],[7,0],[27,1],[9,1],[0,15],[19,15]] : G[c].p;
+  const rounds=script?2:('MWFk'.includes(c)?0:2);
+  const pts=soften(raw,rounds).map(([px,py]):Point=>[x+(px+(38-py)*slant)*scale,y+py*scale]);
   x+=G[c].w*scale+gap+(i===after?wordGap:0);
   return pts;
  });
