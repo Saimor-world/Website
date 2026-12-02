@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SystemWorldHome from '@/components/SystemWorldHome';
 
@@ -163,6 +163,16 @@ describe('SystemWorldHome', () => {
     expect(cosmos).toHaveLength(2);
     expect(hero?.contains(cosmos[0])).toBe(true);
     expect(horizon.contains(cosmos[1])).toBe(true);
+  });
+
+  it('lets visitors explore the sample workday and the YORI rooms without a backend', () => {
+    render(<SystemWorldHome locale="de" />);
+    expect(screen.getByTestId('workday-preview')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /10:15 Arbeiten/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vorbereitung abschließen' }));
+    expect(screen.getByText('Aufgabe erledigt')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Finanzen', exact: true }));
+    expect(screen.getByTestId('yori-room-preview').querySelector('img')).toHaveAttribute('src', '/world/luana/room-cash.webp');
   });
 
   it('keeps the founder signature separate from the product and studio voice', () => {

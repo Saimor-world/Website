@@ -1,0 +1,12 @@
+.preview{min-width:0;align-self:stretch;background:radial-gradient(ellipse at 100% 0%,#535074,#222e3c 48%,#192e33 100%);color:#f7edf7;padding:clamp(22px,3vw,45px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.top{display:flex;align-items:center;gap:7px;font:600 .65rem/1.5 monospace;letter-spacing:.08em;color:#d9c9ed}.top>span:first-child{margin-right:auto}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-bottom:1px solid #d6c6e43b}
+.steps button{display:flex;flex-direction:column;text-align:left;gap:4px;padding:8px 5px 10px;background:none;border:0;border-bottom:2px solid transparent;color:#dbd3e2;font-size:clamp(.65rem,1.3vw,.84rem);min-height:44px;cursor:pointer}
+.steps button span{font-size:.65rem;color:#c3b6ed}.steps button[aria-pressed=true]{border-bottom-color:#f3b1c8;color:#fff3f7}
+.scene{min-width:0;padding:16px 0 0}.scene h4{font:400 clamp(1.5rem,2.4vw,2.2rem)/1.1 Georgia,serif;color:#fff3f7;margin:0 0 8px}.scene p{font-size:.8rem;color:#e0d9e7;line-height:1.55;margin:0}
+.thread{margin:17px 0;display:grid;gap:6px}.item{display:flex;align-items:center;gap:10px;border:1px solid #d9c6ed24;padding:10px 12px;border-radius:4px;background:#d9c6ed0a;font-size:.79rem;min-height:39px}.item svg{color:#d0bbef;flex:none}.dot{width:7px;height:7px;border-radius:50%;background:#c3b6ed;margin:0 5px;flex:none}.done{color:#aed8c7;text-decoration:line-through}
+.mora{display:flex;align-items:flex-start;gap:11px;border-left:2px solid #b8d9cb;padding:10px 12px;background:#b8d9cb10}.mora svg{flex:none;color:#b8d9cb}.mora strong{display:block;font-size:.7rem;letter-spacing:.12em;color:#b8d9cb;margin-bottom:4px}
+.actions button{display:inline-flex;align-items:center;gap:10px;background:#f3b1c8;color:#35202e;padding:8px 14px;min-height:44px;border:0;border-radius:4px;font-size:.76rem;font-weight:600;cursor:pointer}
+.preview button:focus-visible{outline:2px solid #fff3f7;outline-offset:3px}
+.disclaimer{font-size:.65rem;color:#d5c9e0;line-height:1.4;margin:0}
+@media(max-width:760px){.preview{padding:24px;order:2}.scene h4{font-size:1.65rem}}

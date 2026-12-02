@@ -10,3 +10,6 @@
 .button:hover{color:#fff3d4}.button:focus-visible{outline:2px solid #e6c590;outline-offset:4px}
 .reduced{display:none}.nameStill{font-family:Georgia,serif;font-style:italic}
 @media(prefers-reduced-motion:reduce){.animated,.button{display:none!important}.reduced{display:grid;gap:1rem;font:400 clamp(1.7rem,5vw,3rem)/1.2 Georgia,serif;padding:1.4rem 0}.signed{margin-top:0}}
+
+.section{background:radial-gradient(ellipse at 60% 10%,#3b2b45,#252b3a 49%,#172b2b 100%)}
+.eyebrow{color:#d7c7f0}.copy{color:#e9dfeb}.canvas{color:#f3b1c8}.signed{color:#d9cbe7}.button{color:#f3b1c8;border-color:#c3b6ed}

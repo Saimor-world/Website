@@ -139,3 +139,32 @@
 .contextCopy h2,.moraIntroduction h3{text-wrap:balance}
 @media(min-width:701px) and (max-width:1000px){.heroGrid{grid-template-columns:minmax(0,25rem) minmax(0,1fr)}.heroCopy{max-width:25rem}}
 @media(max-width:700px){.hero,.heroInner{min-height:100svh}.heroGrid{display:block;padding-top:14px}.thesis{font-size:clamp(32px,8.4vw,47px);max-width:14ch;line-height:1.06}.intro{margin-top:17px;font-size:14px;max-width:330px}.heroShade{background:linear-gradient(180deg,#06120ee0 0%,#06120e9c 38%,#06120e1f 65%,transparent 78%)}.actions{margin-top:20px;gap:4px 14px}.sceneFooter span{white-space:normal}.thresholdInner{padding-top:108px;padding-bottom:195px}}
+
+/* A softer, more curious universe: lilac dusk, rose light, living jade.
+   Keep the original photographic assets and the real orbital scene. */
+.world{--ink:#121820;--paper:#f9f4f0;--gold:#e5c595;--rose:#f3b1c8;--lilac:#c3b6ed;background:var(--ink)}
+.hero{background:#161b29}
+.heroImage{filter:saturate(.89) brightness(1.02) contrast(1.06)}
+.heroShade{background:linear-gradient(90deg,#181625e8 0%,#1d1b2b9c 28%,#25203616 66%),linear-gradient(180deg,#211c2c22 50%,#191b29a0 82%,#191b29 100%)}
+.heroInner{padding-top:clamp(100px,15vh,168px)}
+.heroGrid{grid-template-columns:minmax(0,32rem) minmax(0,1fr)}
+.heroCopy{max-width:32rem}
+.heroCopy h1{font-size:clamp(76px,8vw,123px);letter-spacing:-.065em;color:#fff4f0}
+.heroInner>.eyebrow{color:#d7c7f0;letter-spacing:.2em}
+.thesis{font-size:clamp(39px,4.7vw,68px);line-height:.98;letter-spacing:-.045em;max-width:12ch;margin-top:24px;color:#fff4f0}
+.claimAccent{color:#f3b1c8;font-style:italic}
+.intro{color:#e8e1e9;max-width:28rem}
+.primary{background:#f3b1c8;color:#35202e}
+.primary:hover{background:#ffd4e3}
+.hero .textLink{color:#e4d4fa}
+.hero .utilityLinks{color:#ddd3e5}
+.hero .utilityDisclosure>summary{color:#e2d5ee}
+.hero .sceneFooter{color:#d7c7ed}
+.hero .motionControl{background:#252032aa;border-color:#b9a9d055;color:#e3d7ee}
+.system{background:linear-gradient(180deg,#dce9df 0%,#182c27 11%,#081e17 38%)}
+.threshold .forestShade{background:linear-gradient(90deg,#122622e6,transparent 72%),linear-gradient(180deg,#688b7822,transparent 52%)}
+.daylightIntelligence{background:linear-gradient(125deg,#f9f3f0,#e9e9f4 57%,#edf2e8)}
+.daylightStudio{background:#e8eee8}
+.daylightContact{background:linear-gradient(180deg,#e8eee8,#f5edf3)}
+@media(max-width:1000px){.heroGrid{grid-template-columns:minmax(0,25rem) minmax(0,1fr)}.heroCopy{max-width:25rem}}
+@media(max-width:700px){.heroInner{padding-top:104px}.heroGrid{display:block}.heroCopy h1{font-size:clamp(68px,17vw,95px)}.thesis{font-size:clamp(39px,10.3vw,54px);max-width:12ch;margin-top:16px}.heroShade{background:linear-gradient(180deg,#211c2ce8 0%,#211c2c9c 35%,#211c2c1a 72%,#191b2940)}.hero::after{background:linear-gradient(180deg,transparent,#191b29)}.system{background:#081e17}.threshold .forestShade{background:linear-gradient(180deg,#182b27a8,transparent 52%)}}

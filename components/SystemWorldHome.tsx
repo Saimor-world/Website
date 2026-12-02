@@ -20,7 +20,7 @@ type Props = { locale: Locale };
 
 const COPY = {
   de: {
-    eyebrow: 'KLARHEIT IM WANDEL',
+    eyebrow: 'EINE ANDERE ART ZU ARBEITEN',
     intro: 'Mehr Raum für das, was du gerne tust. SAIMÔR verbindet deine Arbeit, dein Wissen und intelligente Assistenz in einer Arbeitswelt, die den Zusammenhang behält.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
@@ -41,7 +41,7 @@ const COPY = {
     finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Gute Systeme beginnen mit einer guten Frage.', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
   },
   en: {
-    eyebrow: 'CLARITY THROUGH CHANGE',
+    eyebrow: 'A DIFFERENT WAY TO WORK',
     intro: 'More room for the work you enjoy. SAIMÔR brings your work, knowledge and intelligent assistance together in a workspace that keeps the context.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],

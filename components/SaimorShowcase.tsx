@@ -1,16 +1,16 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
 import styles from './SaimorShowcase.module.css';
-import MoraCharacter from './MoraCharacter';
+import WorkdayPreview from './WorkdayPreview';
+import YoriRoomPreview from './YoriRoomPreview';
 
 type Locale = 'de' | 'en';
 
 const copy = {
   de: {
     eyebrow: 'SAIMÔR / DIE WELTEN',
-    heading: 'Zwei Arbeitswelten.\nMehr Raum für das Wesentliche.',
+    heading: 'Zwei Arbeitswelten.\nEin neuer Alltag.',
     intro: 'Für Unternehmen, die zusammenarbeiten. Und für kreative Menschen, die ihren eigenen Weg gestalten.',
     moraCategory: '01 / FÜR UNTERNEHMEN · PRODUKTVORSCHAU',
     moraTitle: 'SAIMÔR OS',
@@ -34,7 +34,7 @@ const copy = {
   },
   en: {
     eyebrow: 'SAIMÔR / THE WORLDS',
-    heading: 'Two worlds of work.\nMore room for what matters.',
+    heading: 'Two worlds of work.\nA different everyday.',
     intro: 'For companies working together. And for creative people shaping their own way of working.',
     moraCategory: '01 / FOR COMPANIES · PRODUCT PREVIEW',
     moraTitle: 'SAIMÔR OS',
@@ -81,24 +81,11 @@ export default function SaimorShowcase({ locale }: { locale: Locale }) {
             <Link href="https://hq.saimor.world/os" className={styles.featureLink}>{locale === 'de' ? 'OS öffnen · Anmeldung' : 'Open OS · sign in'}<ArrowUpRight size={18} aria-hidden="true" /></Link>
             <Link href={locale === 'de' ? '/mora' : '/en/mora'} className={styles.featureLink}>{c.moraCta}<ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
-          <div className={styles.moraArtwork} aria-label={c.moraArtworkLabel} role="img">
-            <div className={styles.moraGlow} />
-            <div className={styles.moraOrbitOne} />
-            <div className={styles.moraOrbitTwo} />
-            <div className={styles.moraOrbitThree} />
-            <span className={styles.orbitTop}>{c.moraRingTop}</span>
-            <span className={styles.orbitRight}>{c.moraRingRight}</span>
-            <span className={styles.orbitBottom}>{c.moraRingBottom}</span>
-            <MoraCharacter size={190} className={styles.moraIdentity} />
-            <span className={styles.artworkDisclaimer}>{c.moraArtworkLabel}</span>
-          </div>
+          <WorkdayPreview locale={locale} />
         </article>
 
         <article className={`${styles.feature} ${styles.yori}`}>
-          <div className={styles.yoriArtwork}>
-            <Image src="/world/luana/room-desk.webp" alt="" fill sizes="(max-width: 800px) 100vw, 55vw" className={styles.yoriImage} />
-            <span className={styles.yoriArtworkCaption}>{c.yoriArtworkLabel}</span>
-          </div>
+          <YoriRoomPreview locale={locale} />
           <div className={styles.featureCopy}>
             <span className={styles.featureNumber}>{c.yoriCategory}</span>
             <h3>{c.yoriTitle}</h3>
