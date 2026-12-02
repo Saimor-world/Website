@@ -213,3 +213,27 @@
 .daylightIntelligence h2,.daylightStudio h2,.daylightContact h2{color:#302b3d}
 @media(max-width:1000px){.heroGrid{grid-template-columns:1.1fr .9fr}.hero .thesis{font-size:clamp(58px,8.1vw,90px)}}
 @media(max-width:700px){.hero,.heroInner{min-height:100svh}.heroInner{padding-top:96px;padding-bottom:16px}.heroGrid{display:flex;gap:10px;padding-block:12px 20px}.heroCopy h1{font-size:25px}.hero .thesis{font-size:clamp(58px,13vw,83px);max-width:11ch;margin:19px 0 15px}.heroImage{object-position:66% 80%;filter:brightness(1.05) saturate(.9)}.heroShade{background:linear-gradient(180deg,#1d1b2ce8 0%,#1d1b2cc2 43%,#201d2b20 77%,#282636 100%)}.hero .intro{font-size:14px}.hero .motionControl{bottom:20px;right:20px}.sceneFooter{padding-right:90px;gap:0}.thresholdInner{grid-template-columns:1fr;padding-block:65px}.contextStage{height:auto!important;display:block!important}.portalCanvas{display:block!important;height:auto!important}.thresholdAction{display:none}.return{height:300px;min-height:0}.contextCopy h2{font-size:44px}}
+
+/* Brand continuity: the original earth -> threshold -> mycelium -> trust -> work worlds.
+   Lavender dawn is the atmosphere; gold is the thread; forest green grounds actions. */
+.world{--editorial:var(--font-geist-sans),ui-sans-serif,system-ui,sans-serif;--gold:#e4c78c;--paper:#faf7ef;background:#263b32}
+.hero{background:#e2d4ef;isolation:isolate}.heroImage{object-position:70% 76%;filter:brightness(1.05) saturate(.9)}
+.heroShade{background:linear-gradient(90deg,#f3e8f4f2 0%,#e9d9f0e0 25%,#d1bee899 49%,#d1bee814 75%),linear-gradient(180deg,#eadcf040 45%,#29463999 88%,#233d33 100%)}
+.heroCopy h1{color:#254638;letter-spacing:.1em;font-size:clamp(34px,4vw,60px);font-weight:550}
+.hero .thesis{color:#273b35;font-weight:600;max-width:11ch;font-size:clamp(64px,8.2vw,116px);letter-spacing:-.08em}
+.claimAccent{color:#79578d}.hero .eyebrow{color:#624b7b}.hero .intro{color:#34483e;max-width:31rem}
+.hero .primary{border-radius:100px;background:#285442;color:#fff9ed}.hero .primary:hover{background:#183e32}
+.hero .textLink,.hero .utilityLinks,.hero .utilityDisclosure>summary{color:#34483e;text-shadow:none}
+.hero .motionControl{background:#1b3d33c9;color:#fff5da;border-color:#e4c78c66}
+.hero .sceneFooter{color:#f3e9d5;text-shadow:0 1px 5px #142b24}
+.heroHorizon{position:relative;align-self:stretch;display:grid;place-items:center;min-height:320px;pointer-events:none}
+.heroHorizon svg{width:100%;max-width:620px;opacity:.8}
+.system{background:#233d33}.threshold{background:#233d33;isolation:isolate}
+.threshold .forestImage{display:block;opacity:.62;object-fit:cover;object-position:center;filter:saturate(.75)}
+.threshold .fieldBackdrop{background:linear-gradient(90deg,#193a31eb,#234238a8 42%,#2342384d 76%),linear-gradient(180deg,#233d33,transparent 25%,#142c23 100%)}
+.threshold .forestShade,.thresholdMist{display:none}.thresholdInner{padding-block:clamp(80px,11vw,155px)}
+.contextCopy h2{color:#faf5eb}.contextCopy .eyebrow{color:#e4c78c}.contextBody{color:#e6ede1}
+.blickWorld{background:#233d33;color:#f8f3e8}.blickWorld::after{background:linear-gradient(180deg,transparent,#233d33 38%,#587063 62%,#d6dfd1 86%,#faf7ef)}
+.daylightIntelligence{background:linear-gradient(130deg,#faf7ef,#e9e1f3 60%,#e7eee4)}
+.daylightStudio{background:#edf0e7}.daylightContact{background:linear-gradient(180deg,#edf0e7,#eee6f3)}
+@media(max-width:700px){.hero,.heroInner{min-height:100svh}.heroInner{padding-top:100px}.heroGrid{gap:0}.heroCopy h1{font-size:clamp(30px,8vw,42px)}.hero .thesis{font-size:clamp(56px,13vw,80px);margin:20px 0 15px}.heroShade{background:linear-gradient(180deg,#f3e8f4ee 0%,#e7d8f0d9 35%,#d8c6e75c 62%,#233d33b3 90%,#233d33 100%)}.heroImage{object-position:64% 77%}.heroHorizon{min-height:clamp(125px,25vh,220px);max-height:220px}.heroHorizon svg{width:min(88%,370px)}.hero::after{background:linear-gradient(180deg,transparent,#233d33)}.threshold .forestImage{-webkit-mask-image:none;mask-image:none;opacity:.45}.threshold .fieldBackdrop{background:linear-gradient(180deg,#233d33 0%,#193a31bd 22%,#193a315c 68%,#142c23 100%)}.contextCopy::before{display:none}.thresholdInner{padding-block:70px}.hero .motionControl{bottom:19px}}

@@ -5,7 +5,6 @@ import { ArrowRight, ArrowUpRight, LogIn, Mic2, ShieldCheck, Sparkles } from 'lu
 import styles from './SystemWorldHome.module.css';
 import HeroMotionStage from './HeroMotionStage';
 import JadePresence from './JadePresence';
-import TwinAtlas from './TwinAtlas';
 import ContextExplorer from './ContextExplorer';
 import AiRealityTeaser from './AiRealityTeaser';
 import SaimorShowcase from './SaimorShowcase';
@@ -20,7 +19,7 @@ type Props = { locale: Locale };
 
 const COPY = {
   de: {
-    eyebrow: 'EINE ANDERE ART ZU ARBEITEN',
+    eyebrow: 'KLARHEIT IM WANDEL',
     intro: 'Wir bauen den lebenden Zwilling deines Unternehmens. Damit du weniger suchen, weniger organisieren und mehr von dem tun kannst, wofür du einmal angefangen hast.',
     enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
     orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
@@ -41,7 +40,7 @@ const COPY = {
     finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Was möchtest du wieder gerne tun?', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
   },
   en: {
-    eyebrow: 'A DIFFERENT WAY TO WORK',
+    eyebrow: 'CLARITY THROUGH CHANGE',
     intro: 'We are building the living twin of your company. Less searching, less organising, more of the work you started out to do.',
     enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
     orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
@@ -73,7 +72,7 @@ export default function SystemWorldHome({ locale }: Props) {
       <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title">
         <Image src="/images/saimor-cosmos-layer.webp" alt="" fill priority quality={95} sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroShade} aria-hidden="true" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse at 9% 22%, rgba(78,39,66,.30), transparent 52%)' }} />
+        
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{c.eyebrow}</p>
           <div className={styles.heroGrid}>
@@ -92,18 +91,16 @@ export default function SystemWorldHome({ locale }: Props) {
                 <Link href={locale === 'de' ? '/studio' : '/en/studio'} aria-label={c.training}><Mic2 size={14} aria-hidden="true" /><span className={styles.desktopIntro}>{c.training}</span><span className={styles.mobileIntro}>Studio</span></Link>
               </div></ResponsiveDetails>
             </div>
-            <TwinAtlas locale={locale} />
+            <div className={styles.heroHorizon} aria-hidden="true"><svg viewBox="0 0 640 420" fill="none"><ellipse cx="320" cy="210" rx="292" ry="106" transform="rotate(-22 320 210)" stroke="#e8ce9a" strokeOpacity=".38" strokeWidth="1"/><ellipse cx="320" cy="210" rx="292" ry="106" transform="rotate(22 320 210)" stroke="#e8ce9a" strokeOpacity=".17" strokeWidth="1"/><circle cx="573" cy="130" r="3" fill="#e8ce9a"/></svg></div>
 
           </div>
-          <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#products">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
+          <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#system">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
         </div>
       </HeroMotionStage>
 
-      <SaimorShowcase locale={locale} />
-
       <section id="system" className={styles.system} aria-labelledby="inside-title">
         <div className={styles.threshold}>
-          <div className={styles.fieldBackdrop} aria-hidden="true" />
+          <Image src="/images/saimor-forest-threshold.webp" alt="" fill quality={90} sizes="100vw" className={styles.forestImage} /><div className={styles.fieldBackdrop} aria-hidden="true" />
           <div className={styles.forestShade} aria-hidden="true" />
           <div className={styles.thresholdMist} aria-hidden="true" />
           <div className={styles.thresholdInner}>
@@ -112,7 +109,7 @@ export default function SystemWorldHome({ locale }: Props) {
               <h2 id="inside-title"><span className={styles.desktopIntro}>{c.fieldTitle}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Dein Kontext. Mit dir verbunden.' : 'Your context. Always with you.'}</span></h2>
               <p className={styles.contextBody}><span className={styles.desktopIntro}>{c.saimorText}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Eine Welt für alles, was zusammengehört. Komm einen Schritt näher.' : 'A world for everything that belongs together. Take a step closer.'}</span></p>
               <Link data-testid="mobile-threshold-entry" className={styles.thresholdAction} href={`${locale === 'de' ? '' : '/en'}/mora/deep-view?from=portal`}>{locale === 'de' ? 'MÔRA begegnen' : 'Meet MÔRA'}<ArrowRight size={16} aria-hidden="true" /></Link>
-              <div className={styles.moraArrival}><JadePresence size={72} decorative/><div><strong>MÔRA</strong><p>{locale==='de'?'Ich halte den Zusammenhang. Du gibst die Richtung vor.':'I keep the context. You set the direction.'}</p><Link href={locale==='de'?'/mora':'/en/mora'}>{locale==='de'?'MÔRA kennenlernen':'Get to know MÔRA'} <ArrowRight size={14} aria-hidden="true"/></Link></div></div>
+              <div className={styles.moraArrival}><JadePresence size={72} decorative/><div><strong>MÔRA</strong><p>{locale==='de'?'Quellen, Zusammenhang und Freigabe.':'Sources, context and approval.'}</p><Link href={locale==='de'?'/mora':'/en/mora'}>{locale==='de'?'MÔRA kennenlernen':'Get to know MÔRA'} <ArrowRight size={14} aria-hidden="true"/></Link></div></div>
             </div>
             <div className={styles.contextStage}>
               <div className={styles.portalCanvas}>
@@ -145,6 +142,8 @@ export default function SystemWorldHome({ locale }: Props) {
           <div><p>{c.entryText}</p><Link href={securityHref} className={styles.textLink}>{c.entryCta}<ArrowRight size={17} aria-hidden="true" /></Link></div>
         </div>
       </section>
+
+      <SaimorShowcase locale={locale} />
 
       <section className={`${styles.daylightIntelligence} relative overflow-hidden px-5 py-20 sm:px-8 md:py-28 lg:px-10`} aria-labelledby="intelligence-title">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_32%,rgba(118,164,128,.15),transparent_28%),radial-gradient(circle_at_18%_72%,rgba(214,168,72,.12),transparent_30%)]" aria-hidden="true" />

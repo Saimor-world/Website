@@ -17,7 +17,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const isLightPage = pathname === '/de/kontakt' || pathname === '/en/contact' || pathname === '/de/ueber' || pathname === '/en/about' || pathname === '/earth' || pathname === '/en/earth';
+  const isLightPage = pathname === '/de' || pathname === '/en' || pathname === '/' || pathname === '/de/kontakt' || pathname === '/en/contact' || pathname === '/de/ueber' || pathname === '/en/about' || pathname === '/earth' || pathname === '/en/earth';
   const otherLocale = locale === 'de' ? 'en' : 'de';
 
   // globals.css gibt html UND body height:100% plus overflow-x:hidden - dadurch
@@ -160,7 +160,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
                 <LogIn className="h-3.5 w-3.5" />{copy.login}
               </a>
 
-              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#17392a] text-[#f6f4ec] hover:bg-[#0e2419]' : 'bg-[#f3b1c8] text-[#352032] hover:bg-[#ffd3e0]'}`} onClick={() => track(copy.entry)}>
+              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#17392a] text-[#f6f4ec] hover:bg-[#0e2419]' : 'bg-[#e4c78c] text-[#254638] hover:bg-[#efdab0]'}`} onClick={() => track(copy.entry)}>
                 <ShieldCheck className="h-3.5 w-3.5" />{copy.entry}
               </Link>
 
