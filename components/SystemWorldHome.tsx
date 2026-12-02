@@ -59,7 +59,7 @@ const COPY = {
     intelligenceMora: 'MÔRA keeps the thread',
     intelligenceCore: 'CORE keeps sources, history, identity and permissions',
     intelligenceWorkers: 'Models, agents and tools stay replaceable',
-    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: 'Let's talk about your work.', finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
+    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: "Let's talk about your work.", finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
   },
 } as const;
 
