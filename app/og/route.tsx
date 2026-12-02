@@ -14,7 +14,7 @@ export async function GET() {
           display: 'flex',
           position: 'relative',
           overflow: 'hidden',
-          background: 'linear-gradient(145deg, #17392c 0%, #0a1712 54%, #050807 100%)',
+          background: 'linear-gradient(145deg, #41364c 0%, #252a3b 54%, #193b37 100%)',
           color: '#f6f5ee',
           fontFamily: 'system-ui, -apple-system, sans-serif',
         }}
@@ -72,7 +72,7 @@ export async function GET() {
               marginBottom: 30,
             }}
           >
-            SAIMÔR · KLARHEIT IM WANDEL
+            SAIMÔR · A DIFFERENT WAY TO WORK
           </div>
 
           <div
@@ -85,7 +85,7 @@ export async function GET() {
               marginBottom: 28,
             }}
           >
-            Arbeitsräume, die Kontext behalten.
+            Make work fun again.
           </div>
 
           <div
@@ -98,8 +98,8 @@ export async function GET() {
               color: 'rgba(246,245,238,.88)',
             }}
           >
-            <span>MÔRA hält den Zusammenhang.</span>
-            <span>Saimôr OS und YORI machen ihn nutzbar.</span>
+            <span>Der lebende Zwilling deines Unternehmens.</span>
+            <span>CORE · MÔRA · SAIMÔR OS · YORI</span>
           </div>
 
           <div

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import LivingForestWorld from '@/components/LivingForestWorld';
 
-const PAGE_TITLE = 'Saimôr – Clarity through change';
-const PAGE_DESCRIPTION = 'Saimôr connects work, data and intelligence into a system that keeps context across apps, models and chats. With MÔRA, Saimôr OS, YORI plus consulting, workshops and implementation.';
+const PAGE_TITLE = 'SAIMÔR – Make work fun again.';
+const PAGE_DESCRIPTION = 'SAIMÔR is building the living twin of your company. Discover CORE, MÔRA, SAIMÔR OS and YORI – connected worlds of work for people.';
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

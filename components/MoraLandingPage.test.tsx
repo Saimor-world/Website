@@ -12,19 +12,19 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('MÔRA hero', () => {
-  it('shows pixel MÔRA in the pixel sky, circled by files, meetings and messages as nature planets', () => {
+  it('shows one calm jade presence with three glass planets', () => {
     const { container } = render(<MoraLandingPage locale="de" />);
-    expect(screen.getByText('MÔRA kennt deinen Laden und denkt mit.')).toBeInTheDocument();
+    expect(screen.getByText('MÔRA begleitet dich im lebenden Zwilling deines Unternehmens. Sie verbindet, was du wissen musst, und bleibt still, wenn nichts ansteht.')).toBeInTheDocument();
     expect(container.querySelectorAll('[data-mora-presence]')).toHaveLength(1);
-    expect(screen.getByRole('img', { name: /MÔRA im Pixel-Himmel/ }).querySelector('[data-pixel-mora]')).not.toBeNull();
-    expect(screen.getByTestId('pixel-sky')).toBeInTheDocument();
-    expect([...container.querySelectorAll('canvas[data-biome]')].map(c => c.getAttribute('data-biome'))).toEqual(['forest', 'water', 'light']);
+    expect(screen.getByRole('img', { name: /MÔRA als ruhige Jade-Präsenz/ }).querySelector('[data-jade-presence]')).not.toBeNull();
+    expect(container.querySelector('[data-pixel-mora]')).toBeNull();
+    expect([...container.querySelectorAll('[data-glass]')].map(c => c.getAttribute('data-glass'))).toEqual(['forest', 'water', 'light']);
     for (const label of ['Dateien', 'Termine', 'Nachrichten']) expect(screen.getByText(label)).toBeInTheDocument();
     expect(container.querySelector('img[src*="mora-stone"]')).toBeNull();
   });
 
   it('speaks English', () => {
     render(<MoraLandingPage locale="en" />);
-    expect(screen.getByText('MÔRA knows your business and thinks along.')).toBeInTheDocument();
+    expect(screen.getByText('MÔRA accompanies you in the living twin of your company. She connects what you need to know and stays quiet when nothing needs attention.')).toBeInTheDocument();
   });
 });

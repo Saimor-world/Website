@@ -25,3 +25,6 @@
 /* Reduced motion: the hero starts paused (HeroMotionStage); the visitor may still choose to play. */
 /* Phone: sit beside the wordmark, below the eyebrow, so the orb and its moons never cross text. */
 @media(max-width:700px){.scene{top:120px;right:18px;width:clamp(70px,18.5vw,80px)}}
+
+/* The original paths remain; warmer fine lines hold up against lavender dawn. */
+.outer{border-color:#b99d5c9e}.middle{border-color:#487b6290}.inner{border-color:#c5a96f9e}.crossing{border-color:#d5b77980}.sigil{filter:none}

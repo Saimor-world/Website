@@ -18,8 +18,8 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 import SkipLink from '@/components/SkipLink';
 import { LITE_MODE_SCRIPT } from '@/lib/lite-mode-script';
 
-const SYSTEM_TITLE = 'Saimôr – Arbeitsräume, die Kontext behalten';
-const SYSTEM_DESCRIPTION = 'Saimôr verbindet Arbeit, Daten und KI zu einem System, das Kontext behält. MÔRA hält den Zusammenhang; Saimôr OS und YORI machen ihn in unterschiedlichen Arbeitsräumen nutzbar.';
+const SYSTEM_TITLE = 'SAIMÔR – Make work fun again.';
+const SYSTEM_DESCRIPTION = 'SAIMÔR baut den lebenden Zwilling des Unternehmens: CORE verbindet Kontext, MÔRA begleitet die Arbeit, OS und YORI machen sie in unterschiedlichen Arbeitswelten erlebbar.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://saimor.world'),
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
         url: '/og',
         width: 1200,
         height: 630,
-        alt: 'Saimôr – Arbeitsräume, die Kontext behalten',
+        alt: 'SAIMÔR – Make work fun again.',
       },
     ],
     locale: 'de_DE',

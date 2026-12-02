@@ -1,33 +1,12 @@
 import type { CSSProperties } from 'react';
+import { UsersRound, Network, Workflow, Clock3, ShieldCheck } from 'lucide-react';
 import styles from './GlassPlanet.module.css';
-
-export type GlassBiome = 'forest' | 'water' | 'earth' | 'light' | 'stone';
-
-/** Glass colour per world: the tint of the sphere, its rim and its glow. */
-export const TINT: Record<GlassBiome, string> = {
-  forest: '128,214,156',
-  water: '118,186,244',
-  earth: '238,192,112',
-  light: '255,226,150',
-  stone: '200,206,220',
-};
-
-/**
- * A glass planet in the style of the OS: the inner world is a piece of the website's own photos
- * (forest, water, earth, light, stone), seen through tinted glass with depth, a light reflection, a fine rim
- * and a soft glow. Static layers only; the inner world drifts slowly by transform when `still` is off.
- */
-export default function GlassPlanet({ biome, size, still = false, className, style }: {
-  biome: GlassBiome; size: number; still?: boolean; className?: string; style?: CSSProperties;
-}) {
-  return <span className={`${styles.planet}${className ? ` ${className}` : ''}`} data-glass={biome} data-still={still} aria-hidden="true"
-    style={{ ...style, '--d': `${size}px`, '--tint': TINT[biome] } as CSSProperties}>
-    <span className={styles.halo} />
-    <span className={styles.sphere}>
-      <span className={styles.world} style={{ backgroundImage: `url(/images/deep-view/planet-${biome}.webp)` }} />
-      <span className={styles.tint} />
-      <span className={styles.depth} />
-      <span className={styles.gloss} />
-    </span>
-  </span>;
+export type GlassBiome='forest'|'water'|'earth'|'light'|'stone';
+export const TINT:Record<GlassBiome,string>={forest:'193,181,235',water:'244,174,197',earth:'180,228,204',light:'246,216,169',stone:'184,199,223'};
+const glyph={forest:Network,water:Workflow,earth:UsersRound,light:Clock3,stone:ShieldCheck};
+export default function GlassPlanet({biome,size,still=false,className,style}:{biome:GlassBiome;size:number;still?:boolean;className?:string;style?:CSSProperties}){
+ const Icon=glyph[biome];
+ return <span className={styles.planet+(className?' '+className:'')} data-glass={biome} data-still={still} aria-hidden="true" style={{...style,'--d':size+'px','--tint':TINT[biome]} as CSSProperties}>
+  <span className={styles.frame}/><Icon size={Math.max(14,size*.48)} strokeWidth={1.35} className={styles.glyph}/>
+ </span>;
 }

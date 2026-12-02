@@ -325,7 +325,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
           .rounded-3xl, .rounded-2xl { border-radius: 8px !important; }
         }
       `}</style>
-      <div data-scan-page className="min-h-screen bg-[#060a09] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
+      <div data-scan-page className="min-h-screen bg-[#292844] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
       <div className="mx-auto max-w-4xl space-y-12 print:max-w-none">
         {wallVerifyState !== 'idle' ? (
           <div className={`rounded-3xl border p-6 ${
@@ -361,8 +361,8 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
         {step === 1 && (
           <div data-scan-entry className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <header className="space-y-4">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-emerald-400 font-bold">Nightwatch Quickscan</p>
-              <h1 className="text-[clamp(44px,8vw,64px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-violet-300 font-bold">Nightwatch Quickscan</p>
+              <h1 className="text-[clamp(44px,8vw,64px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'system-ui, sans-serif' }}>
                 {locale === 'de' ? <>Was sieht das <span className="italic">Internet</span> über dein Unternehmen?</> : <>What does the <span className="italic">internet</span> know about your business?</>}
               </h1>
               <p className="text-white/65 max-w-lg text-sm">{t("Nightwatch prüft nur öffentliche Signale. Danach übersetzt Saimôr OS die Befunde in einen isolierten HQ-Workspace.")}</p>
@@ -378,7 +378,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                       placeholder={t("deine-domain.de")} inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false}
                       value={target}
                       onChange={(e) => setTarget(e.target.value)}
-                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-emerald-500/50 transition-colors"
+                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-violet-300/70 transition-colors"
                     />
                   </label>
                   <label className="space-y-2 md:col-span-2">
@@ -388,7 +388,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                       placeholder={t("dein@email.de")} inputMode="email" autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-emerald-500/50 transition-colors"
+                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-violet-300/70 transition-colors"
                       required
                     />
                   </label>
@@ -402,7 +402,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                       placeholder={t("Firmenname")}
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3 outline-none focus:border-emerald-500/50 transition-colors"
+                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3 outline-none focus:border-violet-300/70 transition-colors"
                     />
                   </label>
                   <label className="space-y-2">
@@ -412,7 +412,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                       placeholder={t("Dein Name")}
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3 outline-none focus:border-emerald-500/50 transition-colors"
+                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3 outline-none focus:border-violet-300/70 transition-colors"
                     />
                   </label>
                   <label className="space-y-2">
@@ -420,7 +420,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                     <select
                       value={industry}
                       onChange={(e) => setIndustry(e.target.value)}
-                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3 outline-none focus:border-emerald-500/50 transition-colors"
+                      className="w-full bg-black/20 border border-white/10 rounded-2xl px-5 py-3 outline-none focus:border-violet-300/70 transition-colors"
                     >
                       <option value="">{t("Nicht angeben")}</option>
                       <option value={t("Handwerk")}>{t("Handwerk")}</option>
@@ -457,7 +457,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
                       value={workIntent}
                       onChange={(e) => setWorkIntent(e.target.value)}
                       rows={3}
-                      className="w-full resize-none bg-black/20 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-emerald-500/50 transition-colors"
+                      className="w-full resize-none bg-black/20 border border-white/10 rounded-2xl px-5 py-4 outline-none focus:border-violet-300/70 transition-colors"
                     />
                   </label>
                       </div>

@@ -23,25 +23,26 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstub
 
 const lights = () => screen.queryAllByRole('button').filter(b => b.dataset.body);
 
-describe('MÔRA Deep View: one world of forest, water and stars', () => {
-  it('runs by itself through three sentences and ends with five glass lights above the forest', () => {
+describe('MÔRA Deep View: one connected world', () => {
+  it('runs by itself through three sentences and ends with five connected product symbols', () => {
     vi.useFakeTimers();
     render(<MoraDeepView locale="de" />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Das SAIMÔR-Universe' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Was deine Arbeit verbindet' })).toBeInTheDocument();
     expect(screen.getByTestId('deep-universe')).toHaveAttribute('data-step', '1');
-    expect(screen.getByRole('status')).toHaveTextContent('Deine Arbeit ist kein Stapel. Sie ist eine lebendige Welt.');
-    expect(document.querySelector('[data-pixel-mora]')).toHaveAttribute('data-outfit', 'default');
+    expect(screen.getByRole('status')).toHaveTextContent('Dein Unternehmen ist mehr als seine Tools.');
+    expect(document.querySelector('[data-jade-presence]')).not.toBeNull();
+    expect(document.querySelector('[data-pixel-mora]')).toBeNull();
     expect(lights()).toHaveLength(0);
     act(() => vi.advanceTimersByTime(6000));
-    expect(screen.getByRole('status')).toHaveTextContent('MÔRA kennt sie und hält sie zusammen.');
+    expect(screen.getByRole('status')).toHaveTextContent('MÔRA hält den Faden. CORE hält den Zusammenhang.');
     act(() => vi.advanceTimersByTime(6500));
     expect(screen.getByRole('status')).toHaveTextContent('Du siehst klar. Du entscheidest.');
     expect(screen.queryByRole('button', { name: 'Überspringen' })).toBeNull();
     expect(lights()).toHaveLength(5);
     expect([...document.querySelectorAll('[data-body] [data-glass]')].map(p => p.getAttribute('data-glass')))
       .toEqual(['earth', 'forest', 'water', 'light', 'stone']);
-    // Every light is mirrored in the stream.
-    expect(document.querySelectorAll('[data-glass]')).toHaveLength(10);
+    // Each part appears once; no decorative duplicates.
+    expect(document.querySelectorAll('[data-glass]')).toHaveLength(5);
     expect(screen.getByRole('link', { name: 'MÔRA im OS entdecken' })).toHaveAttribute('href', '/mora#im-os');
     expect(screen.getByText('PRODUKTVORSCHAU · KEINE LIVE-DATEN')).toBeInTheDocument();
   });
@@ -57,11 +58,11 @@ describe('MÔRA Deep View: one world of forest, water and stars', () => {
   it('opens a light at once, tours on, and returns with Escape or history', () => {
     render(<MoraDeepView locale="de" />);
     fireEvent.click(screen.getByRole('button', { name: 'Überspringen' }));
-    fireEvent.click(screen.getByRole('button', { name: 'ARBEIT: Wasser · fließt' }));
+    fireEvent.click(screen.getByRole('button', { name: 'ARBEIT: Aufgaben & Vorgänge' }));
     const work = screen.getByTestId('focus-work');
     for (const moon of ['KALENDER', 'INBOX', 'BOARD']) expect(work).toHaveTextContent(moon);
     expect(window.location.hash).toBe('#work');
-    expect(screen.getByRole('status')).toHaveTextContent('Termin, Mail und Aufgabe liegen nebeneinander.');
+    expect(screen.getByRole('status')).toHaveTextContent('Eine Reservierung verbindet Nachricht, Kunde, Termin und Aufgabe.');
     fireEvent.click(screen.getByRole('button', { name: /Weiter/ }));
     expect(screen.getByTestId('focus-agents')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Weiter/ }));
@@ -88,11 +89,11 @@ describe('MÔRA Deep View: one world of forest, water and stars', () => {
 
   it('speaks English', () => {
     render(<MoraDeepView locale="en" />);
-    expect(screen.getByRole('heading', { level: 1, name: 'The SAIMÔR universe' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Your work is not a pile. It is a living world.');
+    expect(screen.getByRole('heading', { level: 1, name: 'What connects your work' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Your company is more than its tools.');
     fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
-    fireEvent.click(screen.getByRole('button', { name: 'WORK: Water · flowing' }));
-    expect(screen.getByRole('status')).toHaveTextContent('Meeting, mail and task sit side by side.');
+    fireEvent.click(screen.getByRole('button', { name: 'WORK: Tasks & processes' }));
+    expect(screen.getByRole('status')).toHaveTextContent('A booking links a message, customer, appointment and task.');
   });
 
   it('pause holds the film; nothing asks for WebGL or schedules animation frames', () => {
