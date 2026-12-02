@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
+import JadePresence from './JadePresence';
 import PixelMora, { type MoraLook, type MoraMood } from './pixel/PixelMora';
 import { GUIDE } from '@/lib/mora-guide-copy';
 import styles from './MoraGuide.module.css';
@@ -20,12 +21,12 @@ const isNight = () => { const hour = new Date().getHours(); return hour >= 22 ||
  * or "look myself", so no page control is covered. "Look myself" sends her flying to the bottom-left corner,
  * where she stays (above the cookie banner, clear of the discoveries), except over the hero, where she only flies through. Reduced motion keeps her still; no frame loop runs.
  */
-export default function MoraGuide({ locale }: { locale: 'de' | 'en' }) {
+export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'de' | 'en'; appearance?: 'pixel' | 'jade' }) {
   const c = GUIDE[locale];
   const [paused, setPaused] = useState(false);
   const [phase, setPhase] = useState<Phase>('greet');
   const [stop, setStop] = useState(-1);
-  const [talking, setTalking] = useState(true);
+  const [talking, setTalking] = useState(appearance === 'pixel');
   const [mood, setMood] = useState<MoraMood>('idle');
   const [look, setLook] = useState<MoraLook>(0);
   const [homeVisible, setHomeVisible] = useState(true);
@@ -169,10 +170,11 @@ export default function MoraGuide({ locale }: { locale: 'de' | 'en' }) {
   const sleeping = night && phase === 'greet';
   const figureMood: MoraMood = sleeping ? 'sleep' : mood === 'idle' && talking ? 'talk' : mood;
 
-  const home = <div ref={anchor} className={styles.greet} data-testid="mora-guide" data-phase={phase} data-docked={docked}>
+  const home = <div ref={anchor} className={styles.greet} data-testid="mora-guide" data-appearance={appearance} data-phase={phase} data-docked={docked}>
     <button ref={homeFigure} type="button" className={styles.figure} aria-label={c.poke} onClick={() => { hop(); setPoked(true); if (phase === 'greet') setTalking(true); }}>
-      <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />
+      {appearance==='jade' ? <JadePresence size={142} decorative state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
     </button>
+    {appearance==='jade' && phase==='greet' && !talking ? <button type="button" className={styles.invitation} onClick={()=>{setPoked(true);setTalking(true)}}>{locale==='de'?'Rundgang mit MÔRA':'Take a tour with MÔRA'}<ArrowRight size={14}/></button> : null}
     {mounted && phase === 'greet' && talking && (consent || poked) ? <div className={styles.bubble} role="status">
       <p>{sleeping ? c.sleepy : c.hello}</p>
       <div className={styles.actions}>
@@ -182,7 +184,7 @@ export default function MoraGuide({ locale }: { locale: 'de' | 'en' }) {
     </div> : null}
   </div>;
 
-  const dock = docked && mounted ? createPortal(<aside className={styles.dock} aria-label={c.name} data-testid="mora-guide-dock" data-flight={Boolean(takeoff)}>
+  const dock = docked && mounted ? createPortal(<aside className={styles.dock} aria-label={c.name} data-testid="mora-guide-dock" data-appearance={appearance} data-flight={Boolean(takeoff)}>
     {speaking && current ? <div className={styles.dockBubble} data-about={current.id}>
       <p className={styles.about}>{c.about}: {current.label}</p>
       <p>{current.text}</p>
@@ -193,7 +195,7 @@ export default function MoraGuide({ locale }: { locale: 'de' | 'en' }) {
       <button type="button" className={styles.close} aria-label={c.close} onClick={() => { setTalking(false); setPhase('quiet'); try { window.localStorage.setItem(GUIDE_KEY, 'quiet'); } catch {} }}><X size={14} aria-hidden="true" /></button>
     </div> : null}
     <button ref={dockFigure} type="button" className={styles.dockFigure} aria-label={c.poke} aria-expanded={talking} onClick={() => { hop(); setTalking(value => !value); }}>
-      <PixelMora scale={2} mood={mood} look={speaking && mood === 'idle' ? -1 : look} still={paused} />
+      {appearance==='jade' ? <JadePresence size={62} decorative state={speaking?'speak':'rest'}/> : <PixelMora scale={2} mood={mood} look={speaking && mood === 'idle' ? -1 : look} still={paused} />}
     </button>
   </aside>, document.body) : null;
 

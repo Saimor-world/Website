@@ -119,9 +119,9 @@ test('homepage portal leads through MÔRA into the OS product and back in DE/EN'
     const back = page.getByRole('link', { name: german ? 'Zurück zum Portal' : 'Back to the portal' });
     await expect(back).toHaveAttribute('href', `${home}#system`);
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await expect(page.getByRole('heading', { level: 1, name: german ? 'Das SAIMÔR-Universe' : 'The SAIMÔR universe' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: german ? 'Was deine Arbeit verbindet' : 'What connects your work' })).toBeVisible();
     await skipFilm(page, german);
-    await page.getByRole('button', { name: german ? 'SAIMÔR OS: Erde · alles im Kontext' : 'SAIMÔR OS: Earth · all in context' }).click();
+    await page.getByRole('button', { name: german ? 'SAIMÔR OS: Deine Arbeitswelt' : 'SAIMÔR OS: Your workspace' }).click();
     await expect(page.getByTestId('focus-os')).toBeVisible();
     for (let step = 0; step < 5; step++) await page.getByRole('button', { name: german ? /^Weiter/ : /^Next/ }).click();
     await noOverflow(page);
@@ -172,9 +172,9 @@ test('universe journey: the film runs by itself, pauses, skips, and every light 
   const world = page.getByTestId('deep-universe');
   // Start: the forest stream at night, the river of stars, MÔRA by the water.
   await expect(world).toHaveAttribute('data-step', '1');
-  await expect(page.getByRole('status')).toContainText('Deine Arbeit ist kein Stapel.');
-  await expect(page.locator('[data-pixel-mora]')).toBeVisible();
-  await expect(page.locator('[data-pixel-mora] img').first()).toHaveCSS('image-rendering', 'pixelated');
+  await expect(page.getByRole('status')).toContainText('Dein Unternehmen ist mehr als seine Tools.');
+  await expect(page.locator('[data-jade-presence] img')).toBeVisible();
+  await expect(page.locator('[data-jade-presence] img')).toHaveAttribute('src','/brand/worlds/mora-jade-light.webp');
   // Screenshots can be slow; the film is paused for them and keeps its remaining time.
   const pause = page.getByRole('button', { name: 'Bewegung pausieren' });
   await pause.click();
@@ -183,7 +183,7 @@ test('universe journey: the film runs by itself, pauses, skips, and every light 
   await pause.click();
   // It runs by itself: the second sentence follows without a click.
   await expect(world).toHaveAttribute('data-step', '2', { timeout: 9000 });
-  await expect(page.getByRole('status')).toContainText('MÔRA kennt sie und hält sie zusammen.');
+  await expect(page.getByRole('status')).toContainText('MÔRA hält den Faden. CORE hält den Zusammenhang.');
   // Pause holds it (paused first, so a slow screenshot cannot let the film move on).
   await pause.click();
   await expect(world).toHaveAttribute('data-still', 'true');
@@ -207,7 +207,7 @@ test('universe journey: the film runs by itself, pauses, skips, and every light 
   }
   await noOverflow(page);
   await shot(page, info, 'after-deep-film-end');
-  await page.getByRole('button', { name: 'ARBEIT: Wasser · fließt' }).click();
+  await page.getByRole('button', { name: 'ARBEIT: Aufgaben & Vorgänge' }).click();
   await expect(page).toHaveURL(/\/mora\/deep-view#work$/);
   await expect(page.getByTestId('focus-work')).toContainText('KALENDER');
   await shot(page, info, 'after-deep-light-work');
@@ -232,9 +232,9 @@ test('English universe: planets, moons and the way into the OS', async ({ page }
   await visit(page, '/en/mora/deep-view#work');
   await consent(page);
   await expect(page.getByTestId('focus-work')).toContainText('CALENDAR');
-  await expect(page.getByRole('status')).toContainText('Meeting, mail and task sit side by side.');
+  await expect(page.getByRole('status')).toContainText('A booking links a message, customer, appointment and task.');
   await page.getByRole('button', { name: 'Overview', exact: true }).click();
-  await page.getByRole('button', { name: 'SECURITY: Stone · Check' }).click();
+  await page.getByRole('button', { name: 'SECURITY: Access & boundaries' }).click();
   await expect(page.getByRole('link', { name: 'Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
   await page.getByRole('button', { name: /^Next/ }).click();
   await expect(page.getByRole('link', { name: 'Discover MÔRA in the OS' })).toHaveAttribute('href', '/en/mora#im-os');
@@ -256,7 +256,7 @@ test('reduced motion lands every step at once; short viewport stays usable', asy
   await expect(page.getByRole('link', { name: 'MÔRA im OS entdecken' })).toBeInViewport();
   await noOverflow(page);
   await shot(page, info, 'after-short-reduced-universe');
-  await page.getByRole('button', { name: 'SAIMÔR OS: Erde · alles im Kontext' }).click();
+  await page.getByRole('button', { name: 'SAIMÔR OS: Deine Arbeitswelt' }).click();
   await expect(page.getByTestId('focus-os')).toBeVisible();
   await expect(page.getByRole('button', { name: /^Weiter/ })).toBeInViewport();
   await noOverflow(page);
@@ -279,7 +279,8 @@ test('homepage: MÔRA greets, guides the tour on request and stays quiet otherwi
     await expect(hero.locator('[data-testid="mora-flyby"] button, [data-testid="mora-flyby"] a')).toHaveCount(0);
     const greeting = page.locator('#system').getByTestId('mora-guide');
     await greeting.scrollIntoViewIfNeeded();
-    await expect(greeting.locator('[data-pixel-mora]')).toBeVisible();
+    await expect(greeting.locator('[data-jade-presence] img')).toBeVisible();
+    await greeting.getByRole('button',{name:de?'Rundgang mit MÔRA':'Take a tour with MÔRA'}).click();
     await expect(greeting.getByRole('status')).toContainText(de ? 'Hallo, ich bin MÔRA.' : 'Hi, I’m MÔRA.');
     await expect(page.getByTestId('mora-guide-dock')).toHaveCount(0);
     await noOverflow(page);
@@ -304,6 +305,7 @@ test('homepage: MÔRA greets, guides the tour on request and stays quiet otherwi
   await visit(page, '/de');
   const greeting = page.locator('#system').getByTestId('mora-guide');
   await greeting.scrollIntoViewIfNeeded();
+  await greeting.getByRole('button',{name:'Rundgang mit MÔRA'}).click();
   await greeting.getByRole('button', { name: 'Ich schau selbst' }).click();
   const dock = page.getByTestId('mora-guide-dock');
   await expect(dock).toBeVisible();
