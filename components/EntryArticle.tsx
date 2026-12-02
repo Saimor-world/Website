@@ -22,7 +22,7 @@ export default function EntryArticle({ locale, slug }: Props) {
     .slice(0, 2);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#081410] via-[#0d1b16] to-[#081410] text-white">
+    <main className="min-h-screen bg-gradient-to-b from-[#292844] via-[#36315b] to-[#292844] text-white">
       <article className="relative mx-auto max-w-4xl px-6 py-28 space-y-10">
         <Link
           href={homeHref}
@@ -33,13 +33,13 @@ export default function EntryArticle({ locale, slug }: Props) {
         </Link>
 
         <header className="space-y-5">
-          <div className="flex items-center gap-4 text-xs uppercase tracking-[0.25em] text-emerald-300/80">
+          <div className="flex items-center gap-4 text-xs uppercase tracking-[0.25em] text-violet-300/80">
             <span>{article.category}</span>
             <span className="text-white/35">{article.readTime}</span>
           </div>
           <h1
             className="text-5xl sm:text-6xl font-light leading-tight"
-            style={{ fontFamily: 'Cormorant Garamond, serif' }}
+            style={{ fontFamily: 'system-ui, sans-serif' }}
           >
             {article.title}
           </h1>
@@ -64,13 +64,13 @@ export default function EntryArticle({ locale, slug }: Props) {
               style={{ borderLeft: '3px solid rgba(52,211,153,0.18)' }}
             >
               <div className="flex items-start gap-4">
-                <span className="text-[10px] font-mono text-emerald-400/40 mt-1 shrink-0 pt-1">
+                <span className="text-[10px] font-mono text-violet-400/40 mt-1 shrink-0 pt-1">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div className="space-y-3 flex-1">
                   <h2
-                    className="text-2xl sm:text-3xl text-white group-hover:text-emerald-50 transition-colors"
-                    style={{ fontFamily: 'Cormorant Garamond, serif' }}
+                    className="text-2xl sm:text-3xl text-white group-hover:text-violet-50 transition-colors"
+                    style={{ fontFamily: 'system-ui, sans-serif' }}
                   >
                     {section.title}
                   </h2>
@@ -88,7 +88,7 @@ export default function EntryArticle({ locale, slug }: Props) {
             href={article.ctaHref}
             target={article.ctaHref.startsWith('http') ? '_blank' : undefined}
             rel={article.ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-            className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-bold hover:shadow-lg hover:shadow-emerald-500/20 transition-all"
+            className="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-violet-500 to-pink-500 text-white font-bold hover:shadow-lg hover:shadow-violet-500/20 transition-all"
           >
             <span>{article.ctaLabel}</span>
             <ArrowRight className="w-5 h-5" />
@@ -105,15 +105,15 @@ export default function EntryArticle({ locale, slug }: Props) {
                 <Link
                   key={item.slug}
                   href={`${homeHref}/${item.slug}`}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] hover:border-emerald-500/20 transition-all"
+                  className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] hover:border-violet-500/20 transition-all"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <p className="text-xs uppercase tracking-[0.2em] text-emerald-300/80">{item.category}</p>
-                    <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
+                    <p className="text-xs uppercase tracking-[0.2em] text-violet-300/80">{item.category}</p>
+                    <ArrowRight className="w-4 h-4 text-white/20 group-hover:text-violet-400 group-hover:translate-x-1 transition-all" />
                   </div>
                   <h3
-                    className="text-xl sm:text-2xl text-white mb-2 group-hover:text-emerald-50 transition-colors"
-                    style={{ fontFamily: 'Cormorant Garamond, serif' }}
+                    className="text-xl sm:text-2xl text-white mb-2 group-hover:text-violet-50 transition-colors"
+                    style={{ fontFamily: 'system-ui, sans-serif' }}
                   >
                     {item.title}
                   </h3>

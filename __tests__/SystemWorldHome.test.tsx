@@ -177,7 +177,7 @@ describe('SystemWorldHome', () => {
     expect(screen.queryByTestId('mora-flyby')).toBeNull();
     expect(container.querySelector('[data-jade-presence]')).not.toBeNull();
     expect(container.querySelectorAll('[data-jade-presence]')).toHaveLength(1);
-    expect(container.querySelector('[data-jade-presence] img')).toHaveAttribute('src','/brand/worlds/mora-jade-01.png');
+    expect(container.querySelector('[data-jade-presence] img')).toHaveAttribute('src','/brand/worlds/mora-jade-light.webp');
     expect(screen.getByRole('link',{name:'So funktioniert der Zusammenhang'})).toHaveAttribute('href','/mora#kontext');
     cleanup(); render(<ContextExplorer locale="de"/>);
     fireEvent.click(screen.getByRole('button', { name: 'Zugriff' }));

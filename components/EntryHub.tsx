@@ -28,10 +28,10 @@ const pillarTheme: Record<
     Icon: Shield,
   },
   'ai-business': {
-    borderColor: 'border-l-emerald-400/50',
+    borderColor: 'border-l-violet-400/50',
     bgColor: 'bg-emerald-900/10',
-    iconColor: 'text-emerald-300/80',
-    tagColor: 'text-emerald-300/80',
+    iconColor: 'text-violet-300/80',
+    tagColor: 'text-violet-300/80',
     Icon: Cpu,
   },
 };
@@ -91,18 +91,18 @@ export default function EntryHub({ locale }: { locale: EntryLocale }) {
   const articles = entryContent[locale];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#060d0b] via-[#0a1a14] to-[#060d0b] text-white">
+    <main className="min-h-screen bg-gradient-to-b from-[#292844] via-[#353152] to-[#292844] text-white">
       <div className="relative mx-auto max-w-7xl px-6 py-24 space-y-20">
 
         {/* ── Hero ── */}
         <header className="space-y-5 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-4 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <p className="text-[10px] tracking-[0.45em] uppercase text-emerald-300/80">{content.badge}</p>
+          <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/[0.06] px-4 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-violet-400 animate-pulse" />
+            <p className="text-[10px] tracking-[0.45em] uppercase text-violet-300/80">{content.badge}</p>
           </div>
           <h1
             className="text-5xl sm:text-6xl md:text-7xl font-light leading-tight"
-            style={{ fontFamily: 'Cormorant Garamond, serif' }}
+            style={{ fontFamily: 'system-ui, sans-serif' }}
           >
             {content.title}
           </h1>
@@ -111,9 +111,9 @@ export default function EntryHub({ locale }: { locale: EntryLocale }) {
           </p>
           {/* Horizontal rule with gradient */}
           <div className="pt-4 flex items-center gap-4 justify-center">
-            <div className="h-px w-16 bg-gradient-to-r from-transparent to-emerald-400/30" />
+            <div className="h-px w-16 bg-gradient-to-r from-transparent to-violet-400/30" />
             <span className="text-[9px] tracking-[0.4em] uppercase text-white/20">Saimor</span>
-            <div className="h-px w-16 bg-gradient-to-l from-transparent to-emerald-400/30" />
+            <div className="h-px w-16 bg-gradient-to-l from-transparent to-violet-400/30" />
           </div>
         </header>
 
@@ -162,7 +162,7 @@ export default function EntryHub({ locale }: { locale: EntryLocale }) {
             <p className="text-[10px] uppercase tracking-[0.32em] text-amber-300/60 mb-2">
               {locale === 'de' ? 'Kostenlos · Kein Login · 60 Sekunden' : 'Free · No Login · 60 Seconds'}
             </p>
-            <p className="text-lg font-light text-white/90 leading-snug max-w-md" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            <p className="text-lg font-light text-white/90 leading-snug max-w-md" style={{ fontFamily: 'system-ui, sans-serif' }}>
               {locale === 'de'
                 ? 'Dein kostenloser Security-Check — sieh sofort, wo dein Unternehmen angreifbar ist.'
                 : 'Your free security check — see immediately where your business is exposed.'}
@@ -205,7 +205,7 @@ export default function EntryHub({ locale }: { locale: EntryLocale }) {
                   <PillarIcon className={`w-5 h-5 ${theme.iconColor} shrink-0`} strokeWidth={1.5} />
                   <h2
                     className="text-3xl font-light text-white"
-                    style={{ fontFamily: 'Cormorant Garamond, serif' }}
+                    style={{ fontFamily: 'system-ui, sans-serif' }}
                   >
                     {content.pillarTitles[pillar]}
                   </h2>
@@ -258,7 +258,7 @@ export default function EntryHub({ locale }: { locale: EntryLocale }) {
                         {/* Title */}
                         <h3
                           className="text-2xl font-medium leading-snug mb-3 text-white/95 group-hover:text-white transition-colors"
-                          style={{ fontFamily: 'Cormorant Garamond, serif' }}
+                          style={{ fontFamily: 'system-ui, sans-serif' }}
                         >
                           {article.title}
                         </h3>
