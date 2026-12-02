@@ -289,24 +289,7 @@ body:has([data-public-site]) {
   overflow-x: clip !important;
 }
 
-html:has([data-home-globe]) footer[data-public-footer] {
-  border-top-width: 0;
-  background-color: #050706;
-  /* Contact is paper; let it settle into the night instead of a hard edge. */
-  padding-top: 96px;
-  background-color: #07130f;
-  /* Neue Welt: der Iris-Jade-Abschluss sinkt in die Jade-Nacht. */
-  background-image: linear-gradient(180deg, #16302a 0%, #0b1a15 140px, #07130f 100%);
-}
-/* Lesbar auf der Nacht (mind. 4,5:1): Footer der Startseite, Desktop und Telefon. */
-html:has([data-home-globe]) footer[data-public-footer] { color: #e9e4fb; }
-html:has([data-home-globe]) footer[data-public-footer] :is(p, li, span, h2, h3, a, button, summary) { color: #e9e4fb; }
-html:has([data-home-globe]) footer[data-public-footer] :is(h2, h3) { color: #9fe3c2; }
-html:has([data-home-globe]) footer[data-public-footer] a:hover,
-html:has([data-home-globe]) footer[data-public-footer] a:focus-visible { color: #ffd0dd; text-decoration: underline; text-underline-offset: 4px; }
-html:has([data-home-globe]) footer[data-public-footer] [class*="radial-gradient"] { display: none; }
-html:has([data-home-globe]) footer[data-public-footer] :is([class*="border-"], details) { border-color: rgba(233, 228, 251, .18); }
-html:has([data-home-globe]) footer[data-public-footer] :is(button, [class*="bg-white"]) { background-color: transparent; }
+/* Footer: überall Jade-Nacht (Components/Footer.tsx); Verwandlung „Der Faden“ in FooterPromise. */
 
 /* ── Lite mode: set by lib/lite-mode-script.ts on weak hardware (software GPU, ≤4 cores, …).
    Same look, but no blur, no parallax, no costly endless motion, lighter shadows.
@@ -342,3 +325,7 @@ html.lite [class*="pulseLayer"] {
 [data-mora-focus="true"]{box-shadow:inset 4px 0 0 #d9b24c}
 /* While MÔRA is docked bottom-right, the phone achievement toast sits above her instead of on top of her. */
 @media (max-width: 1023px){body[data-mora-dock="true"] [data-achievement-toast]{bottom:7.5rem}}
+
+/* MÔRA-Rundgang als Bottom Sheet (Telefon): Platz am Seitenende, damit nichts verdeckt bleibt. */
+body[data-mora-sheet="open"] { padding-bottom: 270px; }
+body[data-mora-sheet="min"] { padding-bottom: 84px; }

@@ -69,3 +69,6 @@
 .cta{background:linear-gradient(135deg,#d9d0ff,#c3b6ed);color:#1c1838}
 .trust li{border-color:#b6a6ff44}
 @media(max-width:640px){.title{font-size:clamp(3.4rem,17vw,4.4rem)}.sub{font-size:1.1rem}}
+/* Runde 3 · Telefon: Pause als echte Tippfläche, Lesetext 17 px */
+.pause{width:44px;height:44px}
+@media(max-width:700px){.sub{font-size:17px}}

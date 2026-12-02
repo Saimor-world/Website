@@ -53,3 +53,25 @@
 .dock[data-appearance="jade"]{left:auto;right:max(14px,env(safe-area-inset-right));bottom:max(76px,calc(env(safe-area-inset-bottom) + 76px),var(--consent-banner-height,0px));flex-direction:row}
 .greet[data-appearance="jade"]{min-height:210px}
 @media(max-width:1023px){.dock[data-appearance="jade"]{bottom:max(14px,env(safe-area-inset-bottom),var(--consent-banner-height,0px))}.dock[data-appearance="jade"] .dockBubble{max-width:min(290px,calc(100vw - 140px))}}
+
+/* Telefon-Rundgang: Bottom Sheet ohne Abdunklung, Karten zum Wischen, alles im Daumenbereich. */
+.sheet{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:70;display:grid;gap:8px;padding:10px 10px 12px;border-radius:22px;
+  background:linear-gradient(160deg,#0f2a22,#141331);border:1px solid #b6a6ff55;box-shadow:0 -10px 50px -12px #000c;color:#f6f2ff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:sheetIn .38s cubic-bezier(.2,.9,.3,1) both}
+@keyframes sheetIn{from{transform:translateY(110%)}}
+.sheetHead{display:flex;align-items:center;gap:8px;padding-left:4px}
+.sheetToggle{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:transparent;color:#9fe3c2;font:600 12px/1 var(--saimor-font-mono,monospace);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.sheetClose{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff12;color:#e9e4fb;cursor:pointer}
+.sheetTrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px;margin:0 -10px;overscroll-behavior-x:contain}
+.sheetTrack::-webkit-scrollbar{display:none}
+.sheetCard{flex:0 0 calc(100% - 40px);scroll-snap-align:center;display:grid;align-content:start;gap:8px;min-height:118px;padding:14px 16px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff1a;font:400 16px/1.5 var(--saimor-font-ui,system-ui);transition:border-color .3s,background .3s}
+.sheetCard[data-active="true"]{border-color:#9fe3c266;background:#ffffff14}
+.sheetCard p{margin:0}
+.sheetCard .about{color:#9fe3c2!important;margin:0!important}
+.sheetLink{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-height:40px;color:#d9d0ff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.sheetNav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheetBack{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #b6a6ff55;background:transparent;color:#e9e4fb;cursor:pointer}
+.sheetBack:disabled{opacity:.35;cursor:default}
+.sheetNext{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:linear-gradient(135deg,#d9d0ff,#c3b6ed);color:#1c1838;font:700 15px/1 var(--saimor-font-ui,system-ui);cursor:pointer}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff33;transition:background .3s,width .3s}.dots i[data-on="true"]{width:20px;border-radius:4px;background:#9fe3c2}
+.sheet :is(button,a):focus-visible{outline:3px solid #ff8fb6;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}.sheetCard,.dots i{transition:none}}

@@ -6,7 +6,7 @@ import styles from './SystemWorldHome.module.css';
 import HeroMotionStage from './HeroMotionStage';
 import MoraGuide from './MoraGuide';
 import TruthProbe from './TruthProbe';
-import SignatureMoment from './SignatureMoment';
+import HeroWorkStage from './HeroWorkStage';
 
 type Locale = 'de' | 'en';
 type Props = { locale: Locale };
@@ -15,7 +15,7 @@ type Props = { locale: Locale };
    „Hier bekommt meine Arbeit einen ruhigen Raum. MÔRA hält den Faden, und ich entscheide.“ */
 const COPY = {
   de: {
-    kicker: 'Für alle, die ihr Geschäft selbst tragen',
+    kicker: 'Für alle, die ihr Geschäft selbst tragen', kickerShort: 'Für Selbstständige & kleine Teams',
     statement: ['Arbeit braucht', 'Raum.'],
     lead: 'Mail, Termine und Aufgaben an einem ruhigen Ort. MÔRA hält den Faden. Du entscheidest.',
     cta: 'SAIMÔR OS ansehen', check: 'Kostenloser Security Check',
@@ -44,7 +44,7 @@ const COPY = {
     giftTitle: 'Lass uns über deine Arbeit reden.', giftText: 'Eine kurze Nachricht reicht. Wir antworten persönlich.', giftCta: 'Gespräch anfragen', giftAlt: 'oder schreib an contact@saimor.world',
   },
   en: {
-    kicker: 'For people who run their business themselves',
+    kicker: 'For people who run their business themselves', kickerShort: 'For founders & small teams',
     statement: ['Work needs', 'room.'],
     lead: 'Mail, meetings and tasks in one calm place. MÔRA keeps the thread. You decide.',
     cta: 'See SAIMÔR OS', check: 'Free security check',
@@ -84,13 +84,13 @@ export default function SystemWorldHome({ locale }: Props) {
   return (
     <div className={styles.world} data-home-globe data-saimor-world="website">
       <div className={styles.opening}>
-      <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title">
+      <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title" controlInside>
         <Image src="/images/saimor-cosmos-layer.webp" alt="" fill priority quality={90} sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={styles.lightRays} aria-hidden="true" />
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
-            <p className={styles.kicker}>{c.kicker}</p>
+            <p className={styles.kicker}><span className={styles.kickerLong}>{c.kicker}</span><span className={styles.kickerShort}>{c.kickerShort}</span></p>
             <h1 id="world-title" className={styles.statement}>{c.statement[0]} <em>{c.statement[1]}</em></h1>
             <p className={styles.lead}>{c.lead}</p>
             <div className={styles.actions}>
@@ -100,14 +100,11 @@ export default function SystemWorldHome({ locale }: Props) {
             <ul className={styles.forWhom} aria-label={de ? 'Für wen' : 'For whom'}>{c.forWhom.map(w => <li key={w}>{w}</li>)}</ul>
           </div>
           <div className={styles.moraStage}>
-            <span className={styles.halo} aria-hidden="true" />
-            <span className={styles.ring} aria-hidden="true" /><span className={styles.ring} aria-hidden="true" />
-            <MoraGuide locale={locale} appearance="jade" size={260} />
+            <HeroWorkStage locale={locale}><MoraGuide locale={locale} appearance="jade" size={180} /></HeroWorkStage>
           </div>
         </div>
         <span className={styles.scrollHint} aria-hidden="true" />
       </HeroMotionStage>
-      <div className={styles.signatureBand}><SignatureMoment locale={locale} /></div>
       </div>
 
       <section id="unterschied" className={styles.difference} aria-labelledby="difference-title">
@@ -190,7 +187,6 @@ export default function SystemWorldHome({ locale }: Props) {
           <Link href={contactHref} className={styles.cta}>{c.giftCta}<ArrowRight size={19} aria-hidden="true" /></Link>
           <a href="mailto:contact@saimor.world" className={styles.quietLink}>{c.giftAlt}</a>
         </div>
-        <div className={styles.giftSign}><SignatureMoment locale={locale} compact /></div>
       </section>
     </div>
   );

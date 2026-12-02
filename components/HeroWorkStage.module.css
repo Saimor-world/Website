@@ -1,0 +1,89 @@
+/* Hero „MÔRA ordnet“ – Jade-Nacht, Glas, Goldfäden. Schritte: 0 verstreut · 1 Fäden · 2 ein Vorgang · 3 Freigabe */
+.wrap{display:grid;gap:12px;width:100%;max-width:560px;justify-self:center}
+.stage{position:relative;width:100%;height:clamp(500px,40vw,580px)}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.layer{position:absolute;inset:0}
+.halo{position:absolute;left:50%;top:29%;width:72%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#7fd4a838 0%,#5141ac2e 40%,transparent 68%);filter:blur(8px);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.07;opacity:.85}}
+.mora{position:absolute;left:50%;top:29%;translate:-50% -50%;z-index:4}
+.mora :global([data-testid="mora-guide"]){min-height:0!important;gap:10px!important}
+.mora :global([data-mora-invite]){white-space:nowrap}
+
+/* Fäden */
+.threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1}
+.threads path{fill:none;stroke:#e4c78c;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px #e4c78c);transition:opacity .6s}
+.stage[data-step="1"] .threads path{animation:thread .9s cubic-bezier(.5,0,.3,1) forwards}
+.stage:is([data-step="2"],[data-step="3"]) .threads path{stroke-dashoffset:0;opacity:0}
+.stage[data-step="0"] .threads path{opacity:0}
+@keyframes thread{to{stroke-dashoffset:0}}
+
+/* Arbeitsstücke */
+.chip{position:absolute;z-index:2;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;width:max-content;max-width:62%;padding:10px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#ffffff16,#ffffff08);border:1px solid #b6a6ff44;box-shadow:0 18px 40px -20px #000,inset 0 1px 0 #ffffff1a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#f6f2ff;font:550 14px/1.2 var(--saimor-font-ui,system-ui);white-space:nowrap;translate:-50% -50%;
+  left:var(--x);top:var(--y);rotate:var(--r);
+  transition:left 1.2s cubic-bezier(.6,0,.25,1),top 1.2s cubic-bezier(.6,0,.25,1),rotate 1.2s cubic-bezier(.6,0,.25,1),width 1.2s,opacity .6s,scale .6s,background .6s,border-color .6s;
+  animation:drift 5s ease-in-out infinite alternate}
+.chip svg{color:#9fe3c2}
+.kind{font:600 10.5px/1 var(--saimor-font-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#a9c9bb}
+.text{overflow:hidden;text-overflow:ellipsis}
+@keyframes drift{to{transform:translate(5px,-7px)}}
+.c0{--x:22%;--y:13%;--r:-7deg;animation-delay:-1s}
+.c1{--x:80%;--y:31%;--r:6deg;animation-delay:-2.2s}
+.c2{--x:20%;--y:60%;--r:5deg;animation-delay:-.4s}
+.c3{--x:79%;--y:66%;--r:-6deg;animation-delay:-3s}
+.c4{--x:48%;--y:86%;--r:7deg;animation-delay:-1.7s}
+.stage[data-step="1"] :is(.c3,.c4){opacity:.4}
+.stage[data-step="1"] :is(.c0,.c1,.c2){border-color:#e4c78c99}
+/* ein Vorgang */
+.card{position:absolute;z-index:1;left:50%;top:77%;width:88%;height:45%;translate:-50% -50%;border-radius:22px;background:linear-gradient(160deg,#0f2a22f2,#141331f2);border:1px solid #9fe3c255;box-shadow:0 30px 80px -30px #000,0 0 0 1px #ffffff08 inset;
+  opacity:0;scale:.94;transition:opacity .7s,scale .7s cubic-bezier(.2,.9,.3,1.2)}
+.cardTitle{position:absolute;left:20px;top:14px;font:600 11px/1.2 var(--saimor-font-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#9fe3c2}
+.approve{position:absolute;left:14px;right:14px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;background:#e4c78c1f;border:1px solid #e4c78c66;color:#f3e6c4;font:550 13px/1.2 var(--saimor-font-ui,system-ui);opacity:0;translate:0 8px;transition:opacity .6s .2s,translate .6s .2s}
+.approve>span{display:flex;align-items:center;gap:6px}
+.approve b{padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#f3dcaa,#e4c78c);color:#2a2112;font-weight:700;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 6px #e4c78c33}}
+.stage:is([data-step="2"],[data-step="3"]) .card{opacity:1;scale:1}
+.stage[data-step="3"] .approve{opacity:1;translate:0 0}
+.stage:is([data-step="2"],[data-step="3"]) :is(.c0,.c1,.c2){--r:0deg;--x:50%;width:80%;max-width:80%;animation:none;background:#ffffff0f;border-color:#9fe3c233;box-shadow:none}
+.stage:is([data-step="2"],[data-step="3"]) .c0{--y:66%;--d:0s}
+.stage:is([data-step="2"],[data-step="3"]) .c1{--y:75.5%;--d:.12s}
+.stage:is([data-step="2"],[data-step="3"]) .c2{--y:85%;--d:.24s}
+/* erst ankommen, dann zur Zeile werden */
+.stage:is([data-step="2"],[data-step="3"]) :is(.c0,.c1,.c2){transition:left 1s cubic-bezier(.6,0,.25,1) var(--d,0s),top 1s cubic-bezier(.6,0,.25,1) var(--d,0s),rotate .8s var(--d,0s),width .5s calc(var(--d,0s) + .85s),max-width .5s calc(var(--d,0s) + .85s),background .6s,border-color .6s}
+.stage[data-step="3"] :is(.c0,.c1,.c2){--y-shift:0}
+.stage[data-step="3"] .c0{--y:65.5%}.stage[data-step="3"] .c1{--y:73.5%}.stage[data-step="3"] .c2{--y:81.5%}
+.stage:is([data-step="2"],[data-step="3"]) :is(.c3,.c4){--r:0deg;--y:4%;scale:.82;opacity:.5;animation:none}
+.stage:is([data-step="2"],[data-step="3"]) .c3{--x:16%}.stage:is([data-step="2"],[data-step="3"]) .c4{--x:84%}
+.later{position:absolute;left:50%;top:4%;translate:-50% -50%;font:600 10px/1 var(--saimor-font-mono,monospace);letter-spacing:.2em;text-transform:uppercase;color:#a9c9bb;opacity:0;transition:opacity .6s .6s}
+.stage:is([data-step="2"],[data-step="3"]) .later{opacity:.7}
+
+/* Unterzeile mit Pause direkt daneben */
+.caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px}
+.live{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font:600 11px/1.2 var(--saimor-font-mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#a9c9bb}
+.live i{width:7px;height:7px;border-radius:50%;background:#9fe3c2;box-shadow:0 0 10px #9fe3c2;animation:breathe 2.4s ease-in-out infinite}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#07130fcc;border:1px solid #9fe3c244;color:#e6efe9;font:600 13px/1 var(--saimor-font-ui,system-ui);cursor:pointer}
+.toggle:hover{border-color:#9fe3c2}.toggle:focus-visible{outline:3px solid #ff8fb6;outline-offset:2px}
+
+@media(max-width:640px){
+  .wrap{max-width:none;gap:6px}
+  .stage{height:380px}
+  .mora{top:27%}
+  .mora :global([data-jade-presence]){--jade-size:136px!important}
+  .live{font-size:10px;letter-spacing:.1em}
+  .halo{top:22%;width:90%}
+  .chip{padding:8px 11px;gap:6px;font-size:12.5px;border-radius:12px;max-width:70%}
+  .chip svg{width:13px;height:13px}
+  .kind{display:none}
+  .c0{--x:25%;--y:9%}.c1{--x:79%;--y:27%}.c2{--x:22%;--y:48%}.c3{--x:77%;--y:58%}.c4{--x:46%;--y:70%}
+  .card{top:76%;height:46%;width:96%;border-radius:18px}
+  .cardTitle{left:14px;top:11px;font-size:10px}
+  .stage:is([data-step="2"],[data-step="3"]) :is(.c0,.c1,.c2){width:88%;max-width:88%}
+  .stage:is([data-step="2"],[data-step="3"]) .c0{--y:65%}.stage:is([data-step="2"],[data-step="3"]) .c1{--y:74%}.stage:is([data-step="2"],[data-step="3"]) .c2{--y:83%}
+  .stage[data-step="3"] .c0{--y:62%}.stage[data-step="3"] .c1{--y:70.5%}.stage[data-step="3"] .c2{--y:79%}
+  .approve{left:10px;right:10px;bottom:9px;font-size:12px;padding:6px 6px 6px 10px}
+  .approve b{padding:7px 12px}
+}
+@media(max-height:700px) and (max-width:640px){.stage{height:320px}.mora :global([data-jade-presence]){--jade-size:112px!important}}
+@media(prefers-reduced-motion:reduce){.stage *,.caption *{animation:none!important;transition:none!important}}
+:global([data-paused="true"]) .stage *{animation-play-state:paused!important}

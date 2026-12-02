@@ -74,3 +74,10 @@
 .world .serviceMain h3{font-family:var(--saimor-font-ui,system-ui);font-weight:700;letter-spacing:-.055em;color:#25223e}
 .world .serviceLead{font-family:var(--saimor-font-ui,system-ui);font-style:normal;font-weight:600;letter-spacing:-.02em;color:#5141ac}
 .world .pathsIntro h2,.world .note h2,.world .contact h2{font-weight:700;letter-spacing:-.055em}
+/* Runde 3 · Telefon: Lesetext nie unter 16 px, Links als echte Tippflächen */
+@media(max-width:767px){
+  .lead{font-size:17px;line-height:1.6}
+  .heroActions .secondary{font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+  .process strong{font-size:12px}
+  .pathsIntro p,.details .description{font-size:16px;line-height:1.65}
+}

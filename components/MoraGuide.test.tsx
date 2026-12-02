@@ -142,4 +142,22 @@ describe('MÔRA guides the homepage', () => {
     expect(document.querySelector('[data-mood="sleep"]')).toBeNull();
     expect(screen.getByRole('status')).toHaveTextContent('Hi, I’m MÔRA.');
   });
+
+  it('on a phone, the tour is a bottom sheet with step cards in thumb reach, not a bubble over the page', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width: 700px'), media: query, addEventListener() {}, removeEventListener() {} }));
+    render(<>
+      <section aria-labelledby="world-title"><h1 id="world-title">Saimôr</h1><MoraGuide locale="de" appearance="jade" /></section>
+      {['unterschied', 'os', 'wahr', 'wege', 'gabe'].map(id => <section key={id} id={id}>{id}</section>)}
+    </>);
+    fireEvent.click(screen.getByRole('button', { name: 'Rundgang mit MÔRA' }));
+    const sheet = screen.getByTestId('mora-tour-sheet');
+    expect(scrolled).toHaveBeenLastCalledWith('unterschied');
+    expect(sheet).toHaveTextContent('Rundgang · 1/5');
+    see('home', false);
+    expect(screen.queryByTestId('mora-guide-dock')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter' }));
+    expect(scrolled).toHaveBeenLastCalledWith('os');
+    fireEvent.click(screen.getByRole('button', { name: 'Hinweise schließen' }));
+    expect(screen.queryByTestId('mora-tour-sheet')).toBeNull();
+  });
 });

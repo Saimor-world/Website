@@ -1,0 +1,80 @@
+/* „Der Faden“ – Verwandlung im Footer. Jade-Nacht, Iris-Licht, Goldfaden. */
+.promise{position:relative;isolation:isolate;display:grid;justify-items:center;text-align:center;padding:clamp(56px,8vw,96px) 20px clamp(40px,5vw,64px);color:#f6f2ff;overflow:hidden;
+  background:radial-gradient(60% 70% at 50% 40%,#5141ac40 0%,transparent 70%),radial-gradient(40% 40% at 80% 80%,#9fe3c214 0%,transparent 70%)}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stage{position:relative;width:min(1100px,100%);height:clamp(340px,38vw,440px);--mono-w:clamp(220px,30vw,380px)}
+
+/* Arbeitsfetzen */
+.noise span{position:absolute;padding:6px 10px;border-radius:8px;border:1px solid #9fe3c233;background:#0f2a22cc;color:#a9c9bb;font:600 12px/1 var(--saimor-font-mono,monospace);letter-spacing:.04em;white-space:nowrap;
+  transition:opacity .6s calc(var(--k) * 160ms + 200ms),filter .6s calc(var(--k) * 160ms + 200ms),translate .8s calc(var(--k) * 160ms + 200ms);animation:jitter 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -400ms)}
+.noise span:nth-child(1){left:6%;top:14%;rotate:-8deg}.noise span:nth-child(2){left:24%;top:78%;rotate:6deg}
+.noise span:nth-child(3){left:40%;top:6%;rotate:10deg;color:#ff8fb6}.noise span:nth-child(4){left:62%;top:84%;rotate:-5deg}
+.noise span:nth-child(5){left:80%;top:12%;rotate:7deg}.noise span:nth-child(6){left:88%;top:60%;rotate:-11deg}
+.noise span:nth-child(7){left:2%;top:58%;rotate:4deg}.noise span:nth-child(8){left:52%;top:30%;rotate:-6deg;opacity:.7}
+@keyframes jitter{to{transform:translate(4px,-5px)}}
+.promise:not([data-phase="0"]) .noise span{opacity:0;filter:blur(6px);translate:0 14px}
+
+/* Goldfaden */
+.thread{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.thread path{fill:none;stroke:#e4c78c;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #e4c78caa);transition:stroke-dashoffset 2.2s cubic-bezier(.45,.05,.4,1),opacity 1s}
+.promise:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .thread path{stroke-dashoffset:0}
+.promise[data-phase="2"] .thread path{stroke-width:3;filter:drop-shadow(0 0 12px #e4c78c)}
+.promise:is([data-phase="3"],[data-phase="4"]) .thread path{opacity:0;transition:opacity 1.2s}
+.promise[data-phase="4"] .thread path{stroke-dashoffset:0}
+
+/* Worte → Perlen */
+.line{position:absolute;left:0;right:0;top:50%;translate:0 -50%;margin:0;display:flex;justify-content:center;align-items:baseline;gap:.26em;font:700 clamp(36px,7vw,96px)/1 var(--saimor-font-ui,system-ui);letter-spacing:-.05em;color:#f6f2ff;white-space:nowrap;transition:gap 1s cubic-bezier(.2,.8,.2,1)}
+.word{display:inline-flex;translate:var(--cx) var(--cy);rotate:var(--cr);opacity:.6;transition:translate 1.1s cubic-bezier(.2,.9,.25,1.15) calc(var(--k) * 420ms + 250ms),rotate 1.1s cubic-bezier(.2,.9,.25,1.15) calc(var(--k) * 420ms + 250ms),opacity .8s calc(var(--k) * 420ms + 250ms),scale .8s,filter .8s}
+.fun{font-family:var(--saimor-font-display,serif);font-style:italic;font-weight:600;color:#ff8fb6;letter-spacing:-.02em}
+.initial,.rest{display:inline-block}
+.rest{max-width:4em;overflow:hidden;transition:max-width 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.promise:not([data-phase="0"]) .word{translate:0 0;rotate:0deg;opacity:1}
+.promise[data-phase="2"] .line{gap:.9em}
+.promise[data-phase="2"] .rest{max-width:0;opacity:0}
+.promise[data-phase="2"] .initial{text-transform:uppercase;color:#e4c78c;text-shadow:0 0 30px #e4c78caa;font-family:var(--saimor-font-ui,system-ui);font-style:normal;font-weight:700}
+.promise:is([data-phase="3"],[data-phase="4"]) .rest{max-width:0;opacity:0}
+.promise:is([data-phase="3"],[data-phase="4"]) .line{gap:.1em}
+.promise:is([data-phase="3"],[data-phase="4"]) .word{opacity:0;scale:.5;filter:blur(10px);transition:opacity .9s,scale .9s,filter .9s}
+.promise:is([data-phase="3"],[data-phase="4"]) .initial{text-transform:uppercase;color:#e4c78c}
+
+/* Das echte Monogramm */
+.mono{position:absolute;left:50%;top:50%;width:var(--mono-w);height:auto;translate:-50% -52%;overflow:visible;filter:drop-shadow(0 0 16px #e4c78c66)}
+.mono path{stroke:#e4c78c;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.promise[data-phase="3"] .mono path{animation-name:write;animation-timing-function:linear;animation-fill-mode:forwards}
+.promise[data-phase="4"] .mono path{stroke-dashoffset:0}
+@keyframes write{to{stroke-dashoffset:0}}
+
+/* MÔRA */
+.mora{position:absolute;left:-6%;top:62%;translate:-50% -50%;z-index:2;transition:left 2.2s cubic-bezier(.45,.05,.4,1),top 2.2s cubic-bezier(.45,.05,.4,1);filter:drop-shadow(0 0 18px #9fe3c288)}
+.mora>*{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px)}}
+.promise:is([data-phase="1"],[data-phase="2"]) .mora{left:96%;top:50%}
+.promise:is([data-phase="3"],[data-phase="4"]) .mora{left:calc(50% + var(--mono-w) / 2 + 30px);top:40%;transition-duration:1.6s}
+
+/* Das Geschenk: wenn die Feder fertig ist, wird es warm hinter dem Zeichen */
+.stage::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--mono-w) * 1.9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#e4c78c3d 0%,#c3b6ed1f 38%,transparent 66%);opacity:0;scale:.6;transition:opacity 1.6s 1.4s,scale 1.6s 1.4s cubic-bezier(.2,.9,.3,1)}
+.promise:is([data-phase="3"],[data-phase="4"]) .stage::before{opacity:1;scale:1}
+/* Danach */
+.after{display:grid;justify-items:center;gap:10px;max-width:34rem;margin-top:-8px;opacity:0;transform:translateY(12px);transition:opacity .9s,transform .9s}
+.promise[data-phase="4"] .after{opacity:1;transform:none}
+.eyebrow{margin:0;font:600 12px/1.2 var(--saimor-font-mono,monospace);letter-spacing:.22em;text-transform:uppercase;color:#9fe3c2}
+.motto{margin:0;font:700 clamp(30px,3.4vw,44px)/1.05 var(--saimor-font-ui,system-ui);letter-spacing:-.04em}
+.motto em{font-family:var(--saimor-font-display,serif);font-weight:600;color:#ff8fb6;font-size:1.12em}
+.text{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:#cfd8d3}
+.replay{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 18px;border-radius:999px;border:1px solid #b6a6ff55;background:#ffffff0d;color:#e9e4fb;font:600 14px/1 var(--saimor-font-ui,system-ui);cursor:pointer}
+.replay:hover{background:#ffffff1f}.replay:focus-visible{outline:3px solid #ff8fb6;outline-offset:3px}
+
+@media(max-width:640px){
+  .stage{height:340px;--mono-w:min(62vw,250px)}
+  .line{font-size:clamp(25px,7.2vw,30px)}
+  .word{translate:calc(var(--cx) * .42) calc(var(--cy) * 1.2)}
+  .noise span{font-size:11px}
+  .noise span:nth-child(5){left:66%}.noise span:nth-child(6){left:70%;top:66%}.noise span:nth-child(3){left:36%}
+  .promise:is([data-phase="1"],[data-phase="2"]) .mora{left:88%;top:33%}
+  .promise:is([data-phase="3"],[data-phase="4"]) .mora{left:calc(50% + var(--mono-w) / 2 + 14px);top:38%}
+  .mora :global([data-jade-presence]){--jade-size:48px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .promise *{transition:none!important;animation:none!important}
+  .promise .mono path{stroke-dashoffset:0}
+}

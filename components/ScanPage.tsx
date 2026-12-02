@@ -365,7 +365,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
               <h1 className="text-[clamp(44px,7vw,84px)] font-bold leading-[1] tracking-[-.055em]" style={{ fontFamily: 'system-ui, sans-serif', textWrap: 'balance' }}>
                 {locale === 'de' ? <>Was sieht das <span className="text-[#c3b6ed]">Internet</span> über dein Unternehmen?</> : <>What does the <span className="text-[#c3b6ed]">internet</span> know about your business?</>}
               </h1>
-              <p className="text-white/75 max-w-xl text-base leading-relaxed">{t("Wir prüfen nur öffentliche Signale deiner Domain. Der Bericht wird dein erstes Objekt im Saimôr OS.")}</p>
+              <p className="text-white/80 max-w-xl text-[17px] leading-relaxed sm:text-lg">{t("Wir prüfen nur öffentliche Signale deiner Domain. Der Bericht wird dein erstes Objekt im Saimôr OS.")}</p>
             </header>
 
             <form onSubmit={startScan} className="flex flex-col gap-4">

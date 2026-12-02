@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import SignatureMoment from './SignatureMoment';
+import FounderSignature from './FounderSignature';
 
 type Locale = 'de' | 'en';
 
@@ -29,7 +29,7 @@ const COPY = {
   },
   de: {
     eyebrow: 'SAIMÔR / ÜBER UNS',
-    title: 'Räume und Technik', accent: 'zusammendenken.',
+    title: 'Räume und Technik', accent: 'zusammen\u00addenken.',
     intro: 'Hinter SAIMÔR steht Marius Fahrländer, ein unabhängiger Gründer aus Stuttgart.',
     facts: [
       ['Name', 'Marius Fahrländer'],
@@ -64,23 +64,23 @@ export default function AboutFounder({ locale }: { locale: Locale }) {
         <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-20">
           <section aria-labelledby="about-story">
             <h2 id="about-story" className="font-sans text-4xl font-bold tracking-[-.05em]">{c.storyTitle}</h2>
-            <div className="mt-6 space-y-5 border-t border-[#b9b1df]/60 pt-6 text-[15px] leading-7 text-[#51485e]">
+            <div className="mt-6 space-y-5 border-t border-[#b9b1df]/60 pt-6 text-[17px] leading-8 text-[#4c4560]">
               {c.story.map((p) => <p key={p}>{p}</p>)}
             </div>
           </section>
 
           <aside className="self-start rounded-[1.6rem] bg-[#0f2a22] border border-[#b6a6ff55] p-7 text-[#fcfaf7] sm:p-9">
-            <div className="mb-6"><SignatureMoment locale={locale} compact /></div>
+            <div className="mb-7 border-b border-white/10 pb-7"><FounderSignature locale={locale} /></div>
             <dl className="divide-y divide-white/10">
               {c.facts.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[110px_1fr] gap-4 py-3.5 text-sm">
+                <div key={k} className="grid grid-cols-[110px_1fr] gap-4 py-3.5 text-[15px]">
                   <dt className="font-mono text-[11px] uppercase tracking-[.16em] text-[#ffd0dd]/80">{k}</dt>
                   <dd className="text-white/85">{v}</dd>
                 </div>
               ))}
             </dl>
             <h3 className="mt-8 font-sans text-3xl font-bold tracking-[-.04em]">{c.ctaTitle}</h3>
-            <p className="mt-3 text-sm leading-6 text-white/70">{c.ctaText}</p>
+            <p className="mt-3 text-base leading-7 text-white/75">{c.ctaText}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href={c.contactHref} className="inline-flex min-h-11 items-center rounded-md bg-[#ffd0dd] px-5 text-sm font-semibold text-[#36315b] transition hover:bg-[#ffe6ee]">{c.contact}</Link>
               <a href={`mailto:${c.mail}`} className="inline-flex min-h-11 items-center rounded-md border border-white/25 px-5 text-sm text-white/85 transition hover:border-white/50">{c.mail}</a>

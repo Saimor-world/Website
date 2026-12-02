@@ -17,3 +17,8 @@
   .control[data-embedded="true"] summary{width:36px;min-height:36px;height:36px}
 }
 @media(prefers-reduced-motion:reduce){.control{transition:none}}
+/* Telefon: der Ton-Knopf sitzt in der ersten Kopfzeile neben den eigenen Knöpfen, nie über dem Titel oder dem Zurück-Link. */
+@media(max-width:700px){
+  .control:not([data-encounter="true"]):not([data-embedded="true"]){right:max(118px,calc(env(safe-area-inset-right) + 112px))}
+  .control[data-encounter="true"]{top:max(4px,env(safe-area-inset-top));left:auto;right:max(112px,calc(env(safe-area-inset-right) + 106px))}
+}

@@ -33,3 +33,10 @@ Stand: 02.12.2026, Website-PR „Runde 2“ (Jade-Nacht + Lila/Iris). In dieser 
 ## 6. Prüfen beim Umsetzen
 - Kontrast ≥ 4,5:1 für Text auf `#07130f` (Papier `#f6f2ff`, Jade-Text `#9fe3c2`, Lila `#d9d0ff` erfüllen das).
 - Vorher/Nachher-Screens 1440×900 und 390×844 wie bei der Website.
+
+## Runde 3 (02.12.2026)
+- **„MÔRA ordnet“** (Website-Hero, `components/HeroWorkStage.tsx`): lose Stücke → Fäden → ein Vorgang → Freigabe. Dieselbe Bildsprache (Glas-Chips, Goldfaden `#e4c78c`, Freigabe-Knopf in Gold) sollte das OS für „MÔRA hat etwas vorbereitet“ übernehmen.
+- **„Der Faden“** (Footer, `components/FooterPromise.tsx`): Versprechen → MWFA → echtes MF-Monogramm. Im OS denkbar als Abschluss-Moment (z. B. erster Tag, erste Freigabe).
+- **Unterschriften:** `signature-real.ts` ist echt (Touch-Aufnahme). `signature-drawn.ts` („Fahrländer“) ist GEZEICHNET, nicht echt (`DRAWN_NAME_IS_REAL = false`); nur im Gründerbereich. Das OS darf den gezeichneten Namen nicht als Unterschrift verwenden.
+- **Telefon-Rundgang:** Bottom Sheet ohne Abdunklung, wischbare Schrittkarten, Weiter/Zurück im Daumenbereich (`MoraGuide`, `data-testid="mora-tour-sheet"`). Gutes Muster für OS-Onboarding auf dem Telefon.
+- **Lite-Modus:** Stroke-Zeichnungen tragen `data-cheap-motion`, damit sie auch auf schwacher Hardware schreiben statt springen.

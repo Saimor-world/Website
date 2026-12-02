@@ -13,17 +13,17 @@ vi.mock('next/image', () => ({
 afterEach(cleanup);
 
 describe('SystemWorldHome', () => {
-  it('tells one story in order: hero, signature, difference, OS proof, but true?, ways, gift', () => {
+  it('tells one story in order: hero, difference, OS proof, but true?, ways, gift', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
     const hero = container.querySelector('#world-title')?.closest('section');
-    const order = [hero, ...['#signature', '#unterschied', '#os', '#wahr', '#wege', '#gabe'].map(id => container.querySelector(id))];
+    const order = [hero, ...['#unterschied', '#os', '#wahr', '#wege', '#gabe'].map(id => container.querySelector(id))];
     expect(order.every(Boolean)).toBe(true);
     const sections = [...container.querySelectorAll('section')];
     const positions = order.map(s => sections.indexOf(s as HTMLElement));
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
     expect(container.querySelectorAll('h1')).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Arbeit braucht Raum.');
-    expect(hero!.nextElementSibling?.querySelector('#signature')).not.toBeNull();
+    expect(container.querySelector('#signature')).toBeNull();
   });
 
   it('has one main call to action in the hero and keeps the real entry paths', () => {
@@ -112,17 +112,13 @@ describe('SystemWorldHome', () => {
     expect(screen.getByTestId('yori-room-preview')).toHaveTextContent('Eine Rechnung ist noch offen.');
   });
 
-  it('turns Make work fun again into MWFA and Marius’ real signature, right after the hero', () => {
-    for (const locale of ['de', 'en'] as const) {
-      const { container } = render(<SystemWorldHome locale={locale} />);
-      const signature = container.querySelector('#signature')!;
-      expect(screen.getByRole('heading', { name: 'Make work fun again.' })).toBeInTheDocument();
-      expect(signature).toHaveTextContent('Marius Fahrländer');
-      expect(signature.querySelectorAll('[data-sign-stroke]')).toHaveLength(3);
-      expect(screen.getByRole('button', { name: locale === 'de' ? 'Verwandlung ansehen' : 'Watch the transformation' })).toBeInTheDocument();
-      expect(container.querySelectorAll('#signature')).toHaveLength(1);
-      expect(container.querySelector('#gabe [data-sign-stroke]')).not.toBeNull();
-      cleanup();
-    }
+  it('opens with MÔRA sorting loose work into one matter, with the pause control right beside it', () => {
+    const { container } = render(<SystemWorldHome locale="de" />);
+    const stage = container.querySelector('[data-hero-stage]')!;
+    expect(stage).toHaveTextContent('Bestellung: 3 Torten, Sa');
+    expect(stage).toHaveTextContent('Ein Vorgang');
+    expect(stage.parentElement).toContainElement(screen.getByRole('button', { name: 'Bewegung pausieren' }));
+    expect(screen.getByRole('button', { name: 'Rundgang mit MÔRA' })).toBeInTheDocument();
+    expect(container.querySelector('[data-sign-stroke]')).toBeNull();
   });
 });
