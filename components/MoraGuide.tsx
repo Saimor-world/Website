@@ -172,7 +172,7 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
 
   const home = <div ref={anchor} className={styles.greet} data-testid="mora-guide" data-appearance={appearance} data-phase={phase} data-docked={docked}>
     <button ref={homeFigure} type="button" className={styles.figure} aria-label={c.poke} onClick={() => { hop(); setPoked(true); if (phase === 'greet') setTalking(true); }}>
-      {appearance==='jade' ? <JadePresence size={142} decorative state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
+      {appearance==='jade' ? <JadePresence size={188} decorative state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
     </button>
     {appearance==='jade' && phase==='greet' && !talking ? <button type="button" className={styles.invitation} onClick={()=>{setPoked(true);setTalking(true)}}>{locale==='de'?'Rundgang mit MÔRA':'Take a tour with MÔRA'}<ArrowRight size={14}/></button> : null}
     {mounted && phase === 'greet' && talking && (consent || poked) ? <div className={styles.bubble} role="status">
@@ -195,7 +195,7 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
       <button type="button" className={styles.close} aria-label={c.close} onClick={() => { setTalking(false); setPhase('quiet'); try { window.localStorage.setItem(GUIDE_KEY, 'quiet'); } catch {} }}><X size={14} aria-hidden="true" /></button>
     </div> : null}
     <button ref={dockFigure} type="button" className={styles.dockFigure} aria-label={c.poke} aria-expanded={talking} onClick={() => { hop(); setTalking(value => !value); }}>
-      {appearance==='jade' ? <JadePresence size={62} decorative state={speaking?'speak':'rest'}/> : <PixelMora scale={2} mood={mood} look={speaking && mood === 'idle' ? -1 : look} still={paused} />}
+      {appearance==='jade' ? <JadePresence size={96} decorative state={speaking?'speak':'rest'}/> : <PixelMora scale={2} mood={mood} look={speaking && mood === 'idle' ? -1 : look} still={paused} />}
     </button>
   </aside>, document.body) : null;
 
