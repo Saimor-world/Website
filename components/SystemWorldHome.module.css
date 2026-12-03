@@ -384,3 +384,8 @@
 @media(max-width:640px) and (max-height:700px){.heroInner{padding-top:84px}.statement{font-size:clamp(50px,15vw,62px)}.moraStage{min-height:360px}}
 .heroToggle{left:4%;right:auto;bottom:8%}
 .sloganFun::after{display:none}
+/* Mobil: Pause-Knopf oben rechts in der Bühne, damit er nicht mit der MÔRA-Statuszeile kollidiert */
+@media(max-width:640px){
+  .heroToggle{left:auto;right:14px;top:2px;bottom:auto;width:40px;min-height:40px;padding:0;justify-content:center}
+  .heroToggleText{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
