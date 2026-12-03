@@ -34,7 +34,7 @@ g[data-taken] .thread{opacity:.85;stroke:#ffc2dc;stroke-dasharray:none}
 @keyframes fly{0%{opacity:0;transform:rotate(calc(var(--k) * 30deg)) translateX(10px)}25%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--k) * 30deg + 40deg)) translateX(150px) scale(.6)}}
 
 .say{position:absolute;left:50%;bottom:-6px;translate:-50% 0;width:max-content;max-width:min(92%,420px);margin:0;pointer-events:auto;text-align:center;
-  font:500 14px/1.45 var(--saimor-font-ui,system-ui);color:#f3efff;text-shadow:0 1px 10px #12102a}
+  font:500 14px/1.45 var(--saimor-font-ui,system-ui);color:#f6f3ff;background:#292844d9;padding:9px 14px;border-radius:16px;border:1px solid #dedfff33;backdrop-filter:blur(8px);box-shadow:0 10px 30px -12px #12102a}
 .say span{font-weight:700}
 .osLink{display:inline-flex;align-items:center;gap:4px;margin-left:6px;color:#ffc2dc;font-weight:700;text-decoration:none;border-bottom:1px solid #ffc2dc77;min-height:32px}
 .again{display:inline-flex;align-items:center;gap:5px;margin-left:10px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff14;color:#f3efff;font:600 12px/1 var(--saimor-font-ui,system-ui);cursor:pointer}
