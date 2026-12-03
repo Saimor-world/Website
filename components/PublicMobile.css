@@ -73,3 +73,22 @@
  html:has(#saimor-mobile-menu) [data-testid="site-ambient"],html:has(#saimor-mobile-menu) [data-testid="mora-companion"]{visibility:hidden;pointer-events:none}
  html:has([data-public-site] :is(input:not([type="checkbox"]),textarea,select):focus) [data-testid="site-ambient"],html:has([data-public-site] :is(input:not([type="checkbox"]),textarea,select):focus) [data-testid="mora-companion"]{visibility:hidden;pointer-events:none}
 }
+
+
+/* Same material on desktop and phone; only the Lichtung homepage uses this nav tint. */
+[data-public-header][data-lichtung-home="true"] {--nav-ink:#292844;--nav-glass:#e9e3f2f0;--nav-line:#78679955;--nav-sage:#e0eae2}
+[data-public-header][data-lichtung-home="true"] [data-public-lockup],
+[data-public-header][data-lichtung-home="true"] [data-public-menu-toggle]{
+  background:var(--nav-glass);color:var(--nav-ink);border-color:var(--nav-line);box-shadow:none;
+}
+[data-public-header][data-lichtung-home="true"] [data-testid="site-ambient"]{
+  background:var(--nav-sage);color:#293c35;border-color:#6b827055;box-shadow:none;
+}
+[data-public-header][data-lichtung-home="true"] [data-testid="site-ambient"][data-enabled="true"]>button>svg{color:#425d4e}
+@media(min-width:768px){
+  [data-public-header][data-lichtung-home="true"]>div>div{background:var(--nav-glass);border-color:var(--nav-line);box-shadow:none}
+  [data-public-header][data-lichtung-home="true"] [data-public-lockup]{background:transparent;border-color:transparent}
+}
+@media(max-width:767px){
+  [data-public-header][data-lichtung-home="true"][data-scrolled="true"]{background:linear-gradient(#ebe5f4,#ebe5f4de 78%,#ebe5f400)}
+}

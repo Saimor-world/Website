@@ -434,3 +434,43 @@
 .heroSee{align-self:center;width:fit-content}
 @media(max-width:640px){.actions{align-items:center}.actions .cta{width:100%}.heroSee{margin-top:2px}}
 .heroSee{padding:0 2px;border-bottom-width:1px;justify-content:center}
+
+
+/* Pastel Lichtung: the stage is lavender / sage; Jade remains MÔRA's own light. */
+.hero{
+  color:#292844;
+  background:radial-gradient(ellipse at 86% 28%,#dce9df 0%,#dce9df00 53%),
+    radial-gradient(ellipse at 12% 18%,#f1eafb 0%,#f1eafb00 62%),
+    linear-gradient(155deg,#d9d4ee 0%,#e6dff2 55%,#e8eee8 100%);
+}
+.canopy{opacity:.13}
+.heroShade{
+  background:radial-gradient(ellipse at 17% 32%,#f3edf884,transparent 58%),
+    linear-gradient(180deg,#e1daee00 75%,#fcfaf7 100%);
+}
+.statement{
+  color:#292844;text-shadow:none;
+  font-size:clamp(62px,7vw,114px);
+}
+.statement em{background:none;color:#51417c}
+.slogan{color:#393354;font-size:clamp(24px,2.7vw,37px);margin-top:16px!important}
+.sloganFun{background:none;color:#a52e62;-webkit-text-fill-color:currentColor;filter:none}
+.lead{color:#403b55;text-shadow:none;margin-top:18px!important}
+.actions{margin-top:26px}
+.hero .heroCta{background:#53458a;color:#fff;box-shadow:0 12px 30px -13px #53458a99}
+.hero .heroCta:hover{background:#443574}
+.hero .heroSee{color:#413672;border-color:#51417c66}
+.hero .heroSee:hover{color:#312550;border-color:#51417c}
+.hero .heroCta:focus-visible,.hero .heroSee:focus-visible,.heroToggle:focus-visible{outline-color:#a52e62}
+.heroToggle{background:#e8eee9;color:#333d43;border-color:#64766b66;backdrop-filter:none}
+.heroToggle:hover{border-color:#51685b}
+.contextKnot{
+  display:block;width:clamp(52px,10vw,112px);aspect-ratio:1;border:1px solid #63598a80;border-radius:28%;
+  background:radial-gradient(circle,#605089 0 8%,#afc9b8 9% 14%,#e6eee8 15% 29%,#d0c8e9 30% 31%,#eee9f6 32%);
+  box-shadow:0 10px 24px #29284424;
+}
+@media(max-width:640px){
+  .statement{font-size:clamp(48px,14vw,66px)}
+  .slogan{font-size:clamp(22px,6.1vw,30px);margin-top:14px!important}
+  .actions{margin-top:20px}
+}

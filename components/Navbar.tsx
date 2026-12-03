@@ -128,7 +128,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <header data-public-header data-scrolled={scrolled} data-light={isLightPage} className="fixed inset-x-0 top-0 z-50">
+      <header data-public-header data-lichtung-home={isHome || undefined} data-scrolled={scrolled} data-light={isLightPage} className="fixed inset-x-0 top-0 z-50">
         <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6 sm:pt-4">
           <div className={`flex h-[50px] items-center justify-between bg-transparent px-1 transition-colors duration-200 md:h-[58px] md:border md:px-4 md:backdrop-blur-lg ${isLightPage
             ? (scrolled
@@ -140,6 +140,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
           }`}>
             <Link
               href={homeHref}
+              data-public-lockup
               className={`group inline-flex h-12 shrink-0 items-center gap-2 rounded-full border pl-1.5 pr-3.5 shadow-[0_7px_22px_rgba(3,21,12,.24)] backdrop-blur-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c02e65] md:gap-2.5 md:border-transparent md:pl-0 md:pr-1 md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/12 bg-[#fcfaf7]/95 text-[#28243f] md:bg-transparent' : 'border-[#dedfff]/25 bg-[#292844]/90 text-[#f5f3e9] md:bg-transparent'}`}
               aria-label={locale === 'de' ? 'SAIMÔR Startseite' : 'SAIMÔR home'}
               onClick={() => track('Saimôr')}
@@ -168,7 +169,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
                 <ShieldCheck className="h-3.5 w-3.5" />{copy.entry}
               </Link>
 
-              <button ref={toggleRef} type="button" onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#28243f]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
+              <button ref={toggleRef} type="button" data-public-menu-toggle onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#28243f]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
                 {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
               </button>
             </div>

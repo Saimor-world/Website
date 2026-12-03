@@ -44,7 +44,7 @@ export default function HeroWorkStage({ locale, children }: { locale: Locale; ch
     const stage = stageRef.current;
     if (step !== 1 || !stage) return;
     const box = stage.getBoundingClientRect();
-    const mora = stage.querySelector('[data-jade-presence]')?.getBoundingClientRect();
+    const mora = stage.querySelector('[data-work-stage-center]')?.getBoundingClientRect();
     if (!mora || !box.width) return;
     const mx = mora.left + mora.width / 2 - box.left, my = mora.top + mora.height / 2 - box.top;
     const d = [0, 1, 2].map(k => {
@@ -77,7 +77,7 @@ export default function HeroWorkStage({ locale, children }: { locale: Locale; ch
           <Icon size={15} /><span className={styles.kind}>{it.kind}</span><span className={styles.text}>{it.text}</span></span>; })}
         <span className={styles.later}>{c.later}</span>
       </div>
-      <div className={styles.mora}>{children}</div>
+      <div className={styles.mora} data-work-stage-center>{children}</div>
     </div>
     <div className={styles.caption}><span className={styles.live}><i />{c.live}</span><button type="button" className={styles.toggle} aria-pressed={paused} aria-label={locale === 'de' ? 'Animation pausieren' : 'Pause animation'} onClick={() => setPaused(v => !v)}>
       {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}<span aria-hidden="true">{paused ? (locale === 'de' ? 'Abspielen' : 'Play') : 'Pause'}</span></button></div>

@@ -131,30 +131,31 @@ export default function CookieBanner() {
           exit={{ y: 20, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
           aria-label={copy.title}
+          data-saimor-consent
           className="fixed bottom-3 left-3 right-3 z-[10000] sm:bottom-4 sm:left-4 sm:right-auto"
         >
-          <div className="max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[#d8c69c]/20 bg-[#0b291e]/95 shadow-[0_8px_32px_rgba(2,18,10,.35)] backdrop-blur-xl sm:max-w-none">
-            <div className="h-px bg-gradient-to-r from-[#d6a848]/60 via-[#7fd4c1]/40 to-transparent" />
+          <div className="max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[#869a8c]/45 bg-[#e7efe8]/[.98] shadow-[0_8px_32px_rgba(41,40,68,.22)] backdrop-blur-xl sm:max-w-none">
+            <div className="h-px bg-gradient-to-r from-[#a795c7] via-[#95ad9b] to-transparent" />
 
             <div className="p-3">
               {!showDetails ? (
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#a9d3b6]/25 bg-[#a9d3b6]/[0.06] text-[#b8dec3]">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#8ba894]/45 bg-[#d4e4d9] text-[#36574a]">
                     <Shield className="h-3.5 w-3.5" />
                   </div>
-                  <span className="flex-1 min-w-[120px] text-[13px] leading-snug text-white/80">{copy.body}</span>
+                  <span className="flex-1 min-w-[120px] text-[13px] leading-snug text-[#3f4354]">{copy.body}</span>
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={rejectAll}
-                      className="min-h-[44px] min-w-[44px] rounded-full border border-white/40 px-3 py-2 text-[13px] font-semibold text-white/90 transition hover:border-white/60 hover:bg-white/10"
+                      className="min-h-[44px] min-w-[44px] rounded-full border border-[#647c6b]/65 px-3 py-2 text-[13px] font-semibold text-[#292844] transition hover:border-[#465f4f] hover:bg-[#d8e5da]"
                     >
                       {copy.essential}
                     </button>
                     <button
                       type="button"
                       onClick={acceptAll}
-                      className="min-h-[44px] min-w-[44px] rounded-full bg-[#f4efde] px-3 py-2 text-[13px] font-semibold text-[#102b1d] transition hover:bg-white"
+                      className="min-h-[44px] min-w-[44px] rounded-full bg-[#53458a] px-3 py-2 text-[13px] font-semibold text-white transition hover:bg-[#443574]"
                     >
                       {copy.acceptAll}
                     </button>
@@ -162,13 +163,13 @@ export default function CookieBanner() {
                       type="button"
                       onClick={() => setShowDetails(true)}
                       aria-expanded={showDetails}
-                      className="ml-1 flex h-[44px] w-[44px] items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white"
+                      className="ml-1 flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#4d5562] transition hover:bg-[#d8e5da] hover:text-[#292844]"
                       aria-label={copy.settings}
                     >
                       <ChevronDown className="h-4 w-4" />
                     </button>
                   </div>
-                  <a href={privacyHref} className="mt-2 block text-[12px] text-white/50 underline-offset-2 transition hover:text-white/80 hover:underline sm:hidden">
+                  <a href={privacyHref} className="mt-2 block text-[12px] text-[#4d5562] underline-offset-2 transition hover:text-[#3f4354] hover:underline sm:hidden">
                     {copy.privacy}
                   </a>
                 </div>
@@ -176,15 +177,15 @@ export default function CookieBanner() {
                 <div className="w-[min(340px,calc(100vw-2rem))]">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#a9d3b6]/25 bg-[#a9d3b6]/[0.06] text-[#b8dec3]">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#8ba894]/45 bg-[#d4e4d9] text-[#36574a]">
                         <Shield className="h-3.5 w-3.5" />
                       </div>
-                      <h2 className="text-[13px] font-semibold text-white/90">{copy.title}</h2>
+                      <h2 className="text-[13px] font-semibold text-[#292844]">{copy.title}</h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowDetails(false)}
-                      className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white"
+                      className="flex h-[44px] w-[44px] items-center justify-center rounded-full text-[#4d5562] transition hover:bg-[#d8e5da] hover:text-[#292844]"
                       aria-label={copy.less}
                     >
                       <X className="h-4 w-4" />
@@ -192,37 +193,37 @@ export default function CookieBanner() {
                   </div>
 
                   <div className="mt-3 space-y-2">
-                    <div className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2">
+                    <div className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-[#9dad9e]/40 bg-[#f1f5f0] px-3 py-2">
                       <div className="flex items-center gap-2">
-                        <Check className="h-3.5 w-3.5 text-[#7fd4c1]" />
-                        <span className="text-[13px] text-white/80">{copy.essentialTitle}</span>
+                        <Check className="h-3.5 w-3.5 text-[#36574a]" />
+                        <span className="text-[13px] text-[#3f4354]">{copy.essentialTitle}</span>
                       </div>
-                      <span className="font-mono text-[12px] uppercase tracking-[.1em] text-[#7fd4c1]/70">ON</span>
+                      <span className="font-mono text-[12px] uppercase tracking-[.1em] text-[#36574a]">ON</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setAnalyticsEnabled((value) => !value)}
-                      className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-left transition hover:bg-white/[0.04]"
+                      className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border border-[#9dad9e]/40 bg-[#f1f5f0] px-3 py-2 text-left transition hover:bg-[#e2ece3]"
                     >
                       <div className="flex items-center gap-2">
-                        {analyticsEnabled ? <Eye className="h-3.5 w-3.5 text-[#e7cd8c]" /> : <EyeOff className="h-3.5 w-3.5 text-white/40" />}
-                        <span className="text-[13px] text-white/80">{copy.analyticsTitle}</span>
+                        {analyticsEnabled ? <Eye className="h-3.5 w-3.5 text-[#524182]" /> : <EyeOff className="h-3.5 w-3.5 text-[#626b72]" />}
+                        <span className="text-[13px] text-[#3f4354]">{copy.analyticsTitle}</span>
                       </div>
-                      <span className={`font-mono text-[12px] uppercase tracking-[.1em] ${analyticsEnabled ? 'text-[#e7cd8c]' : 'text-white/35'}`}>
+                      <span className={`font-mono text-[12px] uppercase tracking-[.1em] ${analyticsEnabled ? 'text-[#524182]' : 'text-[#626b72]'}`}>
                         {analyticsEnabled ? 'ON' : 'OFF'}
                       </span>
                     </button>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between gap-2">
-                    <a href={privacyHref} className="text-[12px] text-white/60 underline-offset-2 transition hover:text-white/80 hover:underline">
+                    <a href={privacyHref} className="text-[12px] text-[#4d5562] underline-offset-2 transition hover:text-[#3f4354] hover:underline">
                       {copy.privacy}
                     </a>
                     <button
                       type="button"
                       onClick={acceptSelected}
-                      className="min-h-[44px] rounded-full border border-[#d6a848]/25 px-4 py-2 text-[13px] font-semibold text-[#e7cd8c] transition hover:border-[#d6a848]/50 hover:bg-[#d6a848]/10"
+                      className="min-h-[44px] rounded-full border border-[#79649a]/55 px-4 py-2 text-[13px] font-semibold text-[#524182] transition hover:border-[#524182] hover:bg-[#ddd4ec]"
                     >
                       {copy.save}
                     </button>

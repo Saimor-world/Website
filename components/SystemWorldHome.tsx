@@ -4,7 +4,6 @@ import { ArrowRight, ArrowUpRight, LogIn, ShieldCheck } from 'lucide-react';
 
 import styles from './SystemWorldHome.module.css';
 import HeroMotionStage, { HeroMotionToggle } from './HeroMotionStage';
-import JadePresence from './JadePresence';
 import MyzelSpores from './MyzelSpores';
 import MoraGuide from './MoraGuide';
 import TruthProbe from './TruthProbe';
@@ -19,7 +18,6 @@ const COPY = {
   de: {
     statement: ['Arbeit braucht', 'Raum.'], hello: 'Schön, dass du da bist.',
     lead: 'SAIMÔR OS bringt Post, Termine und Aufgaben an einen ruhigen Ort. MÔRA hält den Faden, du entscheidest.',
-    perks: ['Ein Ort', 'MÔRA ordnet', 'Du gibst frei'],
     cta: 'SAIMÔR OS ausprobieren', ctaSee: 'So sieht das OS aus', check: 'Kostenloser Security Check',
     diffEyebrow: 'Der Unterschied',
     diffScattered: ['Die Anfrage im Postfach.', 'Der Termin im Kalender.', 'Die Aufgabe im Kopf.'],
@@ -44,7 +42,6 @@ const COPY = {
   en: {
     statement: ['Work needs', 'room.'], hello: 'Good to have you here.',
     lead: 'SAIMÔR OS brings mail, meetings and tasks into one calm place. MÔRA keeps the thread, you decide.',
-    perks: ['One place', 'MÔRA prepares', 'You approve'],
     cta: 'Try SAIMÔR OS', ctaSee: 'See what the OS looks like', check: 'Free security check',
     diffEyebrow: 'The difference',
     diffScattered: ['The request in your inbox.', 'The meeting in your calendar.', 'The task in your head.'],
@@ -88,7 +85,6 @@ export default function SystemWorldHome({ locale }: Props) {
             <h1 id="world-title" className={styles.statement}>{c.statement[0]} <em>{c.statement[1]}</em></h1>
             <p className={styles.slogan}>Make work <span className={styles.sloganFun}>fun</span> again.</p>
             <p className={styles.lead}>{c.lead}</p>
-            <ul className={styles.perks}>{c.perks.map((x) => <li key={x}>{x}</li>)}</ul>
             <div className={styles.actions}>
               <Link href={de ? '/demo' : '/demo?lang=en'} className={`${styles.cta} ${styles.heroCta}`}>{c.cta}<ArrowRight size={19} aria-hidden="true" /></Link>
               <Link href="#os" className={styles.heroSee}>{c.ctaSee}</Link>
@@ -114,7 +110,7 @@ export default function SystemWorldHome({ locale }: Props) {
             <ul className={styles.scattered}>{c.diffScattered.map(line => <li key={line}>{line}</li>)}</ul>
             <h2 id="difference-title" className={styles.joined}>{c.diffJoined}</h2>
           </div>
-          <HeroWorkStage locale={locale}><JadePresence size={150} decorative alive state="listen" /></HeroWorkStage>
+          <HeroWorkStage locale={locale}><span className={styles.contextKnot} aria-hidden="true" /></HeroWorkStage>
         </div>
       </section>
 

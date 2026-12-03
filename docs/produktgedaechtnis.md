@@ -36,6 +36,7 @@ Belege im Repository: [Startseite](../components/SystemWorldHome.tsx), [bestehen
 | 02.12.2026 | Header und Abschluss gemeinsam beurteilen. | Beim Ankommen führt die Marke. Am Ende darf die Mission in Marius’ Signatur übergehen. Material, Licht und Typografie sollen beide Momente verbinden. |
 | 02.12.2026 | Startseite neu aus einer Geschichte gebaut (docs/website-story.md): Hero → Unterschied → echter OS-Beleg → Aber wahr? + Security Check → YORI/Studio → Gabe mit einem CTA. | Marius: „viel zu wenig geändert, volle Autonomie“. Bildherkunfts-Beschriftungen, Schwelle, Erdhorizont, Showcase und doppelte Studio-/Kontaktblöcke entfallen. Unterseiten bekommen den gemeinsamen Himmel-Hero aus design-system/saimor-tokens.css, das jetzt global geladen wird. Farben, MWFA und Signatur bleiben. |
 | 03.12.2026 | Im öffentlichen Header führt die ausgeschriebene Wortmarke SAIMÔR neben dem bestehenden Siegel, auch auf kleinen Bildschirmen. | Der Entwurf „Lichtung“ bleibt erhalten. Der Header bleibt als Einstieg in SAIMÔR erkennbar; der Produktlink führt zum OS-Beleg statt zum entfallenen Abschnitt #products. |
+| 03.12.2026 | „Lichtung“ ruhiger abstimmen: heller Lavendel und Salbei, Jade bleibt MÔRA. | Schriftzug, Ton, Menü und Datenschutz teilen dieselbe Materialwelt. Im Hero fassen Text und Slogan das Versprechen zusammen; in der zweiten Szene steht die Verknüpfung im Mittelpunkt statt einer zweiten MÔRA. Datenschutzwahl, OS-Beleg und Produktwege bleiben. |
 
 ## Entwicklungsstand und offene Prüfung
 
