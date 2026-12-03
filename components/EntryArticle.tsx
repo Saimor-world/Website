@@ -22,7 +22,7 @@ export default function EntryArticle({ locale, slug }: Props) {
     .slice(0, 2);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#292844] via-[#36315b] to-[#292844] text-white">
+    <main className="min-h-screen bg-gradient-to-b from-[#2d3f37] via-[#395348] to-[#2d3f37] text-white">
       <article className="relative mx-auto max-w-4xl px-6 py-28 space-y-10">
         <Link
           href={homeHref}

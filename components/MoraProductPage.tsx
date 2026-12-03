@@ -94,12 +94,12 @@ export default function MoraProductPage({ locale }: Props) {
 
   return (
     <div className={styles.page} data-testid="mora-product" data-paused={still}>
-      <section className="border-y border-white/[.08] bg-[#52468f] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
+      <section className="border-y border-white/[.08] bg-[#416556] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.78fr_1.22fr] lg:items-center">
           <div>
             <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#9fe3c2]">{c.exampleEyebrow}</p>
             <h2 className="mt-5 font-sans text-4xl font-bold leading-[.96] tracking-[-.055em] text-white/95 sm:text-6xl">{c.exampleTitle}</h2>
-            <p className="mt-6 max-w-xl text-[17px] leading-7 text-[#e5dfea]/90 sm:text-lg">{c.exampleBody}</p>
+            <p className="mt-6 max-w-xl text-[17px] leading-7 text-[#e1e8e5]/90 sm:text-lg">{c.exampleBody}</p>
           </div>
           <div className={styles.contextBlock}>
             <div className={styles.contextMap} role="group" aria-label={c.contextHint}>
@@ -132,8 +132,8 @@ export default function MoraProductPage({ locale }: Props) {
             
             <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#9fe3c2]">{c.deepEyebrow}</p>
             <h2 className="mt-5 font-sans text-5xl font-bold leading-[.92] tracking-[-.06em] sm:text-7xl">{c.deepTitle}</h2>
-            <p className="mt-6 max-w-xl text-[17px] leading-7 text-[#e5dfea]/90 sm:text-lg">{c.deepText}</p>
-            <Link href={deepHref} className="group mt-8 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-[#ffc1d1] transition hover:text-[#ffe4ee]">{c.deepCta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+            <p className="mt-6 max-w-xl text-[17px] leading-7 text-[#e1e8e5]/90 sm:text-lg">{c.deepText}</p>
+            <Link href={deepHref} className="group mt-8 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-[#ffcac1] transition hover:text-[#ffe8e4]">{c.deepCta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
           </div>
         </div>
       </section>

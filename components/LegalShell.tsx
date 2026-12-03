@@ -50,7 +50,7 @@ export default function LegalShell({ children, locale }: LegalShellProps) {
   const copy = legalNavigation[locale];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#292844] pb-24 pt-28 text-white selection:bg-violet-400/25">
+    <div className="relative min-h-screen overflow-hidden bg-[#2d3f37] pb-24 pt-28 text-white selection:bg-violet-400/25">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -left-40 top-24 h-[34rem] w-[34rem] rounded-full bg-violet-500/[0.07] blur-[130px]" />
         <div className="absolute -right-48 top-[28rem] h-[38rem] w-[38rem] rounded-full bg-pink-400/[0.05] blur-[150px]" />

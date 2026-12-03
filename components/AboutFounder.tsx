@@ -54,7 +54,7 @@ const COPY = {
 export default function AboutFounder({ locale }: { locale: Locale }) {
   const c = COPY[locale];
   return (
-    <div data-contact-page data-about-page className="min-h-screen bg-[#fcfaf7] pb-24 text-[#28243f]">
+    <div data-contact-page data-about-page className="min-h-screen bg-[#f9fbf8] pb-24 text-[#293a33]">
       <header data-world-hero className="px-6 pb-20 pt-32 sm:pb-28 sm:pt-44"><div className="mx-auto max-w-6xl">
         <p data-world-eyebrow>{c.eyebrow}</p>
         <h1 className="mt-5 max-w-4xl text-[clamp(52px,7.4vw,112px)]">{c.title} <em>{c.accent}</em></h1>
@@ -64,17 +64,17 @@ export default function AboutFounder({ locale }: { locale: Locale }) {
         <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-20">
           <section aria-labelledby="about-story">
             <h2 id="about-story" className="font-sans text-4xl font-bold tracking-[-.05em]">{c.storyTitle}</h2>
-            <div className="mt-6 space-y-5 border-t border-[#b9b1df]/60 pt-6 text-[17px] leading-8 text-[#4c4560]">
+            <div className="mt-6 space-y-5 border-t border-[#bad6ca]/60 pt-6 text-[17px] leading-8 text-[#3a4741]">
               {c.story.map((p) => <p key={p}>{p}</p>)}
             </div>
           </section>
 
-          <aside className="self-start rounded-[1.6rem] bg-[#0f2a22] border border-[#b6a6ff55] p-7 text-[#fcfaf7] sm:p-9">
+          <aside className="self-start rounded-[1.6rem] bg-[#0f2a22] border border-[#baebd755] p-7 text-[#f9fbf8] sm:p-9">
             <div className="mb-7 border-b border-white/10 pb-7"><FounderName locale={locale} /></div>
             <dl className="divide-y divide-white/10">
               {c.facts.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[110px_1fr] gap-4 py-3.5 text-[15px]">
-                  <dt className="font-mono text-[11px] uppercase tracking-[.16em] text-[#ffd0dd]/80">{k}</dt>
+                  <dt className="font-mono text-[11px] uppercase tracking-[.16em] text-[#ffd7d0]/80">{k}</dt>
                   <dd className="text-white/85">{v}</dd>
                 </div>
               ))}
@@ -82,7 +82,7 @@ export default function AboutFounder({ locale }: { locale: Locale }) {
             <h3 className="mt-8 font-sans text-3xl font-bold tracking-[-.04em]">{c.ctaTitle}</h3>
             <p className="mt-3 text-base leading-7 text-white/75">{c.ctaText}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={c.contactHref} className="inline-flex min-h-11 items-center rounded-md bg-[#ffd0dd] px-5 text-sm font-semibold text-[#36315b] transition hover:bg-[#ffe6ee]">{c.contact}</Link>
+              <Link href={c.contactHref} className="inline-flex min-h-11 items-center rounded-md bg-[#ffd7d0] px-5 text-sm font-semibold text-[#395348] transition hover:bg-[#ffeae6]">{c.contact}</Link>
               <a href={`mailto:${c.mail}`} className="inline-flex min-h-11 items-center rounded-md border border-white/25 px-5 text-sm text-white/85 transition hover:border-white/50">{c.mail}</a>
             </div>
           </aside>

@@ -28,6 +28,8 @@ export function DemoLaunchButton({
 
   async function handleClick() {
     if (loading) return;
+    // Statische Vorschau (ohne Server): der echte Demo-Start läuft auf saimor.world.
+    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === '1') { window.location.href = `https://saimor.world/demo${locale === 'en' ? '?lang=en' : ''}`; return; }
     setLoading(true);
     setError(false);
     try {

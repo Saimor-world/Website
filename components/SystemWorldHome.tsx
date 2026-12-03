@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, LogIn, ShieldCheck } from 'lucide-react';
 import styles from './SystemWorldHome.module.css';
 import HeroMotionStage, { HeroMotionToggle } from './HeroMotionStage';
 import JadePresence from './JadePresence';
+import MyzelSpores from './MyzelSpores';
 import MoraGuide from './MoraGuide';
 import TruthProbe from './TruthProbe';
 import HeroWorkStage from './HeroWorkStage';
@@ -78,12 +79,12 @@ export default function SystemWorldHome({ locale }: Props) {
       <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title" controlInside>
         <div className={styles.heroShade} aria-hidden="true" />
         <div className={styles.lightRays} aria-hidden="true" />
-        <div className={styles.motes} aria-hidden="true">{Array.from({ length: 9 }, (_, k) => <i key={k} style={{ ['--k' as string]: k }} />)}</div>
+        <div className={styles.motes} aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} style={{ ['--k' as string]: k }} />)}</div>
+        <div className={styles.canopy} aria-hidden="true" />
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <h1 id="world-title" className={styles.statement}>{c.statement[0]} <em>{c.statement[1]}</em></h1>
             <p className={styles.slogan}>Make work <span className={styles.sloganFun}>fun</span> again.</p>
-            <p className={styles.lead}>{c.lead}</p>
             <div className={styles.actions}>
               <Link href="#os" className={`${styles.cta} ${styles.heroCta}`}>{c.cta}<ArrowRight size={19} aria-hidden="true" /></Link>
             </div>
@@ -91,8 +92,8 @@ export default function SystemWorldHome({ locale }: Props) {
           <div className={styles.moraStage}>
             <span className={styles.halo} aria-hidden="true" />
             <span className={styles.ring} aria-hidden="true" /><span className={styles.ring} aria-hidden="true" />
-            <p className={styles.hello}>{c.hello}</p>
-            <MoraGuide locale={locale} appearance="jade" size={260} />
+            <MoraGuide locale={locale} appearance="jade" size={220} />
+            <MyzelSpores locale={locale} />
             <HeroMotionToggle className={styles.heroToggle} textClassName={styles.heroToggleText} />
           </div>
         </div>

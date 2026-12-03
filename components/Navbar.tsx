@@ -132,22 +132,22 @@ export default function Navbar({ locale }: { locale: Locale }) {
         <div className="mx-auto max-w-7xl px-3 pt-3 sm:px-6 sm:pt-4">
           <div className={`flex h-[50px] items-center justify-between bg-transparent px-1 transition-colors duration-200 md:h-[58px] md:border md:px-4 md:backdrop-blur-lg ${isLightPage
             ? (scrolled
-              ? 'md:border-[#b7afe6]/25 md:bg-[#fcfaf7]/95 md:shadow-[0_8px_24px_rgba(23,57,42,.10)]'
-              : 'md:border-[#b7afe6]/20 md:bg-[#fcfaf7]/90 md:shadow-[0_8px_24px_rgba(23,57,42,.08)]')
+              ? 'md:border-[#b9dccd]/25 md:bg-[#f9fbf8]/95 md:shadow-[0_8px_24px_rgba(23,57,42,.10)]'
+              : 'md:border-[#b9dccd]/20 md:bg-[#f9fbf8]/90 md:shadow-[0_8px_24px_rgba(23,57,42,.08)]')
             : (scrolled
-              ? 'md:border-[#b6a6ff]/[0.28] md:bg-[#0b1a15]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
+              ? 'md:border-[#baebd7]/[0.28] md:bg-[#0b1a15]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
               : 'md:border-transparent md:bg-transparent')
           }`}>
-            <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/12 bg-[#fffaf2]/95' : 'border-[#c4dfca]/25 bg-[#0b1a15]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
+            <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#293a33]/12 bg-[#f7fbf6]/95' : 'border-[#c4dfca]/25 bg-[#0b1a15]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
               <span className="block h-9 w-9 shrink-0"><BrandSigil priority /></span>
               <span className="hidden sm:block">
-                <span className={`block font-sans text-sm font-semibold leading-none tracking-[.15em] ${isLightPage ? 'text-[#28243f]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
+                <span className={`block font-sans text-sm font-semibold leading-none tracking-[.15em] ${isLightPage ? 'text-[#293a33]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
               </span>
             </Link>
 
             <nav className="hidden items-center gap-1 md:flex" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => track(item.label)} className={`px-3 py-2 font-mono text-[12px] font-semibold uppercase tracking-[.14em] transition ${isLightPage ? 'text-[#28243f]/70 hover:text-[#28243f]' : 'text-[#d9eadf]/70 hover:text-[#fffdf2]'}`}>
+                <Link key={item.href} href={item.href} onClick={() => track(item.label)} className={`px-3 py-2 font-mono text-[12px] font-semibold uppercase tracking-[.14em] transition ${isLightPage ? 'text-[#293a33]/70 hover:text-[#293a33]' : 'text-[#d9eadf]/70 hover:text-[#f7fbf6]'}`}>
                   {item.label}
                 </Link>
               ))}
@@ -155,17 +155,17 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
             <div className="flex items-center gap-1.5 sm:gap-2">
               <ScrollAmbient locale={locale} embedded />
-              <Link href={getSwitchHref()} className={`hidden h-9 min-w-9 items-center justify-center border px-2 font-mono text-[12px] font-semibold tracking-[.1em] transition sm:flex ${isLightPage ? 'border-[#28243f]/20 bg-[#28243f]/8 text-[#28243f]/70 hover:border-[#28243f]/40 hover:text-[#28243f]' : 'border-[#a8cdb5]/20 bg-[#18382b]/62 text-[#e4eee7]/70 hover:border-[#b6d9c3]/34 hover:text-white'}`} aria-label={`Switch language to ${otherLocale.toUpperCase()}`}>{otherLocale.toUpperCase()}</Link>
+              <Link href={getSwitchHref()} className={`hidden h-9 min-w-9 items-center justify-center border px-2 font-mono text-[12px] font-semibold tracking-[.1em] transition sm:flex ${isLightPage ? 'border-[#293a33]/20 bg-[#293a33]/8 text-[#293a33]/70 hover:border-[#293a33]/40 hover:text-[#293a33]' : 'border-[#a8cdb5]/20 bg-[#18382b]/62 text-[#e4eee7]/70 hover:border-[#b6d9c3]/34 hover:text-white'}`} aria-label={`Switch language to ${otherLocale.toUpperCase()}`}>{otherLocale.toUpperCase()}</Link>
 
-              <a href={loginHref} className={`hidden h-9 items-center gap-2 border px-3 font-mono text-[12px] font-semibold uppercase tracking-[.1em] transition lg:flex ${isLightPage ? 'border-[#28243f]/20 bg-[#28243f]/8 text-[#28243f]/70 hover:border-[#28243f]/40 hover:text-[#28243f]' : 'border-[#a8cdb5]/20 bg-[#18382b]/62 text-[#e4eee7]/70 hover:border-[#b6d9c3]/34 hover:text-white'}`} onClick={() => track(copy.login)}>
+              <a href={loginHref} className={`hidden h-9 items-center gap-2 border px-3 font-mono text-[12px] font-semibold uppercase tracking-[.1em] transition lg:flex ${isLightPage ? 'border-[#293a33]/20 bg-[#293a33]/8 text-[#293a33]/70 hover:border-[#293a33]/40 hover:text-[#293a33]' : 'border-[#a8cdb5]/20 bg-[#18382b]/62 text-[#e4eee7]/70 hover:border-[#b6d9c3]/34 hover:text-white'}`} onClick={() => track(copy.login)}>
                 <LogIn className="h-3.5 w-3.5" />{copy.login}
               </a>
 
-              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#28243f] text-[#fcfaf7] hover:bg-[#5141ac]' : 'bg-[#e4c78c] text-[#254638] hover:bg-[#efdab0]'}`} onClick={() => track(copy.entry)}>
+              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#293a33] text-[#f9fbf8] hover:bg-[#437661]' : 'bg-[#e4c78c] text-[#254638] hover:bg-[#efdab0]'}`} onClick={() => track(copy.entry)}>
                 <ShieldCheck className="h-3.5 w-3.5" />{copy.entry}
               </Link>
 
-              <button ref={toggleRef} type="button" onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#28243f]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
+              <button ref={toggleRef} type="button" onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#293a33]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
                 {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
               </button>
             </div>
@@ -174,8 +174,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
       </header>
 
       {menuOpen && (
-        <div ref={menuRef} id="saimor-mobile-menu" role="dialog" aria-modal="true" aria-label={copy.menu} className="fixed inset-0 z-40 overflow-y-auto bg-[#30233e] px-5 pb-8 pt-24 md:hidden">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_4%_12%,rgba(192,139,194,.25),transparent_34%),radial-gradient(ellipse_at_96%_18%,rgba(157,111,182,.24),transparent_35%),radial-gradient(ellipse_at_50%_88%,rgba(203,158,195,.18),transparent_42%),linear-gradient(180deg,#392b4a_0%,#30233e_52%,#4b355b_100%)]" />
+        <div ref={menuRef} id="saimor-mobile-menu" role="dialog" aria-modal="true" aria-label={copy.menu} className="fixed inset-0 z-40 overflow-y-auto bg-[#283932] px-5 pb-8 pt-24 md:hidden">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_4%_12%,rgba(149,184,169,.25),transparent_34%),radial-gradient(ellipse_at_96%_18%,rgba(91,137,118,.24),transparent_35%),radial-gradient(ellipse_at_50%_88%,rgba(203,164,158,.18),transparent_42%),linear-gradient(180deg,#31443c_0%,#283932_52%,#2f413a_100%)]" />
           <div className="pointer-events-none absolute left-1/2 top-[35%] h-72 w-72 -translate-x-1/2 rounded-full border border-[#e8d394]/30" />
           <div className="pointer-events-none absolute left-1/2 top-[35%] h-48 w-48 -translate-x-1/2 translate-y-12 rounded-full border border-[#9ad4bc]/25" />
 
@@ -185,7 +185,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             <nav className="mt-7 border-t border-[#cce0d2]/22">
               {navItems.map((item, index) => (
                 <Link key={item.href} href={item.href} onClick={() => { setMenuOpen(false); track(item.label); }} className="flex items-center justify-between border-b border-[#cce0d2]/20 py-4">
-                  <span className="font-serif text-[32px] font-light tracking-[-.03em] text-[#fbfbf4]">{item.label}</span>
+                  <span className="font-serif text-[32px] font-light tracking-[-.03em] text-[#f6f9f6]">{item.label}</span>
                   <span className="font-mono text-[12px] tracking-[.18em] text-[#d5e4d9]/62">0{index + 1}</span>
                 </Link>
               ))}

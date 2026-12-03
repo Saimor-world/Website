@@ -52,3 +52,15 @@ Marius: „Farben HELLER überall … Wir brauchen Liebe.“ Die Website ist umg
 - **Footer** hell (Creme → Lila). Die Verwandlung „Lichtschnitt“ läuft auf heller Bühne: Schrift erst als Schatten, MÔRAs Licht färbt sie Iris → Rosé → Gold, dann MWFA als Wortmarke (Iris → Jade) mit Goldglanz. Kein Monogramm mehr.
 - **Gründername** typografisch (Marius · *Fahrländer* in Gold-Verlauf), keine gezeichnete Signatur.
 - Für das OS heißt das: Hintergründe der Räume auf Morgenlicht-Töne heben, Jade für MÔRA, Fokus und aktive Zustände reservieren, Kontraste (AA) neu prüfen.
+
+## Runde 5 · „Lichtung“ (03.12.) – ersetzt „Morgenlicht“
+
+Marius zu Runde 4: „Das ist nicht mehr Saimor.“ Creme und Lila haben die Identität verwischt. Neue Richtung, für Website und OS gleich:
+
+- **Wald → Lichtung → Erde.** Oben Wald im Morgenlicht (Jade `#0e3328` → `#2f6f58`, Sonnengold `#f6dfae`), in der Mitte die helle Lichtung (Salbei-Papier `#f3f7f2`, `#e7f1ea`, Waldtinte `#12261f`), unten die Erde mit Myzel (`#0a261e`).
+- **Primär** Jade `#1f6b52` (Buttons, Links, Fokus); auf Wald heller Knopf `#f3f7f2` mit Jade-Text.
+- **Koralle nur für „fun“** (`#e0553c`, hell `#ff9a82`): das Wort, Glühwürmchen, der Puls, wenn MÔRA etwas aufnimmt. Sonst nirgends.
+- **Kein Lila-Pastell, keine Creme.** Lila bleibt höchstens als Spur in Bildern.
+- **Schrift:** Display-Überschriften in Cormorant Garamond (wie die Wortmarke), alles andere Sans.
+- **MÔRA** ist der Jade-Orb aus mora-ui; auf der Website nimmt sie lose Arbeit über Myzel-Fäden auf (Hero „Lichtung“).
+- Für das OS heißt das: Räume dürfen heller werden (Salbei statt Nacht), der Wald bleibt als Rahmen; Koralle für Freude/Erfolg statt Rosa.
