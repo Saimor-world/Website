@@ -117,7 +117,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
     : { system: 'Products', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'About', entry: 'Security Check', login: 'Access', menu: 'Menu' };
 
   const navItems = [
-    { href: anchorHref('products'), label: copy.system },
+    { href: anchorHref('os'), label: copy.system },
     { href: moraHref, label: copy.mora },
     { href: locale === 'de' ? '/yori' : '/en/yori', label: copy.yori },
     { href: locale === 'de' ? '/studio' : '/en/studio', label: copy.studio },
@@ -138,11 +138,14 @@ export default function Navbar({ locale }: { locale: Locale }) {
               ? 'md:border-[#b6a6ff]/[0.28] md:bg-[#292844]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
               : 'md:border-transparent md:bg-transparent')
           }`}>
-            <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/12 bg-[#fcfaf7]/95' : 'border-[#dedfff]/25 bg-[#292844]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
-              <span className="block h-9 w-9 shrink-0"><BrandSigil priority /></span>
-              <span className="hidden sm:block">
-                <span className={`block font-sans text-sm font-semibold leading-none tracking-[.15em] ${isLightPage ? 'text-[#28243f]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
-              </span>
+            <Link
+              href={homeHref}
+              className={`group inline-flex h-12 shrink-0 items-center gap-2 rounded-full border pl-1.5 pr-3.5 shadow-[0_7px_22px_rgba(3,21,12,.24)] backdrop-blur-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c02e65] md:gap-2.5 md:border-transparent md:pl-0 md:pr-1 md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/12 bg-[#fcfaf7]/95 text-[#28243f] md:bg-transparent' : 'border-[#dedfff]/25 bg-[#292844]/90 text-[#f5f3e9] md:bg-transparent'}`}
+              aria-label={locale === 'de' ? 'SAIMÔR Startseite' : 'SAIMÔR home'}
+              onClick={() => track('Saimôr')}
+            >
+              <span className="block h-9 w-9 shrink-0" aria-hidden="true"><BrandSigil priority /></span>
+              <span data-public-wordmark className="whitespace-nowrap font-sans text-[17px] font-bold leading-none tracking-[.11em] md:text-[18px]">SAIMÔR</span>
             </Link>
 
             <nav className="hidden items-center gap-1 md:flex" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>

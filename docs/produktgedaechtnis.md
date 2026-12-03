@@ -35,6 +35,7 @@ Belege im Repository: [Startseite](../components/SystemWorldHome.tsx), [bestehen
 | 02.12.2026 | Vier beschriftete Kästen im Orbit und die Anrede „Dein Gegenüber“ verwerfen. | Auf dem Telefon konkurrierten die Kästen mit dem Siegel. Die Anrede schrieb MÔRA eine persönliche Beziehung zu, bevor eine Begegnung stattgefunden hatte. |
 | 02.12.2026 | Header und Abschluss gemeinsam beurteilen. | Beim Ankommen führt die Marke. Am Ende darf die Mission in Marius’ Signatur übergehen. Material, Licht und Typografie sollen beide Momente verbinden. |
 | 02.12.2026 | Startseite neu aus einer Geschichte gebaut (docs/website-story.md): Hero → Unterschied → echter OS-Beleg → Aber wahr? + Security Check → YORI/Studio → Gabe mit einem CTA. | Marius: „viel zu wenig geändert, volle Autonomie“. Bildherkunfts-Beschriftungen, Schwelle, Erdhorizont, Showcase und doppelte Studio-/Kontaktblöcke entfallen. Unterseiten bekommen den gemeinsamen Himmel-Hero aus design-system/saimor-tokens.css, das jetzt global geladen wird. Farben, MWFA und Signatur bleiben. |
+| 03.12.2026 | Im öffentlichen Header führt die ausgeschriebene Wortmarke SAIMÔR neben dem bestehenden Siegel, auch auf kleinen Bildschirmen. | Der Entwurf „Lichtung“ bleibt erhalten. Der Header bleibt als Einstieg in SAIMÔR erkennbar; der Produktlink führt zum OS-Beleg statt zum entfallenen Abschnitt #products. |
 
 ## Entwicklungsstand und offene Prüfung
 
