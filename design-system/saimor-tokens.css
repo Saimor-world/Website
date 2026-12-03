@@ -5,17 +5,17 @@
 
 :root {
   /* Kern-Palette (Stand 10) */
-  --saimor-ink: #25223e;          /* Text auf Papier, Überschriften */
+  --saimor-ink: #292844;          /* Text auf Papier, Überschriften */
   --saimor-night: #28243f;        /* dunkle Flächen, Footer-Text auf Papier */
   --saimor-night-deep: #292844;   /* Unterseiten-Grund, Horizont des Heros */
   --saimor-paper: #fcfaf7;        /* Tageslicht-Flächen */
   --saimor-iris: #5141ac;         /* Primärfarbe: Links, Buttons, Fokus */
   --saimor-iris-ink: #5344b3;     /* Claim-Akzent */
   --saimor-fun: #c02e65;          /* das „fun“ in MWFA */
-  --saimor-lilac: #c3b6ed;        /* Himmel, ruhige Flächen */
+  --saimor-lilac: #dedfff;        /* Himmel, ruhige Flächen */
   --saimor-rose: #f3b1c8;         /* warmer Akzent */
-  --saimor-blush: #ffd0dd;        /* Buttons auf Nacht (MÔRA-Karte) */
-  --saimor-gold: #e4c78c;         /* Linien, Signatur */
+  --saimor-blush: #ffd3a0;        /* Buttons auf Nacht (MÔRA-Karte) */
+  --saimor-gold: #ffd3a0;         /* Linien, Signatur */
   --saimor-muted: #51485e;        /* Fließtext zweiter Ordnung auf Papier */
 
   /* MÔRA: gesichtslose Jade-Lichtkugel (Asset jade-light.webp), überall gleich */
@@ -36,7 +36,7 @@
 
   /* Kontrast-Regeln für Links auf Nacht (mindestens 4,5:1) */
   --saimor-link-on-night: #e9e4fb;
-  --saimor-link-on-night-hover: #ffd0dd;
+  --saimor-link-on-night-hover: #ffd3a0;
 }
 
 /* Welten: gleiche Kern-Tokens, eigener Raum */
@@ -52,27 +52,27 @@
 /* ── Morgenlicht (Runde 4): hell, warm, viel Licht. Tiefe Jade nur noch als Akzent. ──
    Weltseiten-Hero der Unterseiten. Markup: <section data-world-hero> … <p data-world-eyebrow> <h1> … <em> … <p data-world-lead> */
 :root {
-  --saimor-cream: #fffaf2;        /* warmer Grund */
+  --saimor-cream: #fcfaf7;        /* warmer Grund */
   --saimor-peach: #ffe6d3;        /* Morgenlicht */
   --saimor-blush-light: #ffe1ea;
   --saimor-lilac-mist: #ece6ff;
-  --saimor-gold-light: #f3dcaa;
+  --saimor-gold-light: #ffd3a0;
   --saimor-jade-deep: #1f5c47;    /* Akzent: MÔRA-Nähe, kleine Marker, Fokus */
   --saimor-jade-night: #07130f;   /* nur noch für Bildschirm-Rahmen (OS-Einblicke) */
   --saimor-forest: #0f2a22;
   --saimor-jade-text: #9fe3c2;
   --saimor-paper-on-dark: #f6f2ff;
-  --saimor-lilac-light: #d9d0ff;
+  --saimor-lilac-light: #dedfff;
   --saimor-fun-light: #ff8fb6;
 }
 html [data-world-hero] {
   position: relative; isolation: isolate; overflow: hidden;
   color: #f6f2ff;
   background:
-    radial-gradient(45% 55% at 88% 0%, #f6dfae44 0%, transparent 70%),
+    radial-gradient(45% 55% at 88% 0%, #ffd3a044 0%, transparent 70%),
     radial-gradient(50% 55% at 50% 52%, #7fd4a826 0%, transparent 70%),
     radial-gradient(60% 50% at 0% 100%, #c02e6538 0%, transparent 70%),
-    linear-gradient(170deg, #1c1838 0%, #2b2561 42%, #4637a6 82%, #5b49bd 100%);
+    linear-gradient(170deg, #292844 0%, #2b2561 42%, #4637a6 82%, #5b49bd 100%);
 }
 /* Lichtstreifen und feine Myzel-Linie am Boden: Jade als Akzent, nicht als Fläche */
 html [data-world-hero]::before {
@@ -94,9 +94,9 @@ html [data-world-hero] h1 {
 }
 html [data-world-hero] h1 em {
   display: block; font-style: italic; color: var(--saimor-lilac);
-  background: linear-gradient(100deg, #d9d0ff 0%, #ffd0dd 55%, #f6dfae 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  background: linear-gradient(100deg, #dedfff 0%, #ffd3a0 55%, #ffd3a0 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: #ffd0dd; }
+html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: #ffd3a0; }
 html [data-world-hero] [data-world-lead] { color: #e1dbf7; }
 html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline: 3px solid #ff8fb6; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html [data-world-hero] * { transition: none !important; } }

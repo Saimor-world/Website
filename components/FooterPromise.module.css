@@ -1,12 +1,12 @@
 /* „Lichtschnitt“ – Footer-Verwandlung im Morgenlicht: helle Bühne, Iris, Rosé und Gold. Nur transform/opacity/filter/mask. */
 .promise{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:clamp(64px,9vw,120px) 20px clamp(44px,6vw,72px);color:#28243f;overflow:hidden;
-  background:radial-gradient(60% 55% at 50% 40%,#fff1d2 0%,transparent 70%),radial-gradient(45% 45% at 10% 90%,#ffdbe6 0%,transparent 70%),radial-gradient(45% 45% at 92% 12%,#e6ddff 0%,transparent 70%)}
+  background:radial-gradient(60% 55% at 50% 40%,#fff1d2 0%,transparent 70%),radial-gradient(45% 45% at 10% 90%,#ffdbe6 0%,transparent 70%),radial-gradient(45% 45% at 92% 12%,#dedfff 0%,transparent 70%)}
 .promise::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
   background:repeating-linear-gradient(90deg,#5141ac0d 0 1px,transparent 1px 120px);-webkit-mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 40%,#000,transparent)}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .stage{position:relative;width:100%;max-width:1200px;overflow:visible;height:clamp(360px,34vw,460px);display:grid;place-items:center;perspective:1000px}
 .bloom{position:absolute;left:50%;top:50%;width:min(900px,120%);aspect-ratio:2;translate:-50% -50%;border-radius:50%;
-  background:radial-gradient(closest-side,#fff6dc 0%,#f3dcaa66 34%,#d9d0ff55 60%,transparent 100%);opacity:0;scale:.7;filter:blur(10px);transition:opacity 1.8s,scale 2.4s cubic-bezier(.2,.8,.2,1)}
+  background:radial-gradient(closest-side,#fff6dc 0%,#ffd3a066 34%,#dedfff55 60%,transparent 100%);opacity:0;scale:.7;filter:blur(10px);transition:opacity 1.8s,scale 2.4s cubic-bezier(.2,.8,.2,1)}
 
 /* Der Satz: zwei deckungsgleiche Ebenen, dunkel und entzündet */
 .words{position:absolute;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:100%;transform-style:preserve-3d;
@@ -26,7 +26,7 @@
 
 /* MÔRAs Licht fährt einmal durch */
 .light{position:absolute;top:50%;left:-50%;translate:-50% -50%;display:grid;place-items:center;opacity:0;pointer-events:none}
-.cone{position:absolute;width:44vw;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff8e8dd,#fff1c8aa 30%,#f3dcaa44 55%,transparent 72%);filter:blur(6px)}
+.cone{position:absolute;width:44vw;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#fff8e8dd,#fff1c8aa 30%,#ffd3a044 55%,transparent 72%);filter:blur(6px)}
 .promise[data-phase="2"] .light{animation:sweep 1.9s cubic-bezier(.55,.05,.45,.95) forwards}
 .promise[data-phase="2"] .lit{animation:reveal 1.9s cubic-bezier(.55,.05,.45,.95) forwards}
 .promise:is([data-phase="3"],[data-phase="4"]) .lit{-webkit-mask-position:0 0;mask-position:0 0}
@@ -40,7 +40,7 @@
   transition:opacity 1.2s cubic-bezier(.2,.8,.2,1),scale 1.6s cubic-bezier(.2,.8,.2,1),filter 1.3s,letter-spacing 1.6s cubic-bezier(.2,.8,.2,1),padding-left 1.6s cubic-bezier(.2,.8,.2,1)}
 .mark>span:first-child{color:transparent;background:linear-gradient(180deg,#6a55cf 0%,#5141ac 38%,#3a2f86 66%,#1f5c47 100%);-webkit-background-clip:text;background-clip:text;
   filter:drop-shadow(0 24px 40px #5141ac55) drop-shadow(0 2px 0 #ffffffcc)}
-.shine{position:absolute;inset:0;padding-left:inherit;color:transparent;background:linear-gradient(105deg,transparent 0 40%,#fff8e6 47%,#f3dcaa 51%,transparent 58%);background-size:300% 100%;background-position:120% 0;
+.shine{position:absolute;inset:0;padding-left:inherit;color:transparent;background:linear-gradient(105deg,transparent 0 40%,#fff8e6 47%,#ffd3a0 51%,transparent 58%);background-size:300% 100%;background-position:120% 0;
   -webkit-background-clip:text;background-clip:text;mix-blend-mode:normal}
 .promise:is([data-phase="3"],[data-phase="4"]) .mark{opacity:1;scale:1;filter:none;letter-spacing:.03em;padding-left:.03em}
 .promise[data-phase="3"] .shine{animation:shine 1.6s cubic-bezier(.4,0,.2,1) 1s forwards}
@@ -74,17 +74,17 @@
 .promise{color:#f3efff;background:
   radial-gradient(60% 50% at 50% 40%,#3b2f86 0%,transparent 72%),
   radial-gradient(40% 40% at 12% 100%,#c02e6533 0%,transparent 70%),
-  linear-gradient(180deg,#fcfaf7 0%,#292844 8%,#211e3f 55%,#292844 90%,#f6f2fd 100%)}
+  linear-gradient(180deg,#fcfaf7 0%,#292844 8%,#292844 55%,#292844 90%,#f6f2fd 100%)}
 .promise::after{opacity:.6;background:
-  radial-gradient(1.5px 1.5px at 20% 70%,#d9d0ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 62%,#f6dfae 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 86%,#ffa8c8 50%,transparent 51%),
-  repeating-linear-gradient(100deg,#d9d0ff10 0 1px,transparent 1px 90px)}
-.bloom{background:radial-gradient(closest-side,#f6dfae55 0%,#7fd4a844 40%,#5141ac33 62%,transparent 100%)}
-.dim{color:#d9d0ff40;text-shadow:0 0 1px #d9d0ff33}
+  radial-gradient(1.5px 1.5px at 20% 70%,#dedfff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 62%,#ffd3a0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 44% 86%,#ffa8c8 50%,transparent 51%),
+  repeating-linear-gradient(100deg,#dedfff10 0 1px,transparent 1px 90px)}
+.bloom{background:radial-gradient(closest-side,#ffd3a055 0%,#7fd4a844 40%,#5141ac33 62%,transparent 100%)}
+.dim{color:#dedfff40;text-shadow:0 0 1px #dedfff33}
 .dim .fun{color:#ff7fb066}
-.lit{background:linear-gradient(100deg,#d9d0ff 0%,#fff0f6 30%,#f6dfae 58%,#ff7fb0 82%,#ffa8c8 100%);-webkit-background-clip:text;background-clip:text}
-.cone{background:radial-gradient(closest-side,#fff6dacc,#f6dfae55 35%,#7fd4a822 60%,transparent 72%)}
-.mark>span:first-child{background:linear-gradient(180deg,#ffffff 0%,#e3dcff 42%,#b3a3f2 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 20px 50px #12102a) drop-shadow(0 0 1px #f6dfae)}
-.shine{background:linear-gradient(105deg,transparent 0 40%,#fff6da 47%,#f6dfae 51%,transparent 58%);background-size:300% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text}
+.lit{background:linear-gradient(100deg,#dedfff 0%,#fff0f6 30%,#ffd3a0 58%,#ff7fb0 82%,#ffa8c8 100%);-webkit-background-clip:text;background-clip:text}
+.cone{background:radial-gradient(closest-side,#fff6dacc,#ffd3a055 35%,#7fd4a822 60%,transparent 72%)}
+.mark>span:first-child{background:linear-gradient(180deg,#ffffff 0%,#e3dcff 42%,#b3a3f2 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 20px 50px #12102a) drop-shadow(0 0 1px #ffd3a0)}
+.shine{background:linear-gradient(105deg,transparent 0 40%,#fff6da 47%,#ffd3a0 51%,transparent 58%);background-size:300% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text}
 .eyebrow{color:#ffa8c8}
 .text{color:#d9d2f0}
-.replay{background:#ffffff10;border-color:#d9d0ff44;color:#f3efff}.replay:hover{background:#ffffff1f;border-color:#f6dfae}
+.replay{background:#ffffff10;border-color:#dedfff44;color:#f3efff}.replay:hover{background:#ffffff1f;border-color:#ffd3a0}

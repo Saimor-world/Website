@@ -36,7 +36,7 @@ export default function Page() {
             </ol>
           </section>
           <section data-contact-direct aria-labelledby="contact-direct" className="self-start rounded-[28px] bg-[#292844] p-7 text-[#fff7fb] shadow-[0_40px_80px_-40px_rgba(37,34,62,.6)] border border-[#b6a6ff55] sm:p-10">
-            <p className="font-mono text-[10px] tracking-[.2em] text-[#ffd0dd]">DIRECT CONTACT</p>
+            <p className="font-mono text-[10px] tracking-[.2em] text-[#ffd3a0]">DIRECT CONTACT</p>
             <h2 id="contact-direct" className="mb-5 mt-4 font-sans text-4xl font-bold tracking-[-.04em] leading-tight">Write to us.</h2>
             <ContactForm locale="en" />
           </section>

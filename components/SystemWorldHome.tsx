@@ -18,8 +18,9 @@ type Props = { locale: Locale };
 const COPY = {
   de: {
     statement: ['Arbeit braucht', 'Raum.'], hello: 'Schön, dass du da bist.',
-    lead: 'Mail, Termine und Aufgaben an einem ruhigen Ort. MÔRA hält den Faden. Du entscheidest.',
-    cta: 'SAIMÔR OS ansehen', check: 'Kostenloser Security Check',
+    lead: 'SAIMÔR OS bringt Post, Termine und Aufgaben an einen ruhigen Ort. MÔRA hält den Faden, du entscheidest.',
+    perks: ['Ein Ort', 'MÔRA ordnet', 'Du gibst frei'],
+    cta: 'SAIMÔR OS ausprobieren', ctaSee: 'So sieht das OS aus', check: 'Kostenloser Security Check',
     diffEyebrow: 'Der Unterschied',
     diffScattered: ['Die Anfrage im Postfach.', 'Der Termin im Kalender.', 'Die Aufgabe im Kopf.'],
     diffJoined: 'In SAIMÔR ist das ein Vorgang.',
@@ -42,8 +43,9 @@ const COPY = {
   },
   en: {
     statement: ['Work needs', 'room.'], hello: 'Good to have you here.',
-    lead: 'Mail, meetings and tasks in one calm place. MÔRA keeps the thread. You decide.',
-    cta: 'See SAIMÔR OS', check: 'Free security check',
+    lead: 'SAIMÔR OS brings mail, meetings and tasks into one calm place. MÔRA keeps the thread, you decide.',
+    perks: ['One place', 'MÔRA prepares', 'You approve'],
+    cta: 'Try SAIMÔR OS', ctaSee: 'See what the OS looks like', check: 'Free security check',
     diffEyebrow: 'The difference',
     diffScattered: ['The request in your inbox.', 'The meeting in your calendar.', 'The task in your head.'],
     diffJoined: 'In SAIMÔR, that is one matter.',
@@ -85,8 +87,11 @@ export default function SystemWorldHome({ locale }: Props) {
           <div className={styles.heroCopy}>
             <h1 id="world-title" className={styles.statement}>{c.statement[0]} <em>{c.statement[1]}</em></h1>
             <p className={styles.slogan}>Make work <span className={styles.sloganFun}>fun</span> again.</p>
+            <p className={styles.lead}>{c.lead}</p>
+            <ul className={styles.perks}>{c.perks.map((x) => <li key={x}>{x}</li>)}</ul>
             <div className={styles.actions}>
-              <Link href="#os" className={`${styles.cta} ${styles.heroCta}`}>{c.cta}<ArrowRight size={19} aria-hidden="true" /></Link>
+              <Link href={de ? '/demo' : '/demo?lang=en'} className={`${styles.cta} ${styles.heroCta}`}>{c.cta}<ArrowRight size={19} aria-hidden="true" /></Link>
+              <Link href="#os" className={styles.heroSee}>{c.ctaSee}</Link>
             </div>
           </div>
           <div className={styles.moraStage}>

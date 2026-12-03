@@ -15,7 +15,7 @@ export default function ContactForm({ locale = 'de' as 'de' | 'en' }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a
           href={`mailto:contact@saimor.world?subject=${subject}`}
-          className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#ffd0dd] px-6 py-3 text-sm font-semibold text-[#3b2540] transition hover:bg-[#ffe6ee] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#ffd3a0] px-6 py-3 text-sm font-semibold text-[#3b2540] transition hover:bg-[#ffe6ee] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           {de ? 'E-Mail schreiben' : 'Send an email'}
         </a>

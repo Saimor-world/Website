@@ -29,7 +29,9 @@ describe('SystemWorldHome', () => {
   it('has one main call to action in the hero and keeps the real entry paths', () => {
     const { container } = render(<SystemWorldHome locale="de" />);
     const hero = container.querySelector('#world-title')!.closest('section')!;
-    expect(within(hero as unknown as HTMLElement).getByRole('link', { name: 'SAIMÔR OS ansehen' })).toHaveAttribute('href', '#os');
+    expect(within(hero as unknown as HTMLElement).getByRole('link', { name: 'SAIMÔR OS ausprobieren' })).toHaveAttribute('href', '/demo');
+    expect(within(hero as unknown as HTMLElement).getByRole('link', { name: 'So sieht das OS aus' })).toHaveAttribute('href', '#os');
+    expect(within(hero as unknown as HTMLElement).getByText(/SAIMÔR OS bringt Post, Termine und Aufgaben/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Demo ausprobieren' })).toHaveAttribute('href', '/demo');
     expect(screen.getByRole('link', { name: 'Anmelden' }).getAttribute('href')).toContain('/login');
     for (const entry of screen.getAllByRole('link', { name: /Security Check/i })) {

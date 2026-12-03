@@ -20,7 +20,7 @@ export default function ScrollProgress() {
         className="absolute inset-0 origin-left rounded-r-full"
         style={{
           scaleX,
-          background: 'linear-gradient(90deg, #ffffff 0%, #fff6e2 30%, #f6dfae 62%, #ffc9d8 88%, #ffffff 100%)',
+          background: 'linear-gradient(90deg, #ffffff 0%, #fff6e2 30%, #ffd3a0 62%, #ffc9d8 88%, #ffffff 100%)',
           boxShadow: '0 0 8px rgba(255,255,255,.95), 0 1px 3px rgba(81,65,172,.55), 0 2px 12px rgba(81,65,172,.25)',
         }}
       />

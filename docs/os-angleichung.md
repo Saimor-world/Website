@@ -62,3 +62,10 @@ Marius: „nur grün, die neuen Farben sind nicht drin“. Aufbau, Interaktion u
 - **Grün nur als Akzent:** der Jade-Orb von MÔRA, die feinen Myzel-Fäden im Hero und am Boden der Unterseiten, die Jade-Schrift „MÔRA.“. Keine grünen Flächen mehr.
 - **Alle Unterseiten** haben denselben Iris-Nacht-Hero mit Serifen-Headline und gehen danach in Papier über. Kein Creme, kein Salbei.
 - Statische Vorschau: `NEXT_PUBLIC_STATIC_PREVIEW=1` schaltet zusätzlich Matomo, Speed Insights und Consent-Banner ab (nur im Preview-Build).
+
+## Runde 5 · v3 (03.12., 10:30): Palette aus der Chatty-Übergabe, Versprechen im Hero
+
+Quelle: `uebergaben-2026-12-02/saimor-website-marke-identitaet.txt`, Abschnitt 6 („Die derzeit verwendete Palette“, Entwicklungsrichtung, nicht final freigegeben): Porzellan `#FCFAF7`, Fliederblau `#DEDFFF`, Violett `#5141AC`, Signalrosa `#C02E65`, Pfirsich `#FFD3A0`, Dunkler Indigo `#292844`, Jade nur als Identitätsfarbe von MÔRA.
+
+- Hero: Verlauf Indigo → Violett → Fliederblau, Pfirsich für den Haupt-Button und als warmer Punkt, Signalrosa/Pfirsich-Verlauf im „fun“. Gold, Blush und Creme sind raus.
+- Hero-Reihenfolge: Überschrift, „Make work fun again.“, Versprechen (was das OS ist), drei Nutzenpunkte, Einstieg (Demo) – danach die Lichter zum Entdecken.

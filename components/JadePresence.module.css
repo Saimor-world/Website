@@ -26,7 +26,7 @@
 /* Aufmerken */
 .presence[data-alive]:hover .glow{background:radial-gradient(closest-side,rgba(242,210,140,.45),rgba(130,230,190,.16) 55%,transparent)}
 .presence[data-alive]:hover .body{scale:1.05}
-.presence[data-alive]:hover .ring{border-color:#e4c78c77;animation-duration:3.4s}
+.presence[data-alive]:hover .ring{border-color:#ffd3a077;animation-duration:3.4s}
 /* Antippen: ein Puls und ein kleiner Hüpfer */
 .presence[data-pulse=a] .body{animation:hop-a .7s cubic-bezier(.3,1.7,.5,1),float 8s ease-in-out .7s infinite}
 .presence[data-pulse=b] .body{animation:hop-b .7s cubic-bezier(.3,1.7,.5,1),float 8s ease-in-out .7s infinite}

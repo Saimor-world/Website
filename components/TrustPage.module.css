@@ -1,4 +1,4 @@
-.page{background:var(--saimor-paper,#fcfaf7);color:var(--saimor-ink,#25223e)}
+.page{background:var(--saimor-paper,#fcfaf7);color:var(--saimor-ink,#292844)}
 .inner{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 .hero{padding:clamp(140px,16vw,200px) 0 clamp(72px,8vw,120px)}
 .hero [data-world-eyebrow]{display:inline-flex;align-items:center;gap:8px;margin:0}
@@ -7,7 +7,7 @@
 .facts{padding:clamp(64px,8vw,112px) 0}
 .facts h2,.ai h2,.cta h2{margin:0;font:700 clamp(32px,3.6vw,52px)/1 var(--saimor-font-ui,system-ui);letter-spacing:-.05em}
 .factGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0 0}
-.fact{padding:26px 24px;border-radius:20px;background:#fff;border:1px solid #5141ac1f;box-shadow:0 24px 48px -36px #25223e55}
+.fact{padding:26px 24px;border-radius:20px;background:#fff;border:1px solid #5141ac1f;box-shadow:0 24px 48px -36px #29284455}
 .fact dt{display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 19px/1.2 var(--saimor-font-ui,system-ui);letter-spacing:-.02em}
 .fact dt span{padding:4px 10px;border-radius:999px;background:#efeaff;color:#5141ac;font:600 11px/1.2 var(--saimor-font-mono,monospace);letter-spacing:.08em;text-transform:uppercase}
 .fact dd{margin:12px 0 0;color:#51485e;font-size:16px;line-height:1.55}

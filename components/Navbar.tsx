@@ -135,10 +135,10 @@ export default function Navbar({ locale }: { locale: Locale }) {
               ? 'md:border-[#b7afe6]/25 md:bg-[#fcfaf7]/95 md:shadow-[0_8px_24px_rgba(23,57,42,.10)]'
               : 'md:border-[#b7afe6]/20 md:bg-[#fcfaf7]/90 md:shadow-[0_8px_24px_rgba(23,57,42,.08)]')
             : (scrolled
-              ? 'md:border-[#b6a6ff]/[0.28] md:bg-[#1c1838]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
+              ? 'md:border-[#b6a6ff]/[0.28] md:bg-[#292844]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
               : 'md:border-transparent md:bg-transparent')
           }`}>
-            <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/12 bg-[#fffaf2]/95' : 'border-[#d9d0ff]/25 bg-[#1c1838]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
+            <Link href={homeHref} className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#28243f]/12 bg-[#fcfaf7]/95' : 'border-[#dedfff]/25 bg-[#292844]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
               <span className="block h-9 w-9 shrink-0"><BrandSigil priority /></span>
               <span className="hidden sm:block">
                 <span className={`block font-sans text-sm font-semibold leading-none tracking-[.15em] ${isLightPage ? 'text-[#28243f]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
@@ -161,7 +161,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
                 <LogIn className="h-3.5 w-3.5" />{copy.login}
               </a>
 
-              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#28243f] text-[#fcfaf7] hover:bg-[#5141ac]' : 'bg-[#e4c78c] text-[#254638] hover:bg-[#efdab0]'}`} onClick={() => track(copy.entry)}>
+              <Link href={securityHref} className={`hidden h-9 items-center gap-2 px-3.5 font-mono text-[12px] font-bold uppercase tracking-[.1em] shadow-[0_6px_18px_rgba(55,103,73,.14)] transition md:flex ${isLightPage ? 'bg-[#28243f] text-[#fcfaf7] hover:bg-[#5141ac]' : 'bg-[#ffd3a0] text-[#254638] hover:bg-[#efdab0]'}`} onClick={() => track(copy.entry)}>
                 <ShieldCheck className="h-3.5 w-3.5" />{copy.entry}
               </Link>
 
@@ -192,7 +192,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
             </nav>
 
             <div className="mt-auto grid gap-2">
-              <Link href={securityHref} onClick={() => track(copy.entry)} className="flex min-h-14 items-center justify-center gap-2 bg-[#eef1df] px-5 text-sm font-bold text-[#1c1838]">
+              <Link href={securityHref} onClick={() => track(copy.entry)} className="flex min-h-14 items-center justify-center gap-2 bg-[#eef1df] px-5 text-sm font-bold text-[#292844]">
                 <ShieldCheck className="h-4 w-4" />
                 {locale === 'de' ? 'Security Check starten' : 'Start Security Check'}
               </Link>
