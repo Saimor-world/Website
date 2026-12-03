@@ -5,18 +5,18 @@
 
 :root {
   /* Kern-Palette (Stand 10) */
-  --saimor-ink: #273931;          /* Text auf Papier, Überschriften */
-  --saimor-night: #293a33;        /* dunkle Flächen, Footer-Text auf Papier */
-  --saimor-night-deep: #2d3f37;   /* Unterseiten-Grund, Horizont des Heros */
-  --saimor-paper: #f9fbf8;        /* Tageslicht-Flächen */
-  --saimor-iris: #437661;         /* Primärfarbe: Links, Buttons, Fokus */
-  --saimor-iris-ink: #457b65;     /* Claim-Akzent */
-  --saimor-fun: #c2422c;          /* das „fun“ in MWFA */
-  --saimor-lilac: #c2e1d4;        /* Himmel, ruhige Flächen */
-  --saimor-rose: #f5baaf;         /* warmer Akzent */
-  --saimor-blush: #ffd7d0;        /* Buttons auf Nacht (MÔRA-Karte) */
+  --saimor-ink: #25223e;          /* Text auf Papier, Überschriften */
+  --saimor-night: #28243f;        /* dunkle Flächen, Footer-Text auf Papier */
+  --saimor-night-deep: #292844;   /* Unterseiten-Grund, Horizont des Heros */
+  --saimor-paper: #fcfaf7;        /* Tageslicht-Flächen */
+  --saimor-iris: #5141ac;         /* Primärfarbe: Links, Buttons, Fokus */
+  --saimor-iris-ink: #5344b3;     /* Claim-Akzent */
+  --saimor-fun: #c02e65;          /* das „fun“ in MWFA */
+  --saimor-lilac: #c3b6ed;        /* Himmel, ruhige Flächen */
+  --saimor-rose: #f3b1c8;         /* warmer Akzent */
+  --saimor-blush: #ffd0dd;        /* Buttons auf Nacht (MÔRA-Karte) */
   --saimor-gold: #e4c78c;         /* Linien, Signatur */
-  --saimor-muted: #3b4642;        /* Fließtext zweiter Ordnung auf Papier */
+  --saimor-muted: #51485e;        /* Fließtext zweiter Ordnung auf Papier */
 
   /* MÔRA: gesichtslose Jade-Lichtkugel (Asset jade-light.webp), überall gleich */
   --saimor-mora-jade: #7fd4a8;
@@ -29,14 +29,14 @@
   --saimor-font-mono: ui-monospace, "SF Mono", Menlo, monospace;  /* Eyebrows, Status */
 
   /* Glas: feiner Rand */
-  --saimor-glass-rim: 1px solid #baebd788;
-  --saimor-glass-fill: #394b44;
-  --saimor-glass-shadow: 0 10px 24px #17231e50;
+  --saimor-glass-rim: 1px solid #b6a6ff88;
+  --saimor-glass-fill: #343351;
+  --saimor-glass-shadow: 0 10px 24px #15142650;
   --saimor-radius: 8px;
 
   /* Kontrast-Regeln für Links auf Nacht (mindestens 4,5:1) */
-  --saimor-link-on-night: #e9f6f1;
-  --saimor-link-on-night-hover: #ffd7d0;
+  --saimor-link-on-night: #e9e4fb;
+  --saimor-link-on-night-hover: #ffd0dd;
 }
 
 /* Welten: gleiche Kern-Tokens, eigener Raum */
@@ -44,7 +44,7 @@
 /* OS (Flaggschiff): Universum über dem See (Cockpit M). Iris, Fun und Ink gelten, die Szene bleibt Jade und Nacht. */
 [data-saimor-world="os"] { --saimor-world-ground: #0b1a16; --saimor-world-sky: #1d3b33; --saimor-world-accent: var(--saimor-mora-jade); }
 /* YORI behält den Charakter des Hauses (Holz, Papier, Garten). Es übernimmt nur Schrift, MÔRA und Glas-Regeln, nicht die Iris-Fläche. */
-[data-saimor-world="yori"] { --saimor-world-ground: #16120e; --saimor-world-sky: #f3f8f2; --saimor-world-accent: #e5c4a4; --saimor-world-garden: #b7e5d6; }
+[data-saimor-world="yori"] { --saimor-world-ground: #16120e; --saimor-world-sky: #fcf6ee; --saimor-world-accent: #e5c4a4; --saimor-world-garden: #b7e5d6; }
 
 .saimor-fun { color: var(--saimor-fun); font-family: var(--saimor-font-display); font-style: italic; font-weight: 600; }
 .saimor-glass { border: var(--saimor-glass-rim); background: var(--saimor-glass-fill); box-shadow: var(--saimor-glass-shadow); border-radius: var(--saimor-radius); }
@@ -52,93 +52,51 @@
 /* ── Morgenlicht (Runde 4): hell, warm, viel Licht. Tiefe Jade nur noch als Akzent. ──
    Weltseiten-Hero der Unterseiten. Markup: <section data-world-hero> … <p data-world-eyebrow> <h1> … <em> … <p data-world-lead> */
 :root {
-  --saimor-cream: #f7fbf6;        /* warmer Grund */
-  --saimor-peach: #e7f2e0;        /* Morgenlicht */
-  --saimor-blush-light: #ffe6e1;
-  --saimor-lilac-mist: #ecf9f4;
+  --saimor-cream: #fffaf2;        /* warmer Grund */
+  --saimor-peach: #ffe6d3;        /* Morgenlicht */
+  --saimor-blush-light: #ffe1ea;
+  --saimor-lilac-mist: #ece6ff;
   --saimor-gold-light: #f3dcaa;
   --saimor-jade-deep: #1f5c47;    /* Akzent: MÔRA-Nähe, kleine Marker, Fokus */
   --saimor-jade-night: #07130f;   /* nur noch für Bildschirm-Rahmen (OS-Einblicke) */
   --saimor-forest: #0f2a22;
   --saimor-jade-text: #9fe3c2;
-  --saimor-paper-on-dark: #f5fcf9;
-  --saimor-lilac-light: #dbf4ea;
-  --saimor-fun-light: #ffa08f;
+  --saimor-paper-on-dark: #f6f2ff;
+  --saimor-lilac-light: #d9d0ff;
+  --saimor-fun-light: #ff8fb6;
 }
 html [data-world-hero] {
   position: relative; isolation: isolate; overflow: hidden;
-  color: var(--saimor-ink);
+  color: #f6f2ff;
   background:
-    radial-gradient(45% 60% at 88% 6%, #e4f7ef 0%, transparent 70%),
-    radial-gradient(40% 50% at 6% 96%, #ffe6e1 0%, transparent 70%),
-    radial-gradient(50% 60% at 60% 110%, #e7f2e0 0%, transparent 70%),
-    linear-gradient(180deg, #fafdfa 0%, #f6fdfa 55%, var(--saimor-cream) 100%);
+    radial-gradient(45% 55% at 88% 0%, #f6dfae44 0%, transparent 70%),
+    radial-gradient(50% 55% at 50% 52%, #7fd4a826 0%, transparent 70%),
+    radial-gradient(60% 50% at 0% 100%, #c02e6538 0%, transparent 70%),
+    linear-gradient(170deg, #1c1838 0%, #2b2561 42%, #4637a6 82%, #5b49bd 100%);
 }
+/* Lichtstreifen und feine Myzel-Linie am Boden: Jade als Akzent, nicht als Fläche */
 html [data-world-hero]::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(104deg, transparent 0 58%, rgba(255,255,255,.8) 61%, transparent 66%),
-    linear-gradient(112deg, transparent 0 70%, rgba(255,233,190,.55) 72%, transparent 76%);
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%);
+    linear-gradient(112deg, transparent 0 56%, rgba(217,208,255,.16) 60%, transparent 66%),
+    linear-gradient(118deg, transparent 0 68%, rgba(255,238,200,.10) 70%, transparent 74%);
+}
+html [data-world-hero]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: -1; pointer-events: none; opacity: .55;
+  background:
+    radial-gradient(120% 100% at 20% 100%, transparent 58%, #7fd4a838 59%, transparent 60%),
+    radial-gradient(120% 100% at 75% 100%, transparent 62%, #7fd4a828 63%, transparent 64%),
+    radial-gradient(80% 90% at 50% 100%, transparent 66%, #ff8fb62e 67%, transparent 68%);
 }
 html [data-world-hero] h1 {
-  font-family: var(--saimor-font-ui); font-weight: 700; font-style: normal;
-  letter-spacing: -.06em; line-height: .96; color: var(--saimor-ink); text-wrap: balance;
+  font-family: var(--saimor-font-display); font-weight: 500; font-style: normal;
+  letter-spacing: -.02em; line-height: .95; color: #f8f5ff; text-wrap: balance;
 }
 html [data-world-hero] h1 em {
-  display: block; font-style: normal; color: var(--saimor-iris);
-  background: linear-gradient(100deg, #437661 0%, #509176 55%, #c2422c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  display: block; font-style: italic; color: var(--saimor-lilac);
+  background: linear-gradient(100deg, #d9d0ff 0%, #ffd0dd 55%, #f6dfae 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--saimor-iris); }
-html [data-world-hero] [data-world-lead] { color: #3a4741; }
-html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline: 3px solid var(--saimor-fun); outline-offset: 3px; }
+html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-font-mono); letter-spacing: .22em; text-transform: uppercase; color: #ffd0dd; }
+html [data-world-hero] [data-world-lead] { color: #e1dbf7; }
+html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline: 3px solid #ff8fb6; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html [data-world-hero] * { transition: none !important; } }
-
-/* ── Runde 5 · „Lichtung“ (03.12.) ──
-   Wald → Lichtung → Erde. Jade und Waldtinte tragen die Marke, Salbei-Papier gibt Licht, Sonnengold wärmt,
-   Koralle gehört allein dem „fun“. Kein Lila-Pastell, keine Creme mehr. */
-:root {
-  --saimor-ink: #12261f;          /* Waldtinte: Text, Überschriften */
-  --saimor-night: #0f3a2e;        /* Wald: Hero, Erde, OS-Rahmen */
-  --saimor-night-deep: #0a261e;
-  --saimor-paper: #f3f7f2;        /* Salbei-Papier: Lichtung */
-  --saimor-clearing: #e7f1ea;
-  --saimor-iris: #1f6b52;         /* Primär: Buttons, Links, Fokus (Name bleibt für Kompatibilität) */
-  --saimor-iris-ink: #1f6b52;
-  --saimor-jade: #1f6b52;
-  --saimor-mint: #bdf0d6;         /* Licht auf Wald */
-  --saimor-sun: #f6dfae;          /* Sonnengold */
-  --saimor-gold: #e4c78c;
-  --saimor-fun: #e0553c;          /* Koralle: nur „fun“, Glühwürmchen, Pulse */
-  --saimor-fun-light: #ff9a82;
-  --saimor-muted: #40564c;
-  --saimor-cream: #f3f7f2;
-  --saimor-glass-rim: 1px solid #bdf0d655;
-  --saimor-glass-fill: #0f3a2ee6;
-}
-html [data-world-hero] {
-  color: var(--saimor-ink);
-  background:
-    radial-gradient(50% 70% at 86% -10%, #f6dfae66 0%, transparent 70%),
-    radial-gradient(45% 60% at 0% 0%, #cde9da 0%, transparent 70%),
-    radial-gradient(40% 50% at 100% 100%, #ffd9cf55 0%, transparent 70%),
-    linear-gradient(180deg, #e2f0e7 0%, #edf5ef 55%, var(--saimor-paper) 100%);
-}
-html [data-world-hero]::before {
-  background:
-    linear-gradient(112deg, transparent 0 56%, rgba(255,246,218,.55) 60%, transparent 66%),
-    linear-gradient(118deg, transparent 0 68%, rgba(255,255,255,.5) 70%, transparent 74%);
-}
-/* Myzel am Boden jeder Lichtung: dieselbe Linie wie auf der Startseite */
-html [data-world-hero]::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; z-index: -1; pointer-events: none; opacity: .5;
-  background:
-    radial-gradient(120% 100% at 20% 100%, transparent 58%, #1f6b5233 59%, transparent 60%),
-    radial-gradient(120% 100% at 75% 100%, transparent 62%, #1f6b5226 63%, transparent 64%),
-    radial-gradient(80% 90% at 50% 100%, transparent 66%, #e0553c22 67%, transparent 68%);
-}
-html [data-world-hero] h1 { font-family: var(--saimor-font-display); font-weight: 500; letter-spacing: -.02em; line-height: .95; color: var(--saimor-ink); }
-html [data-world-hero] h1 em { font-style: italic; color: var(--saimor-jade); background: linear-gradient(100deg, #1f6b52 0%, #2f8a69 60%, #b7893a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-html [data-world-hero] [data-world-eyebrow] { color: var(--saimor-jade); }
-html [data-world-hero] [data-world-lead] { color: var(--saimor-muted); }
-html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline-color: var(--saimor-fun); }

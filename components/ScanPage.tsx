@@ -36,7 +36,7 @@ function scoreColor(score: number): string {
 function scoreStroke(score: number): string {
   if (score >= 80) return '#34d399';
   if (score >= 50) return '#fbbf24';
-  return '#f98470';
+  return '#f87171';
 }
 
 function scoreLabel(score: number): string {
@@ -325,7 +325,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
           .rounded-3xl, .rounded-2xl { border-radius: 8px !important; }
         }
       `}</style>
-      <div data-scan-page className="min-h-screen bg-[#144336] bg-[radial-gradient(60%_35%_at_85%_0%,#f6dfae44,transparent_65%),radial-gradient(45%_40%_at_10%_0%,#5fb48e33,transparent_70%),linear-gradient(180deg,#0e3328,#144336_45%,#1d5644)] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
+      <div data-scan-page className="min-h-screen bg-[#292844] bg-[radial-gradient(60%_40%_at_10%_0%,#5141ac88,transparent_70%),radial-gradient(40%_35%_at_90%_15%,#c02e6540,transparent_70%),radial-gradient(40%_30%_at_80%_60%,#7fd4a81c,transparent_70%)] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
       <div className="mx-auto max-w-4xl space-y-12 print:max-w-none">
         {wallVerifyState !== 'idle' ? (
           <div className={`rounded-3xl border p-6 ${
@@ -363,7 +363,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
             <header className="space-y-4">
               <p className="text-[11px] uppercase tracking-[0.3em] text-[#ffe1b0] font-bold">Nightwatch Quickscan</p>
               <h1 className="text-[clamp(44px,7vw,84px)] font-bold leading-[1] tracking-[-.055em]" style={{ fontFamily: 'system-ui, sans-serif', textWrap: 'balance' }}>
-                {locale === 'de' ? <>Was sieht das <span className="text-[#c2e1d4]">Internet</span> über dein Unternehmen?</> : <>What does the <span className="text-[#c2e1d4]">internet</span> know about your business?</>}
+                {locale === 'de' ? <>Was sieht das <span className="text-[#c3b6ed]">Internet</span> über dein Unternehmen?</> : <>What does the <span className="text-[#c3b6ed]">internet</span> know about your business?</>}
               </h1>
               <p className="text-white/80 max-w-xl text-[17px] leading-relaxed sm:text-lg">{t("Wir prüfen nur öffentliche Signale deiner Domain. Der Bericht wird dein erstes Objekt im Saimôr OS.")}</p>
             </header>

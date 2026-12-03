@@ -101,7 +101,7 @@ export default function MoraDeepView({ locale }: Props) {
       style={focused ? { '--fx': `${focused[layout].x * 100}%`, '--fy': `${focused[layout].y * 100}%` } as CSSProperties : undefined}>
       <div className={styles.scene} aria-hidden="true">
         <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className={styles.field}>
-          <g fill="none" stroke="#c9dfd6" strokeOpacity=".19">
+          <g fill="none" stroke="#cec0e8" strokeOpacity=".19">
             {Array.from({length:24},(_,i)=><path key={i} d={`M-120 ${100+i*26} C320 ${-100+i*22} 750 ${880-i*19} 1320 ${100+i*23}`} strokeWidth=".8"/>)}
           </g>
           <g fill="none" stroke="#bce4d0" strokeOpacity=".23">

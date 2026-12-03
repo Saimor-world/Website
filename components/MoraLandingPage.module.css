@@ -52,29 +52,17 @@
 .cta::after{content:"→" / "";margin-left:-.35rem}
 .os{scroll-margin-top:6rem}
 
-.page{background:#1b2431}.sky{background:radial-gradient(ellipse at 72% 24%,#40595180,transparent 35%),radial-gradient(ellipse at 18% 0%,#37453f8c,transparent 55%),linear-gradient(150deg,#283630,#162c2c 62%,#12251f)}.hero .eyebrow{color:#c7e0d6}.title{font-size:clamp(3.2rem,6.4vw,6.2rem);line-height:.98;color:#f6faf3;letter-spacing:-.04em}.title span:first-child{color:#b9e3ce}.cta{background:#f4bab0;color:#352320;box-shadow:none}.cta:hover{background:#ffdad4;box-shadow:0 12px 32px #e7b1a733}.stage::before{border:1px solid #c2e1d455}.ring,.upright{animation:none}.satellite .upright{transform:translate(-50%,-50%)}.signalLabel{color:#dfeae5;text-shadow:none}.card{border-radius:6px;border-color:#c2e1d43d;background:#293a3d8c;color:#b9d8c8}.trust li{border-left-color:#b9d8c8;background:#233734}@media(max-width:900px){.hero{padding-top:6rem}.stage{aspect-ratio:1.2}.title{font-size:clamp(3.1rem,10vw,5rem)}}
-.title,.features h2,.trust h2,.os h2,.card h3{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:-.065em}.title{font-size:clamp(3.2rem,6.6vw,6.6rem)}.page{background:#2b3631}.sky{background:radial-gradient(ellipse at 70% 30%,#577c7055,transparent 42%),linear-gradient(140deg,#35443e,#262b39 60%,#243735)}.stage::before{border:1px solid #b9cec544}.cta{border-radius:8px}.card{background:#333f3a;border-color:#c2e1d435}.trust li{background:#333f3a}.stage .signalLabel{font-family:system-ui;letter-spacing:.03em;text-transform:none;font-weight:500}
-.stage::before{border-style:solid;border-color:#c2e1d438}.card p,.trustNote,.os p{color:#e0e7e4}.card h3{color:#f7fbf4}.trust li{border-radius:0 6px 6px 0}.pause{border-radius:6px;border-color:#c2e1d455}.page a:focus-visible,.page button:focus-visible{outline-color:#ffcac1}
-.page{background:#2d3f37}.sky{background:radial-gradient(ellipse at 72% 30%,#7ed7b93b,transparent 36%),radial-gradient(ellipse at 18% 0%,#98d5bc75,transparent 60%),linear-gradient(145deg,#394f46,#2d3f37 65%,#293f46)}.hero .eyebrow{color:#d9f4e9}.cta{background:#ffd7d0;color:#2c3e36;border-radius:4px}.cta:hover{background:#ffe9e5}.card,.trust li{background:#31413a;border-color:#b5e1cf55}.card h3{color:#f7fdfa}.trust li{border-left-color:#8edbc0}
+.page{background:#1b2431}.sky{background:radial-gradient(ellipse at 72% 24%,#40595180,transparent 35%),radial-gradient(ellipse at 18% 0%,#53415e8c,transparent 55%),linear-gradient(150deg,#24243a,#162c2c 62%,#12251f)}.hero .eyebrow{color:#cdbdea}.title{font-size:clamp(3.2rem,6.4vw,6.2rem);line-height:.98;color:#fff2ee;letter-spacing:-.04em}.title span:first-child{color:#b9e3ce}.cta{background:#f3b1c8;color:#35202e;box-shadow:none}.cta:hover{background:#ffd4e3;box-shadow:0 12px 32px #e6a8c233}.stage::before{border:1px solid #c3b6ed55}.ring,.upright{animation:none}.satellite .upright{transform:translate(-50%,-50%)}.signalLabel{color:#e7dbee;text-shadow:none}.card{border-radius:6px;border-color:#c3b6ed3d;background:#293a3d8c;color:#b9d8c8}.trust li{border-left-color:#b9d8c8;background:#233734}@media(max-width:900px){.hero{padding-top:6rem}.stage{aspect-ratio:1.2}.title{font-size:clamp(3.1rem,10vw,5rem)}}
+.title,.features h2,.trust h2,.os h2,.card h3{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:-.065em}.title{font-size:clamp(3.2rem,6.6vw,6.6rem)}.page{background:#292839}.sky{background:radial-gradient(ellipse at 70% 30%,#577c7055,transparent 42%),linear-gradient(140deg,#383049,#262b39 60%,#243735)}.stage::before{border:1px solid #bfb3d444}.cta{border-radius:8px}.card{background:#303342;border-color:#c3b6ed35}.trust li{background:#303342}.stage .signalLabel{font-family:system-ui;letter-spacing:.03em;text-transform:none;font-weight:500}
+.stage::before{border-style:solid;border-color:#c3b6ed38}.card p,.trustNote,.os p{color:#e6ddea}.card h3{color:#fff4f0}.trust li{border-radius:0 6px 6px 0}.pause{border-radius:6px;border-color:#c3b6ed55}.page a:focus-visible,.page button:focus-visible{outline-color:#ffc1d1}
+.page{background:#292844}.sky{background:radial-gradient(ellipse at 72% 30%,#7ed7b93b,transparent 36%),radial-gradient(ellipse at 18% 0%,#9f85e875,transparent 60%),linear-gradient(145deg,#45406e,#292844 65%,#293f46)}.hero .eyebrow{color:#d9ceff}.cta{background:#ffd0dd;color:#402743;border-radius:4px}.cta:hover{background:#ffe5ef}.card,.trust li{background:#3a3859;border-color:#b3a8ee55}.card h3{color:#f9f5ff}.trust li{border-left-color:#8edbc0}
 
 /* Weltseite: echte OS-Ansicht als Beleg, kräftige Headline wie die Startseite */
 .title{font-weight:700;letter-spacing:-.06em}
 .osShot{max-width:1100px;margin:0 auto 2.4rem;padding:0 clamp(1rem,4vw,2rem)}
-.osShot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #baebd755;box-shadow:0 50px 100px -40px #000c}
-/* Morgenlicht (Runde 4): Abenddämmerung in Lila und Rosé statt Nacht; MÔRAs Jade ist der Akzent */
-.page{background:#446c5b}
-.sky{background:radial-gradient(50% 50% at 50% 30%,#fff3d64d,transparent 70%),radial-gradient(45% 55% at 12% 8%,#c2e1d480,transparent 70%),radial-gradient(50% 50% at 90% 90%,#ffc3b866,transparent 70%),radial-gradient(60% 40% at 50% 100%,#d9eacd55,transparent 70%),linear-gradient(180deg,#8cc2ab 0%,#517868 50%,#446c5b 100%)}
-.hero .eyebrow{color:#ffe1b0}
-.title span:first-child{background:linear-gradient(100deg,#fff3d6,#ffffff 50%,#ffd7d0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.cta{background:#f5fbf3;color:#2f5445}
+.osShot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #b6a6ff55;box-shadow:0 50px 100px -40px #000c}
 .trust li{border-color:#ffffff44}
 @media(max-width:640px){.title{font-size:clamp(3.4rem,17vw,4.4rem)}.sub{font-size:1.1rem}}
 /* Runde 3 · Telefon: Pause als echte Tippfläche, Lesetext 17 px */
 .pause{width:44px;height:44px}
 @media(max-width:700px){.sub{font-size:17px}}
-/* Runde 5 · Lichtung: MÔRAs Seite ist der Wald im Morgenlicht, wie der Hero der Startseite */
-.page{background:#0f3a2e}
-.sky{background:radial-gradient(60% 40% at 80% 0%,#f6dfae44,transparent 65%),radial-gradient(50% 40% at 50% 30%,#5fb48e33,transparent 70%),radial-gradient(40% 40% at 10% 90%,#e0553c1f,transparent 70%),linear-gradient(180deg,#0e3328 0%,#144336 45%,#1d5644 80%,#2f6f58 100%)}
-.hero .eyebrow{color:#f6dfae}
-.title span:first-child{background:linear-gradient(100deg,#f4fbf7,#bdf0d6 60%,#f6dfae);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.cta{background:#f3f7f2;color:#0f3a2e}

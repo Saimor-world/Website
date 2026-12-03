@@ -38,7 +38,7 @@ const pillarTheme: Record<
 
 // Top border accent for article cards (Tailwind arbitrary-value workaround via inline style)
 const pillarTopAccent: Record<EntryPillar, string> = {
-  'digital-self': '#38ae7d40',
+  'digital-self': '#7c3aed40',
   security: '#d97706a0',
   'ai-business': '#34d39940',
 };
@@ -91,7 +91,7 @@ export default function EntryHub({ locale }: { locale: EntryLocale }) {
   const articles = entryContent[locale];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#2d3f37] via-[#374c43] to-[#2d3f37] text-white">
+    <main className="min-h-screen bg-gradient-to-b from-[#292844] via-[#353152] to-[#292844] text-white">
       <div className="relative mx-auto max-w-7xl px-6 py-24 space-y-20">
 
         {/* ── Hero ── */}

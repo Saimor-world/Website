@@ -297,22 +297,22 @@ export default function YoriLanding({ locale }: Props) {
   const loginHref = `${YORI_ORIGIN}/login`;
 
   return (
-    <main data-yori-public data-saimor-world="yori" className="min-h-[100svh] overflow-hidden bg-[#293832] text-[#f3f8f2]">
+    <main data-yori-public data-saimor-world="yori" className="min-h-[100svh] overflow-hidden bg-[#29253c] text-[#fcf6ee]">
       {/* HERO + INTERACTIVE ROOM-FIRST HOUSE STAGE */}
-      <section className="relative border-b border-[#f3f8f2]/10 pb-20 pt-6 sm:pb-28">
+      <section className="relative border-b border-[#fcf6ee]/10 pb-20 pt-6 sm:pb-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(165,216,195,.16),transparent_38%),radial-gradient(circle_at_22%_38%,rgba(218,235,207,.12),transparent_42%),linear-gradient(180deg,#293832_0%,#35463f_52%,#293832_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(167,149,232,.16),transparent_38%),radial-gradient(circle_at_22%_38%,rgba(255,209,187,.12),transparent_42%),linear-gradient(180deg,#29253c_0%,#37304b_52%,#29253c_100%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
-          <header className="flex items-center justify-between border-b border-[#f3f8f2]/10 pb-5">
-            <Link href={homeHref} className="group flex items-center gap-3.5 text-[#f3f8f2]">
+          <header className="flex items-center justify-between border-b border-[#fcf6ee]/10 pb-5">
+            <Link href={homeHref} className="group flex items-center gap-3.5 text-[#fcf6ee]">
               <span className="grid h-11 w-11 place-items-center rounded-full border border-[#e5c4a4]/30 bg-[#17130f] text-[#b7e5d6] shadow-[0_10px_30px_rgba(0,0,0,.45)]">
                 <YoriMark className="h-6 w-6" />
               </span>
               <div>
-                <div className="font-serif text-[18px] tracking-[.22em] text-[#f3f8f2]">YORI</div>
+                <div className="font-serif text-[18px] tracking-[.22em] text-[#fcf6ee]">YORI</div>
                 <div className="mt-0.5 font-mono text-[8px] tracking-[.2em] text-[#e5c4a4]/80">{c.brandSub}</div>
               </div>
             </Link>
@@ -320,13 +320,13 @@ export default function YoriLanding({ locale }: Props) {
             <div className="flex items-center gap-5">
               <a
                 href={loginHref}
-                className="hidden font-mono text-[10px] uppercase tracking-[.18em] text-[#f3f8f2]/68 transition hover:text-[#f3f8f2] sm:inline-block"
+                className="hidden font-mono text-[10px] uppercase tracking-[.18em] text-[#fcf6ee]/68 transition hover:text-[#fcf6ee] sm:inline-block"
               >
                 {c.loginLabel}
               </a>
               <Link
                 href={homeHref}
-                className="font-mono text-[10px] uppercase tracking-[.2em] text-[#e5c4a4]/85 transition hover:text-[#f3f8f2]"
+                className="font-mono text-[10px] uppercase tracking-[.2em] text-[#e5c4a4]/85 transition hover:text-[#fcf6ee]"
               >
                 {c.back}
               </Link>
@@ -336,17 +336,17 @@ export default function YoriLanding({ locale }: Props) {
           {/* Top Editorial Intro */}
           <div data-yori-intro className="mt-12 grid items-end gap-10 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
             <div>
-              <div className="inline-flex items-center gap-3 rounded-full border border-[#b7e5d6]/30 bg-[#3c5148]/80 px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[.22em] text-[#b7e5d6]">
+              <div className="inline-flex items-center gap-3 rounded-full border border-[#b7e5d6]/30 bg-[#3c3657]/80 px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[.22em] text-[#b7e5d6]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#65d49a]" />
                 {c.eyebrow}
               </div>
-              <h1 className="mt-6 whitespace-pre-line font-sans text-[clamp(2.85rem,5.6vw,5.6rem)] font-light leading-[.92] tracking-[-.04em] text-[#f3f8f2]">
+              <h1 className="mt-6 whitespace-pre-line font-sans text-[clamp(2.85rem,5.6vw,5.6rem)] font-light leading-[.92] tracking-[-.04em] text-[#fcf6ee]">
                 <span data-yori-desktop>{c.title}</span><span data-yori-mobile className="hidden">{de ? 'Ein Haus für deine Arbeit.' : 'A house for your work.'}</span>
               </h1>
             </div>
 
             <div className="lg:pb-2">
-              <p className="max-w-xl text-[16px] leading-7 text-[#f3f8f2]/76 sm:text-[17px] sm:leading-8">
+              <p className="max-w-xl text-[16px] leading-7 text-[#fcf6ee]/76 sm:text-[17px] sm:leading-8">
                 <span data-yori-desktop>{c.lead}</span><span data-yori-mobile className="hidden">{de ? 'Schreibtisch, Werkstatt und Cash. Drei Räume für Ideen, Entscheidungen und das, was daraus wird.' : 'Desk, workshop and cash. Three rooms for ideas, decisions and what comes next.'}</span>
               </p>
               <p data-yori-rule className="mt-4 font-mono text-[10px] uppercase tracking-[.18em] text-[#e5c4a4]">
@@ -356,13 +356,13 @@ export default function YoriLanding({ locale }: Props) {
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <a
                   href={demoHref}
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-[#4c7362] px-6 py-3 text-sm font-semibold text-[#f3f8f2] shadow-[0_16px_40px_rgba(14,77,100,.4)] transition hover:bg-[#3e6253]"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-[#6252a2] px-6 py-3 text-sm font-semibold text-[#fcf6ee] shadow-[0_16px_40px_rgba(14,77,100,.4)] transition hover:bg-[#51418c]"
                 >
                   {c.enterDemo} →
                 </a>
                 <a
                   href={loginHref}
-                  className="inline-flex min-h-[48px] items-center rounded-full border border-[#f3f8f2]/20 bg-[#17130f]/80 px-6 py-3 text-sm font-medium text-[#f3f8f2]/88 transition hover:border-[#e5c4a4]/55 hover:text-[#f3f8f2]"
+                  className="inline-flex min-h-[48px] items-center rounded-full border border-[#fcf6ee]/20 bg-[#17130f]/80 px-6 py-3 text-sm font-medium text-[#fcf6ee]/88 transition hover:border-[#e5c4a4]/55 hover:text-[#fcf6ee]"
                 >
                   {c.loginLabel}
                 </a>
@@ -371,10 +371,10 @@ export default function YoriLanding({ locale }: Props) {
               <ResponsiveDetails className="mt-4" title={de ? 'Mit öffentlichem Handle öffnen' : 'Open with a public handle'}>
               <form action={`${YORI_ORIGIN}/demo`} method="get" className="mt-6 max-w-[490px]">
                 <input type="hidden" name="platform" value="instagram" />
-                <label className="block font-mono text-[9px] uppercase tracking-[.18em] text-[#f3f8f2]/52">
+                <label className="block font-mono text-[9px] uppercase tracking-[.18em] text-[#fcf6ee]/52">
                   {c.profileLabel}
                 </label>
-                <div className="mt-2 flex items-stretch rounded-xl border border-[#f3f8f2]/16 bg-[#16120e]/90 px-3.5 transition focus-within:border-[#b7e5d6]">
+                <div className="mt-2 flex items-stretch rounded-xl border border-[#fcf6ee]/16 bg-[#16120e]/90 px-3.5 transition focus-within:border-[#b7e5d6]">
                   <span className="flex items-center pr-1.5 font-serif text-lg text-[#e5c4a4]">@</span>
                   <input
                     aria-label={c.placeholder}
@@ -385,11 +385,11 @@ export default function YoriLanding({ locale }: Props) {
                     maxLength={64}
                     autoComplete="off"
                     placeholder={c.placeholder}
-                    className="min-w-0 flex-1 bg-transparent py-3 text-sm text-[#f3f8f2] outline-none placeholder:text-[#f3f8f2]/32"
+                    className="min-w-0 flex-1 bg-transparent py-3 text-sm text-[#fcf6ee] outline-none placeholder:text-[#fcf6ee]/32"
                   />
                   <button
                     type="submit"
-                    className="pl-3 font-mono text-[10px] uppercase tracking-[.18em] text-[#b7e5d6] transition hover:text-[#f3f8f2]"
+                    className="pl-3 font-mono text-[10px] uppercase tracking-[.18em] text-[#b7e5d6] transition hover:text-[#fcf6ee]"
                   >
                     {cleanHandle ? `@${cleanHandle}` : c.openHandle} →
                   </button>
@@ -401,12 +401,12 @@ export default function YoriLanding({ locale }: Props) {
 
           {/* ACTUAL YORI SPATIAL HOUSE STAGE */}
           <div className="mt-12">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[.16em] text-[#f3f8f2]/58">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[.16em] text-[#fcf6ee]/58">
               <span>{c.stageCaption}</span>
               <span className="text-[#e5c4a4]">{room.code}</span>
             </div>
 
-            <div id="yori-house-stage" data-yori-stage className="relative scroll-mt-8 overflow-hidden rounded-[26px] border border-[#f3f8f2]/16 bg-[#0d0b09] shadow-[0_40px_120px_rgba(0,0,0,.78)]">
+            <div id="yori-house-stage" data-yori-stage className="relative scroll-mt-8 overflow-hidden rounded-[26px] border border-[#fcf6ee]/16 bg-[#0d0b09] shadow-[0_40px_120px_rgba(0,0,0,.78)]">
               {/* Background Room Plate (with composited Zen garden window + lantern + teacup) */}
               <div
                 aria-hidden="true"
@@ -430,13 +430,13 @@ export default function YoriLanding({ locale }: Props) {
                 {/* Left Compact Room Rail (matches yori-app.tsx desktopRail) */}
                 <aside
                   aria-label="YORI Hauptnavigation"
-                  className="flex flex-col justify-between border-b border-[#f3f8f2]/10 bg-[#100d0a]/82 p-4 backdrop-blur-xl lg:border-b-0 lg:border-r"
+                  className="flex flex-col justify-between border-b border-[#fcf6ee]/10 bg-[#100d0a]/82 p-4 backdrop-blur-xl lg:border-b-0 lg:border-r"
                 >
                   <div>
                     <div className="flex items-center gap-2.5 px-2 py-1.5">
                       <span className="h-5 w-5 rounded-full border-2 border-[#b7e5d6]" />
                       <div>
-                        <b className="block text-xs tracking-[.14em] text-[#f3f8f2]">YORI</b>
+                        <b className="block text-xs tracking-[.14em] text-[#fcf6ee]">YORI</b>
                         <small className="block text-[9px] text-[#e5c4a4]">より · Haus</small>
                       </div>
                     </div>
@@ -452,8 +452,8 @@ export default function YoriLanding({ locale }: Props) {
                             onClick={() => setActiveRoom(key)}
                             className={`flex flex-1 items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs transition lg:flex-initial ${
                               isCurrent
-                                ? 'border border-[#e5c4a4]/40 bg-[#241d17]/90 font-semibold text-[#f3f8f2] shadow-[0_8px_24px_rgba(0,0,0,.35)]'
-                                : 'border border-transparent text-[#f3f8f2]/62 hover:bg-[#f3f8f2]/[0.06] hover:text-[#f3f8f2]'
+                                ? 'border border-[#e5c4a4]/40 bg-[#241d17]/90 font-semibold text-[#fcf6ee] shadow-[0_8px_24px_rgba(0,0,0,.35)]'
+                                : 'border border-transparent text-[#fcf6ee]/62 hover:bg-[#fcf6ee]/[0.06] hover:text-[#fcf6ee]'
                             }`}
                           >
                             <span>{item.nav}</span>
@@ -468,12 +468,12 @@ export default function YoriLanding({ locale }: Props) {
                     </nav>
                   </div>
 
-                  <div className="mt-4 hidden rounded-xl border border-[#f3f8f2]/10 bg-[#16120e]/80 p-3 lg:block">
-                    <div className="flex items-center gap-2 text-[11px] font-medium text-[#f3f8f2]">
+                  <div className="mt-4 hidden rounded-xl border border-[#fcf6ee]/10 bg-[#16120e]/80 p-3 lg:block">
+                    <div className="flex items-center gap-2 text-[11px] font-medium text-[#fcf6ee]">
                       <span className="h-2 w-2 rounded-full bg-[#65d49a] shadow-[0_0_10px_rgba(101,212,154,.8)]" />
                       {c.railStatus}
                     </div>
-                    <p className="mt-1 text-[10px] leading-4 text-[#f3f8f2]/58">{c.railStatusSub}</p>
+                    <p className="mt-1 text-[10px] leading-4 text-[#fcf6ee]/58">{c.railStatusSub}</p>
                   </div>
                 </aside>
 
@@ -483,10 +483,10 @@ export default function YoriLanding({ locale }: Props) {
                     <p className="font-mono text-[10px] font-bold uppercase tracking-[.18em] text-[#e5c4a4]">
                       {room.kicker}
                     </p>
-                    <h2 className="mt-2 font-serif text-3xl font-light tracking-[-.03em] text-[#f3f8f2] sm:text-4xl">
+                    <h2 className="mt-2 font-serif text-3xl font-light tracking-[-.03em] text-[#fcf6ee] sm:text-4xl">
                       {room.greeting}
                     </h2>
-                    <p className="mt-2 text-sm leading-6 text-[#f3f8f2]/82">{room.lead}</p>
+                    <p className="mt-2 text-sm leading-6 text-[#fcf6ee]/82">{room.lead}</p>
                   </div>
 
                   {/* DeskPapers on the wooden surface */}
@@ -499,7 +499,7 @@ export default function YoriLanding({ locale }: Props) {
                           <a
                             key={paper.title}
                             href={demoHref}
-                            className={`group flex flex-col justify-between rounded-[16px] border border-[#e6dac3]/35 bg-[#f3f8f2]/[0.94] p-4 text-[#1e1914] shadow-[0_22px_48px_rgba(0,0,0,.55)] transition duration-300 hover:-translate-y-1 hover:bg-[#fbf6ec] ${rotations[idx]}`}
+                            className={`group flex flex-col justify-between rounded-[16px] border border-[#e6dac3]/35 bg-[#fcf6ee]/[0.94] p-4 text-[#1e1914] shadow-[0_22px_48px_rgba(0,0,0,.55)] transition duration-300 hover:-translate-y-1 hover:bg-[#fbf6ec] ${rotations[idx]}`}
                           >
                             <div>
                               <span className="font-mono text-[8px] font-bold uppercase tracking-[.16em] text-[#0e4d64]">
@@ -510,7 +510,7 @@ export default function YoriLanding({ locale }: Props) {
                               </h3>
                               <p className="mt-1.5 text-[11px] leading-4 text-[#4c4339]">{paper.meta}</p>
                             </div>
-                            <span className="mt-3.5 inline-flex items-center font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#0e4d64] group-hover:text-[#4c7362]">
+                            <span className="mt-3.5 inline-flex items-center font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#0e4d64] group-hover:text-[#6252a2]">
                               {paper.action}
                             </span>
                           </a>
@@ -521,23 +521,23 @@ export default function YoriLanding({ locale }: Props) {
                 </div>
 
                 {/* Right Floating Room Glass Rail (Notes & Continuity) */}
-                <ResponsiveDetails title={room.noteTitle} className="flex flex-col justify-between border-t border-[#f3f8f2]/10 bg-[#120e0b]/60 p-5 backdrop-blur-md lg:border-l lg:border-t-0">
-                  <div className="rounded-2xl border border-[#f3f8f2]/12 bg-[#16120e]/88 p-4 shadow-[0_20px_46px_rgba(0,0,0,.4)]">
+                <ResponsiveDetails title={room.noteTitle} className="flex flex-col justify-between border-t border-[#fcf6ee]/10 bg-[#120e0b]/60 p-5 backdrop-blur-md lg:border-l lg:border-t-0">
+                  <div className="rounded-2xl border border-[#fcf6ee]/12 bg-[#16120e]/88 p-4 shadow-[0_20px_46px_rgba(0,0,0,.4)]">
                     <div className="flex items-center justify-between">
                       <span className="font-serif text-xs text-[#e5c4a4]">{room.noteTitle}</span>
                       <span className="font-mono text-[8px] uppercase tracking-[.16em] text-[#b7e5d6]">CORE</span>
                     </div>
-                    <p className="mt-2.5 text-xs leading-5 text-[#f3f8f2]/78">{room.noteText}</p>
+                    <p className="mt-2.5 text-xs leading-5 text-[#fcf6ee]/78">{room.noteText}</p>
                   </div>
 
-                  <div className="mt-4 rounded-2xl border border-[#f3f8f2]/12 bg-[#16120e]/88 p-4">
+                  <div className="mt-4 rounded-2xl border border-[#fcf6ee]/12 bg-[#16120e]/88 p-4">
                     <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#e5c4a4]">
                       {room.nav}
                     </p>
-                    <p className="mt-1.5 text-xs leading-5 text-[#f3f8f2]/72">{room.body}</p>
+                    <p className="mt-1.5 text-xs leading-5 text-[#fcf6ee]/72">{room.body}</p>
                     <a
                       href={demoHref}
-                      className="mt-3 inline-block font-mono text-[9px] uppercase tracking-[.16em] text-[#b7e5d6] underline decoration-[#b7e5d6]/45 underline-offset-4 hover:text-[#f3f8f2]"
+                      className="mt-3 inline-block font-mono text-[9px] uppercase tracking-[.16em] text-[#b7e5d6] underline decoration-[#b7e5d6]/45 underline-offset-4 hover:text-[#fcf6ee]"
                     >
                       {c.enterDemo} →
                     </a>
@@ -550,16 +550,16 @@ export default function YoriLanding({ locale }: Props) {
       </section>
 
       {/* SECTION 2: THREE ROOMS OF THE HOUSE */}
-      <section className="relative border-b border-[#f3f8f2]/10 bg-[#101517] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
+      <section className="relative border-b border-[#fcf6ee]/10 bg-[#101517] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
         <div className="mx-auto max-w-[1440px]">
           <div className="max-w-2xl">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[.22em] text-[#b7e5d6]">
               {c.houseEyebrow}
             </p>
-            <h2 className="mt-4 font-serif text-[clamp(2.4rem,4.5vw,4.25rem)] font-light leading-[.96] tracking-[-.035em] text-[#f3f8f2]">
+            <h2 className="mt-4 font-serif text-[clamp(2.4rem,4.5vw,4.25rem)] font-light leading-[.96] tracking-[-.035em] text-[#fcf6ee]">
               {c.houseTitle}
             </h2>
-            <p className="mt-5 text-base leading-7 text-[#f3f8f2]/70">{c.houseLead}</p>
+            <p className="mt-5 text-base leading-7 text-[#fcf6ee]/70">{c.houseLead}</p>
           </div>
 
           <div data-yori-roomcards className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -570,7 +570,7 @@ export default function YoriLanding({ locale }: Props) {
                   key={key}
                   href="#yori-house-stage"
                   onClick={() => setActiveRoom(key)}
-                  className="group cursor-pointer overflow-hidden rounded-[22px] border border-[#f3f8f2]/12 bg-[#151c1e] transition hover:border-[#b7e5d6]/50"
+                  className="group cursor-pointer overflow-hidden rounded-[22px] border border-[#fcf6ee]/12 bg-[#151c1e] transition hover:border-[#b7e5d6]/50"
                 >
                   <div className="relative h-52 overflow-hidden">
                     <div
@@ -578,16 +578,16 @@ export default function YoriLanding({ locale }: Props) {
                       style={{ backgroundImage: `url("${ROOM_ASSETS[key]}")` }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#151c1e] via-[#151c1e]/25 to-transparent" />
-                    <span className="absolute left-4 top-4 rounded-full border border-[#f3f8f2]/16 bg-[#0e0b09]/80 px-3 py-1 font-mono text-[9px] uppercase tracking-[.16em] text-[#e5c4a4] backdrop-blur-md">
+                    <span className="absolute left-4 top-4 rounded-full border border-[#fcf6ee]/16 bg-[#0e0b09]/80 px-3 py-1 font-mono text-[9px] uppercase tracking-[.16em] text-[#e5c4a4] backdrop-blur-md">
                       {item.code}
                     </span>
                   </div>
                   <div className="p-6">
-                    <h3 className="font-serif text-2xl font-light text-[#f3f8f2]">{item.nav}</h3>
+                    <h3 className="font-serif text-2xl font-light text-[#fcf6ee]">{item.nav}</h3>
                     <p className="mt-1 font-mono text-[10px] uppercase tracking-[.14em] text-[#b7e5d6]">
                       {item.purpose}
                     </p>
-                    <p className="mt-3.5 text-sm leading-6 text-[#f3f8f2]/72">{item.body}</p>
+                    <p className="mt-3.5 text-sm leading-6 text-[#fcf6ee]/72">{item.body}</p>
                   </div>
                 </Link>
               );
@@ -597,26 +597,26 @@ export default function YoriLanding({ locale }: Props) {
       </section>
 
       {/* SECTION 3: REAL CONNECTIONS & CORE CONTINUITY */}
-      <section className="relative border-b border-[#f3f8f2]/10 bg-[#293832] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
+      <section className="relative border-b border-[#fcf6ee]/10 bg-[#29253c] px-5 py-20 sm:px-10 lg:px-14 md:py-28">
         <div className="mx-auto max-w-[1440px]">
           <div className="max-w-2xl">
             <p className="font-mono text-[10px] font-bold uppercase tracking-[.22em] text-[#e5c4a4]">
               {c.continuityEyebrow}
             </p>
-            <h2 className="mt-4 font-serif text-[clamp(2.2rem,4.2vw,3.9rem)] font-light leading-[.98] tracking-[-.03em] text-[#f3f8f2]">
+            <h2 className="mt-4 font-serif text-[clamp(2.2rem,4.2vw,3.9rem)] font-light leading-[.98] tracking-[-.03em] text-[#fcf6ee]">
               {c.continuityTitle}
             </h2>
-            <p className="mt-5 text-base leading-7 text-[#f3f8f2]/70">{c.continuityLead}</p>
+            <p className="mt-5 text-base leading-7 text-[#fcf6ee]/70">{c.continuityLead}</p>
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {c.sources.map(([name, desc]) => (
               <div
                 key={name}
-                className="rounded-2xl border border-[#f3f8f2]/10 bg-[#15120e] p-6 transition hover:border-[#e5c4a4]/35"
+                className="rounded-2xl border border-[#fcf6ee]/10 bg-[#15120e] p-6 transition hover:border-[#e5c4a4]/35"
               >
-                <p className="font-serif text-xl font-light text-[#f3f8f2]">{name}</p>
-                <p className="mt-2.5 text-sm leading-6 text-[#f3f8f2]/65">{desc}</p>
+                <p className="font-serif text-xl font-light text-[#fcf6ee]">{name}</p>
+                <p className="mt-2.5 text-sm leading-6 text-[#fcf6ee]/65">{desc}</p>
               </div>
             ))}
           </div>
@@ -630,20 +630,20 @@ export default function YoriLanding({ locale }: Props) {
           <p className="mt-5 font-mono text-[10px] uppercase tracking-[.22em] text-[#e5c4a4]">
             {c.closingEyebrow}
           </p>
-          <h2 className="mt-4 font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[.95] tracking-[-.035em] text-[#f3f8f2]">
+          <h2 className="mt-4 font-serif text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-[.95] tracking-[-.035em] text-[#fcf6ee]">
             {c.closingTitle}
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-7 text-[#f3f8f2]/68">{c.closingSub}</p>
+          <p className="mt-4 max-w-xl text-base leading-7 text-[#fcf6ee]/68">{c.closingSub}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a
               href={demoHref}
-              className="inline-flex min-h-[50px] items-center rounded-md bg-[#4c7362] px-7 py-3 text-sm font-semibold text-[#f3f8f2] transition hover:bg-[#3e6253]"
+              className="inline-flex min-h-[50px] items-center rounded-md bg-[#6252a2] px-7 py-3 text-sm font-semibold text-[#fcf6ee] transition hover:bg-[#51418c]"
             >
               {c.enterDemo} →
             </a>
             <a
               href={loginHref}
-              className="inline-flex min-h-[50px] items-center rounded-full border border-[#f3f8f2]/20 bg-[#293832]/60 px-7 py-3 text-sm font-medium text-[#f3f8f2]/85 transition hover:border-[#e5c4a4]/50 hover:text-[#f3f8f2]"
+              className="inline-flex min-h-[50px] items-center rounded-full border border-[#fcf6ee]/20 bg-[#29253c]/60 px-7 py-3 text-sm font-medium text-[#fcf6ee]/85 transition hover:border-[#e5c4a4]/50 hover:text-[#fcf6ee]"
             >
               {c.loginLabel}
             </a>

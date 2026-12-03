@@ -59,13 +59,13 @@ export default function DemoContent() {
   const locale = usePublicLocale();
   const t = COPY[locale];
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#2d3f37] px-5 pb-24 pt-28 text-white sm:px-8 sm:pt-36">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(186,235,215,.13),transparent_30%),radial-gradient(circle_at_75%_45%,rgba(255,188,176,.12),transparent_28%)]" />
+    <div className="relative min-h-screen overflow-hidden bg-[#292844] px-5 pb-24 pt-28 text-white sm:px-8 sm:pt-36">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(182,166,255,.13),transparent_30%),radial-gradient(circle_at_75%_45%,rgba(255,176,208,.12),transparent_28%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.12] [background-image:linear-gradient(rgba(255,255,255,.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.025)_1px,transparent_1px)] [background-size:48px_48px]" />
 
       <div className="relative mx-auto max-w-6xl">
         <header className="mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#baebd7]/25 bg-[#baebd7]/[0.055] px-4 py-2 font-mono text-[9px] font-bold tracking-[.22em] text-[#d9f4e9] sm:text-[10px]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#b6a6ff]/25 bg-[#b6a6ff]/[0.055] px-4 py-2 font-mono text-[9px] font-bold tracking-[.22em] text-[#d8ceff] sm:text-[10px]">
             <Sparkles className="h-3.5 w-3.5" />
             SAIMÔR OS · DEMO
           </span>
@@ -81,7 +81,7 @@ export default function DemoContent() {
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={t.securityHref}
-              className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#ffd7d0] px-7 py-3.5 text-sm font-bold text-[#2a3b34] transition hover:bg-white"
+              className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#ffd0dd] px-7 py-3.5 text-sm font-bold text-[#3b2540] transition hover:bg-white"
             >
               <ShieldCheck className="h-4 w-4" />
               {t.check}
@@ -95,8 +95,8 @@ export default function DemoContent() {
           </div>
         </header>
 
-        <section className="mt-16 grid gap-5 rounded-[1.8rem] border border-[#baebd7]/18 bg-[#baebd7]/[0.035] p-6 sm:grid-cols-[auto_1fr] sm:items-start sm:p-8">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#baebd7]/20 text-[#9de3d2]">
+        <section className="mt-16 grid gap-5 rounded-[1.8rem] border border-[#b6a6ff]/18 bg-[#b6a6ff]/[0.035] p-6 sm:grid-cols-[auto_1fr] sm:items-start sm:p-8">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#b6a6ff]/20 text-[#9de3d2]">
             <LockKeyhole className="h-4.5 w-4.5" />
           </div>
           <div>
@@ -123,7 +123,7 @@ export default function DemoContent() {
               <article key={title} className="grid gap-4 border-b border-white/[0.08] py-7 sm:grid-cols-[52px_.8fr_1.2fr] sm:items-start sm:gap-6">
                 <div className="flex items-center gap-2 font-mono text-[9px] tracking-[.18em] text-white/24">
                   <span>0{index + 1}</span>
-                  <Icon className="h-4 w-4 text-[#baebd7]/60" strokeWidth={1.4} />
+                  <Icon className="h-4 w-4 text-[#b6a6ff]/60" strokeWidth={1.4} />
                 </div>
                 <h3 className="text-lg font-medium text-white/86 sm:text-xl">{title}</h3>
                 <p className="text-sm leading-6 text-white/42">{body}</p>

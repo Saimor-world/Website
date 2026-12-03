@@ -53,14 +53,12 @@ Marius: „Farben HELLER überall … Wir brauchen Liebe.“ Die Website ist umg
 - **Gründername** typografisch (Marius · *Fahrländer* in Gold-Verlauf), keine gezeichnete Signatur.
 - Für das OS heißt das: Hintergründe der Räume auf Morgenlicht-Töne heben, Jade für MÔRA, Fokus und aktive Zustände reservieren, Kontraste (AA) neu prüfen.
 
-## Runde 5 · „Lichtung“ (03.12.) – ersetzt „Morgenlicht“
+## Runde 5 · „Lichtung“ in den Stand-10-Farben (03.12., Korrektur 10:00)
 
-Marius zu Runde 4: „Das ist nicht mehr Saimor.“ Creme und Lila haben die Identität verwischt. Neue Richtung, für Website und OS gleich:
+Marius: „nur grün, die neuen Farben sind nicht drin“. Aufbau, Interaktion und Struktur von „Lichtung“ bleiben (Hero mit Myzel-Lichtern, MÔRA ordnet, Weg ins OS, MWFA-Footer, Serifen-Headline). Die Farbwelt ist wieder die freigegebene von Stand 10 (PR #136, `design-system/saimor-tokens.css`).
 
-- **Wald → Lichtung → Erde.** Oben Wald im Morgenlicht (Jade `#0e3328` → `#2f6f58`, Sonnengold `#f6dfae`), in der Mitte die helle Lichtung (Salbei-Papier `#f3f7f2`, `#e7f1ea`, Waldtinte `#12261f`), unten die Erde mit Myzel (`#0a261e`).
-- **Primär** Jade `#1f6b52` (Buttons, Links, Fokus); auf Wald heller Knopf `#f3f7f2` mit Jade-Text.
-- **Koralle nur für „fun“** (`#e0553c`, hell `#ff9a82`): das Wort, Glühwürmchen, der Puls, wenn MÔRA etwas aufnimmt. Sonst nirgends.
-- **Kein Lila-Pastell, keine Creme.** Lila bleibt höchstens als Spur in Bildern.
-- **Schrift:** Display-Überschriften in Cormorant Garamond (wie die Wortmarke), alles andere Sans.
-- **MÔRA** ist der Jade-Orb aus mora-ui; auf der Website nimmt sie lose Arbeit über Myzel-Fäden auf (Hero „Lichtung“).
-- Für das OS heißt das: Räume dürfen heller werden (Salbei statt Nacht), der Wald bleibt als Rahmen; Koralle für Freude/Erfolg statt Rosa.
+- **Basis Lila und Violett:** Nacht-Iris `#1c1838` → `#2b2561` → `#4637a6` → `#6a58cf`, nach unten Flieder `#ddd5f7`; Ink `#25223e`, Papier `#fcfaf7`, Iris `#5141ac` für Buttons und Links, Blush `#ffd0dd` für Buttons auf Nacht.
+- **Buntes „fun“:** Verlauf Rosa `#ff7eb3` → Pfirsich `#ff9d8a` → Gold `#ffd98a`; auf Papier Magenta `#c02e65`.
+- **Grün nur als Akzent:** der Jade-Orb von MÔRA, die feinen Myzel-Fäden im Hero und am Boden der Unterseiten, die Jade-Schrift „MÔRA.“. Keine grünen Flächen mehr.
+- **Alle Unterseiten** haben denselben Iris-Nacht-Hero mit Serifen-Headline und gehen danach in Papier über. Kein Creme, kein Salbei.
+- Statische Vorschau: `NEXT_PUBLIC_STATIC_PREVIEW=1` schaltet zusätzlich Matomo, Speed Insights und Consent-Banner ab (nur im Preview-Build).

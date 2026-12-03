@@ -2,6 +2,6 @@
 .name p{margin:0}
 .first{font:600 12px/1.2 var(--saimor-font-mono,monospace);letter-spacing:.32em;text-transform:uppercase;color:#9fe3c2}
 .last{font:500 italic clamp(44px,5vw,58px)/1 var(--saimor-font-display,"Cormorant Garamond",Georgia,serif);letter-spacing:-.01em;margin-top:6px!important;
-  background:linear-gradient(100deg,#f1f9f0 0%,#f3dcaa 38%,#e4c78c 60%,#dbf4ea 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+  background:linear-gradient(100deg,#fff8ea 0%,#f3dcaa 38%,#e4c78c 60%,#d9d0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 .rule{display:block;width:72px;height:1px;margin:14px 0 10px;background:linear-gradient(90deg,#e4c78c,transparent)}
 .role{font:600 11px/1.4 var(--saimor-font-mono,monospace);letter-spacing:.2em;text-transform:uppercase;color:#cfd8d3}
