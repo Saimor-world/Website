@@ -1,151 +1,183 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, LogIn, Mic2, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, LogIn, ShieldCheck } from 'lucide-react';
 
 import styles from './SystemWorldHome.module.css';
-import HeroMotionStage from './HeroMotionStage';
-import OrbitalScene from './OrbitalScene';
-import SaimorShowcase from './SaimorShowcase';
-import ConnectionField from './ConnectionField';
-import ResponsiveDetails from './ResponsiveDetails';
-import EarthMycelium from './EarthMycelium';
-import YoriPath from './YoriPath';
-import FounderSignature from './FounderSignature';
+import HeroMotionStage, { HeroMotionToggle } from './HeroMotionStage';
+import MyzelSpores from './MyzelSpores';
+import MoraGuide from './MoraGuide';
+import TruthProbe from './TruthProbe';
+import HeroWorkStage from './HeroWorkStage';
 
 type Locale = 'de' | 'en';
 type Props = { locale: Locale };
 
+/* Story: docs/website-story.md. Jede Zeile hier dient einem Satz:
+   „Hier bekommt meine Arbeit einen ruhigen Raum. MÔRA hält den Faden, und ich entscheide.“ */
 const COPY = {
   de: {
-    eyebrow: 'KLARHEIT IM WANDEL',
-    intro: 'Wir entwickeln digitale Arbeitsräume für Selbstständige und kleine Unternehmen. Für Menschen, die selbst gestalten – und für die KI, die mit ihnen arbeitet.',
-    enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
-    orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
-    fieldEyebrow: 'KONTEXT', fieldTitle: 'Alles, was zusammengehört, bleibt verbunden.',
-    saimor: 'SAIMÔR', saimorText: 'Eine Nachricht, ein Termin und eine Aufgabe gehören oft zum selben Vorgang. MÔRA verbindet sie, damit du nicht immer wieder von vorn anfangen musst.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
-    entryLabel: 'EINSTIEG / SECURITY CHECK', entryTitle: 'Mit etwas Echtem statt mit einer leeren Promptbox starten.',
-    entryText: 'Du startest mit deiner Domain. Der Security Report wird zum ersten echten Objekt im OS. Damit beginnt der Raum bereits mit realem Kontext.', entryCta: 'Security Check starten',
-    studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Technik, die zu deiner Arbeit passt.',
-    studioText: 'Wir beginnen nicht mit einem Tool, sondern mit dem Zusammenhang. Erst klären wir, was wirklich gebraucht wird. Dann entsteht, was hilft: ein Workshop, ein Pilot oder eine sauber integrierte Arbeitslösung.',
-    offers: [['Beratung', 'Erstgespräch und Standortbestimmung: Wo entsteht Reibung, was ist schon da und wo lohnt sich ein nächster Schritt?'], ['Workshops', 'Gemeinsame Arbeitsformate, in denen Teams KI verständlich einordnen und praktisch anwenden.'], ['Umsetzung', 'Integrationen, Automatisierungen und Arbeitsräume – mit klaren Grenzen, echten Daten und nachvollziehbaren Aktionen.']],
-    talk: 'Gespräch anfragen', experiments: 'Produkte', experimentsText: 'ausgewählte Experimente und Prototypen',
-    intelligenceEyebrow: 'SAIMÔR / DER LEBENDE ZWILLING',
-    intelligenceTitle: 'Das Wissen bleibt. Die Technik entwickelt sich weiter.',
-    intelligenceText: 'CORE verbindet Wissen, Herkunft, Verlauf und Zugriffsrechte. MÔRA arbeitet damit; Agenten und Modelle unterstützen dich. Die Entscheidung bleibt beim Menschen.',
-    intelligenceMora: 'MÔRA hält den Zusammenhang',
-    intelligenceCore: 'CORE hält Quellen, Verlauf, Identität und Rechte',
-    intelligenceWorkers: 'Modelle, Agents und Tools bleiben austauschbar',
-    finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Lass uns ins Gespräch kommen.', finalText: 'Ob ein eigener Arbeitsraum, eine konkrete Integration oder der Einstieg in KI: Wir schauen gemeinsam, was sinnvoll ist.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
+    statement: ['Arbeit braucht', 'Raum.'], hello: 'Schön, dass du da bist.',
+    lead: 'SAIMÔR OS bringt Post, Termine und Aufgaben an einen ruhigen Ort. MÔRA hält den Faden, du entscheidest.',
+    cta: 'SAIMÔR OS ausprobieren', ctaSee: 'So sieht das OS aus', check: 'Kostenloser Security Check',
+    diffEyebrow: 'Der Unterschied',
+    diffScattered: ['Die Anfrage im Postfach.', 'Der Termin im Kalender.', 'Die Aufgabe im Kopf.'],
+    diffJoined: 'In SAIMÔR ist das ein Vorgang.',
+    caseMora: 'MÔRA: Angebot vorbereitet. Freigeben?',
+    osEyebrow: 'SAIMÔR OS · das Flaggschiff',
+    osTitle: 'Dein Geschäft auf einen Blick.',
+    osText: 'So sieht der Arbeitsplatz aus: oben deine Bereiche, in der Mitte MÔRA, unten das, was heute zählt.',
+    osTruth: 'Echte Oberfläche · Demo-Café „Morgenrot“ mit Beispieldaten',
+    demo: 'Demo ausprobieren', login: 'Anmelden',
+    truthEyebrow: 'Vertrauen',
+    truthTitle: ['Überzeugend.', 'Aber wahr?'],
+    truthText: 'KI-Antworten klingen schnell sicher. MÔRA zeigt dir, worauf eine Aussage beruht und was noch auf deine Freigabe wartet.',
+    checkTitle: 'Fang mit etwas Echtem an.',
+    checkText: 'Was sieht das Internet über dein Unternehmen? Der Security Check prüft deine Domain. Der Bericht wird dein erstes Objekt im OS.',
+    trustLink: 'Sicherheit & Transparenz',
+    waysEyebrow: 'Zwei weitere Wege',
+    yoriTitle: 'YORI', yoriKanji: '縁', yoriText: 'Ein japanisches Haus für kreative Arbeit. Für Creator, Coaches und alle, die mit Menschen arbeiten.', yoriCta: 'Das Haus betreten',
+    studioTitle: 'Studio', studioText: 'Beratung, Workshops und Umsetzung: für alles, was besser mit Menschen gebaut wird.', studioOffers: ['Beratung', 'Workshops', 'Umsetzung'], studioCta: 'Studio kennenlernen',
+    giftTitle: 'Lass uns über deine Arbeit reden.', giftText: 'Eine kurze Nachricht reicht. Wir antworten persönlich.', giftCta: 'Gespräch anfragen', giftAlt: 'oder schreib an contact@saimor.world',
   },
   en: {
-    eyebrow: 'CLARITY THROUGH CHANGE',
-    intro: 'We build intelligent environments for independent businesses and creative work. One shared context for people, knowledge and AI.',
-    enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
-    orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
-    fieldEyebrow: 'CONTEXT', fieldTitle: 'Everything that belongs together stays connected.',
-    saimor: 'SAIMÔR', saimorText: 'A message, a meeting and a task often belong to the same piece of work. MÔRA helps you keep that context.', mora: 'MÔRA', moraText: 'notices when something changes',
-    entryLabel: 'ENTRY / SECURITY CHECK', entryTitle: 'Start with something real instead of an empty prompt box.',
-    entryText: 'You start with your domain. The Security Report becomes the first real object inside the OS, so the space begins with real context.', entryCta: 'Start Security Check',
-    studioEyebrow: 'SAIMÔR · CONSULTING / WORKSHOPS / IMPLEMENTATION', studioTitle: 'Make something real out of a good idea.',
-    studioText: 'We do not begin with a tool, but with the context. First we clarify what is truly needed. Then we shape what helps: a workshop, a pilot or a cleanly integrated working solution.',
-    offers: [['Consulting', 'A first conversation and clear assessment: where is the friction, what already exists and where is the next useful move?'], ['Workshops', 'Shared formats that help teams understand AI and apply it in real work.'], ['Implementation', 'Integrations, automations and workspaces with clear boundaries, real data and auditable actions.']],
-    talk: 'Start a conversation', experiments: 'Products', experimentsText: 'selected experiments and prototypes',
-    intelligenceEyebrow: 'SAIMÔR / THE LIVING TWIN',
-    intelligenceTitle: 'Technology changes. Your knowledge stays.',
-    intelligenceText: 'CORE connects knowledge, sources, history and permissions. MÔRA works with it; agents and models support you. People retain the decision.',
-    intelligenceMora: 'MÔRA keeps the thread',
-    intelligenceCore: 'CORE keeps sources, history, identity and permissions',
-    intelligenceWorkers: 'Models, agents and tools stay replaceable',
-    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: "Let's talk about your work.", finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
+    statement: ['Work needs', 'room.'], hello: 'Good to have you here.',
+    lead: 'SAIMÔR OS brings mail, meetings and tasks into one calm place. MÔRA keeps the thread, you decide.',
+    cta: 'Try SAIMÔR OS', ctaSee: 'See what the OS looks like', check: 'Free security check',
+    diffEyebrow: 'The difference',
+    diffScattered: ['The request in your inbox.', 'The meeting in your calendar.', 'The task in your head.'],
+    diffJoined: 'In SAIMÔR, that is one matter.',
+    caseMora: 'MÔRA: quote prepared. Approve?',
+    osEyebrow: 'SAIMÔR OS · the flagship',
+    osTitle: 'Your business at a glance.',
+    osText: 'This is the workspace: your areas above, MÔRA in the middle, below what matters today.',
+    osTruth: 'Real interface · demo café “Morgenrot” with sample data',
+    demo: 'Try the demo', login: 'Log in',
+    truthEyebrow: 'Trust',
+    truthTitle: ['Convincing.', 'But true?'],
+    truthText: 'AI answers sound certain quickly. MÔRA shows you what a statement rests on and what still waits for your approval.',
+    checkTitle: 'Start with something real.',
+    checkText: 'What does the internet see about your business? The security check reviews your domain. The report becomes your first object in the OS.',
+    trustLink: 'Trust & safety',
+    waysEyebrow: 'Two more ways in',
+    yoriTitle: 'YORI', yoriKanji: '縁', yoriText: 'A Japanese house for creative work. For creators, coaches and everyone who works with people.', yoriCta: 'Enter the house',
+    studioTitle: 'Studio', studioText: 'Consulting, workshops and implementation: for everything better built with people.', studioOffers: ['Consulting', 'Workshops', 'Implementation'], studioCta: 'Meet the Studio',
+    giftTitle: 'Let’s talk about your work.', giftText: 'A short message is enough. We answer personally.', giftCta: 'Start a conversation', giftAlt: 'or write to contact@saimor.world',
   },
 } as const;
 
 export default function SystemWorldHome({ locale }: Props) {
   const c = COPY[locale];
-  const securityHref = locale === 'de' ? '/de/einstieg/security-check' : '/en/entry/security-check';
-  const contactHref = locale === 'de' ? '/de/kontakt' : '/en/contact';
+  const de = locale === 'de';
+  const securityHref = de ? '/de/einstieg/security-check' : '/en/entry/security-check';
+  const contactHref = de ? '/de/kontakt' : '/en/contact';
+  const loginHref = `/login?callbackUrl=%2Faccount%2Fbridge${de ? '' : '&lang=en'}`;
 
   return (
-    <div className={styles.world} data-home-globe>
-      <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title">
-        <Image src="/images/saimor-cosmos-layer.webp" alt="" fill priority quality={95} sizes="100vw" className={styles.heroImage} />
+    <div className={styles.world} data-home-globe data-saimor-world="website">
+      <div className={styles.opening}>
+      <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title" controlInside>
         <div className={styles.heroShade} aria-hidden="true" />
-        
+        <div className={styles.lightRays} aria-hidden="true" />
+        <div className={styles.motes} aria-hidden="true">{Array.from({ length: 14 }, (_, k) => <i key={k} style={{ ['--k' as string]: k }} />)}</div>
+        <div className={styles.canopy} aria-hidden="true" />
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>{locale==='de'?'DIGITALE ARBEITSWELTEN':'INDEPENDENT BY DESIGN'} <span className={styles.signal} aria-hidden="true"><i/><i/><i/><i/></span></p>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <h1 id="world-title">Saimôr</h1>
-              <p className={styles.thesis}>{locale==='de'?<>Arbeit braucht <span className={styles.claimAccent}>Raum.</span></>:<>A different <span className={styles.claimAccent}>way to work.</span></>}</p><p className={styles.missionLine} lang="en">Make work <span className={styles.funAccent}>fun</span> again.</p>
-              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Digitale Arbeitsräume für Selbstständige und kleine Unternehmen. Für Menschen und KI.' : 'Intelligent environments for independent businesses and creative work.'}</span></p>
-              <div className={styles.actions}>
-                <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>
-                <Link href={locale === 'de' ? '/demo' : '/demo?lang=en'} className={styles.textLink}>{locale === 'de' ? 'Demo ausprobieren' : 'Try the demo'}<ArrowRight size={16} aria-hidden="true" /></Link>
-              </div>
-              <ResponsiveDetails className={styles.utilityDisclosure} title={locale === 'de' ? 'Weitere Wege' : 'More ways in'}><div className={styles.utilityLinks}>
-                <Link href={`/login?callbackUrl=%2Faccount%2Fbridge${locale === "en" ? "&lang=en" : ""}`}><LogIn size={14} aria-hidden="true" />{c.login}</Link>
-                <Link href={securityHref}><ShieldCheck size={14} aria-hidden="true" />{c.learn}</Link>
-                <Link href={locale === 'de' ? '/yori' : '/en/yori'}><Sparkles size={14} aria-hidden="true" />{c.yori}</Link>
-                <Link href={locale === 'de' ? '/studio' : '/en/studio'} aria-label={c.training}><Mic2 size={14} aria-hidden="true" /><span className={styles.desktopIntro}>{c.training}</span><span className={styles.mobileIntro}>Studio</span></Link>
-              </div></ResponsiveDetails>
+          <div className={styles.heroCopy}>
+            <h1 id="world-title" className={styles.statement}>{c.statement[0]} <em>{c.statement[1]}</em></h1>
+            <p className={styles.slogan}>Make work <span className={styles.sloganFun}>fun</span> again.</p>
+            <p className={styles.lead}>{c.lead}</p>
+            <div className={styles.actions}>
+              <Link href={de ? '/demo' : '/demo?lang=en'} className={`${styles.cta} ${styles.heroCta}`}>{c.cta}<ArrowRight size={19} aria-hidden="true" /></Link>
+              <Link href="#os" className={styles.heroSee}>{c.ctaSee}</Link>
             </div>
-            <div className={styles.heroHorizon} aria-hidden="true"><OrbitalScene /></div>
-
           </div>
-          <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#system">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
+          <div className={styles.moraStage}>
+            <span className={styles.halo} aria-hidden="true" />
+            <span className={styles.ring} aria-hidden="true" /><span className={styles.ring} aria-hidden="true" />
+            <MoraGuide locale={locale} appearance="jade" size={220} />
+            <MyzelSpores locale={locale} />
+            <HeroMotionToggle className={styles.heroToggle} textClassName={styles.heroToggleText} />
+          </div>
         </div>
+        <span className={styles.scrollHint} aria-hidden="true" />
       </HeroMotionStage>
+      </div>
 
-      <section id="system" className={styles.system} aria-labelledby="inside-title">
-        <div className={styles.threshold}>
-          <Image src="/images/saimor-forest-threshold.webp" alt="" fill quality={90} sizes="100vw" className={styles.forestImage} /><div className={styles.fieldBackdrop} aria-hidden="true" />
-          <div className={styles.forestShade} aria-hidden="true" />
-          <div className={styles.thresholdMist} aria-hidden="true" />
-          <div className={styles.thresholdInner}>
-            <div className={styles.contextCopy}>
-              <p className={styles.eyebrow}>{c.fieldEyebrow}</p>
-              <h2 id="inside-title"><span className={styles.desktopIntro}>{c.fieldTitle}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Dein Kontext. Mit dir verbunden.' : 'Your context. Always with you.'}</span></h2>
-              <p className={styles.contextBody}><span className={styles.desktopIntro}>{c.saimorText}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Eine Welt für alles, was zusammengehört. Komm einen Schritt näher.' : 'A world for everything that belongs together. Take a step closer.'}</span></p>
-              <Link data-testid="mobile-threshold-entry" className={styles.thresholdAction} href={`${locale === 'de' ? '' : '/en'}/mora/deep-view?from=portal`}>{locale === 'de' ? 'MÔRA begegnen' : 'Meet MÔRA'}<ArrowRight size={16} aria-hidden="true" /></Link>
-              <p className={styles.moraLink}><Link href={locale==='de'?'/mora':'/en/mora'}>{locale==='de'?'MÔRA kennenlernen':'Get to know MÔRA'} <ArrowRight size={14} aria-hidden="true"/></Link></p>
-            </div>
-            <div className={styles.contextStage}>
-              <div className={styles.portalCanvas}>
-                <ConnectionField locale={locale} />
-              </div>
+      <section id="unterschied" className={styles.difference} aria-labelledby="difference-title">
+        <div className={styles.myzel} aria-hidden="true" />
+        <div className={styles.diffInner}>
+          <div className={styles.diffCopy}>
+            <p className={styles.eyebrow}>{c.diffEyebrow}</p>
+            <ul className={styles.scattered}>{c.diffScattered.map(line => <li key={line}>{line}</li>)}</ul>
+            <h2 id="difference-title" className={styles.joined}>{c.diffJoined}</h2>
+          </div>
+          <HeroWorkStage locale={locale}><span className={styles.contextKnot} aria-hidden="true" /></HeroWorkStage>
+        </div>
+      </section>
+
+      <section id="os" className={styles.os} aria-labelledby="os-title">
+        <div className={styles.osHead}>
+          <p className={styles.eyebrowLight}>{c.osEyebrow}</p>
+          <h2 id="os-title">{c.osTitle}</h2>
+          <p>{c.osText}</p>
+        </div>
+        <figure className={styles.osStage}>
+          <div className={styles.osFrame}>
+            <Image src="/brand/views/os-cafe.webp" alt={de ? 'SAIMÔR OS: Arbeitsplatz des Demo-Cafés mit Bereichen, MÔRA und den Aufgaben des Tages' : 'SAIMÔR OS: the demo café workspace with areas, MÔRA and today’s tasks'} width={2400} height={1460} sizes="(max-width: 900px) 100vw, 1200px" quality={85} />
+          </div>
+          <div className={styles.osSide}>
+            <Image src="/brand/views/os-post.webp" alt={de ? 'Postfach im OS: Bestellungen und Anfragen des Cafés' : 'Inbox in the OS: the café’s orders and requests'} width={2400} height={1460} sizes="(max-width: 900px) 50vw, 420px" />
+            <Image src="/brand/views/os-werkstatt.webp" alt={de ? 'Werkstatt im OS: offene Arbeiten als Zettel am Brett' : 'Workshop in the OS: open work as notes on the board'} width={2400} height={1460} sizes="(max-width: 900px) 50vw, 420px" />
+          </div>
+          <figcaption>{c.osTruth}</figcaption>
+        </figure>
+        <div className={styles.osActions}>
+          <Link href={de ? '/demo' : '/demo?lang=en'} className={styles.ctaLight}>{c.demo}<ArrowRight size={18} aria-hidden="true" /></Link>
+          <a href={loginHref} className={styles.ghostLight}><LogIn size={16} aria-hidden="true" />{c.login}</a>
+          <Link href={de ? '/mora' : '/en/mora'} className={styles.textLight}>{de ? 'Mehr über MÔRA' : 'More about MÔRA'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+      </section>
+
+      <section id="wahr" className={styles.truth} aria-labelledby="truth-title">
+        <div className={styles.truthCopy}>
+          <p className={styles.eyebrow}>{c.truthEyebrow}</p>
+          <h2 id="truth-title">{c.truthTitle[0]} <em>{c.truthTitle[1]}</em></h2>
+          <p>{c.truthText}</p>
+          <div className={styles.checkCard}>
+            <ShieldCheck size={22} aria-hidden="true" />
+            <div><h3>{c.checkTitle}</h3><p>{c.checkText}</p>
+              <Link href={securityHref} className={styles.cta}>{de ? 'Security Check starten' : 'Start Security Check'}<ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link href={de ? '/de/trust' : '/en/trust'} className={styles.textLink}>{c.trustLink}<ArrowUpRight size={15} aria-hidden="true" /></Link>
             </div>
           </div>
         </div>
+        <TruthProbe locale={locale} />
       </section>
 
-      <section id="earth-horizon" className={styles.return} data-testid="earth-horizon" aria-label="Earth">
-        <div className={styles.returnDisk} aria-hidden="true">
-          <Image src="/images/saimor-cosmos-layer.webp" alt="" fill quality={95} sizes="100vw" className={styles.returnImage} />
+      <section id="wege" className={styles.ways} aria-labelledby="ways-title">
+        <h2 id="ways-title" className={styles.eyebrow}>{c.waysEyebrow}</h2>
+        <div className={styles.wayGrid}>
+          <Link href={de ? '/yori' : '/en/yori'} className={styles.yoriCard} aria-label={de ? 'Das YORI-Haus entdecken' : 'Explore the YORI house'}>
+            <Image src="/brand/views/yori-haus.webp" alt="" fill sizes="(max-width: 900px) 100vw, 760px" className={styles.yoriImage} />
+            <span className={styles.yoriShade} aria-hidden="true" />
+            <span className={styles.wayBody}><span className={styles.wayTitle}>{c.yoriTitle} <span lang="ja">{c.yoriKanji}</span></span><span className={styles.wayText}>{c.yoriText}</span><span className={styles.wayLink}>{c.yoriCta}<ArrowRight size={16} aria-hidden="true" /></span></span>
+          </Link>
+          <Link href={de ? '/studio' : '/en/studio'} id="studio" className={styles.studioCard}>
+            <span className={styles.wayBody}><span className={styles.wayTitle}>{c.studioTitle}</span><span className={styles.wayText}>{c.studioText}</span>
+              <span className={styles.offers}>{c.studioOffers.map(o => <span key={o}>{o}</span>)}</span>
+              <span className={styles.wayLink}>{c.studioCta}<ArrowRight size={16} aria-hidden="true" /></span></span>
+          </Link>
         </div>
-        <div className={styles.returnMist} aria-hidden="true" />
-        <div className={styles.returnShade} aria-hidden="true" />
-        <EarthMycelium><YoriPath locale={locale} /></EarthMycelium>
       </section>
 
-      <section id="blick" className={styles.trustStrip} aria-labelledby="trust-strip-title">
-        <div><p className={styles.eyebrow}>{locale==='de'?'VERANTWORTUNG':'TRUST BY DESIGN'}</p><h2 id="trust-strip-title">{locale==='de'?'Vertrauen braucht Nachvollziehbarkeit.':'Trust starts with traceability.'}</h2><p>{locale==='de'?'Quellen, Zugriffsrechte und Freigaben gehören zur Arbeit mit KI.':'Sources, permissions and approvals belong in AI-assisted work.'}</p></div>
-        <div className={styles.stripLinks}><Link href={locale==='de'?'/de/trust':'/en/trust'}>{locale==='de'?'Sicherheit & Transparenz':'Trust & safety'}<ArrowUpRight size={16}/></Link><Link href={securityHref}>{c.entryCta}<ArrowUpRight size={16}/></Link><Link href={locale==='de'?'/mora/deep-view':'/en/mora/deep-view'}>{locale==='de'?'Deep View öffnen':'Open Deep View'}<ArrowUpRight size={16}/></Link></div>
+      <section id="gabe" className={styles.gift} aria-labelledby="gift-title">
+        <div className={styles.giftRays} aria-hidden="true" />
+        <h2 id="gift-title" className={styles.giftTitle}>{c.giftTitle}</h2>
+        <p className={styles.giftText}>{c.giftText}</p>
+        <div id="contact" className={styles.giftActions}>
+          <Link href={contactHref} className={styles.cta}>{c.giftCta}<ArrowRight size={19} aria-hidden="true" /></Link>
+          <a href="mailto:contact@saimor.world" className={styles.quietLink}>{c.giftAlt}</a>
+        </div>
       </section>
-
-      <SaimorShowcase locale={locale} />
-
-      <section className={styles.foundation} aria-labelledby="intelligence-title">
-        <div><p className={styles.eyebrow}>CORE / MÔRA / AGENTS</p><h2 id="intelligence-title">{locale==='de'?'Eine gemeinsame Grundlage.':'One shared foundation.'}</h2><p>{locale==='de'?'CORE verbindet Wissen, Zeit und Rechte. MÔRA macht diesen Zusammenhang nutzbar. Die Modelle können sich ändern; dein Kontext bleibt.':'CORE keeps knowledge, history and permissions together. MÔRA makes that context useful. Models can change; your context stays.'}</p></div>
-        <Link href={locale==='de'?'/mora#kontext':'/en/mora#kontext'}>{locale==='de'?'So funktioniert der Zusammenhang':'See how context works'}<ArrowUpRight size={17}/></Link>
-      </section>
-
-      <section id="studio" className={styles.studioCompact} aria-labelledby="studio-home-title">
-        <div><p className={styles.eyebrow}>SAIMÔR / STUDIO</p><h2 id="studio-home-title">{locale==='de'?'Technik, die zu deiner Arbeit passt.':'Technology shaped around your work.'}</h2><p>{locale==='de'?'Gemeinsam entwickeln wir Arbeitsräume, Integrationen und einen sinnvollen Einstieg in KI.':'We design workspaces, integrations and practical ways into AI.'}</p></div>
-        <div className={styles.stripLinks}>{c.offers.map(([name],index)=><Link key={name} href={`${locale==='de'?'/studio':'/en/studio'}#${['beratung','workshops','umsetzung'][index]}`}>{name}<ArrowUpRight size={16}/></Link>)}<Link href={locale==='de'?'/studio':'/en/studio'}>{locale==='de'?'Studio entdecken':'Explore Studio'}<ArrowUpRight size={16}/></Link></div>
-      </section>
-      <section id="contact" className={styles.contactCompact} aria-labelledby="home-contact-title"><div><p className={styles.eyebrow}>SAIMÔR / {locale==='de'?'KONTAKT':'CONTACT'}</p><h2 id="home-contact-title">{c.finalTitle}</h2></div><Link href={contactHref} className={styles.primary}>{c.finalCta}<ArrowUpRight size={17}/></Link></section>
-
-      <FounderSignature locale={locale} />
     </div>
   );
 }

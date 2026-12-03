@@ -34,6 +34,8 @@ const nextConfig = {
 
   // === IMAGES ===
   images: {
+    // Öffentliche statische Vorschau (GitHub Pages): Bilder direkt aus /public, ohne Bild-Server.
+    unoptimized: process.env.NEXT_PUBLIC_STATIC_PREVIEW === '1',
     remotePatterns: [
       {
         protocol: 'https',

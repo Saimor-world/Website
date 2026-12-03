@@ -327,6 +327,31 @@ test('homepage: MÔRA greets, guides the tour on request and stays quiet otherwi
   await expect(dock).toHaveCount(0);
 });
 
+test('SAIMÔR wordmark stays visible and the products link lands at the OS', async ({ page }) => {
+  for (const locale of ['de', 'en']) {
+    const de = locale === 'de';
+    await visit(page, `/${locale}`);
+    await consent(page);
+    const header = page.locator('[data-public-header]');
+    const brand = header.getByRole('link', { name: de ? 'SAIMÔR Startseite' : 'SAIMÔR home' });
+    const wordmark = brand.getByText('SAIMÔR', { exact: true });
+    await expect(wordmark).toBeInViewport({ ratio: 1 });
+    await expect(brand).toHaveAttribute('href', `/${locale}`);
+    const menu = header.locator('button[aria-controls="saimor-mobile-menu"]');
+    if (await menu.isVisible()) {
+      const brandBox = await brand.boundingBox();
+      const menuBox = await menu.boundingBox();
+      expect(brandBox!.x + brandBox!.width).toBeLessThan(menuBox!.x);
+      await menu.click();
+      await page.locator('#saimor-mobile-menu').getByRole('link', { name: de ? 'Produkte' : 'Products' }).click();
+    } else {
+      await header.getByRole('link', { name: de ? 'Produkte' : 'Products' }).click();
+    }
+    await expect(page).toHaveURL(/#os$/);
+    await expect(wordmark).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test('mobile navigation: escape, keyboard focus and readable entry', async ({ page }, info) => {
   test.skip((info.project.use.viewport?.width || 390) >= 768, 'Mobile navigation only');
   await visit(page, '/de');

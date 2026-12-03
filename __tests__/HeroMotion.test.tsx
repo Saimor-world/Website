@@ -55,13 +55,11 @@ describe('Hero motion control', () => {
     expect(hero()).toHaveAttribute('data-paused', 'true');
   });
 
-  it('preserves the original orbit motion while introducing MÔRA at the threshold', () => {
+  it('makes MÔRA the living jade light of the hero, with orbits that pause with the motion toggle', () => {
     render(<SystemWorldHome locale="de" />);
-    expect(screen.getByTestId('hero-orbits').querySelectorAll('[data-cheap-motion]')).toHaveLength(3);
-    expect(hero().querySelector('[data-testid="mora-guide"]')).toBeNull();
-    expect(hero().querySelector('[data-jade-presence]')).toBeNull();
-    const threshold = document.querySelector('#system');
-    expect(threshold?.querySelector('[data-jade-presence]')).not.toBeNull();
-    expect(threshold?.querySelector('a[href="/mora/deep-view?from=portal"]')).not.toBeNull();
+    expect(hero().querySelectorAll('[data-jade-presence]')).toHaveLength(1);
+    expect(hero().querySelector('[data-pixel-mora]')).toBeNull();
+    fireEvent.click(motionButton('Bewegung pausieren'));
+    expect(hero()).toHaveAttribute('data-paused', 'true');
   });
 });

@@ -9,6 +9,7 @@ import '@fontsource/cormorant-garamond/latin-700.css';
 import '@fontsource/cormorant-garamond/latin-400-italic.css';
 import './globals.css';
 import './brand.css';
+import '../design-system/saimor-tokens.css';
 import ClientProviders from '../components/ClientProviders';
 import AuthProvider from '../components/AuthProvider';
 import LayoutWrapper from '../components/LayoutWrapper';
@@ -19,7 +20,7 @@ import SkipLink from '@/components/SkipLink';
 import { LITE_MODE_SCRIPT } from '@/lib/lite-mode-script';
 
 const SYSTEM_TITLE = 'SAIMÔR – Make work fun again.';
-const SYSTEM_DESCRIPTION = 'SAIMÔR baut den lebenden Zwilling des Unternehmens: CORE verbindet Kontext, MÔRA begleitet die Arbeit, OS und YORI machen sie in unterschiedlichen Arbeitswelten erlebbar.';
+const SYSTEM_DESCRIPTION = 'Arbeit braucht Raum. SAIMÔR OS bringt Mail, Termine und Aufgaben an einen ruhigen Ort. MÔRA hält den Faden, du entscheidest.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://saimor.world'),
@@ -163,7 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AuthProvider>
             <ClientProviders />
             <PWARegistration />
-            <CookieBanner />
+            {process.env.NEXT_PUBLIC_STATIC_PREVIEW === '1' ? null : <CookieBanner />}
             <LayoutWrapper>
               <main id="main-content" role="main">
                 {children}

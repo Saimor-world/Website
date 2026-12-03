@@ -325,7 +325,7 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
           .rounded-3xl, .rounded-2xl { border-radius: 8px !important; }
         }
       `}</style>
-      <div data-scan-page className="min-h-screen bg-[#292844] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
+      <div data-scan-page className="min-h-screen bg-[#292844] bg-[radial-gradient(60%_40%_at_10%_0%,#5141ac88,transparent_70%),radial-gradient(40%_35%_at_90%_15%,#c02e6540,transparent_70%),radial-gradient(40%_30%_at_80%_60%,#7fd4a81c,transparent_70%)] text-white px-6 pb-20 pt-32 md:px-20 md:pt-40 print:bg-white print:text-black">
       <div className="mx-auto max-w-4xl space-y-12 print:max-w-none">
         {wallVerifyState !== 'idle' ? (
           <div className={`rounded-3xl border p-6 ${
@@ -361,11 +361,11 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
         {step === 1 && (
           <div data-scan-entry className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <header className="space-y-4">
-              <p className="text-[10px] uppercase tracking-[0.3em] text-violet-300 font-bold">Nightwatch Quickscan</p>
-              <h1 className="text-[clamp(44px,8vw,64px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'system-ui, sans-serif' }}>
-                {locale === 'de' ? <>Was sieht das <span className="italic">Internet</span> über dein Unternehmen?</> : <>What does the <span className="italic">internet</span> know about your business?</>}
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#ffe1b0] font-bold">Nightwatch Quickscan</p>
+              <h1 className="text-[clamp(44px,7vw,84px)] font-bold leading-[1] tracking-[-.055em]" style={{ fontFamily: 'system-ui, sans-serif', textWrap: 'balance' }}>
+                {locale === 'de' ? <>Was sieht das <span className="text-[#dedfff]">Internet</span> über dein Unternehmen?</> : <>What does the <span className="text-[#dedfff]">internet</span> know about your business?</>}
               </h1>
-              <p className="text-white/65 max-w-lg text-sm">{t("Nightwatch prüft nur öffentliche Signale. Danach übersetzt Saimôr OS die Befunde in einen isolierten HQ-Workspace.")}</p>
+              <p className="text-white/80 max-w-xl text-[17px] leading-relaxed sm:text-lg">{t("Wir prüfen nur öffentliche Signale deiner Domain. Der Bericht wird dein erstes Objekt im Saimôr OS.")}</p>
             </header>
 
             <form onSubmit={startScan} className="flex flex-col gap-4">

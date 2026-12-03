@@ -297,7 +297,7 @@ export default function YoriLanding({ locale }: Props) {
   const loginHref = `${YORI_ORIGIN}/login`;
 
   return (
-    <main data-yori-public className="min-h-[100svh] overflow-hidden bg-[#29253c] text-[#fcf6ee]">
+    <main data-yori-public data-saimor-world="yori" className="min-h-[100svh] overflow-hidden bg-[#29253c] text-[#fcf6ee]">
       {/* HERO + INTERACTIVE ROOM-FIRST HOUSE STAGE */}
       <section className="relative border-b border-[#fcf6ee]/10 pb-20 pt-6 sm:pb-28">
         <div

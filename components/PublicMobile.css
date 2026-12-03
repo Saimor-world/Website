@@ -7,18 +7,17 @@
  [data-public-site] :is(h1,h2,h3){text-wrap:balance;overflow-wrap:break-word}
  [data-public-site] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),select,textarea){font-size:16px;min-width:0;max-width:100%}
  [data-public-site] :is(button,summary){touch-action:manipulation}
- [data-public-site] :is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid #5141ac;outline-offset:4px}
- html:has([data-home-globe]) footer[data-public-footer]{position:relative;z-index:6;margin-top:0;padding-top:36px;padding-bottom:72px;border-top:1px solid #d6cbea;background-color:#fcfaf7!important;background-image:linear-gradient(180deg,#f6efff,#fcfaf7 120px)!important}
+ [data-public-site] :is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid #c02e65;outline-offset:4px}
  
  [data-public-footer]{padding-bottom:96px}
  [data-public-footer] [data-footer-grid]{gap:12px}
  [data-public-footer] [data-footer-brand]{margin-bottom:14px}
- [data-public-footer] details{border-top:1px solid #b9b1df55}
+ [data-public-footer] details{border-top:1px solid #28243f1a}
  [data-public-footer] details>div>div{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:0 0 14px}
- [data-public-footer] details a{display:flex;align-items:center;min-height:44px;font-size:13px;color:#51485e}
- [data-public-footer] details>summary{color:#5141ac}
+ [data-public-footer] details a{display:flex;align-items:center;min-height:44px;font-size:15px;color:#4c4560}
+ [data-public-footer] details>summary{color:#5141ac;font-size:15px}
  [data-public-site] [data-mobile-reading]{font-size:15px;line-height:1.75}
- [data-public-site] [data-contact-page]{padding-top:112px;padding-bottom:72px}
+ [data-public-site] [data-contact-page]{padding-top:0;padding-bottom:72px}
  [data-public-site] [data-contact-page] h1{font-size:48px;line-height:1.05;max-width:100%}
  [data-contact-desktop]{display:none}[data-contact-mobile]{display:inline!important}
  [data-contact-intro]{font-size:15px!important;line-height:1.75!important;margin-top:22px!important}
@@ -73,4 +72,23 @@
  [data-yori-roomcards]>a{display:block;flex:0 0 90%;scroll-snap-align:start;text-decoration:none}
  html:has(#saimor-mobile-menu) [data-testid="site-ambient"],html:has(#saimor-mobile-menu) [data-testid="mora-companion"]{visibility:hidden;pointer-events:none}
  html:has([data-public-site] :is(input:not([type="checkbox"]),textarea,select):focus) [data-testid="site-ambient"],html:has([data-public-site] :is(input:not([type="checkbox"]),textarea,select):focus) [data-testid="mora-companion"]{visibility:hidden;pointer-events:none}
+}
+
+
+/* Same material on desktop and phone; only the Lichtung homepage uses this nav tint. */
+[data-public-header][data-lichtung-home="true"] {--nav-ink:#292844;--nav-glass:#e9e3f2f0;--nav-line:#78679955;--nav-sage:#e0eae2}
+[data-public-header][data-lichtung-home="true"] [data-public-lockup],
+[data-public-header][data-lichtung-home="true"] [data-public-menu-toggle]{
+  background:var(--nav-glass);color:var(--nav-ink);border-color:var(--nav-line);box-shadow:none;
+}
+[data-public-header][data-lichtung-home="true"] [data-testid="site-ambient"]{
+  background:var(--nav-sage);color:#293c35;border-color:#6b827055;box-shadow:none;
+}
+[data-public-header][data-lichtung-home="true"] [data-testid="site-ambient"][data-enabled="true"]>button>svg{color:#425d4e}
+@media(min-width:768px){
+  [data-public-header][data-lichtung-home="true"]>div>div{background:var(--nav-glass);border-color:var(--nav-line);box-shadow:none}
+  [data-public-header][data-lichtung-home="true"] [data-public-lockup]{background:transparent;border-color:transparent}
+}
+@media(max-width:767px){
+  [data-public-header][data-lichtung-home="true"][data-scrolled="true"]{background:linear-gradient(#ebe5f4,#ebe5f4de 78%,#ebe5f400)}
 }

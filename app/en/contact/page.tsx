@@ -13,19 +13,16 @@ const steps = [
 
 export default function Page() {
   return (
-    <div data-contact-page className="min-h-screen bg-[#fcfaf7] px-6 pb-24 pt-28 text-[#28243f] sm:pt-36">
-      <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-[11px] font-semibold tracking-[.22em] text-[#5141ac]">SAIMÔR / CONTACT</p>
-        <h1 className="mt-5 max-w-4xl font-sans text-5xl font-normal leading-[1.02] tracking-[-.04em] sm:text-7xl">
-          <span data-contact-desktop>An open question can become something real.</span><span data-contact-mobile className="hidden">What’s on your mind?</span>
-        </h1>
-        <p data-contact-intro className="mt-7 max-w-2xl text-base leading-8 text-[#51485e] sm:text-lg"><span data-contact-desktop>
-          Maybe context keeps getting lost in your work. Maybe two tools need to work together. Or perhaps you have an idea and need someone to think it through and build with you.
-        </span><span data-contact-mobile className="hidden">An idea, a problem or a next step. Tell us a little about it.</span></p>
-
-        <div data-contact-layout className="mt-16 grid gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-20">
+    <div data-contact-page className="min-h-screen bg-[#fcfaf7] pb-24 text-[#28243f]">
+      <header data-world-hero className="px-6 pb-20 pt-32 sm:pb-28 sm:pt-44"><div className="mx-auto max-w-6xl">
+        <p data-world-eyebrow>SAIMÔR / CONTACT</p>
+        <h1 className="mt-5 max-w-4xl text-[clamp(56px,8vw,120px)]">What’s <em>on your mind?</em></h1>
+        <p data-contact-intro data-world-lead className="mt-7 max-w-2xl text-lg leading-8">An idea, a problem or a next step. Tell us a little about it. You do not need a finished brief.</p>
+      </div></header>
+      <div className="mx-auto max-w-6xl px-6">
+        <div data-contact-layout className="mt-14 grid gap-10 lg:grid-cols-[1fr_.9fr] lg:gap-20">
           <section data-contact-process aria-labelledby="contact-process">
-            <h2 id="contact-process" className="font-sans text-4xl tracking-[-.025em]">How we begin.</h2>
+            <h2 id="contact-process" className="font-sans text-4xl font-bold tracking-[-.05em]">How we begin.</h2>
             <ol className="mt-6 border-t border-[#b9b1df]/60">
               {steps.map(([number, title, description]) => (
                 <li key={number} className="grid grid-cols-[40px_1fr] gap-4 border-b border-[#b9b1df]/50 py-6">
@@ -38,9 +35,9 @@ export default function Page() {
               ))}
             </ol>
           </section>
-          <section data-contact-direct aria-labelledby="contact-direct" className="self-start rounded-[28px] bg-[#36315b] p-7 text-[#fff7fb] shadow-[0_22px_60px_rgba(25,58,43,.14)] sm:p-10">
-            <p className="font-mono text-[10px] tracking-[.2em] text-[#ffd0dd]">DIRECT CONTACT</p>
-            <h2 id="contact-direct" className="mb-5 mt-4 font-sans text-4xl font-normal leading-tight"><span data-contact-desktop>A conversation starts with a message.</span><span data-contact-mobile className="hidden">Write to us.</span></h2>
+          <section data-contact-direct aria-labelledby="contact-direct" className="self-start rounded-[28px] bg-[#292844] p-7 text-[#fff7fb] shadow-[0_40px_80px_-40px_rgba(37,34,62,.6)] border border-[#b6a6ff55] sm:p-10">
+            <p className="font-mono text-[10px] tracking-[.2em] text-[#ffd3a0]">DIRECT CONTACT</p>
+            <h2 id="contact-direct" className="mb-5 mt-4 font-sans text-4xl font-bold tracking-[-.04em] leading-tight">Write to us.</h2>
             <ContactForm locale="en" />
           </section>
         </div>

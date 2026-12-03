@@ -7,7 +7,7 @@ afterEach(cleanup);
 describe('StudioWorld', () => {
   it('provides a real German Studio destination with detailed consulting, workshops and implementation', () => {
     const { container } = render(<StudioWorld locale="de" />);
-    expect(screen.getByRole('heading', { level: 1, name: /Gute Ideen brauchen keinen größeren Werkzeugkasten/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /Aus einer Frage wird ein Anfang/ })).toBeInTheDocument();
     for (const section of ['beratung', 'workshops', 'umsetzung']) expect(container.querySelector('#'+section)).not.toBeNull();
     expect(screen.getByRole('link', { name: /Die Möglichkeiten ansehen/ })).toHaveAttribute('href','#wege');
     expect(screen.getByRole('link', { name: /Workshop anfragen/ })).toHaveAttribute('href', '/de/kontakt');
@@ -19,7 +19,7 @@ describe('StudioWorld', () => {
 
   it('provides the same anchored sections and working links in English', () => {
     const { container } = render(<StudioWorld locale="en" />);
-    expect(screen.getByRole('heading', { level: 1, name: /Good ideas do not need a bigger toolbox/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /From a question to a beginning/ })).toBeInTheDocument();
     expect(container.querySelector('#workshops')).not.toBeNull();
     expect(screen.getByRole('link', { name: 'Ask about a workshop' })).toHaveAttribute('href','/en/contact');
     expect(screen.getAllByText('What it means')).toHaveLength(3);

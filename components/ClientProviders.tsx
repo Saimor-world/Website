@@ -8,10 +8,12 @@ export default function ClientProviders() {
     process.env.NEXT_PUBLIC_ENABLE_SPEED_INSIGHTS === 'true' ||
     process.env.NEXT_PUBLIC_VERCEL_ENV === 'production'
 
+  const isStaticPreview = process.env.NEXT_PUBLIC_STATIC_PREVIEW === '1'
+
   return (
     <>
-      <MatomoTracker />
-      {enableSpeedInsights ? <SpeedInsights /> : null}
+      {isStaticPreview ? null : <MatomoTracker />}
+      {enableSpeedInsights && !isStaticPreview ? <SpeedInsights /> : null}
     </>
   )
 }

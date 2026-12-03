@@ -16,4 +16,4 @@
 @media(max-width:700px){.intro{max-width:290px}.signals{gap:20px}.ending{margin-top:25px}}
 @media(prefers-reduced-motion:reduce){.link{transition:none}}
 
-.world{color:#f8f2ff}.eyebrow,.number,.disclaimer{color:#d6ccf8}.intro{font-family:system-ui,sans-serif;font-size:19px;color:#e9e3f7}.signalText strong{color:#c9c1e4}.signalText span,.link{color:#ffd0dd}.link:hover{color:#fff}
+.world{color:#f8f2ff}.eyebrow,.number,.disclaimer{color:#d6ccf8}.intro{font-family:system-ui,sans-serif;font-size:19px;color:#e9e3f7}.signalText strong{color:#c9c1e4}.signalText span,.link{color:#ffd3a0}.link:hover{color:#fff}

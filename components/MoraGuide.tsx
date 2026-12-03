@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, X } from 'lucide-react';
 import JadePresence from './JadePresence';
 import PixelMora, { type MoraLook, type MoraMood } from './pixel/PixelMora';
 import { GUIDE } from '@/lib/mora-guide-copy';
@@ -21,7 +21,7 @@ const isNight = () => { const hour = new Date().getHours(); return hour >= 22 ||
  * or "look myself", so no page control is covered. "Look myself" sends her flying to the bottom-left corner,
  * where she stays (above the cookie banner, clear of the discoveries), except over the hero, where she only flies through. Reduced motion keeps her still; no frame loop runs.
  */
-export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'de' | 'en'; appearance?: 'pixel' | 'jade' }) {
+export default function MoraGuide({ locale, appearance = 'pixel', size = 188 }: { locale: 'de' | 'en'; appearance?: 'pixel' | 'jade'; size?: number }) {
   const c = GUIDE[locale];
   const [paused, setPaused] = useState(false);
   const [phase, setPhase] = useState<Phase>('greet');
@@ -38,6 +38,12 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
   // (or for a deliberate tap on her), so the two never cover each other.
   const [consent, setConsent] = useState(false);
   const [poked, setPoked] = useState(false);
+  // On a phone the tour is a bottom sheet with swipeable step cards, in thumb reach; no floating bubble over the text.
+  const [phone, setPhone] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(true);
+  const track = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLElement>(null);
+  const swipeTimer = useRef<number | undefined>(undefined);
   const anchor = useRef<HTMLDivElement>(null);
   const homeFigure = useRef<HTMLButtonElement>(null);
   const dockFigure = useRef<HTMLButtonElement>(null);
@@ -54,16 +60,19 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
     if (stored === 'tour' || stored === 'quiet') { setPhase(stored); setTalking(stored === 'tour'); }
     const readConsent = () => { try { setConsent(Boolean(window.localStorage.getItem('cookie_consent'))); } catch { setConsent(true); } };
     readConsent();
+    const media = window.matchMedia?.('(max-width: 700px)');
+    const updatePhone = () => setPhone(Boolean(media?.matches));
+    updatePhone(); media?.addEventListener?.('change', updatePhone);
     window.addEventListener('saimor-consent-change', readConsent);
     return () => window.removeEventListener('saimor-consent-change', readConsent);
   }, []);
 
   const choose = (next: Exclude<Phase, 'greet'>) => {
-    if (next === 'quiet' && !paused && homeFigure.current) setTakeoff(homeFigure.current.getBoundingClientRect());
+    if (next === 'quiet' && appearance !== 'jade' && !paused && homeFigure.current) setTakeoff(homeFigure.current.getBoundingClientRect());
     setPhase(next); setTalking(next === 'tour'); setNight(false);
     try { window.localStorage.setItem(GUIDE_KEY, next); } catch {}
     // She greets inside the first stop already, so the tour continues with the next one.
-    if (next === 'tour') goTo(1);
+    if (next === 'tour') goTo(0);
   };
 
   const goTo = useCallback((index: number) => {
@@ -134,7 +143,11 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
   const current = stop >= 0 ? c.stops[stop] : undefined;
   // "Look myself" docks her at once and keeps her there; the tour docks once her greeting spot has scrolled away.
   // Never over the hero: there she only flies through (MoraFlyby), the corner stays empty.
-  const docked = !heroVisible && (phase === 'quiet' || (phase === 'tour' && !homeVisible));
+  const sheetTour = appearance === 'jade' && phone && phase === 'tour';
+  // Jade-MÔRA wohnt im Hero: solange ihr Platz zu sehen ist, bleibt sie dort. Sonst blieben die Ringe leer
+  // (iOS-Fund: „Ich schau selbst“ gespeichert → sofort angedockt → leerer Kreis im Hero).
+  const homeBound = appearance === 'jade' && homeVisible;
+  const docked = !sheetTour && !heroVisible && !homeBound && (phase === 'quiet' || (phase === 'tour' && !homeVisible));
   const speaking = docked && talking && Boolean(current);
 
   // Mark the section she is talking about, and let the page know she is docked (the achievement toast moves up).
@@ -171,10 +184,10 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
   const figureMood: MoraMood = sleeping ? 'sleep' : mood === 'idle' && talking ? 'talk' : mood;
 
   const home = <div ref={anchor} className={styles.greet} data-testid="mora-guide" data-appearance={appearance} data-phase={phase} data-docked={docked}>
-    <button ref={homeFigure} type="button" className={styles.figure} aria-label={c.poke} onClick={() => { hop(); setPoked(true); if (phase === 'greet') setTalking(true); }}>
-      {appearance==='jade' ? <JadePresence size={188} decorative state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
+    <button ref={homeFigure} type="button" className={styles.figure} aria-label={c.poke} onClick={() => { hop(); setPoked(true); if (phase === 'greet' && appearance !== 'jade') setTalking(true); }}>
+      {appearance==='jade' ? <JadePresence size={size} decorative alive state={talking?'speak':'rest'}/> : <PixelMora scale={3} mood={docked ? 'idle' : figureMood} look={look} still={paused} />}
     </button>
-    {appearance==='jade' && phase==='greet' && !talking ? <button type="button" className={styles.invitation} onClick={()=>{setPoked(true);setTalking(true)}}>{locale==='de'?'Rundgang mit MÔRA':'Take a tour with MÔRA'}<ArrowRight size={14}/></button> : null}
+    {appearance==='jade' && phase!=='tour' ? <button type="button" className={styles.invitation} data-mora-invite onClick={()=>{setPoked(true);setSheetOpen(true);choose('tour')}}>{locale==='de'?'Rundgang mit MÔRA':'Take a tour with MÔRA'}<ArrowRight size={14}/></button> : null}
     {mounted && phase === 'greet' && talking && (consent || poked) ? <div className={styles.bubble} role="status">
       <p>{sleeping ? c.sleepy : c.hello}</p>
       <div className={styles.actions}>
@@ -195,9 +208,57 @@ export default function MoraGuide({ locale, appearance = 'pixel' }: { locale: 'd
       <button type="button" className={styles.close} aria-label={c.close} onClick={() => { setTalking(false); setPhase('quiet'); try { window.localStorage.setItem(GUIDE_KEY, 'quiet'); } catch {} }}><X size={14} aria-hidden="true" /></button>
     </div> : null}
     <button ref={dockFigure} type="button" className={styles.dockFigure} aria-label={c.poke} aria-expanded={talking} onClick={() => { hop(); setTalking(value => !value); }}>
-      {appearance==='jade' ? <JadePresence size={96} decorative state={speaking?'speak':'rest'}/> : <PixelMora scale={2} mood={mood} look={speaking && mood === 'idle' ? -1 : look} still={paused} />}
+      {appearance==='jade' ? <JadePresence size={phone ? 64 : 96} decorative state={speaking?'speak':'rest'}/> : <PixelMora scale={2} mood={mood} look={speaking && mood === 'idle' ? -1 : look} still={paused} />}
     </button>
   </aside>, document.body) : null;
 
-  return <>{home}{dock}</>;
+  // Page scrolled to another stop: the card follows (the swipe handler then sees no change, so no loop).
+  useEffect(() => {
+    if (!sheetTour || !sheetOpen || stop < 0) return;
+    const card = track.current?.children[stop] as HTMLElement | undefined;
+    if (card && track.current) track.current.scrollTo?.({ left: card.offsetLeft - 16, behavior: paused ? 'auto' : 'smooth' });
+  }, [stop, sheetTour, sheetOpen, paused]);
+  // Room at the end of the page, so the sheet never hides the last lines.
+  useEffect(() => {
+    if (!sheetTour) return;
+    document.body.dataset.moraSheet = sheetOpen ? 'open' : 'min';
+    return () => { delete document.body.dataset.moraSheet; };
+  }, [sheetTour, sheetOpen]);
+  const endTour = () => { setTalking(false); setPhase('quiet'); try { window.localStorage.setItem(GUIDE_KEY, 'quiet'); } catch {} };
+  const active = Math.max(0, stop);
+  const show = (index: number) => {
+    const card = track.current?.children[index] as HTMLElement | undefined;
+    track.current?.scrollTo?.({ left: card ? card.offsetLeft - 16 : 0, behavior: paused ? 'auto' : 'smooth' });
+    goTo(index);
+  };
+  const tourSheet = sheetTour && mounted ? createPortal(<aside ref={sheet} className={styles.sheet} aria-label={`${c.name} · ${locale === 'de' ? 'Rundgang' : 'Tour'}`} data-testid="mora-tour-sheet" data-open={sheetOpen}>
+    <div className={styles.sheetHead}>
+      <JadePresence size={36} decorative state="speak" />
+      <button type="button" className={styles.sheetToggle} aria-expanded={sheetOpen} onClick={() => setSheetOpen(v => !v)}>
+        <span>{locale === 'de' ? 'Rundgang' : 'Tour'} · {active + 1}/{c.stops.length}</span>{sheetOpen ? <ChevronDown size={18} aria-hidden="true" /> : <ChevronUp size={18} aria-hidden="true" />}
+      </button>
+      <button type="button" className={styles.sheetClose} aria-label={c.close} onClick={endTour}><X size={18} aria-hidden="true" /></button>
+    </div>
+    {sheetOpen ? <>
+      <div ref={track} className={styles.sheetTrack} onScroll={event => {
+        const el = event.currentTarget; const index = Math.round(el.scrollLeft / Math.max(1, el.clientWidth - 40));
+        window.clearTimeout(swipeTimer.current);
+        swipeTimer.current = window.setTimeout(() => { if (index !== stop && index < c.stops.length) goTo(index); }, 180);
+      }}>
+        {c.stops.map((s, index) => <article key={s.id} className={styles.sheetCard} data-active={index === active} aria-current={index === active ? 'step' : undefined}>
+          <p className={styles.about}>{s.label}</p><p>{s.text}</p>
+          {s.action ? <Link className={styles.sheetLink} href={s.action.href}>{s.action.label}<ArrowRight size={14} aria-hidden="true" /></Link> : null}
+        </article>)}
+      </div>
+      <div className={styles.sheetNav}>
+        <button type="button" className={styles.sheetBack} disabled={active === 0} onClick={() => show(active - 1)} aria-label={locale === 'de' ? 'Zurück' : 'Back'}><ArrowLeft size={18} aria-hidden="true" /></button>
+        <span className={styles.dots} aria-hidden="true">{c.stops.map((s, index) => <i key={s.id} data-on={index === active} />)}</span>
+        {active < c.stops.length - 1
+          ? <button type="button" className={styles.sheetNext} onClick={() => show(active + 1)}>{c.next}<ArrowRight size={16} aria-hidden="true" /></button>
+          : <button type="button" className={styles.sheetNext} onClick={endTour}>{locale === 'de' ? 'Fertig' : 'Done'}</button>}
+      </div>
+    </> : null}
+  </aside>, document.body) : null;
+
+  return <>{home}{dock}{tourSheet}</>;
 }

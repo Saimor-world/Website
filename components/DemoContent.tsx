@@ -81,7 +81,7 @@ export default function DemoContent() {
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={t.securityHref}
-              className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#ffd0dd] px-7 py-3.5 text-sm font-bold text-[#3b2540] transition hover:bg-white"
+              className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#ffd3a0] px-7 py-3.5 text-sm font-bold text-[#3b2540] transition hover:bg-white"
             >
               <ShieldCheck className="h-4 w-4" />
               {t.check}
