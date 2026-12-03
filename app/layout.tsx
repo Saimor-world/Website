@@ -164,7 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AuthProvider>
             <ClientProviders />
             <PWARegistration />
-            <CookieBanner />
+            {process.env.NEXT_PUBLIC_STATIC_PREVIEW === '1' ? null : <CookieBanner />}
             <LayoutWrapper>
               <main id="main-content" role="main">
                 {children}
