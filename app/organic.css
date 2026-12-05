@@ -153,3 +153,6 @@ a[href*="/login"]{border-radius:var(--org-step)!important}
 [class*="ScrollAmbient_control"][data-embedded="true"],
 [class*="ScrollAmbient_control"][data-embedded="true"]>button{border-radius:50%!important}
 [class*="ScrollAmbient_level"],[class*="ScrollAmbient_error"]{border-radius:var(--org-card)!important}
+/* Planetenrand, zweiter Bogen: das erste helle Kapitel steigt wie der Rand der Erde über den Faden-Abschnitt. */
+[class*="HomeEditorial_system"]{position:relative;z-index:1;margin-top:-44px;border-radius:50% 50% 0 0 / 44px 44px 0 0!important}
+[class*="HomeEditorial_threshold"]{padding-bottom:44px}
