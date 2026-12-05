@@ -1,0 +1,37 @@
+.stage{margin:clamp(38px,7vw,85px) auto 0;color:#faecdc;scroll-margin-top:70px}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:12px 25px;flex-wrap:wrap}
+.heading h2{font:400 clamp(38px,6vw,78px)/.97 "Cormorant Garamond",Georgia,serif;letter-spacing:-.043em;margin:0}
+.heading p{margin:8px 0 0;font-size:13px;color:#eddfd7}
+.reset{min-height:44px;display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid #edcdbeaf;font-size:12px}
+.rooms{margin-top:20px;display:flex;gap:5px;border-bottom:1px solid #ead2d56c}
+.rooms button{min-height:46px;min-width:0;padding:0 clamp(8px,2.4vw,27px);font-size:14px}
+.rooms button[aria-pressed=true]{background:#faeddd;color:#342736;border-radius:4px 4px 0 0}
+.sheet{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(0,1fr);align-items:stretch;background:#faeddd;color:#352a39;border-radius:0 0 5px 5px;overflow:hidden}
+.scene{position:relative;align-self:start;aspect-ratio:1.6;background:#35303b}
+.scene>img{display:block;width:100%;height:100%;object-fit:cover}
+.hotspot{position:absolute;display:inline-flex;min-height:44px;align-items:center;gap:9px;white-space:nowrap;bottom:19%;left:28%;padding:0 12px;border-radius:4px;border:1px solid #b58577;background:#fff0dd;color:#382a3d;box-shadow:0 4px 15px #1c1824a5;font-size:13px;font-weight:650}
+.hotspot[data-room="1"]{left:29%;bottom:28%}
+.hotspot[data-room="2"]{left:8%;bottom:15%}
+.hotspot:hover,.action:hover{background:#ffdfc8}
+.note{min-width:0;padding:clamp(18px,3vw,42px)}
+.note p{font-size:14px;line-height:1.45;margin:7px 0 0}
+.note .project{font:500 clamp(31px,3.8vw,48px)/.99 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.status{color:#2c5745;font-weight:700;display:flex;align-items:center;gap:6px}
+.action{margin-top:15px;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:1px solid #a87c76;background:#f6dbca;font-size:13px;font-weight:650;border-radius:4px;text-align:left}
+.storyboard>img{height:auto;aspect-ratio:1.85;width:100%;object-fit:cover}
+.frames{display:flex;flex-wrap:wrap;gap:3px}
+.frames button{min-height:44px;padding:5px 7px;border-bottom:2px solid transparent;font-size:12px}
+.frames button[aria-pressed=true]{border-color:#735068;font-weight:700}
+.stage :is(button):focus-visible{outline:2px solid #9a5c75;outline-offset:3px}
+.rooms :is(button):focus-visible{outline-color:#f0b89b;outline-offset:-3px}
+@media(max-width:750px){
+ .sheet{grid-template-columns:1fr}
+ .scene{aspect-ratio:1.5}
+ .rooms button{flex:1}
+}
+@media(max-width:360px){.rooms button{font-size:12px}.hotspot{font-size:12px}}
+.invoice{margin:11px 0 0;border-top:1px solid #aa85856f}
+.invoice div{display:grid;grid-template-columns:1fr 1.8fr;gap:7px;padding:8px 0;border-bottom:1px solid #aa85856f;font-size:13px}
+.invoice dt{color:#694f62}
+.invoice dd{margin:0;font-weight:650}
+.note .unposted{color:#694f62;font-size:12px}

@@ -40,30 +40,32 @@ export default function Footer({ locale }: { locale: Locale }) {
 
   const c = locale === 'de'
     ? {
-        system: 'System', overview: 'Übersicht', about: 'Über uns', studio: 'Studio', entry: 'Entry', access: 'Zugang', legal: 'Rechtliches',
+        system: 'System', overview: 'Übersicht', about: 'Über uns', studio: 'Studio', entry: 'Wissenswertes', access: 'Zugang', legal: 'Rechtliches',
         trust: 'Sicherheit', imprint: 'Impressum', privacy: 'Datenschutz', terms: 'AGB', refund: 'Widerruf',
         tagline: 'Arbeitsraum, Kontext und KI in einem System.',
         status: {
           checking: 'Status wird geprüft',
-          available: 'Website erreichbar',
-          limited: 'Website eingeschränkt',
+          available: 'System erreichbar',
+          limited: 'System eingeschränkt',
           unknown: 'Status unbekannt',
         },
       }
     : {
-        system: 'System', overview: 'Overview', about: 'About', studio: 'Studio', entry: 'Entry', access: 'Access', legal: 'Legal',
+        system: 'System', overview: 'Overview', about: 'About', studio: 'Studio', entry: 'Reading room', access: 'Access', legal: 'Legal',
         trust: 'Security', imprint: 'Imprint', privacy: 'Privacy', terms: 'Terms', refund: 'Refund',
         tagline: 'Workspace, context and AI in one system.',
         status: {
-          checking: 'Checking website status',
-          available: 'Website available',
-          limited: 'Website limited',
+          checking: 'Checking system status',
+          available: 'System available',
+          limited: 'System limited',
           unknown: 'Status unknown',
         },
       };
 
   const homeHref = `/${locale}`;
-  const securityHref = locale === 'de' ? '/de/einstieg/security-check' : '/en/entry/security-check';
+  const entryHref = locale === 'de' ? '/de/einstieg' : '/en/entry';
+  const yoriHref = locale === 'de' ? '/yori' : '/en/yori';
+  const contactHref = locale === 'de' ? '/de/kontakt' : '/en/contact';
   const moraHref = locale === 'de' ? '/mora' : '/en/mora';
   const legal = {
     trust: locale === 'de' ? '/de/trust' : '/en/trust',
@@ -74,13 +76,13 @@ export default function Footer({ locale }: { locale: Locale }) {
   };
 
   const dotClass = systemStatus === 'available'
-    ? 'bg-[#7fd4c1] shadow-[0_0_12px_rgba(127,212,193,.7)]'
+    ? 'bg-[#e6cee4] shadow-[0_0_10px_rgba(206,171,200,.55)]'
     : systemStatus === 'limited'
       ? 'bg-amber-300'
       : 'bg-white/30';
 
   return (
-    <footer data-public-footer className="relative border-t border-white/[0.08] bg-[#050706] px-5 py-10 text-white sm:px-8 lg:px-10">
+    <footer data-public-footer className="relative border-t border-white/[0.08] bg-[#2c2334] px-5 py-10 text-white sm:px-8 lg:px-10">
       <div className="pointer-events-none absolute inset-0 opacity-[.16] [background-image:linear-gradient(rgba(255,255,255,.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.02)_1px,transparent_1px)] [background-size:44px_44px]" />
 
       <div className="relative mx-auto max-w-7xl">
@@ -100,8 +102,10 @@ export default function Footer({ locale }: { locale: Locale }) {
               <Link className="transition hover:text-white/82" href={`${homeHref}#system`}>{c.overview}</Link>
               <Link className="transition hover:text-white/82" href={locale === 'de' ? '/de/ueber' : '/en/about'}>{c.about}</Link>
               <Link className="transition hover:text-white/82" href={moraHref}>MÔRA</Link>
+              <Link className="transition hover:text-white/82" href={yoriHref}>YORI</Link>
+              <Link className="transition hover:text-white/82" href={contactHref}>{locale === 'de' ? 'Kontakt' : 'Contact'}</Link>
               <Link className="transition hover:text-white/82" href={locale === 'de' ? '/studio' : '/en/studio'}>{c.studio}</Link>
-              <Link className="transition hover:text-white/82" href={securityHref}>{c.entry}</Link>
+              <Link className="transition hover:text-white/82" href={entryHref}>{c.entry}</Link>
               <a className="transition hover:text-white/82" href={`/login?callbackUrl=%2Faccount%2Fbridge${locale === 'en' ? '&lang=en' : ''}`}>{c.access}</a>
             </div>
           </ResponsiveDetails>

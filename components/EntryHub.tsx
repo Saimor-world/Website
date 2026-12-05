@@ -1,5 +1,6 @@
 'use client';
 
+import direction from './PublicDirection.module.css';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Shield, Bot, Cpu, ExternalLink } from 'lucide-react';
@@ -91,7 +92,7 @@ export default function EntryHub({ locale }: { locale: EntryLocale }) {
   const articles = entryContent[locale];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#060d0b] via-[#0a1a14] to-[#060d0b] text-white">
+    <main className={`${direction.entry} min-h-screen bg-gradient-to-b from-[#060d0b] via-[#0a1a14] to-[#060d0b] text-white`}>
       <div className="relative mx-auto max-w-7xl px-6 py-24 space-y-20">
 
         {/* ── Hero ── */}

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Compass, Layers3, MessagesSquare } from 'lucide-react';
 import styles from './StudioWorld.module.css';
+import direction from './PublicDirection.module.css';
+import shared from './WorkWithUs.module.css';
 
 type Locale = 'de' | 'en';
 
@@ -11,13 +13,12 @@ const copy = {
     titleAccent: 'Sondern einen Anfang.',
     mobileTitle: 'Aus einer Frage', mobileAccent: 'wird ein Anfang.',
     mobileIntro: 'Beratung, Workshops und Umsetzung. Wir klären mit dir, was hilft – und machen den nächsten Schritt konkret.',
-    intro: 'Studio ist der Raum für Zusammenarbeit: Wir ordnen das, was gerade kompliziert ist, probieren einen sinnvollen Ansatz aus und bauen erst dann, wenn klar ist, wofür.',
+    intro: 'Bring uns eine Frage aus deinem Arbeitsalltag. Gemeinsam finden und erproben wir einen ersten Ansatz.',
     explore: 'Die Möglichkeiten ansehen',
     talk: 'Über dein Vorhaben sprechen',
     stepsLabel: 'DREI WEGE · EIN ZIEL',
     stepsTitle: 'Was brauchst du gerade?',
-    stepsIntro: 'Nicht jedes Anliegen braucht eine Softwareentwicklung. Manchmal reicht eine neue Perspektive. Manchmal ein gemeinsamer Workshop. Und manchmal entsteht daraus ein funktionierender Prototyp.',
-    process: ['Frage', 'Verstehen', 'Etwas bewegen'],
+    stepsIntro: 'Eine Entscheidung, ein gemeinsamer Lernraum oder etwas, das sich ausprobieren lässt.',
     detailsLabel: 'Was dahintersteckt',
     outcomeLabel: 'Was du mitnimmst',
     casesLabel: 'Beispielhafte Ausgangslagen',
@@ -44,11 +45,8 @@ const copy = {
         action: 'Projektidee teilen',
       },
     ],
-    noteEyebrow: 'KEINE PAKETE VON DER STANGE',
-    noteTitle: 'Der richtige Anfang ist oft kleiner, als man denkt.',
-    noteText: 'Es gibt hier bewusst keine künstlich festen Leistungsversprechen oder Standardpreise. Zuerst klären wir gemeinsam Umfang, Ziel und Machbarkeit. Danach lässt sich sagen, welches Format wirklich passt.',
     footerTitle: 'Erzähl uns, was dich gerade beschäftigt.',
-    footerBody: 'Eine kurze Nachricht reicht. Du musst noch kein fertiges Briefing haben.',
+    footerBody: 'Ein paar Sätze reichen. Ziel und Umfang klären wir vor einem Angebot.',
     footerCTA: 'Kontakt aufnehmen',
     home: 'Zurück zur Startseite',
   },
@@ -58,13 +56,12 @@ const copy = {
     titleAccent: 'They need a place to start.',
     mobileTitle: 'From a question', mobileAccent: 'to a beginning.',
     mobileIntro: 'Consulting, workshops and implementation. Together we find what helps and turn it into a useful next step.',
-    intro: 'Studio is where we work together: understand what is complex, try a useful approach, and build only when we know what it is for.',
+    intro: 'Bring us a question from your working day. Together we find an approach and put it to the test.',
     explore: 'Explore the ways to work together',
     talk: 'Talk about your idea',
     stepsLabel: 'THREE WAYS · ONE DIRECTION',
     stepsTitle: 'What do you need right now?',
-    stepsIntro: 'Not every question needs new software. Sometimes a different perspective is enough; sometimes a team workshop; sometimes that leads to a working prototype.',
-    process: ['Question', 'Understand', 'Make progress'],
+    stepsIntro: 'A decision, a shared learning experience, or something you can try.',
     detailsLabel: 'What it means',
     outcomeLabel: 'What you take away',
     casesLabel: 'Example situations',
@@ -91,11 +88,8 @@ const copy = {
         action: 'Share a project idea',
       },
     ],
-    noteEyebrow: 'NO ONE-SIZE-FITS-ALL PACKAGES',
-    noteTitle: 'The right first step may be smaller than you think.',
-    noteText: 'No invented fixed guarantees or standard prices here. We first discuss scope, goals and feasibility, then choose the format that actually fits.',
     footerTitle: 'Tell us what is on your mind.',
-    footerBody: 'A short message is enough. You do not need a complete brief.',
+    footerBody: 'A few sentences are enough. We’ll agree on the goal and scope before making a proposal.',
     footerCTA: 'Get in touch',
     home: 'Back to home',
   },
@@ -107,9 +101,9 @@ export default function StudioWorld({ locale }: { locale: Locale }) {
   const homeHref = locale === 'de' ? '/de' : '/en';
 
   return (
-    <div className={styles.world}>
-      <section className={styles.hero} aria-labelledby="studio-title">
-        <div className={styles.ambient} aria-hidden="true" />
+    <div className={`${styles.world} ${direction.studio} ${shared.studio}`}>
+      <section data-studio-hero className={styles.hero} aria-labelledby="studio-title">
+        <div data-studio-plan data-studio-print className={styles.ambient} aria-hidden="true" />
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{c.eyebrow}</p>
           <h1 id="studio-title"><span className={styles.desktopCopy}>{c.title}<em>{c.titleAccent}</em></span><span className={styles.mobileCopy}>{c.mobileTitle}<em>{c.mobileAccent}</em></span></h1>
@@ -118,12 +112,9 @@ export default function StudioWorld({ locale }: { locale: Locale }) {
             <Link href="#wege" className={styles.primary}>{c.explore}<ArrowDown size={17} aria-hidden="true" /></Link>
             <Link href={contactHref} className={styles.secondary}>{c.talk}<ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
-          <div className={styles.process} aria-label={locale === 'de' ? 'Unser Prozess' : 'Our process'}>
-            {c.process.map((step,index) => <div key={step}><span>0{index+1}</span><strong>{step}</strong></div>)}
-          </div>
         </div>
       </section>
-      <section id="wege" className={styles.paths} aria-labelledby="ways-title">
+      <section data-studio-ways id="wege" className={styles.paths} aria-labelledby="ways-title">
         <div className={styles.inner}>
           <p className={styles.sectionLabel}>{c.stepsLabel}</p>
           <div className={styles.pathsIntro}>
@@ -140,10 +131,9 @@ export default function StudioWorld({ locale }: { locale: Locale }) {
                     <p className={styles.sectionLabel}>{topic.eyebrow}</p>
                     <h3>{topic.title}</h3>
                     <p className={styles.serviceLead}>{topic.lead}</p>
-                    <p className={`${styles.description} ${styles.desktopCopy}`}>{topic.description}</p>
                     <details className={styles.details}>
                       <summary>{c.detailsLabel}<ChevronDown size={17} aria-hidden="true" /></summary>
-                      <p className={`${styles.description} ${styles.mobileCopy}`}>{topic.description}</p>
+                      <p className={styles.description}>{topic.description}</p>
                       <div className={styles.detailBody}>
                         <div><h4>{c.casesLabel}</h4><ul>{topic.cases.map(item => <li key={item}>{item}</li>)}</ul></div>
                         <div><h4>{c.outcomeLabel}</h4><ul>{topic.outcomes.map(item => <li key={item}><CheckCircle2 size={16} aria-hidden="true" />{item}</li>)}</ul></div>
@@ -157,14 +147,7 @@ export default function StudioWorld({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-      <section className={styles.note}>
-        <div className={styles.inner}>
-          <p className={styles.sectionLabel}>{c.noteEyebrow}</p>
-          <h2>{c.noteTitle}</h2>
-          <p>{c.noteText}</p>
-        </div>
-      </section>
-      <section className={styles.contact}>
+      <section data-studio-end className={styles.contact}>
         <div className={styles.inner}>
           <h2>{c.footerTitle}</h2>
           <p>{c.footerBody}</p>

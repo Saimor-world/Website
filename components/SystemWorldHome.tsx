@@ -1,179 +1,139 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, LogIn, Mic2, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
-import styles from './SystemWorldHome.module.css';
-import HeroMotionStage from './HeroMotionStage';
-import MoraGuide from './MoraGuide';
-import MoraFlyby from './MoraFlyby';
-import OrbitalScene from './OrbitalScene';
-import AiRealityTeaser from './AiRealityTeaser';
-import SaimorShowcase from './SaimorShowcase';
-import PortalExperience from './PortalExperience';
-import ResponsiveDetails from './ResponsiveDetails';
-import EarthMycelium from './EarthMycelium';
-import YoriPath from './YoriPath';
+import direction from './PublicDirection.module.css';
+import styles from './HomeEditorial.module.css';
 
 type Locale = 'de' | 'en';
-type Props = { locale: Locale };
-
-const COPY = {
+const copy = {
   de: {
-    eyebrow: 'SAIMÔR · KLARHEIT IM WANDEL',
-    thesis: 'Arbeitsräume, die Kontext behalten.',
-    intro: 'Kein weiterer Chatbot. SAIMÔR ist eine Arbeitsumgebung, in der Intelligenz, Kontext, Infrastruktur und echte Umsetzung zusammenkommen – damit nichts zwischen Apps verloren geht.',
-    enter: 'Produkte entdecken', learn: 'Security Check', login: 'Einloggen', training: 'Beratung · Workshops · Umsetzung', yori: 'YORI für Creator',
-    orbit: [['DATEIEN', 'im Zusammenhang'], ['MÔRA', 'proaktive Assistenz'], ['ARBEIT', 'Kalender · Inbox · Board'], ['AGENTS', 'Ausführung im Hintergrund']],
-    fieldEyebrow: 'KONTEXT', fieldTitle: 'Kontext soll mitkommen, nicht jedes Mal neu erklärt werden.',
-    saimor: 'SAIMÔR', saimorText: 'Manches sollte nicht verloren gehen, nur weil der Tag weiterzieht.', mora: 'MÔRA', moraText: 'merkt, was sich verändert',
-    entryLabel: 'EINSTIEG / SECURITY CHECK', entryTitle: 'Mit etwas Echtem statt mit einer leeren Promptbox starten.',
-    entryText: 'Du startest mit deiner Domain. Der Security Report wird zum ersten echten Objekt im OS. Damit beginnt der Raum bereits mit realem Kontext.', entryCta: 'Security Check starten',
-    studioEyebrow: 'SAIMÔR · BERATUNG / WORKSHOPS / UMSETZUNG', studioTitle: 'Aus einer Frage wird ein nächster Schritt.',
-    studioText: 'Wir beginnen nicht mit einem Tool, sondern mit dem Zusammenhang. Erst klären wir, was wirklich gebraucht wird. Dann entsteht, was hilft: ein Workshop, ein Pilot oder eine sauber integrierte Arbeitslösung.',
-    offers: [['Beratung', 'Erstgespräch und Standortbestimmung: Wo entsteht Reibung, was ist schon da und wo lohnt sich ein nächster Schritt?'], ['Workshops', 'Gemeinsame Arbeitsformate, in denen Teams KI verständlich einordnen und praktisch anwenden.'], ['Umsetzung', 'Integrationen, Automatisierungen und Arbeitsräume – mit klaren Grenzen, echten Daten und nachvollziehbaren Aktionen.']],
-    talk: 'Gespräch anfragen', experiments: 'Produkte', experimentsText: 'ausgewählte Experimente und Prototypen',
-    intelligenceEyebrow: 'SAIMÔR / INTELLIGENCE LAYER',
-    intelligenceTitle: 'Modelle ändern sich. Kontext bleibt.',
-    intelligenceText: 'Modelle und Werkzeuge werden sich verändern. Was Menschen entscheiden, wissen und freigeben, braucht einen verlässlichen Zusammenhang. Dafür bauen wir SAIMÔR.',
-    intelligenceMora: 'MÔRA hält den Zusammenhang',
-    intelligenceCore: 'CORE hält Wahrheit, Identität und Grenzen',
-    intelligenceWorkers: 'Modelle, Agents und Tools bleiben austauschbar',
-    finalEyebrow: 'KONTAKT / NÄCHSTER SCHRITT', finalTitle: 'Gute Systeme beginnen mit einer guten Frage.', finalText: 'Was sollte einfacher werden? Was geht heute zwischen Menschen und Werkzeugen verloren? Daraus lässt sich etwas Konkretes machen.', finalCta: 'Kontakt öffnen', scroll: 'WEITERSCROLLEN',
+    promise: 'Ein Arbeitsraum für Teams. Wissen, Aufgaben und Entscheidungen bleiben zusammen.',
+    scroll: 'Dem Faden folgen',
+    thread: 'Arbeit, die im Zusammenhang bleibt.',
+    threadLabel: 'Drei Wege durch SAIMÔR',
+    turns: [['Den Überblick behalten', 'SAIMÔR OS', 'system'], ['Einen Auftrag umsetzen', 'YORI', 'atelier'], ['Etwas Neues entwickeln', 'Studio', 'studio']],
+    systemTitle: 'Ein Ort, an dem der Faden nicht reißt.',
+    systemIntro: 'In SAIMÔR OS bleibt sichtbar, was besprochen, entschieden und angefangen wurde. MÔRA arbeitet mit diesem Kontext, statt ihn jedes Mal neu abzufragen.',
+    systemAction: 'MÔRA kennenlernen',
+    studioHeadline: 'Etwas Eigenes vor?', studioDesc: 'Vom ersten Gespräch bis zur Umsetzung.',
+    offers: [['Beratung','beratung'], ['Workshops','workshops'], ['Umsetzung','umsetzung']],
+    contactHeading: 'Arbeit kann sich anders anfühlen.', contactNote: 'Erzähl uns, was sich in deinem Arbeitsalltag ändern soll.', contactEyebrow: 'Im Gespräch', contactLink: 'Kontakt aufnehmen',
   },
   en: {
-    eyebrow: 'SAIMÔR · CLARITY THROUGH CHANGE', thesis: 'Workspaces that keep context.',
-    intro: 'Not another chatbot. SAIMÔR is an operating environment where intelligence, context, infrastructure and real-world execution come together – so nothing gets lost between apps.',
-    enter: 'Explore products', learn: 'Security Check', login: 'Log in', training: 'Consulting · Workshops · Implementation', yori: 'YORI for creators',
-    orbit: [['FILES', 'kept in context'], ['MÔRA', 'proactive assistant'], ['WORK', 'calendar · inbox · board'], ['AGENTS', 'background execution']],
-    fieldEyebrow: 'CONTEXT', fieldTitle: 'Context should come with you instead of being explained again every time.',
-    saimor: 'SAIMÔR', saimorText: 'Some things should not get lost just because the day moves on.', mora: 'MÔRA', moraText: 'notices when something changes',
-    entryLabel: 'ENTRY / SECURITY CHECK', entryTitle: 'Start with something real instead of an empty prompt box.',
-    entryText: 'You start with your domain. The Security Report becomes the first real object inside the OS, so the space begins with real context.', entryCta: 'Start Security Check',
-    studioEyebrow: 'SAIMÔR · CONSULTING / WORKSHOPS / IMPLEMENTATION', studioTitle: 'A question becomes a next step.',
-    studioText: 'We do not begin with a tool, but with the context. First we clarify what is truly needed. Then we shape what helps: a workshop, a pilot or a cleanly integrated working solution.',
-    offers: [['Consulting', 'A first conversation and clear assessment: where is the friction, what already exists and where is the next useful move?'], ['Workshops', 'Shared formats that help teams understand AI and apply it in real work.'], ['Implementation', 'Integrations, automations and workspaces with clear boundaries, real data and auditable actions.']],
-    talk: 'Start a conversation', experiments: 'Products', experimentsText: 'selected experiments and prototypes',
-    intelligenceEyebrow: 'SAIMÔR / INTELLIGENCE LAYER',
-    intelligenceTitle: 'Models change. Context remains.',
-    intelligenceText: 'Models and tools will change. What people decide, know and approve deserves a reliable thread. That is what we are building SAIMÔR for.',
-    intelligenceMora: 'MÔRA keeps the thread',
-    intelligenceCore: 'CORE keeps truth, identity and boundaries',
-    intelligenceWorkers: 'Models, agents and tools stay replaceable',
-    finalEyebrow: 'CONTACT / NEXT STEP', finalTitle: 'Good systems start with a good question.', finalText: 'What should become easier? What gets lost today between people and tools? From there, we can shape something concrete.', finalCta: 'Open contact', scroll: 'SCROLL / LEARN MORE',
+    promise: 'One workspace for teams. Knowledge, tasks and decisions stay together.',
+    scroll: 'Follow the thread',
+    thread: 'Keep the pieces of work connected.',
+    threadLabel: 'Three paths through SAIMÔR',
+    turns: [['Keep track of work', 'SAIMÔR OS', 'system'], ['Take a brief to delivery', 'YORI', 'atelier'], ['Make something new', 'Studio', 'studio']],
+    systemTitle: 'A place to pick up where you left off.',
+    systemIntro: 'SAIMÔR OS keeps conversations, decisions and work in progress together. MÔRA works with that context instead of asking for it all over again.',
+    systemAction: 'Meet MÔRA',
+    studioHeadline: 'Something of your own in mind?', studioDesc: 'From the first conversation through to implementation.',
+    offers: [['Consulting','beratung'], ['Workshops','workshops'], ['Implementation','umsetzung']],
+    contactHeading: 'Work can feel different.', contactNote: 'Tell us what you’d like to change about the way you work.', contactEyebrow: 'In conversation', contactLink: 'Get in touch',
   },
 } as const;
 
-export default function SystemWorldHome({ locale }: Props) {
-  const c = COPY[locale];
-  const securityHref = locale === 'de' ? '/de/einstieg/security-check' : '/en/entry/security-check';
-  const contactHref = locale === 'de' ? '/de/kontakt' : '/en/contact';
+export default function SystemWorldHome({ locale }: { locale: Locale }) {
+  const de = locale === 'de';
+  const c = copy[locale];
+  const studio = de ? '/studio' : '/en/studio';
+  const mora = de ? '/mora' : '/en/mora';
+  const yori = de ? '/yori' : '/en/yori';
+  const contact = de ? '/de/kontakt' : '/en/contact';
 
   return (
-    <div className={styles.world} data-home-globe>
-      <HeroMotionStage locale={locale} className={styles.hero} labelledBy="world-title">
-        <Image src="/images/saimor-cosmos-layer.webp" alt="" fill priority quality={95} sizes="100vw" className={styles.heroImage} />
-        <div className={styles.heroShade} aria-hidden="true" />
+    <div className={`${direction.home} ${styles.edition}`} data-home-globe data-public-edition="graphite">
+      <section className={styles.hero} aria-labelledby="world-title">
+        <Image src="/brand/evolution/world-daybreak.webp" alt="" fill priority sizes="100vw"
+          className={styles.terrain} data-world-art="" />
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>{c.eyebrow}</p>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <h1 id="world-title">Saimôr</h1>
-              <p className={styles.thesis}>{c.thesis}</p>
-              <p className={styles.intro}><span className={styles.desktopIntro}>{c.intro}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Kein weiterer Chatbot. Intelligenz, Kontext und Umsetzung. Verbunden.' : 'Not another chatbot. Intelligence, context and execution. Connected.'}</span></p>
-              <div className={styles.actions}>
-                <Link href="#products" className={styles.primary}>{c.enter}<ArrowRight size={19} aria-hidden="true" /></Link>
-                <Link href={securityHref} className={styles.textLink}><ShieldCheck size={16} aria-hidden="true" />{c.learn}<ArrowRight size={16} aria-hidden="true" /></Link>
-              </div>
-              <ResponsiveDetails className={styles.utilityDisclosure} title={locale === 'de' ? 'Weitere Wege' : 'More ways in'}><div className={styles.utilityLinks}>
-                <Link href={`/login?callbackUrl=%2Faccount%2Fbridge${locale === "en" ? "&lang=en" : ""}`}><LogIn size={14} aria-hidden="true" />{c.login}</Link>
-                <Link href={locale === 'de' ? '/yori' : '/en/yori'}><Sparkles size={14} aria-hidden="true" />{c.yori}</Link>
-                <Link href={locale === 'de' ? '/studio' : '/en/studio'} aria-label={c.training}><Mic2 size={14} aria-hidden="true" /><span className={styles.desktopIntro}>{c.training}</span><span className={styles.mobileIntro}>Studio</span></Link>
-              </div></ResponsiveDetails>
-            </div>
-            <OrbitalScene />
-            <MoraFlyby />
+          <div className={styles.heroCopy}>
+            <h1 id="world-title" lang="en">Make work<br /><em>fun</em> again.</h1>
+            <p className={styles.heroPromise}>{c.promise}</p>
           </div>
-          <div className={styles.sceneFooter}><span>{locale === 'de' ? 'EIN ORT · ALLES IM KONTEXT' : 'ONE PLACE · EVERYTHING IN CONTEXT'}</span><Link href="#blick">{c.scroll}<ArrowRight size={14} aria-hidden="true" /></Link></div>
-        </div>
-      </HeroMotionStage>
-
-      <section id="system" className={styles.system} aria-labelledby="inside-title">
-        <div className={styles.threshold}>
-          <Image src="/images/saimor-forest-threshold.webp" alt="" fill quality={90} sizes="100vw" className={styles.forestImage} />
-          <div className={styles.forestShade} aria-hidden="true" />
-          <div className={styles.thresholdMist} aria-hidden="true" />
-          <div className={styles.thresholdInner}>
-            <div className={styles.contextCopy}>
-              <p className={styles.eyebrow}>{c.fieldEyebrow}</p>
-              <h2 id="inside-title"><span className={styles.desktopIntro}>{c.fieldTitle}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Dein Kontext. Mit dir verbunden.' : 'Your context. Always with you.'}</span></h2>
-              <p className={styles.contextBody}><span className={styles.desktopIntro}>{c.saimorText}</span><span className={styles.mobileIntro}>{locale === 'de' ? 'Eine Welt für alles, was zusammengehört. Komm einen Schritt näher.' : 'A world for everything that belongs together. Take a step closer.'}</span></p>
-              <Link data-testid="mobile-threshold-entry" className={styles.thresholdAction} href={`${locale === 'de' ? '' : '/en'}/mora/deep-view?from=portal`}>{locale === 'de' ? 'MÔRA begegnen' : 'Meet MÔRA'}<ArrowRight size={16} aria-hidden="true" /></Link>
-              <MoraGuide locale={locale} />
-            </div>
-            <div className={styles.contextStage}>
-              <div className={styles.portalCanvas}>
-                <PortalExperience locale={locale} />
-              </div>
-            </div>
-          </div>
+          <a className={styles.down} href="#products"><span>{c.scroll}</span><ArrowDown size={16} aria-hidden /></a>
         </div>
       </section>
 
-      <section id="earth-horizon" className={styles.return} data-testid="earth-horizon" aria-label="Earth">
-        <div className={styles.returnDisk} aria-hidden="true">
-          <Image src="/images/saimor-cosmos-layer.webp" alt="" fill quality={95} sizes="100vw" className={styles.returnImage} />
-        </div>
-        <div className={styles.returnMist} aria-hidden="true" />
-        <div className={styles.returnShade} aria-hidden="true" />
-        <EarthMycelium><YoriPath locale={locale} /></EarthMycelium>
-      </section>
-
-      <section className={styles.blickWorld} aria-label={locale === 'de' ? 'Die Welt der KI' : 'The world of AI'}>
-        <div className={styles.moraIntroduction} id="blick">
-          <div><p className={styles.eyebrow}>{locale === 'de' ? 'DIE WELT DER KI' : 'THE WORLD OF AI'}</p>
-            <h3>{locale === 'de' ? 'Überzeugend. Aber wahr?' : 'Convincing. But true?'}</h3>
-            <p>{locale === 'de' ? 'Zwischen dem, was KI möglich macht, und dem, worauf du dich verlassen kannst, liegt ein entscheidender Unterschied.' : 'There is a meaningful distance between what AI makes possible and what you can rely on.'}</p>
+      <section id="products" className={styles.threshold} aria-labelledby="thread-title">
+        <div className={styles.thresholdInner}>
+          <div className={styles.thresholdHeading}>
+            <p className={styles.imprint}>{de ? 'DER ROTE FADEN' : 'THE THREAD'}</p>
+            <h2 id="thread-title">{c.thread}</h2>
           </div>
-          <AiRealityTeaser locale={locale} />
-        </div>
-        <div className={styles.entry}>
-          <div><p className={styles.eyebrow}>{c.entryLabel}</p><h3>{c.entryTitle}</h3></div>
-          <div><p>{c.entryText}</p><Link href={securityHref} className={styles.textLink}>{c.entryCta}<ArrowRight size={17} aria-hidden="true" /></Link></div>
-        </div>
-      </section>
-
-      <SaimorShowcase locale={locale} />
-
-      <section className={`${styles.daylightIntelligence} relative overflow-hidden px-5 py-20 sm:px-8 md:py-28 lg:px-10`} aria-labelledby="intelligence-title">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_32%,rgba(118,164,128,.15),transparent_28%),radial-gradient(circle_at_18%_72%,rgba(214,168,72,.12),transparent_30%)]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl">
-          <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#4a7d60]">{c.intelligenceEyebrow}</p>
-          <div className="mt-5 grid gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
-            <h2 id="intelligence-title" className="max-w-4xl font-serif text-4xl font-light leading-[.95] tracking-[-.04em] text-[#17392b] sm:text-6xl md:text-7xl">{c.intelligenceTitle}</h2>
-            <p className="max-w-2xl text-sm leading-7 text-[#415c4b] sm:text-base">{c.intelligenceText}</p>
-          </div>
-          <div className="mt-12 grid border-t border-[#335343]/20 md:grid-cols-3">
-            {[
-              ['01', 'MÔRA', c.intelligenceMora],
-              ['02', 'CORE', c.intelligenceCore],
-              ['03', locale === 'de' ? 'WORKER / MODELLE' : 'WORKERS / MODELS', c.intelligenceWorkers],
-            ].map(([index, title, text]) => (
-              <div key={index} className="border-b border-[#335343]/20 py-7 md:border-b-0 md:border-r md:px-7 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
-                <div className="font-mono text-[12px] tracking-[.14em] text-[#859875]">{index}</div>
-                <div className="mt-3 text-lg font-medium text-[#244a36]">{title}</div>
-                <p className="mt-2 text-sm leading-6 text-[#4b6454]">{text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-9 font-mono text-[12px] uppercase tracking-[.18em] text-[#4c694b]">
-            {locale === 'de' ? 'Die Intelligenz darf sich verändern. Der Kontext bleibt deiner.' : 'The intelligence may change. The context remains yours.'}
-          </p>
+          <nav className={styles.wayfinding} aria-label={c.threadLabel}>
+            <ol>
+              {c.turns.map(([label, place, anchor], index) => (
+                <li key={anchor}>
+                  <a href={`#${anchor}`}>
+                    <span className={styles.turnIndex} aria-hidden="true">0{index + 1}</span>
+                    <span><span className={styles.turnLabel}>{label}</span><small>{place}</small></span>
+                    <ArrowDown size={16} aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
       </section>
 
-      <section id="studio" className={`${styles.daylightStudio} relative px-5 py-20 sm:px-8 md:py-28 lg:px-10`}><div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.88fr_1.12fr] lg:gap-20"><div><p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#7a9470]">{c.studioEyebrow}</p><h2 className="mt-5 max-w-xl font-serif text-4xl font-light leading-[.98] tracking-[-.035em] text-[#163b2a] sm:text-6xl">{c.studioTitle}</h2><p className="mt-7 max-w-xl text-sm leading-7 text-[#425d4a] sm:text-base">{c.studioText}</p><Link href={locale === 'de' ? '/studio' : '/en/studio'} className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[#276447] transition hover:text-[#123c28]"><Mic2 className="h-4 w-4" />{locale === 'de' ? 'Studio entdecken' : 'Explore Studio'}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link></div><div className="border-t border-[#3a5e46]/25">{c.offers.map(([name,text],index)=><div key={name} className="group grid gap-3 border-b border-[#3a5e46]/20 py-7 transition-colors hover:bg-[#b8d5b4]/10 sm:grid-cols-[42px_.8fr_1.2fr_auto] sm:items-start sm:gap-6"><div className="font-mono text-[12px] tracking-[.14em] text-[#8a9f85]">0{index+1}</div><div className="text-lg font-medium text-[#1b422f] sm:text-xl">{name}</div><p className="text-sm leading-6 text-[#405c48]">{text}</p><Link href={`${locale === 'de' ? '/studio' : '/en/studio'}#${index === 0 ? 'beratung' : index === 1 ? 'workshops' : 'umsetzung'}`} className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#225e42] underline-offset-4 transition group-hover:gap-2 hover:underline" aria-label={locale === 'de' ? `${name} ansehen` : `Explore ${name}`}>{locale === 'de' ? 'Ansehen' : 'Explore'}<ArrowUpRight size={15} aria-hidden="true" /></Link></div>)}<div className="pt-7"><div className="font-mono text-[12px] uppercase tracking-[.16em] text-[#7a9570]">{c.experiments}</div><p className="mt-2 text-sm text-[#536b58]"><Link href={locale === 'de' ? '/yori' : '/en/yori'} className="text-[#2b6344] underline decoration-[#2b6344]/30 underline-offset-4 transition hover:text-[#123c28] hover:decoration-[#123c28]/60">YORI</Link> · {c.experimentsText}</p></div></div></div></section>
-      <section id="contact" className={`${styles.daylightContact} px-5 py-20 sm:px-8 md:py-28 lg:px-10`}><div className="mx-auto max-w-7xl"><div className="grid gap-10 border-t border-[#3a5e46]/25 pt-10 md:grid-cols-[1fr_auto] md:items-end"><div><p className="font-mono text-[12px] font-semibold tracking-[.18em] text-[#5a8568]">{c.finalEyebrow}</p><h2 className="mt-5 max-w-4xl font-serif text-4xl font-light leading-[.98] tracking-[-.035em] text-[#173a2b] sm:text-6xl md:text-7xl">{c.finalTitle}</h2><p className="mt-6 max-w-2xl text-sm leading-7 text-[#405c49] sm:text-base">{c.finalText}</p></div><Link href={contactHref} className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-[#225c40] bg-[#225c40] px-6 py-3.5 text-sm font-semibold text-[#fff9ed] transition hover:border-[#17462f] hover:bg-[#17462f]">{c.finalCta}<ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link></div></div></section>
+      <section id="system" className={styles.system} aria-labelledby="saimor-os-title">
+        <div className={styles.systemInner}>
+          <header className={styles.systemCopy}>
+            <p className={styles.imprint}><span className={styles.chapter} aria-hidden="true">01</span>SAIMÔR OS</p>
+            <h2 id="saimor-os-title">{c.systemTitle}</h2>
+            <p className={styles.lead}>{c.systemIntro}</p>
+            <Link className={styles.entry} href={`${mora}#zusammenhang`}>{c.systemAction}<ArrowUpRight size={17} aria-hidden /></Link>
+          </header>
+          <figure className={styles.jade} id="blick">
+            <Image src="/brand/evolution/mora-jade-water.webp" alt="" fill sizes="(max-width:760px) 100vw, 52vw" />
+            <svg className={styles.osOrbit} viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <ellipse cx="451" cy="290" rx="162" ry="115" transform="rotate(-23 451 290)" className={styles.osOrbitTrace} />
+              <ellipse cx="451" cy="290" rx="162" ry="115" transform="rotate(-23 451 290)" pathLength="100" strokeDasharray="28 72" strokeDashoffset="33" className={styles.osOrbitCatchlight}/>
+              <circle cx="347" cy="221" r="2" className={styles.osOrbitPoint}/>
+              <circle cx="579" cy="197" r="2.8" className={styles.osOrbitPoint}/>
+            </svg>
+            <figcaption>MÔRA</figcaption>
+          </figure>
+        </div>
+      </section>
 
+      <section id="atelier" className={styles.worktable} aria-labelledby="yori-title">
+        <figure><Image src="/brand/evolution/ink-yori-desk.webp" alt={de ? 'Ateliertisch mit Zeichnungen am Fenster.' : 'Drawings on a studio desk by the window.'} fill sizes="(max-width:760px) 100vw, 57vw" /></figure>
+        <div className={styles.house}>
+          <p className={styles.imprint}><span className={styles.chapter} aria-hidden="true">02</span>{de ? 'ATELIER FÜR KREATIVE' : 'ATELIER FOR CREATIVES'}</p>
+          <h2 id="yori-title" className={styles.yoriLabel}>YORI</h2>
+          <p className={styles.lead}>{de ? 'Raum für Kundenaufträge, vom ersten Briefing bis zur Rechnung.' : 'A space for client work, from the first brief to the invoice.'}</p>
+          <Link href={yori} className={styles.entry}>{de ? 'YORI-Atelier entdecken' : 'Explore the YORI atelier'} <ArrowUpRight size={17} aria-hidden /></Link>
+        </div>
+      </section>
+      <section id="studio" className={styles.studio} aria-labelledby="studio-title">
+        <div className={styles.frame}>
+          <figure className={styles.press}><Image src="/brand/evolution/ink-yori-print.webp" alt={de ? 'Ein großformatiger Druck wird vom Ateliertisch gehoben.' : 'A large print is lifted from the studio table.'} fill sizes="(max-width:760px) 100vw, 48vw" /></figure>
+          <div className={styles.studioHead}>
+            <p className={styles.imprint}><span className={styles.chapter} aria-hidden="true">03</span>SAIMÔR STUDIO</p>
+            <h2 id="studio-title">{c.studioHeadline}</h2>
+            <p className={styles.lead}>{c.studioDesc}</p>
+          </div>
+          <ul className={styles.offers}>
+            {c.offers.map(([label,anchor]) => <li key={anchor}><Link href={`${studio}#${anchor}`}>{label}<ArrowUpRight size={17} aria-hidden /></Link></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" className={styles.contact} aria-labelledby="contact-title" data-home-outro>
+        <div className={styles.outroArt} aria-hidden="true">
+          <Image src="/brand/evolution/ink-river.webp" alt="" fill sizes="(max-width:760px) 100vw, 65vw" />
+        </div>
+        <div className={styles.frame}>
+          <p className={styles.imprint}>{c.contactEyebrow}</p>
+          <h2 id="contact-title">{c.contactHeading}</h2>
+          <p className={styles.lead}>{c.contactNote}</p>
+          <Link className={styles.entry} href={contact}>{c.contactLink} <ArrowUpRight size={17} aria-hidden /></Link>
+        </div>
+      </section>
     </div>
   );
 }

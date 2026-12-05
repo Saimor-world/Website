@@ -13,6 +13,12 @@ const COPY = {
     ],
     step: 'Inszenierte Begegnung · keine Live-Analyse',
     action: 'Deep View öffnen',
+    exampleToggle: 'An einem Auftrag ansehen',
+    example: [
+      ['Ausgangslage', 'Eine Kundin möchte ihren Auftrag morgen statt Freitag bekommen.'],
+      ['Was MÔRA zusammenführt', 'Die Werkstatt meldet: fertig. Der Kurier hat morgen Platz, die Buchung muss bis 16 Uhr raus. In der Kundenakte fehlt die Versandfreigabe.'],
+      ['Was du noch entscheidest', 'Die Mail zur Freigabe und der Abholauftrag sind vorbereitet. Nichts wurde gesendet oder gebucht.'],
+    ],
   },
   en: {
     eyebrow: 'AI / In context',
@@ -24,6 +30,12 @@ const COPY = {
     ],
     step: 'Staged encounter · no live analysis',
     action: 'Open Deep View',
+    exampleToggle: 'See it on a real-world task',
+    example: [
+      ['What changed', 'A client asks to receive an order tomorrow instead of Friday.'],
+      ['What MÔRA connects', 'The workshop reports it is ready. A courier has space tomorrow, but needs the booking by 4 pm. The customer record shows that shipping approval is still missing.'],
+      ['What you still decide', 'The approval email and the pickup request are drafted. Nothing has been sent or booked.'],
+    ],
   },
 } as const;
 
@@ -47,6 +59,13 @@ export default function AiRealityTeaser({ locale }: { locale: 'de' | 'en' }) {
           </div>
         ))}
       </div>
+      <details className={styles.workflow}>
+        <summary>{c.exampleToggle}</summary>
+        <dl>{c.example.map(([label, detail]) => <div key={label}>
+          <dt>{label}</dt>
+          <dd>{detail}</dd>
+        </div>)}</dl>
+      </details>
       <div className={styles.ending}>
         <span className={styles.disclaimer}>{c.step}</span>
         <Link href={locale === 'de' ? '/mora/deep-view' : '/en/mora/deep-view'} className={styles.link}>

@@ -1,64 +1,19 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
 import SystemWorldHome from '@/components/SystemWorldHome';
+import { readFileSync } from 'node:fs';
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: () => {}, prefetch: () => {} }), usePathname: () => '/de' }));
 vi.mock('next/image', () => ({
-  default: ({ alt = '', priority: _priority, ...props }: any) => <img alt={alt} {...props} />,
+  default: ({ alt = '', fill: _fill, priority: _priority, ...props }: any) => <img alt={alt} {...props} />,
 }));
+afterEach(cleanup);
 
-const motionButton = (name: string) => {
-  const button = hero().querySelector('button[aria-pressed]') as HTMLElement;
-  expect(button).toHaveAccessibleName(name);
-  return button;
-};
-const hero = () => document.querySelector('section[aria-labelledby="world-title"]') as HTMLElement;
-const reducedMotion = (matches: boolean) => vi.stubGlobal('matchMedia', (query: string) => ({
-  matches: matches && query.includes('reduce'), media: query, addEventListener() {}, removeEventListener() {},
-}));
-
-beforeEach(() => { window.localStorage.clear(); reducedMotion(false); });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
-
-describe('Hero motion control', () => {
-  it('is a real button that pauses and resumes every hero animation', () => {
-    render(<SystemWorldHome locale="de" />);
-    const button = motionButton('Bewegung pausieren');
-    expect(button).toHaveAttribute('aria-pressed', 'false');
-    expect(hero()).toHaveAttribute('data-paused', 'false');
-    fireEvent.click(button);
-    expect(button).toHaveAttribute('aria-pressed', 'true');
-    expect(hero()).toHaveAttribute('data-paused', 'true');
-    fireEvent.click(button);
-    expect(button).toHaveAttribute('aria-pressed', 'false');
-    expect(hero()).toHaveAttribute('data-paused', 'false');
-  });
-
-  it('starts paused under prefers-reduced-motion and keeps a named button to play', () => {
-    reducedMotion(true);
-    render(<SystemWorldHome locale="en" />);
-    const button = motionButton('Pause motion');
-    expect(button).toBeVisible();
-    expect(button).toHaveAttribute('aria-pressed', 'true');
-    expect(hero()).toHaveAttribute('data-paused', 'true');
-    fireEvent.click(button);
-    expect(hero()).toHaveAttribute('data-paused', 'false');
-    expect(hero()).toHaveAttribute('data-motion', 'play');
-  });
-
-  it('remembers the choice across a remount', () => {
-    const first = render(<SystemWorldHome locale="de" />);
-    fireEvent.click(motionButton('Bewegung pausieren'));
-    first.unmount();
-    render(<SystemWorldHome locale="de" />);
-    expect(motionButton('Bewegung pausieren')).toHaveAttribute('aria-pressed', 'true');
-    expect(hero()).toHaveAttribute('data-paused', 'true');
-  });
-
-  it('keeps the hero as it is: orbits marked as cheap motion that survives Lite mode, MÔRA not parked there', () => {
-    render(<SystemWorldHome locale="de" />);
-    expect(screen.getByTestId('hero-orbits').querySelectorAll('[data-cheap-motion]')).toHaveLength(3);
-    expect(hero().querySelector('[data-testid="mora-guide"]')).toBeNull();
-    expect(document.querySelector('#system [data-testid="mora-guide"]')).not.toBeNull();
-  });
+it('keeps the artwork static and treats motion as an optional short light transition', () => {
+  render(<SystemWorldHome locale="de"/>);
+  const hero=screen.getByRole('region',{name:/Make work\s*fun again/});
+  expect(hero.querySelectorAll('[data-world-art]')).toHaveLength(1);
+  expect(hero.querySelectorAll('video, canvas')).toHaveLength(0);
+  const css=readFileSync('components/HomeEditorial.module.css','utf8');
+  expect(css).toMatch(/prefers-reduced-motion:no-preference[^\n]+animation:rise 3\.2s ease-out both/);
+  expect(css).not.toMatch(/animation:[^;{}]*infinite/);
 });

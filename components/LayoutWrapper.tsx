@@ -10,6 +10,7 @@ import ScrollProgress from './ScrollProgress';
 import DesktopDiscoveries from './DesktopDiscoveries';
 import ScrollAmbient from './ScrollAmbient';
 import './PublicMobile.css';
+import './EditorialPublic.css';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -21,6 +22,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   // (~1024px) and pulls the operator out of the room — same rationale as YORI.
   const isOwnerSurface = Boolean(pathname?.startsWith('/owner'));
   const isEncounter = pathname === '/mora/deep-view' || pathname === '/en/mora/deep-view';
+  const editorial = /^(?:\/mora|\/studio|\/en\/(?:mora|studio|about|contact|trust|entry|legal)|\/de\/(?:ueber|kontakt|trust|einstieg|rechtliches))(?:\/|$)/.test(pathname ?? '') &&
+    !(pathname ?? '').includes('/deep-view') && !(pathname ?? '').includes('/analog-affect') && !(pathname ?? '').includes('/leaderboard');
   const isImmersive = isYori || isClientWorld || isOwnerSurface || isEncounter;
 
   useEffect(() => {
@@ -39,8 +42,8 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   // Deep View / YORI keep a compact header-band control instead.
   return (
     <>
-      {(isEncounter || isYori) ? <ScrollAmbient locale={locale} /> : null}
-      {isImmersive ? isEncounter || isYori ? <div data-public-site>{children}</div> : children : <div data-public-site>
+      {isEncounter ? <ScrollAmbient locale={locale} /> : null}
+      {isImmersive ? isEncounter || isYori ? <div data-public-site data-editorial-shell={isYori ? 'yori' : undefined}>{children}{isYori ? <Footer locale={locale} /> : null}</div> : children : <div data-public-site data-editorial-shell={editorial ? 'subpage' : undefined}>
       <DesktopDiscoveries />
       <CommandPalette />
       <ScrollProgress />

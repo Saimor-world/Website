@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="48" viewBox="0 0 154 48" role="img" aria-labelledby="title">
+<title id="title">YORI</title>
+<path fill="#FAECDF" d="M7 6H29V11H12V34H7Z"/>
+<path fill="#E5A697" d="M41 14V42H21V37H36V14Z"/>
+<path fill="none" stroke="#FAECDF" stroke-width="2.65" d="M63 11l10 14 10-14M73 25v12m35-13c0 8-4 13-11 13s-11-5-11-13 4-13 11-13 11 5 11 13Zm9 13V11h10c5 0 8 3 8 7.5s-3 7.5-8 7.5h-10m9 0 10 11m11-26v26"/>
+</svg>

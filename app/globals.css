@@ -289,12 +289,18 @@ body:has([data-public-site]) {
   overflow-x: clip !important;
 }
 
-html:has([data-home-globe]) footer[data-public-footer] {
+html:has([data-home-globe]):not(:has([data-home-outro])) footer[data-public-footer] {
   border-top-width: 0;
   background-color: #050706;
   /* Contact is paper; let it settle into the night instead of a hard edge. */
   padding-top: 168px;
   background-image: linear-gradient(180deg, #f6f4ec 0%, #dfe4d9 34px, #8e9c8f 78px, #2f3f37 122px, #101a15 160px, #050706 200px);
+}
+
+/* The river section already fades into the shared footer. */
+html:has([data-home-outro]) footer[data-public-footer] {
+  border-top: 1px solid #e8c9dd28;
+  background: #2c2334;
 }
 
 /* ── Lite mode: set by lib/lite-mode-script.ts on weak hardware (software GPU, ≤4 cores, …).

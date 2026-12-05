@@ -1,119 +1,98 @@
-/* Deep View: one world where forest, water and stars merge. A short film in three steps, then the lights.
-   Only transform and opacity move; tints, masks and blur are static paint. Pause and reduced motion freeze it. */
-.world{position:relative;isolation:isolate;height:100svh;min-height:540px;overflow:hidden;color:#f1ead6;background:#04070a}
-.world a:focus-visible,.world button:focus-visible{outline:2px solid #e6c98d;outline-offset:3px}
-
-/* The scene: the website's forest stream, graded into night; stars in the canopy and in the water. */
-.scene{position:absolute;inset:0;z-index:0}
-.forest{object-fit:cover;object-position:60% 50%}
-@media(min-aspect-ratio:1/1){.forest{object-position:50% 50%}}
-.tint{position:absolute;inset:0;background:rgba(52,74,120,.6);mix-blend-mode:multiply}
-.night{position:absolute;inset:0;background:#030812;opacity:.3;transition:opacity 3s ease}
-.world[data-step="2"] .night{opacity:.38}
-.world[data-step="3"] .night{opacity:.45}
-.moon{position:absolute;inset:0;background:radial-gradient(circle at 74% 14%,rgba(150,190,230,.26),rgba(150,190,230,0) 55%);mix-blend-mode:screen}
-.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.twinkle{animation:twinkle 3.4s ease-in-out infinite alternate}
-/* Middle: stardust lifts off the water toward the lights. */
-.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe6b0;box-shadow:0 0 6px 2px rgba(255,220,150,.55);animation:rise 5s linear infinite both}
-
-/* Reflections in the stream: the same glass planet upside down, squeezed, softly blurred and broken into ripples. */
-.reflection{position:absolute;width:0;height:0;opacity:0;transform:scaleY(-.72);filter:blur(1.2px);transition:opacity 2.6s ease}
-.shine{position:absolute;left:calc(var(--d)*-1.1);top:calc(var(--d)*-.9);width:calc(var(--d)*2.2);height:calc(var(--d)*1.8);border-radius:50%;
-  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(var(--tint),.5) 0,rgba(var(--tint),.18) 45%,rgba(var(--tint),0) 72%)}
-.reflection .float>span{margin:calc(var(--d)*-.5) 0 0 calc(var(--d)*-.5);
-  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%),repeating-linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 3px,#000 6px),linear-gradient(180deg,rgba(0,0,0,.55),#000);
-  mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%),repeating-linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 3px,#000 6px),linear-gradient(180deg,rgba(0,0,0,.55),#000);
-  -webkit-mask-composite:source-in,source-in;mask-composite:intersect,intersect}
-.reflection .float{animation-direction:alternate-reverse}
-.world[data-step="2"] .reflection{opacity:.5}
-.world[data-step="3"] .reflection{opacity:1}
-.world[data-focus="true"] .reflection{opacity:.25}
-
-/* Top bar: back, title, language, skip, pause; the film's progress below. */
-.topbar{position:absolute;left:0;right:0;top:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
-  padding:env(safe-area-inset-top) clamp(16px,4vw,48px) 0;min-height:64px;background:linear-gradient(180deg,rgba(3,8,14,.55),rgba(3,8,14,0))}
-.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:#e4ead8;justify-self:start}
-.title{margin:0;font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#efe6c4;text-align:center;outline:none}
-.controls{display:flex;justify-self:end;align-items:center;gap:6px}
-.language,.motion{display:grid;place-items:center;min-width:44px;min-height:44px;color:#e7ecd8;font:500 13px ui-monospace,monospace;background:transparent;border:0;cursor:pointer}
-.motion[aria-pressed="true"]{color:#f0dfb6}
-.skip{position:absolute;z-index:6;right:clamp(16px,4vw,48px);bottom:max(10px,env(safe-area-inset-bottom));min-height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(230,234,216,.38);background:rgba(3,8,14,.3);color:#e9ecdc;font:600 11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.progress{grid-column:1/-1;display:flex;gap:6px;padding:4px 0 0}
-.progress i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
-.progress b{display:block;height:100%;background:#e6c98d;transform-origin:left;transform:scaleX(0)}
-.progress b[data-state="done"]{transform:none}
-.progress b[data-state="active"]{animation:fill linear forwards}
-.world[data-still="true"] .progress b{animation-play-state:paused}
-
-/* The stage holds the lights, MÔRA, the sentences and an opened light; its size is the unit for their paths. */
-.stage{position:absolute;inset:0;z-index:2;container-type:size}
-.light{position:absolute;width:var(--d);height:var(--d);margin:calc(var(--d)*-.5) 0 0 calc(var(--d)*-.5);padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;
-  opacity:0;transform:translateY(var(--rise)) scale(.2);transition:transform 2.8s cubic-bezier(.3,.6,.2,1),opacity 1.8s ease;pointer-events:none}
-.light::before{content:"";position:absolute;inset:-12px;border-radius:50%}
-.world[data-step="2"] .light{opacity:.85;transform:translateY(calc(var(--rise)*.4)) scale(.55)}
-.world[data-step="3"] .light{opacity:1;transform:none;pointer-events:auto}
-.world[data-focus="true"] .light{opacity:0;pointer-events:none;transition-duration:.35s}
-.float{display:block;animation:bob 6s ease-in-out infinite alternate}
-.label{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 1s ease .9s;
-  font:600 10px/1.25 ui-monospace,monospace;letter-spacing:.14em;color:#f4e8c4;text-shadow:0 1px 6px #000;text-align:center}
-.label small{display:block;margin-top:2px;font-weight:500;letter-spacing:.04em;color:#c9d6c5}
-.world[data-step="3"] .label{opacity:1}
-.light:hover .label,.light:focus-visible .label{color:#fff6da}
-
-/* MÔRA travels between her spots by transform only. */
-.mora{position:absolute;left:0;top:0;z-index:5;line-height:0;transform:translate(calc(var(--mx)*100cqw - 50%),calc(var(--my)*100cqh - 50%));transition:transform 2.6s cubic-bezier(.4,0,.2,1)}
-.mora::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(246,190,80,.22),rgba(246,190,80,0) 65%);pointer-events:none}
-
-/* The three sentences. */
-.message{position:absolute;left:24px;right:24px;top:70%;z-index:4;text-align:center;animation:appear 1.2s ease both}
-.world[data-step="1"] .message{top:22%}
-.message p{margin:0 auto;max-width:15em;font:400 31px/1.12 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.8)}
-.message small{display:block;margin-top:12px;font:600 10.5px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#e6c98d}
-.endActions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
-.cta,.again{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border-radius:999px;font:600 13px/1 system-ui,sans-serif;cursor:pointer}
-.cta{background:#efe3bf;color:#13241b;border:0}
-.again{background:transparent;color:#efe3bf;border:1px solid rgba(239,227,191,.45)}
-
-/* An opened light: it comes forward fast from where it hung, MÔRA explains in her bubble. */
-.focus{position:absolute;inset:0;z-index:4;transform-origin:var(--fx,50%) var(--fy,40%);background:radial-gradient(circle at 50% 36%,rgba(3,8,14,.2),rgba(3,8,14,.62) 70%);animation:arrive .45s cubic-bezier(.2,.7,.2,1) both}
-.focusPlanet{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%)}
-.focusMoon{position:absolute;transform:translate(-50%,-50%);text-align:center}
-.focusMoon[data-moon="0"]{left:17%;top:26%}
-.focusMoon[data-moon="1"]{left:83%;top:24%}
-.focusMoon[data-moon="2"]{left:80%;top:52%}
-.moonLabel{display:block;margin-top:8px;font:600 10px/1 ui-monospace,monospace;letter-spacing:.14em;color:#f4e8c4;text-shadow:0 1px 6px #000}
-.focusTitle{position:absolute;left:0;right:0;top:12%;margin:0;text-align:center;font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.16em;color:#efe3bd}
-.focusTitle small{display:block;margin-top:3px;font-weight:400;letter-spacing:.04em;color:#b9c7b8}
-.bubble{position:absolute;z-index:5;left:128px;right:16px;bottom:62px;padding:12px 14px;background:#0c1a15;color:#f3ecd6;font:500 14px/1.45 system-ui,sans-serif;
-  border:2px solid #d9b24c;box-shadow:4px 4px 0 #050c09;animation:pop .32s steps(4) both;
-  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
-.bubble p{margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
-.primary,.ghost{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;cursor:pointer;font:600 12px/1 ui-monospace,monospace;letter-spacing:.03em}
-.primary{background:#d9b24c;color:#10241b}
-.ghost{background:transparent;color:#e8d9a8;box-shadow:inset 0 0 0 2px #d9b24c66}
-
-.footer{position:absolute;left:clamp(16px,4vw,48px);bottom:max(14px,env(safe-area-inset-bottom));z-index:3;font:500 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:rgba(207,214,192,.72)}
-
-.world[data-still="true"] .float,.world[data-still="true"] .twinkle,.world[data-still="true"] .dust{animation-play-state:paused}
-
-@keyframes twinkle{from{opacity:.35}to{opacity:1}}
-@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-34vh)}}
-@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-@keyframes fill{to{transform:scaleX(1)}}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}}
-@keyframes arrive{from{opacity:0;transform:scale(.6)}}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}
-
-@media(min-width:900px){
-  .title{font-size:12px}.label{font-size:11px}
-  .message{top:72%}
-  .world[data-step="1"] .message{top:24%}
-  .message p{font-size:44px}
-  .bubble{left:36%;right:auto;max-width:440px;bottom:88px;font-size:15px}
+.page{
+  --night:#221923;--paper:#f5eee7;--ink:#322632;--rule:#c9b8af;--gold:#ab8558;--jade:#405b50;
+  isolation:isolate;position:relative;min-height:100svh;background:var(--night);color:var(--paper);
+  padding:0 clamp(16px,5.5vw,85px) 25px;overflow:clip;
 }
-/* Phone: the site-wide sound button sits top centre, so the title takes its own line below the bar. */
-@media(max-width:700px){.topbar{grid-template-columns:1fr auto}.title{grid-column:1/-1;grid-row:2;padding:6px 0 0}}
-@media(max-width:380px){.message p{font-size:27px}.skip{padding:0 10px}}
-@media(prefers-reduced-motion:reduce){.world *,.world *::before{animation:none!important;transition:none!important}}
+.page :is(a,button,summary):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.landscape{position:absolute;inset:0 0 auto;height:clamp(460px,68vh,880px);z-index:-1;overflow:hidden}
+.art{object-fit:cover;object-position:68% 52%}
+.landscape::after{
+  position:absolute;content:"";inset:0;
+  background:linear-gradient(180deg,#2118228c 0%,transparent 24%,#21182280 69%,var(--night)),
+             linear-gradient(90deg,#211822cc,#2118222b 61%,#21182219);
+}
+.top{
+  max-width:1100px;margin:auto;min-height:70px;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:12px;border-bottom:1px solid #e8dfd952;
+}
+.signature{font:600 .85rem/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.18em;color:#ffefe0}
+.nav{display:flex;justify-self:end;align-items:center;font-size:.81rem}
+.back,.nav>a,.menu>summary{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.81rem;
+  color:#fff1e6;text-shadow:0 1px 5px #1c151b;
+}
+.nav>a,.menu>summary{justify-content:center;min-width:44px}
+.menu{position:relative}
+.menu>summary{cursor:pointer;list-style:none;padding-inline:5px}
+.menu>summary::-webkit-details-marker{display:none}
+.menuPanel{
+  position:absolute;z-index:2;right:0;top:calc(100% + 6px);width:max-content;max-width:min(230px,82vw);
+  background:#2e242e;color:#fff4ea;border:1px solid #d5bba765;padding:5px 13px;
+}
+.menuPanel a{display:flex;align-items:center;min-height:44px}
+.menuPanel a+a{border-top:1px solid #d5bba736}
+.back:hover,.nav a:hover,.menu summary:hover,.footer a:hover{text-decoration:underline;text-underline-offset:.25em}
+.inner{max-width:1100px;margin:auto}
+.intro{padding:clamp(36px,8vh,118px) 0 clamp(25px,4vw,48px)}
+.eyebrow{margin:0 0 11px;color:#eddfce;font:650 .7rem/1.1 ui-monospace,monospace;letter-spacing:.15em}
+.eyebrow span{margin-inline:4px;color:#e4b782}
+.intro h1,.stage h2{margin:0;font:400 clamp(4.5rem,10vw,9rem)/.87 "Cormorant Garamond",Georgia,serif;letter-spacing:-.043em}
+.question{margin:14px 0 0;font-size:clamp(.97rem,2vw,1.14rem);line-height:1.55;color:#fff3e8}
+.paper{
+  max-width:660px;position:relative;background:var(--paper);color:var(--ink);border:1px solid #e8d4c2;
+}
+.paper::before{content:"";height:1px;position:absolute;top:-1px;left:-1px;width:62%;background:linear-gradient(90deg,#e6bf87,#a57951 44%,transparent)}
+.stepRail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.stepRail button{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;min-width:0;padding:4px;
+  color:#574856;font-weight:650;font-size:.8rem;cursor:pointer;border-bottom:2px solid transparent;
+}
+.stepRail button[aria-current=step]{border-bottom-color:#916b3e;background:#eee3da;color:#332632}
+.stepIndex{font:600 .65rem/1 ui-monospace,monospace;color:#795a38}
+.stage{padding:clamp(18px,4vw,37px)}
+.stage h2{font-size:clamp(2rem,4.6vw,3.8rem);line-height:.98}
+.stage h2:focus{outline:none}
+.lead{margin:9px 0 17px;font-size:.94rem;line-height:1.55;color:#594b55}
+.sources,.choices{display:flex;flex-wrap:wrap;gap:6px 12px}
+.sources button,.choices button{
+  font-size:.82rem;min-height:44px;text-align:left;cursor:pointer;padding:4px 10px;
+  border:1px solid var(--rule);color:#403240;
+}
+.sources button[aria-pressed=true],.choices button[aria-pressed=true]{background:#e2e8de;border-color:#789386;color:#304d41}
+.sources button:hover,.choices button:hover,.stepRail button:hover{border-color:#795a38}
+.quote{
+  margin:12px 0 0;padding:10px 0 10px 14px;border-left:1px solid var(--gold);min-height:70px;background:#efe4db;
+}
+.quote figcaption{font-size:.72rem;color:#624c5e;letter-spacing:.025em}
+.quote blockquote{margin:3px 8px 0 0;color:#332632;font:600 clamp(1.25rem,3vw,1.68rem)/1.08 "Cormorant Garamond",Georgia,serif}
+.next,.reset{
+  cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;
+  margin-top:10px;color:#364f42;font-size:.83rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;
+}
+.conclusion{
+  margin:10px 0 0;padding:12px;border-block:1px solid var(--rule);color:var(--jade);
+  font:625 clamp(1.25rem,3vw,1.7rem)/1.1 "Cormorant Garamond",Georgia,serif;
+}
+.choiceStatus{margin:6px 0 0;color:#3b5a49;font-size:.85rem;line-height:1.45}
+.example{margin:0;padding:9px clamp(18px,4vw,37px);border-top:1px solid var(--rule);font-size:.73rem;color:#665163}
+.footer{margin-top:11px;display:flex;flex-wrap:wrap;gap:3px 20px;align-items:center}
+.footer a{min-height:44px;display:inline-flex;align-items:center;gap:8px;color:#f5e5d7;font-size:.8rem}
+.footer a+a{color:#d8bfc9}
+@media(max-width:560px){
+  .art{object-position:63% 45%}
+  .top{grid-template-columns:1fr auto;min-height:60px;gap:4px}
+  .signature{display:none}
+  .menu>summary span{display:none}
+  .stepRail button{font-size:.75rem;gap:4px}
+  .intro h1{font-size:clamp(3.35rem,14vw,5.3rem)}
+  .back{gap:5px;line-height:1.2}
+  .back svg{flex:none}
+  .landscape::after{background:linear-gradient(180deg,#211822ad 0%,#21182226 34%,#2118225a 65%,var(--night))}
+}
+/* The former film's floating audio overlaps the new back link. This reading view
+   has no soundtrack; no other public route is affected. */
+:global(body):has(.page) :global([data-testid="site-ambient"][data-encounter="true"]){display:none}
+@media(min-width:360px) and (max-width:560px){
+  .top{grid-template-columns:1fr auto 1fr}
+  .signature{display:block;font-size:.73rem}
+}

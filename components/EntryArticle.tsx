@@ -1,3 +1,4 @@
+import direction from './PublicDirection.module.css';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { entryContent, type EntryLocale } from '@/lib/entry-content';
@@ -22,7 +23,7 @@ export default function EntryArticle({ locale, slug }: Props) {
     .slice(0, 2);
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#081410] via-[#0d1b16] to-[#081410] text-white">
+    <main className={`${direction.entry} min-h-screen bg-gradient-to-b from-[#081410] via-[#0d1b16] to-[#081410] text-white`}>
       <article className="relative mx-auto max-w-4xl px-6 py-28 space-y-10">
         <Link
           href={homeHref}
