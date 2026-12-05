@@ -12,7 +12,7 @@ const copy = {
     title: 'Gute Ideen brauchen keinen größeren Werkzeugkasten.',
     titleAccent: 'Sondern einen Anfang.',
     mobileTitle: 'Aus einer Frage', mobileAccent: 'wird ein Anfang.',
-    mobileIntro: 'Beratung, Workshops und Umsetzung. Wir klären mit dir, was hilft – und machen den nächsten Schritt konkret.',
+    mobileIntro: 'Bring uns eine Frage aus deinem Arbeitsalltag.',
     intro: 'Bring uns eine Frage aus deinem Arbeitsalltag. Gemeinsam finden und erproben wir einen ersten Ansatz.',
     explore: 'Die Möglichkeiten ansehen',
     talk: 'Über dein Vorhaben sprechen',
@@ -46,7 +46,7 @@ const copy = {
       },
     ],
     footerTitle: 'Erzähl uns, was dich gerade beschäftigt.',
-    footerBody: 'Ein paar Sätze reichen. Ziel und Umfang klären wir vor einem Angebot.',
+    footerBody: 'Ein paar Sätze reichen.',
     footerCTA: 'Kontakt aufnehmen',
     home: 'Zurück zur Startseite',
   },
@@ -55,7 +55,7 @@ const copy = {
     title: 'Good ideas do not need a bigger toolbox.',
     titleAccent: 'They need a place to start.',
     mobileTitle: 'From a question', mobileAccent: 'to a beginning.',
-    mobileIntro: 'Consulting, workshops and implementation. Together we find what helps and turn it into a useful next step.',
+    mobileIntro: 'Bring us a question from your working day.',
     intro: 'Bring us a question from your working day. Together we find an approach and put it to the test.',
     explore: 'Explore the ways to work together',
     talk: 'Talk about your idea',
@@ -89,7 +89,7 @@ const copy = {
       },
     ],
     footerTitle: 'Tell us what is on your mind.',
-    footerBody: 'A few sentences are enough. We’ll agree on the goal and scope before making a proposal.',
+    footerBody: 'A few sentences are enough.',
     footerCTA: 'Get in touch',
     home: 'Back to home',
   },
@@ -103,7 +103,7 @@ export default function StudioWorld({ locale }: { locale: Locale }) {
   return (
     <div className={`${styles.world} ${direction.studio} ${shared.studio}`}>
       <section data-studio-hero className={styles.hero} aria-labelledby="studio-title">
-        <div data-studio-plan data-studio-print className={styles.ambient} aria-hidden="true" />
+        <div data-studio-plan data-studio-print data-image-line="ink" className={styles.ambient} aria-hidden="true" />
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{c.eyebrow}</p>
           <h1 id="studio-title"><span className={styles.desktopCopy}>{c.title}<em>{c.titleAccent}</em></span><span className={styles.mobileCopy}>{c.mobileTitle}<em>{c.mobileAccent}</em></span></h1>
@@ -119,7 +119,6 @@ export default function StudioWorld({ locale }: { locale: Locale }) {
           <p className={styles.sectionLabel}>{c.stepsLabel}</p>
           <div className={styles.pathsIntro}>
             <h2 id="ways-title">{c.stepsTitle}</h2>
-            <p>{c.stepsIntro}</p>
           </div>
           <div className={styles.services}>
             {c.topics.map((topic, index) => {

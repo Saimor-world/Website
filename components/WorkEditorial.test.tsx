@@ -18,6 +18,6 @@ describe('SAIMÔR editorial work pages', () => {
     render(<ContactEditorial locale={locale}/>);
     expect(screen.getAllByRole('heading',{level:1})).toHaveLength(1);
     expect(screen.getByRole('link',{name:email})).toHaveAttribute('href',expect.stringMatching(/^mailto:contact@saimor\.world\?subject=/));
-    expect(screen.getByRole('link',{name:studio})).toHaveAttribute('href',studioPath);
+    expect(screen.queryByRole('link',{name:studio})).toBeNull(); // einziges Ende: das Formular, kein zweiter Schluss
   });
 });

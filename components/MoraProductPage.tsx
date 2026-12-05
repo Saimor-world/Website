@@ -41,7 +41,7 @@ export default function MoraProductPage({ locale }: { locale: keyof typeof copy 
     <section id="zusammenhang" className={styles.scene} aria-labelledby="mora-example-title" data-testid="mora-product">
       <div className={styles.inner}>
         <div className={styles.setting}>
-          <div className={styles.sketch}>
+          <div className={styles.sketch} data-image-line="ink">
             <Image src="/brand/evolution/mora-courtyard-study.webp" alt="" fill sizes="(max-width: 700px) 100vw, 600px" />
           </div>
           <h2 id="mora-example-title">{c.heading}</h2>

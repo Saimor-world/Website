@@ -106,7 +106,6 @@ export default function Footer({ locale }: { locale: Locale }) {
               <Link className="transition hover:text-[#34263d]" href={contactHref}>{locale === 'de' ? 'Kontakt' : 'Contact'}</Link>
               <Link className="transition hover:text-[#34263d]" href={locale === 'de' ? '/studio' : '/en/studio'}>{c.studio}</Link>
               <Link className="transition hover:text-[#34263d]" href={entryHref}>{c.entry}</Link>
-              <a className="transition hover:text-[#34263d]" href={`/login?callbackUrl=%2Faccount%2Fbridge${locale === 'en' ? '&lang=en' : ''}`}>{c.access}</a>
             </div>
           </ResponsiveDetails>
 

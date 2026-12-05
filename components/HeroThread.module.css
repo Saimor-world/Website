@@ -1,0 +1,6 @@
+.thread{position:absolute;left:0;top:0;z-index:4;pointer-events:none;overflow:visible;max-width:100%}
+.line{filter:drop-shadow(0 0 3px #f6dc9c80);transition:stroke-dashoffset .55s cubic-bezier(.2,.7,.2,1)}
+.bead{fill:#fff2cf;filter:drop-shadow(0 0 5px #f6dc9c) drop-shadow(0 0 12px #f0c97e99);transition:opacity .4s}
+.endpoint{fill:#c9964a;opacity:.9}
+.thread[data-still] .line{transition:none}
+@media(prefers-reduced-motion:reduce){.line{transition:none}}

@@ -12,7 +12,8 @@ describe('The editorial MÔRA page', () => {
     expect(container.querySelector('[data-mora-art] img')?.getAttribute('src')).toContain('mora-jade-water');
     expect(container.querySelector('canvas')).toBeNull();
     expect(screen.getByRole('link', { name:'MÔRA erleben' })).toHaveAttribute('href','#zusammenhang');
-    expect(screen.getAllByRole('button', { name:'Demo öffnen' })).toHaveLength(1);
+    expect(screen.queryByRole('button', { name:'Demo öffnen' })).toBeNull();
+    expect(screen.getByRole('link', { name:'Gespräch vereinbaren' })).toHaveAttribute('href','/de/kontakt');
     expect(screen.getByText('Beispielinhalt')).toBeVisible();
   });
   it('provides English wording without changing the route anchor', () => {

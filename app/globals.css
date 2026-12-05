@@ -337,3 +337,11 @@ html.lite [class*="pulseLayer"] {
 [data-mora-focus="true"]{box-shadow:inset 4px 0 0 #d9b24c}
 /* While MÔRA is docked bottom-left, the phone achievement toast sits above her instead of on top of her. */
 @media (max-width: 1023px){body[data-mora-dock="true"] [data-achievement-toast]{bottom:7.5rem}}
+
+
+/* ===== Bildlinie (Vorschlag 2026-12-05): gleiche Behandlung für alle Bilder unterhalb des Heros ===== */
+[data-image-line]{isolation:isolate}
+[data-image-line]::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(158deg,#ffcfb4 0%,#f3c3d6 50%,#c9bdf0 100%);mix-blend-mode:soft-light;opacity:.62}
+[data-image-line="ink"]::before{mix-blend-mode:color;opacity:.46}
+[data-image-line="photo"]::before{mix-blend-mode:soft-light;opacity:.5}
