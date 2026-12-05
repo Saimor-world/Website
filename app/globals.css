@@ -348,4 +348,4 @@ html.lite [class*="pulseLayer"] {
 
 /* Kontakt endet mit dem Formular: kein leerer Bildschirm vor dem Footer. */
 .min-h-screen:has([data-contact-page]){min-height:0}
-body:has([data-contact-page]){background:#faf1ec}
+html:has([data-public-site]),body:has([data-public-site]){background:#faf1ec}
