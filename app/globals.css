@@ -345,3 +345,7 @@ html.lite [class*="pulseLayer"] {
   background:linear-gradient(158deg,#ffcfb4 0%,#f3c3d6 50%,#c9bdf0 100%);mix-blend-mode:soft-light;opacity:.62}
 [data-image-line="ink"]::before{mix-blend-mode:color;opacity:.46}
 [data-image-line="photo"]::before{mix-blend-mode:soft-light;opacity:.5}
+
+/* Kontakt endet mit dem Formular: kein leerer Bildschirm vor dem Footer. */
+.min-h-screen:has([data-contact-page]){min-height:0}
+body:has([data-contact-page]){background:#faf1ec}

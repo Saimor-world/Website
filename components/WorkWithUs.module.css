@@ -25,3 +25,6 @@
 
 /* The editorial frame owns the inset; do not stack the legacy mobile contact inset. */
 @media(max-width:767px){:global([data-public-site]) .page[data-contact-page]{padding-block:0}}
+
+/* Kontakt endet mit dem Formular; kein leerer Bildschirm vor dem Footer. */
+.page[data-contact-page]{min-height:0}

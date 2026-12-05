@@ -32,10 +32,10 @@ export default function HeroThread({ orbSelector, endSelector, heroSelector }: {
       const o = orb.getBoundingClientRect();
       const e = end.getBoundingClientRect();
       const h = hero.getBoundingClientRect();
-      const width = base.width;
+      const width = Math.min(base.width, document.documentElement.clientWidth);
       const cx = o.left - base.left + o.width / 2;
       const startY = o.top - base.top + o.height * 0.5 + Math.min(o.width * 0.55, 40);
-      const edge = Math.max(11, Math.min(30, width * 0.02));
+      const edge = Math.max(13, Math.min(30, width * 0.02));
       const ex = width - edge;
       const endY = e.top - base.top + e.height * 0.52;
       const drop = Math.min(210, Math.max(120, (h.bottom - base.top - startY) * 0.5));
@@ -90,10 +90,10 @@ export default function HeroThread({ orbSelector, endSelector, heroSelector }: {
           <stop offset="1" stopColor="#c9964a" />
         </linearGradient>
       </defs>
-      <path ref={path} className={styles.line} fill="none" stroke="url(#threadGold)" strokeWidth="1.3" strokeLinecap="round"
+      <path ref={path} className={styles.line} fill="none" stroke="url(#threadGold)" strokeWidth="1.5" strokeLinecap="round"
         strokeDasharray={length || undefined} strokeDashoffset={length ? length - drawn : undefined} style={{ opacity: length ? 1 : 0 }} />
       <circle ref={bead} className={styles.bead} r="3" style={{ opacity: length && !still ? 1 : 0 }} />
-      {geo && still ? <circle className={styles.endpoint} r="3" cx={geo.width - Math.max(11, Math.min(30, geo.width * 0.02))} cy={geo.endY} /> : null}
+      {geo && still ? <circle className={styles.endpoint} r="3" cx={geo.width - Math.max(13, Math.min(30, geo.width * 0.02))} cy={geo.endY} /> : null}
     </svg>
   );
 }
