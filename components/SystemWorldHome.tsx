@@ -101,7 +101,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
             <Link className={styles.entry} href={`${mora}#zusammenhang`}>{c.systemAction}<ArrowUpRight size={17} aria-hidden /></Link>
           </header>
           <figure className={styles.jade} id="blick" data-image-line="photo">
-            <MoraWorld scene="dawn" sizes="(max-width:760px) 100vw, 52vw" />
+            <MoraWorld scene="plain" sizes="(max-width:760px) 100vw, 52vw" />
             <figcaption>MÔRA</figcaption>
           </figure>
         </div>

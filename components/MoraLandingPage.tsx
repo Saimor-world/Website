@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import MoraWorld from './MoraWorld';
+import { MoraLight } from './MoraLight';
 import styles from './MoraEditorial.module.css';
 import direction from './PublicDirection.module.css';
 
@@ -34,8 +35,23 @@ export default function MoraLandingPage({ locale, children }: Props) {
   return <main className={`${styles.page} ${direction.welcomeMora}`} data-editorial-page="mora">
     <section className={styles.hero} aria-labelledby="mora-hero-title">
       <figure className={styles.art} data-mora-art data-image-line="photo">
-        <MoraWorld scene="dawn" priority sizes="(max-width: 760px) 100vw, 58vw" />
+        <MoraWorld scene="plain" priority sizes="(max-width: 760px) 100vw, 58vw" />
       </figure>
+      <div className={styles.seam} aria-hidden="true">
+        <span className={styles.seamOrb} data-mora-seam>
+          <MoraLight tone="calm" priority />
+        </span>
+        <svg className={styles.seamThread} viewBox="0 0 240 340" overflow="visible" focusable="false">
+          <defs>
+            <linearGradient id="mora-seam-fade" x1="90" y1="8" x2="220" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#efd08a" />
+              <stop offset=".72" stopColor="#efd08a" stopOpacity=".7" />
+              <stop offset="1" stopColor="#efd08a" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M90 8 C90 86 150 140 220 268" fill="none" stroke="url(#mora-seam-fade)" strokeWidth="1.45" strokeLinecap="round" />
+        </svg>
+      </div>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>MÔRA · SAIMÔR OS</p>
         <h1 id="mora-hero-title">{c.title}</h1>

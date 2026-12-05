@@ -148,3 +148,12 @@
  .cinema :is(.cinemaImage,.cinemaDepth,.threadOld,.threadNew,.threadExtra,.traceLights),.cinema .cinemaWorld::before{animation:none!important}
  .cinemaDepth,.traceLights{filter:none;opacity:1;transform:none}
 }
+
+/* Variante 2: MÔRA sitzt am Papier, an der Naht der Flussellipse, der Faden beginnt bei ihr. */
+.seam{position:absolute;z-index:3;left:43%;top:58%;width:108px;height:108px;transform:translate(-78%,-50%);pointer-events:none}
+.seamOrb{position:absolute;inset:0;display:block;filter:drop-shadow(0 8px 18px #34263d22)}
+.seamThread{position:absolute;left:50%;top:84%;width:240px;height:340px;transform:translate(-38%,0);overflow:visible;opacity:.95}
+@media(max-width:760px){
+ .seam{width:76px;height:76px;left:86%;top:clamp(260px,43svh,380px);transform:translate(-50%,-42%)}
+ .seamThread{width:100px;height:150px;transform:translate(-20%,0)}
+}
