@@ -11,3 +11,9 @@ Rezept (unverändert aus dem Deployment, Prüfsummen der Archive stimmen):
 4. Danach scene-review (MÔRA-Tür / Deep View) und orbit-after (Startseite „Dem Faden folgen“).
 
 Dieses Verzeichnis ist das Ergebnis nach dem Install, nicht der Upload-Ordner mit den Archiven.
+
+## Durchgang v2 (Branch `grok/website-durchgang-v2`)
+
+Auf dieser Basis, ohne den Erdaufgang-Hero, „Dem Faden folgen“ oder die MÔRA-Tür zu ersetzen.
+Der dunkle Footer und die dunklen Abschlüsse (Startseite-Fluss, MÔRA-Demo, Studio, Kontaktkarte) liegen jetzt in derselben hellen Papierwelt.
+YORI-Inhalte unverändert; der gemeinsame Footer gilt auch dort.

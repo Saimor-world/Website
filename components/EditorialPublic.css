@@ -1,5 +1,5 @@
 /* Shared wayfinding. Product demos and private workspaces intentionally do not opt in. */
-[data-editorial-shell] [data-public-footer]{background:#2c2334}
+[data-editorial-shell] [data-public-footer]{background:#faf1ec}
 [data-editorial-shell=subpage] [data-public-header]>div>div{
   background:#372d43f5;border:1px solid #d5b6c752;border-radius:28px;box-shadow:0 6px 26px #251d3330
 }
@@ -69,3 +69,8 @@ body:has([data-home-globe]) [data-public-header] [data-header-security]{display:
 }
 
 body:has([data-home-globe]) #saimor-mobile-menu>div:first-child{background:linear-gradient(155deg,#49334e,#292333 75%)}
+
+
+/* Durchgang v2 · 05.12.2026: Abschluss und Footer bleiben in der hellen Papierwelt.
+   Erdaufgang-Hero, „Dem Faden folgen“ und die MÔRA-Tür bleiben unverändert. */
+[data-editorial-shell] [data-public-footer]{color:#34263d;border-color:#ad8ba366}

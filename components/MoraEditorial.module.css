@@ -33,7 +33,7 @@
 .disclosure{font-size:14px;max-width:60ch;color:inherit;border-top:1px solid var(--line);margin-top:16px}
 .disclosure summary{cursor:pointer;min-height:46px;align-content:center;font-weight:650}
 .disclosure p{margin:0 0 8px;line-height:1.55}
-.demo{background:#3b344b;color:#fff4e8;scroll-margin-top:74px}
+.demo{background:linear-gradient(180deg,#f3e8ec 0%,#faf1ec 100%);color:#34263d;scroll-margin-top:74px}
 .demo .inner{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 .demo p{font-size:15px;line-height:1.55;max-width:42ch}
 .demo .primary{margin-top:14px}

@@ -76,8 +76,8 @@
 .studio [data-studio-ways] article,.studio [data-studio-ways] article details{border-color:#b595aa77}
 .studio [data-studio-note]{background:#f0e2e8}
 .studio [data-studio-note] p{color:#5f4b65}
-.studio [data-studio-end]{background:radial-gradient(ellipse at 87% 35%,#673d58,#35283f 54%,#241e32);color:#fff0eb}
-.studio [data-studio-end] p{color:#f0d8dd}
+.studio [data-studio-end]{background:linear-gradient(180deg,#f3e8ec 0%,#faf1ec 70%,#faf1ec 100%);color:#34263d}
+.studio [data-studio-end] p{color:#5b425d}
 @media(max-width:767px){
  .home section:has(>[data-evolution=earth]) [data-evolution=hero-copy] h1{font-size:clamp(3.55rem,14vw,6rem);max-width:8ch}
  .home section:has(>[data-evolution=earth]) [data-evolution=hero-copy]{padding-top:8px}
@@ -99,8 +99,8 @@
 .entry h1{color:#fff1e9;text-wrap:balance}
 .contact{background:radial-gradient(ellipse at 93% 0%,#eadbe9 0%,#f6eeed 47%,#f9f1eb 80%);color:#33263c}
 .contact [data-contact-intro],.contact p:first-child{color:#634c62}
-.contact [data-contact-direct]{background:radial-gradient(ellipse at 90% 10%,#573a55,#30243d 70%);box-shadow:0 20px 50px #33253d29}
-.contact [data-contact-direct] p:first-child{color:#f3c9ce}
+.contact [data-contact-direct]{background:radial-gradient(ellipse at 90% 10%,#f3e8ec,#fff8f1 70%);box-shadow:0 20px 50px #33253d14;border:1px solid #ad8ba366}
+.contact [data-contact-direct] p:first-child{color:#925a75}
 .home [data-evolution=about] summary{min-height:44px;cursor:pointer;padding-block:10px}
 .home [data-evolution=proof] [data-evolution=ways]{border-top:1px solid #c9aebf;gap:4px 10px;text-shadow:none}
 .home [data-evolution=proof] [data-evolution=ways] a{min-height:44px;padding-inline:0;background:none}
@@ -199,7 +199,7 @@
 :global(body):has(.home[data-public-edition=graphite]) :global([data-public-header]) :global([data-testid=site-ambient]) button{
  color:#faede7;background:#302538ef;border-color:#dcb9c9a0;
 }
-:global(body):has(.home[data-public-edition=graphite]) :global([data-public-footer]){background:#2c2334}
+:global(body):has(.home[data-public-edition=graphite]) :global([data-public-footer]){background:#faf1ec;color:#34263d}
 /* The home skyline is dark. Desktop labels stay light before and after scroll. */
 :global(body):has(.home[data-public-edition=graphite]) :global([data-public-header][data-scrolled=false]) :global(a){
  color:#322437;border-color:#70495b56;
@@ -299,3 +299,6 @@
   opacity:1
  }
 }
+
+/* Durchgang v2: Studio-Schluss geht ins Papier des Footers, ohne Nachtschicht. */
+.studio [data-studio-end] a:last-child{color:#724865}

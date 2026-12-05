@@ -50,21 +50,21 @@
 .offers{margin:0;list-style:none;padding:0;border-top:1px solid var(--rule)}
 .offers a{min-height:55px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);color:#4d3349;font-size:16px}
 .offers a:hover{text-decoration:underline;text-underline-offset:4px}
-.contact{isolation:isolate;position:relative;overflow:hidden;background:#2c2334;color:#fff4ea}
-.outroArt{position:absolute;inset:0 0 0 34%;z-index:-1;background:#69566e}
-.outroArt img{object-fit:cover;object-position:55% 60%;opacity:.73;mix-blend-mode:luminosity}
+.contact{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(180deg,#f3e8ec 0%,#faf1ec 100%);color:#34263d}
+.outroArt{position:absolute;inset:0 0 0 34%;z-index:-1;background:#e7d7e0}
+.outroArt img{object-fit:cover;object-position:55% 60%;opacity:.45;mix-blend-mode:multiply}
 .outroArt::after{content:"";position:absolute;inset:0;background:
- linear-gradient(90deg,#2c2334 0%,#2c2334b9 31%,#2c23341c 79%),
- linear-gradient(0deg,#2c2334 0%,#2c233429 37%,#2c23340a 70%,#2c23343d)}
+ linear-gradient(90deg,#faf1ec 0%,#faf1ece6 28%,#faf1ec14 78%),
+ linear-gradient(0deg,#faf1ec 0%,#faf1ec99 28%,#faf1ec14 70%,#faf1ec3d)}
 .contact .frame{min-height:clamp(450px,44vw,620px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:65px}
-.contact .imprint{color:#ecc8bb}
+.contact .imprint{color:#925a75}
 .contact h2{max-width:12ch;text-wrap:initial}
-.contact .lead{max-width:36ch;color:#f3dfe4;margin:19px 0 15px}
-.contact .entry:hover{color:#ffd0bc}.contact .entry:focus-visible{outline-color:#ffd0bc}
+.contact .lead{max-width:36ch;color:#5b425d;margin:19px 0 15px}
+.contact .entry:hover{color:#724865}.contact .entry:focus-visible{outline-color:#925a75}
 @media(max-width:760px){
  .outroArt{inset:0 0 0 0}
  .outroArt img{object-position:54% 50%}
- .outroArt::after{background:linear-gradient(0deg,#2c2334 0%,#2c2334ec 37%,#2c23344d 75%,#2c23340a)}
+ .outroArt::after{background:linear-gradient(0deg,#faf1ec 0%,#faf1ece6 37%,#faf1ec80 75%,#faf1ec14)}
  .contact .frame{min-height:530px;justify-content:flex-end;padding-block:42px}
 }
 @media(min-width:768px){
