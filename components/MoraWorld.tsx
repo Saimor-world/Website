@@ -3,20 +3,34 @@ import { MoraLight } from './MoraLight';
 import styles from './MoraWorld.module.css';
 
 /**
- * MÔRA in der Welt des Erdaufgangs: derselbe Fluss, dasselbe Morgenlicht.
- * Der Leuchtstein geht über dem Horizont auf und wirft ein weiches Spiegelbild ins Wasser.
+ * Die Flusslandschaft aus dem Erdaufgang.
+ * scene "dawn": MÔRA ist das Aufgangslicht selbst – klein am Horizont, ihr Schein färbt Himmel und Wasser.
+ * scene "plain": der Fluss bleibt rein, ohne Stein und ohne Spiegelung (MÔRA sitzt daneben, am Papier).
  */
-export default function MoraWorld({ sizes, priority = false }: { uid?: string; sizes: string; priority?: boolean }) {
+export default function MoraWorld({
+  sizes,
+  priority = false,
+  scene = 'dawn',
+}: {
+  uid?: string;
+  sizes: string;
+  priority?: boolean;
+  scene?: 'dawn' | 'plain';
+}) {
   return (
-    <span className={styles.world} aria-hidden="true">
+    <span className={styles.world} data-mora-scene={scene} aria-hidden="true">
       <Image className={styles.river} src="/brand/evolution/world-daybreak.webp" alt="" fill sizes={sizes} priority={priority} />
-      <span className={styles.sunrise} />
-      <span className={styles.reflection}>
-        <Image src="/brand/worlds/mora-jade-reflection.webp" alt="" width={540} height={640} sizes={sizes} />
-      </span>
-      <span className={styles.orb}>
-        <MoraLight orbit priority={priority} />
-      </span>
+      {scene === 'dawn' ? (
+        <>
+          <span className={styles.tint} />
+          <span className={styles.path} />
+          <span className={styles.orb}>
+            <MoraLight tone="soft" priority={priority} />
+          </span>
+        </>
+      ) : (
+        <span className={styles.cleanEdge} />
+      )}
     </span>
   );
 }

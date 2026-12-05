@@ -5,3 +5,10 @@
 .stone{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;user-select:none;pointer-events:none}
 .rim{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 62% 96%,#ffcfb4d6 0 20%,#efd08a55 36%,transparent 62%),radial-gradient(ellipse at 82% 68%,#ffe3b855 0 16%,transparent 48%);mix-blend-mode:soft-light}
 .gold{position:absolute;inset:-0.7%;border-radius:50%;pointer-events:none;background:conic-gradient(from 200deg,#fff8d6,#d7a44a 28%,#efd08a 48%,#fff3c9 66%,#bf9442 86%,#fff8d6);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.45px),#000 calc(100% - 0.7px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.45px),#000 calc(100% - 0.7px));box-shadow:0 0 8px #efd08a44}
+
+/* Als Aufgangslicht: die harte Kante löst sich ins Bloom, die Fassung tritt zurück. */
+.soft .gold{opacity:0}
+.soft .bloom{inset:-200%;background:radial-gradient(circle,#fff8e0ee 0 6%,#ffe3b8aa 16%,#e7ffe866 30%,#ffd9bd66 46%,transparent 68%)}
+.soft .stone{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 50%,transparent 74%);mask-image:radial-gradient(circle at 50% 50%,#000 50%,transparent 74%)}
+.soft .rim{background:radial-gradient(ellipse at 50% 80%,#ffcfb4ee 0 30%,#efd08a66 50%,transparent 70%);mix-blend-mode:screen}
+.soft .setting{filter:saturate(1.05)}

@@ -6,20 +6,25 @@ import styles from './MoraLight.module.css';
  * MÔRA als dasselbe Wesen wie im OS: der Leuchtstein aus jade-light
  * (auf die Kugel geschnitten, ohne den dunklen Rand), mit feiner Goldfassung
  * und warmem Randlicht aus dem Erdaufgang.
+ *
+ * tone "calm" – der Stein als ruhige Gestalt (am Papier, mit Fassung).
+ * tone "soft" – der Stein als Licht: weiche Kante, goldgrünes Bloom, keine harte Fassung.
  */
 export function MoraLight({
   orbit = false,
+  tone = 'calm',
   className,
   style,
   priority = false,
 }: {
   orbit?: boolean;
+  tone?: 'calm' | 'soft';
   className?: string;
   style?: CSSProperties;
   priority?: boolean;
 }) {
   return (
-    <span className={`${styles.light} ${className ?? ''}`} style={style}>
+    <span className={`${styles.light} ${tone === 'soft' ? styles.soft : ''} ${className ?? ''}`} style={style} data-mora-tone={tone}>
       <span className={styles.bloom} aria-hidden="true" />
       {orbit ? (
         <svg className={styles.orbit} viewBox="0 0 200 200" overflow="visible" aria-hidden="true" focusable="false">

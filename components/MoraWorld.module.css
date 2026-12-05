@@ -1,10 +1,10 @@
 .world{position:absolute;inset:0;display:block;overflow:hidden;container-type:size}
-.river{object-fit:cover;object-position:60% 80%;transform:scale(1.9);transform-origin:56% 84%}
-.sunrise{position:absolute;inset:0;background:radial-gradient(46% 40% at 62% 44%,#ffe6cdd9 0,#ffcfb466 46%,transparent 100%);mix-blend-mode:screen;pointer-events:none}
-.orb{position:absolute;left:62%;top:42%;width:34cqmin;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both,breathe 6s ease-in-out 1.8s infinite}
-.reflection{position:absolute;left:62%;top:42%;width:40cqmin;height:48cqmin;transform:translate(-50%,17.6cqmin);z-index:1;pointer-events:none;opacity:.82;animation:reflIn 2.2s ease both .5s}
-.reflection img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center}
-@keyframes rise{from{opacity:0;transform:translate(-50%,-28%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.03)}}
-@keyframes reflIn{from{opacity:0}to{opacity:.82}}
-@media(prefers-reduced-motion:reduce){.orb,.reflection{animation:none}}
+.world[data-mora-scene=dawn] .river{object-fit:cover;object-position:52% 58%;transform:scale(1.16);transform-origin:52% 58%}
+.world[data-mora-scene=plain] .river{object-fit:cover;object-position:60% 78%;transform:scale(1.55);transform-origin:58% 80%}
+.tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(16% 14% at 50% 60%,#fff1c066 0%,#d8fbe32e 34%,#ffd9bd33 52%,transparent 74%);mix-blend-mode:screen}
+.path{display:none}
+.orb{position:absolute;left:50%;top:60%;width:5.6cqmin;min-width:18px;max-width:44px;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both,breathe 7s ease-in-out 1.8s infinite}
+.cleanEdge{display:none}
+@keyframes rise{from{opacity:0;transform:translate(-50%,-20%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}}

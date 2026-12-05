@@ -34,7 +34,7 @@ export default function MoraLandingPage({ locale, children }: Props) {
   return <main className={`${styles.page} ${direction.welcomeMora}`} data-editorial-page="mora">
     <section className={styles.hero} aria-labelledby="mora-hero-title">
       <figure className={styles.art} data-mora-art data-image-line="photo">
-        <MoraWorld priority sizes="(max-width: 760px) 100vw, 58vw" />
+        <MoraWorld scene="dawn" priority sizes="(max-width: 760px) 100vw, 58vw" />
       </figure>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>MÔRA · SAIMÔR OS</p>
