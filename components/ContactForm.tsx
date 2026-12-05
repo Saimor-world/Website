@@ -1,17 +1,17 @@
 'use client';
 
-export default function ContactForm({ locale = 'de' as 'de' | 'en' }) {
+export default function ContactForm({ locale = 'de', compact = false }: {locale?: 'de' | 'en'; compact?: boolean}) {
   const de = locale === 'de';
   const cal = process.env.NEXT_PUBLIC_CAL_URL;
   const subject = encodeURIComponent(de ? 'Anfrage an SAIMÔR' : 'SAIMÔR enquiry');
 
   return (
-    <div className="grid gap-5">
-      <p data-contact-guidance className="text-sm leading-7 text-[#e0eade]">
+    <div className={compact ? "mt-5 grid gap-2" : "grid gap-5"}>
+      {!compact&&<p data-contact-guidance className="text-sm leading-7 text-[#e0eade]">
         <span data-contact-desktop>{de
           ? 'Erzähl kurz, woran du arbeitest oder was in deinen Abläufen nicht zusammenpasst. Wir klären gemeinsam den nächsten sinnvollen Schritt.'
           : 'Tell us what you are working on or which parts of your workflow are disconnected. We can explore a useful next step together.'}</span><span data-contact-mobile className="hidden">{de ? 'Beschreibe kurz, was du vorhast.' : 'Briefly describe what you have in mind.'}</span>
-      </p>
+      </p>}
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a
           href={`mailto:contact@saimor.world?subject=${subject}`}
@@ -30,11 +30,11 @@ export default function ContactForm({ locale = 'de' as 'de' | 'en' }) {
           </a>
         ) : null}
       </div>
-      <p className="text-xs leading-6 text-[#b8c9b9]">
+      {(!compact||cal)&&<p className="text-xs leading-6 text-[#b8c9b9]">
         {de
           ? 'Kontakt per E-Mail; bei Terminbuchungen öffnet sich der externe Kalenderanbieter.'
           : 'Email contact; if online booking is available, it opens the external calendar provider.'}
-      </p>
+      </p>}
     </div>
   );
 }

@@ -102,22 +102,31 @@ test('homepage portal leads through MÔRA into the OS product and back in DE/EN'
     const home = german ? '/de' : '/en';
     await visit(page, home); await consent(page);
     await expect(page.getByRole('button', { name: /SAIMÔR Earth/ })).toHaveCount(0);
-    const horizon = page.getByTestId('earth-horizon');
-    await horizon.scrollIntoViewIfNeeded();
-    await expect(horizon.getByText('powered by')).toHaveCount(0);
-    await expect(horizon.getByRole('link', { name: german ? 'Ein anderer Weg: YORI' : 'Another path: YORI' })).toBeAttached();
-    await expect(horizon.getByRole('heading')).toHaveCount(0);
-    await expect(horizon.getByTestId('earth-mycelium')).toBeAttached();
-    await expect(horizon.getByRole('img', { name: 'MÔRA' })).toHaveCount(0);
-    await expect(horizon.locator('[data-testid="earth-mycelium"] canvas')).toHaveCount(2);
-    await shot(page, info, `after-earth-horizon-${locale}`);
-    const door = page.getByRole('link', { name: german ? 'Schwelle betreten' : 'Cross the threshold' });
-    await door.scrollIntoViewIfNeeded();
-    await shot(page, info, `after-forest-${locale}`);
+    const hero = page.locator('section[aria-labelledby="world-title"]');
+    const river = hero.locator('..').locator(':scope > img');
+    await expect(river).toHaveCount(1);
+    await expect(river).toHaveAttribute('src', /ink-river/);
+    await expect(page.locator('#earth-horizon, img[src*="ink-earth"]')).toHaveCount(0);
+    await hero.getByRole('link', {name: german ? 'Weiter' : 'Scroll'}).click();
+    await expect(page).toHaveURL(/#system$/);
+    await expect(page.locator('#universe-title')).toBeInViewport();
+    const bounds = await river.boundingBox();
+    const chapter = await page.locator('#system').boundingBox();
+    expect(bounds!.y).toBeLessThan(chapter!.y);
+    expect(bounds!.y + bounds!.height).toBeGreaterThanOrEqual(chapter!.y + chapter!.height - 1);
+    await shot(page, info, `river-confluence-${locale}`);
+    for (const id of ['example-title','yori-title','studio-title','contact-title']) {
+      const heading = page.locator('#' + id);
+      await heading.scrollIntoViewIfNeeded();
+      await expect(heading).toBeInViewport();
+    }
+    await page.locator('footer').scrollIntoViewIfNeeded();
+    await expect(page.locator('footer')).toBeInViewport();
+    const door = page.locator('#system').getByRole('link', {name: german ? 'Universe OS erkunden' : 'Explore Universe OS'});
     await door.click();
-    await expect(page).toHaveURL(/\/mora\/deep-view\?from=portal$/);
-    const back = page.getByRole('link', { name: german ? 'Zurück zum Portal' : 'Back to the portal' });
-    await expect(back).toHaveAttribute('href', `${home}#system`);
+    await expect(page).toHaveURL(/\/mora\/deep-view$/);
+    const back = page.locator(`a[href="${home}"]`).filter({hasText: german ? /^Zurück$/ : /^Back$/});
+    await expect(back).toHaveAttribute('href', home);
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1, name: german ? 'Das SAIMÔR-Universe' : 'The SAIMÔR universe' })).toBeVisible();
     await skipFilm(page, german);
@@ -132,19 +141,17 @@ test('homepage portal leads through MÔRA into the OS product and back in DE/EN'
     await expect(page.getByRole('button', { name: german ? 'MÔRA im OS erleben' : 'Experience MÔRA in the OS', exact: true }).last()).toBeVisible();
     await page.goBack();
     await back.click();
-    await expect(page).toHaveURL(new RegExp(`${home}#system$`));
+    await expect(page).toHaveURL(new RegExp(`${home}$`));
     await expect(door).toBeVisible();
     await expect(page.locator('body')).not.toHaveCSS('overflow-y', 'hidden');
   }
   await visit(page, '/de#system');
-  await page.getByRole('link', { name: 'Produkte entdecken', exact: true }).click();
-  await expect(page).toHaveURL(/#products$/);
-  await page.getByRole('link', { name: 'MÔRA im Detail entdecken' }).click();
+  await page.locator('#products').getByRole('link', { name: 'MÔRA', exact:true }).click();
   await expect(page).toHaveURL(/\/mora$/);
   await page.goBack();
   await expect(page.locator('#world-title')).toBeVisible();
-  await page.getByRole('link', { name: 'Studio entdecken', exact: true }).first().click();
-  await expect(page).toHaveURL(/\/studio$/);
+  await page.locator('#studio').getByRole('link', { name: 'Workshops', exact: true }).click();
+  await expect(page).toHaveURL(/\/studio#workshops$/);
   await page.getByRole('link', { name: 'Die Möglichkeiten ansehen', exact: true }).click();
   await expect(page).toHaveURL(/#wege$/);
   await page.getByRole('link', { name: 'Workshop anfragen', exact: true }).click();
@@ -154,113 +161,63 @@ test('homepage portal leads through MÔRA into the OS product and back in DE/EN'
   await expect(page.locator('#studio-title')).toBeVisible();
 });
 
-test('universe journey: the film runs by itself, pauses, skips, and every light opens at a tap', async ({ page }, info) => {
-  test.setTimeout(info.project.name.startsWith('webkit') ? 150000 : 90000);
-  const exceptions: string[] = [];
-  page.on('pageerror', error => exceptions.push(error.message));
-  await page.addInitScript(() => {
-    const qa = window as unknown as Window & { __contexts: string[] };
-    qa.__contexts = [];
-    const get = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-      qa.__contexts.push(type); return (get as (...args: unknown[]) => RenderingContext | null).call(this, type, ...rest);
-    } as typeof HTMLCanvasElement.prototype.getContext;
+test('Deep View lets people see the source conflict, interpret and make a local choice', async ({ page }, info) => {
+  const writeRequests: string[] = [];
+  page.on('request', request => {
+    if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(request.method())) writeRequests.push(request.method());
   });
   await visit(page, '/mora/deep-view');
   await consent(page);
-  await expect(page.getByRole('navigation', { name: 'Hauptnavigation' })).toHaveCount(0);
-  const world = page.getByTestId('deep-universe');
-  // Start: the forest stream at night, the river of stars, MÔRA by the water.
-  await expect(world).toHaveAttribute('data-step', '1');
-  await expect(page.getByRole('status')).toContainText('Deine Arbeit ist kein Stapel.');
-  await expect(page.locator('[data-pixel-mora]')).toBeVisible();
-  await expect(page.locator('[data-pixel-mora] img').first()).toHaveCSS('image-rendering', 'pixelated');
-  // Screenshots can be slow; the film is paused for them and keeps its remaining time.
-  const pause = page.getByRole('button', { name: 'Bewegung pausieren' });
-  await pause.click();
+  await expect(page.getByRole('heading', { name: 'Freigegeben?', level: 1 })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Beleg' })).toHaveAttribute('aria-current', 'step');
+  await expect(page.getByText('„Das Angebot ist freigegeben.“')).toBeVisible();
+  await shot(page, info, 'deep-view-beleg');
+  await page.getByRole('button', { name: 'Angebot · Version 3' }).click();
+  await expect(page.getByText('Zur Prüfung. Freigabe steht aus.')).toBeVisible();
+  await page.getByRole('button', { name: 'Einordnen' }).click();
+  await expect(page.getByRole('heading', { name: 'MÔRAs Einordnung' })).toBeFocused();
+  await expect(page.getByText('Eine Freigabe ist nicht belegt.')).toBeVisible();
+  await page.getByRole('button', { name: 'Entscheiden' }).click();
+  await page.getByRole('button', { name: 'Klärung vormerken' }).click();
+  await expect(page.getByRole('status')).toContainText('Nichts wurde gesendet.');
   await noOverflow(page);
-  await shot(page, info, 'after-deep-film-start');
-  await pause.click();
-  // It runs by itself: the second sentence follows without a click.
-  await expect(world).toHaveAttribute('data-step', '2', { timeout: 9000 });
-  await expect(page.getByRole('status')).toContainText('MÔRA kennt sie und hält sie zusammen.');
-  // Pause holds it (paused first, so a slow screenshot cannot let the film move on).
-  await pause.click();
-  await expect(world).toHaveAttribute('data-still', 'true');
-  await shot(page, info, 'after-deep-film-middle');
-  await page.waitForTimeout(7500);
-  await expect(world).toHaveAttribute('data-step', '2');
-  await pause.click();
-  await skipFilm(page);
-  await expect(world).toHaveAttribute('data-step', '3');
-  await expect(page.getByRole('status')).toContainText('Du siehst klar. Du entscheidest.');
-  await expect(page.locator('[data-body] [data-glass]')).toHaveCount(5);
-  await page.waitForTimeout(3200); // the lights have risen
-  // Every light and its label stay in the picture.
-  const viewport = page.viewportSize()!;
-  for (const box of await page.locator('[data-body]').evaluateAll(nodes => nodes.map(node => {
-    const r = node.getBoundingClientRect(); const label = node.querySelector('span:last-child')!.getBoundingClientRect();
-    return { left: Math.min(r.left, label.left), right: Math.max(r.right, label.right), top: r.top, bottom: label.bottom };
-  }))) {
-    expect(box.left).toBeGreaterThanOrEqual(0); expect(box.right).toBeLessThanOrEqual(viewport.width);
-    expect(box.top).toBeGreaterThanOrEqual(0); expect(box.bottom).toBeLessThanOrEqual(viewport.height);
-  }
-  await noOverflow(page);
-  await shot(page, info, 'after-deep-film-end');
-  await page.getByRole('button', { name: 'ARBEIT: Wasser · fließt' }).click();
-  await expect(page).toHaveURL(/\/mora\/deep-view#work$/);
-  await expect(page.getByTestId('focus-work')).toContainText('KALENDER');
-  await shot(page, info, 'after-deep-light-work');
-  await page.getByRole('button', { name: /^Weiter/ }).click();
-  await expect(page.getByTestId('focus-agents')).toBeVisible();
-  await page.goBack();
-  await expect(page.getByTestId('focus-work')).toBeVisible();
+  await shot(page, info, 'deep-view-entscheidung');
+  await page.getByRole('button', { name: 'Von vorn' }).click();
+  await expect(page.getByText('„Das Angebot ist freigegeben.“')).toBeVisible();
+  expect(writeRequests).toEqual([]);
+});
+
+test('English Deep View switches language, closes its menu and returns to MÔRA', async ({ page }) => {
+  await visit(page, '/en/mora/deep-view?from=mora');
+  await consent(page);
+  await expect(page.getByRole('heading', { level: 1, name: 'Approved?' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to MÔRA' })).toHaveAttribute('href', '/en/mora#deep-view');
+  const menu = page.locator('summary[aria-label="Menu"]');
+  await menu.click();
+  const nav = page.getByRole('navigation', { name: 'Navigation' });
+  await expect(nav.getByRole('link', { name: 'Earlier experiment' })).toHaveAttribute('href', '/en/mora/deep-view/lab');
   await page.keyboard.press('Escape');
-  await expect(page.getByTestId('focus-work')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'MÔRA im OS entdecken' })).toHaveAttribute('href', '/mora#im-os');
-  await page.getByRole('button', { name: /Noch einmal/ }).click();
-  await expect(world).toHaveAttribute('data-step', '1');
-  const contexts = await page.evaluate(() => (window as unknown as Window & { __contexts: string[] }).__contexts);
-  expect(contexts.filter(type => /webgl/i.test(type))).toEqual([]);
-  expect(exceptions).toEqual([]);
+  await expect(nav.getByRole('link', { name: 'Earlier experiment' })).not.toBeVisible();
+  await expect(menu).toBeFocused();
+  await page.getByRole('link', { name: 'Auf Deutsch wechseln' }).click();
+  await expect(page).toHaveURL(/\/mora\/deep-view\?from=mora$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Freigegeben?' })).toBeVisible();
+  await page.getByRole('link', { name: 'Zurück zu MÔRA' }).click();
+  await expect(page).toHaveURL(/\/mora#deep-view$/);
 });
 
-test('English universe: planets, moons and the way into the OS', async ({ page }, info) => {
-  test.setTimeout(90000);
-  const exceptions: string[] = [];
-  page.on('pageerror', error => exceptions.push(error.message));
-  await visit(page, '/en/mora/deep-view#work');
-  await consent(page);
-  await expect(page.getByTestId('focus-work')).toContainText('CALENDAR');
-  await expect(page.getByRole('status')).toContainText('Meeting, mail and task sit side by side.');
-  await page.getByRole('button', { name: 'Overview', exact: true }).click();
-  await page.getByRole('button', { name: 'SECURITY: Stone · Check' }).click();
-  await expect(page.getByRole('link', { name: 'Security Check' })).toHaveAttribute('href', '/en/entry/security-check');
-  await page.getByRole('button', { name: /^Next/ }).click();
-  await expect(page.getByRole('link', { name: 'Discover MÔRA in the OS' })).toHaveAttribute('href', '/en/mora#im-os');
-  await shot(page, info, 'after-universe-english');
-  expect(exceptions).toEqual([]);
-});
-
-test('reduced motion lands every step at once; short viewport stays usable', async ({ page }, info) => {
+test('Deep View remains usable at narrow width and without motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.setViewportSize({ width: info.project.use.viewport?.width || 390, height: 620 });
-  await visit(page, '/mora/deep-view');
+  await page.setViewportSize({ width: 320, height: 620 });
+  await visit(page, '/mora/deep-view?from=portal');
   await consent(page);
-  const world = page.getByTestId('deep-universe');
-  await expect(world).toHaveAttribute('data-still', 'true');
-  await expect(world).toHaveAttribute('data-step', '3');
-  const running = await world.evaluate(element =>
-    element.getAnimations({ subtree: true }).filter(animation => animation.playState === 'running').length);
-  expect(running).toBe(0);
-  await expect(page.getByRole('link', { name: 'MÔRA im OS entdecken' })).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'Zurück zum Einstieg' })).toHaveAttribute('href', '/de#system');
+  await expect(page.getByRole('button', { name: 'Einordnen' })).toBeVisible();
   await noOverflow(page);
-  await shot(page, info, 'after-short-reduced-universe');
-  await page.getByRole('button', { name: 'SAIMÔR OS: Erde · alles im Kontext' }).click();
-  await expect(page.getByTestId('focus-os')).toBeVisible();
-  await expect(page.getByRole('button', { name: /^Weiter/ })).toBeInViewport();
+  await page.getByRole('button', { name: 'Entscheidung', exact:true }).click();
+  await page.getByRole('button', { name: 'Offen lassen' }).click();
+  await expect(page.getByRole('status')).toContainText('Die Entscheidung bleibt offen.');
   await noOverflow(page);
-  await shot(page, info, 'after-short-reduced-end');
 });
 
 test('homepage: MÔRA greets, guides the tour on request and stays quiet otherwise', async ({ page }, info) => {
@@ -346,14 +303,15 @@ test('mobile priorities: first scroll, optional fields and direct contact stay u
     const ways = page.locator('section[aria-labelledby="world-title"] details');
     await expect(ways).not.toHaveAttribute('open', '');
     await ways.locator('summary').click();
-    await expect(ways.getByRole('link', { name: de ? 'Einloggen' : 'Log in', exact: true })).toBeVisible();
+    await expect(ways.locator('p')).toBeVisible();
+    await expect(ways.locator('p')).toContainText(de ? 'Nachrichten, Projekte und Entscheidungen' : 'messages, projects and decisions');
     await ways.locator('summary').click();
     await page.evaluate(() => {
       const scrollport = document.body.scrollHeight > document.documentElement.scrollHeight ? document.body : document.scrollingElement!;
       scrollport.scrollBy({ top: 480, left: 0, behavior: 'instant' });
     });
-    await expect(page.getByTestId('mobile-threshold-entry')).toBeInViewport();
-    await expect(page.getByTestId('mobile-threshold-entry')).toHaveAttribute('href', `${de ? '' : '/en'}/mora/deep-view?from=portal`);
+    await expect(page.locator('#example-title')).toBeInViewport();
+    await expect(page.locator('#system').getByRole('link', {name: 'MÔRA',exact:true})).toHaveAttribute('href', `${de ? '' : '/en'}/mora`);
     await shot(page, info, `after-first-scroll-${locale}`);
     await visit(page, de ? '/de/kontakt' : '/en/contact');
     await expect(page.getByRole('link', { name: de ? 'E-Mail schreiben' : 'Send an email', exact: true })).toBeInViewport();

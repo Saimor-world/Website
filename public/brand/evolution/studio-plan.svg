@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="620" viewBox="0 0 640 620" fill="none">
+<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#d7bdd7" stroke-opacity=".15"/></pattern><filter id="ink" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence baseFrequency=".025" numOctaves="2" seed="12" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="light"><stop stop-color="#f8c29e"/><stop offset="1" stop-color="#dab7d5"/></linearGradient></defs>
+<path opacity=".6" fill="url(#grid)" d="M40 43h560v530H40z"/>
+<g filter="url(#ink)" stroke-linecap="round">
+<ellipse cx="324" cy="299" rx="226" ry="208" transform="rotate(-18 324 299)" stroke="#dcb8d3" opacity=".38"/>
+<ellipse cx="324" cy="299" rx="177" ry="164" transform="rotate(-18 324 299)" stroke="#dcb8d3" opacity=".31" stroke-dasharray="4 7"/>
+<ellipse cx="324" cy="299" rx="244" ry="105" transform="rotate(-36 324 299)" stroke="#f4ccae" opacity=".56"/>
+<path d="m128 216 295 243m-215 32 244-356m-89 395-37-447" stroke="#f2d5ec" opacity=".32" stroke-dasharray="3 7"/>
+<path d="M116 423c43-181 173-286 350-273m-356 278c71 10 271 18 372-181m-180 270C365 451 451 358 478 220" stroke="url(#light)" stroke-width="1.7" opacity=".83"/>
+<path d="M116 423c81-51 167-89 217-149 63-75 41-99 133-124" stroke="#ffe0bf" stroke-width="2.2"/>
+<path d="M51 498h172m-122 17h131m196-323h97m-38 12h92m-141 321h121m-147 11h156" stroke="#e9c6d9" opacity=".5"/>
+</g>
+<g fill="#fbe1c8"><circle cx="116" cy="423" r="6"/><circle cx="333" cy="274" r="8"/><circle cx="466" cy="150" r="5"/></g>
+<g stroke="#fbe1c8" opacity=".6"><circle cx="333" cy="274" r="20"/><circle cx="116" cy="423" r="15"/><path d="m480 172 20-20m-10 5 10-5-3 10"/></g>
+</svg>

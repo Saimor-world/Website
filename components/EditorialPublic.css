@@ -1,0 +1,76 @@
+/* Shared wayfinding. Product demos and private workspaces intentionally do not opt in. */
+[data-editorial-shell] [data-public-footer]{background:#faf1ec}
+[data-editorial-shell=subpage] [data-public-header]>div>div{
+  background:#372d43f5;border:1px solid #d5b6c752;border-radius:28px;box-shadow:0 6px 26px #251d3330
+}
+[data-editorial-shell=subpage] [data-public-header] :is(nav a,[data-header-wordmark] span){color:#fff0e4}
+[data-editorial-shell=subpage] [data-public-header] :is(a[aria-label^="Switch"],a[href^="/login"]){
+  color:#3a2d42;background:#faeadd;border-color:#ad8d9f
+}
+[data-editorial-shell=subpage] [data-public-header] [data-header-security],
+body:has([data-home-globe]) [data-public-header] [data-header-security]{display:none}
+[data-editorial-shell=subpage] [data-public-header] :is(button[aria-controls=saimor-mobile-menu],[data-testid=site-ambient] button){
+  background:#372b45;color:#fff4ea;border-color:#d6b7cd72
+}
+[data-editorial-shell=subpage] #saimor-mobile-menu>div:first-child{background:linear-gradient(155deg,#43334e,#2c2338 73%)}
+[data-editorial-shell=subpage] [data-public-header] :focus-visible,[data-editorial-shell=yori] header :focus-visible{
+  outline:2px solid #fbd2b9;outline-offset:3px
+}
+@media(max-width:767px){
+ [data-editorial-shell=subpage] [data-public-header]>div>div{padding-inline:3px}
+ [data-editorial-shell=subpage] [data-header-brand]{width:auto;padding:0 9px 0 2px;gap:8px;background:transparent;border:none;box-shadow:none}
+ [data-editorial-shell=subpage] [data-header-wordmark]{display:block}
+ [data-editorial-shell=yori] [data-yori-arrival] header>a:last-child,[data-editorial-shell=yori] [data-yori-arrival] header>div>a{min-height:44px;display:inline-flex;align-items:center}
+}
+[data-editorial-shell] [data-about-page]{background:radial-gradient(ellipse at 86% 0%,#ecdeec,#faf1e7 56%);color:#322938}
+[data-editorial-shell] [data-about-page] p{color:#544257}
+[data-editorial-shell] [data-about-page] aside{background:#3a3047}
+[data-editorial-shell] [data-about-page] aside p{color:#fff0e6}
+[data-editorial-shell] [data-about-page] aside a:first-child{background:#f4c9ad;color:#352739}
+[data-editorial-shell] [data-editorial-legal]{background:#241e32}
+[data-editorial-shell] [data-editorial-legal]>div[aria-hidden]{background:radial-gradient(ellipse at 84% 9%,#75506c52,transparent 58%)}
+[data-editorial-shell] [data-editorial-legal]>div[aria-hidden]>*{display:none}
+[data-editorial-shell] [data-editorial-legal] :is(header nav a,h1,h2){color:#fcece5}
+[data-editorial-shell=yori] [data-yori-wallwash]{opacity:.85}
+[data-editorial-shell=yori] [data-yori-stage] [role=tab]:focus-visible{outline:2px solid #fbd2b9;outline-offset:-3px}
+[data-editorial-shell] [data-studio-plan][data-studio-print]{
+  background:linear-gradient(90deg,#2c233e 2%,#2c233eec 31%,#2c233e55 70%,#2c233e44),
+    url('/brand/evolution/ink-yori-print.webp') right 44%/auto 115% no-repeat
+}
+@media(max-width:767px){
+ [data-editorial-shell] [data-studio-plan][data-studio-print]{opacity:.85;background:
+  linear-gradient(90deg,#2f2540da,#2f25406a),
+  linear-gradient(0deg,#2f2540 1%,transparent 42%),
+  url('/brand/evolution/ink-yori-print.webp') 56% 22%/cover}
+}
+[data-editorial-trust]{background:radial-gradient(ellipse at 87% 2%,#e9ddeb,#fcf1e4 63%);color:#322938}
+[data-editorial-shell] [data-editorial-legal] header nav a{min-height:44px;display:inline-flex;align-items:center}
+
+[data-editorial-shell=yori] [data-yori-top] [data-testid=site-ambient] button{background:#372b45;color:#fff4ea;border-color:#d6b7cd72}
+@media (max-width:480px){
+ [data-editorial-shell=yori] [data-yori-top] [data-yori-top-login]{display:none}
+ [data-editorial-shell=yori] [data-yori-controls]{gap:7px;flex-shrink:0}
+ [data-editorial-shell=yori] [data-yori-controls]>a{letter-spacing:.1em;white-space:nowrap}
+}
+/* YORI's new web identity: matte paper, ink, and a single brick accent. */
+[data-editorial-shell=yori] [data-yori-top] [data-yori-signature]{min-width:0;gap:4px;text-decoration:none}
+[data-yori-signature] img{width:128px;height:auto;display:block}
+[data-yori-signature] span{font-size:10px;line-height:1.28;letter-spacing:.045em;color:#e9ccc0;margin-left:4px}
+[data-editorial-shell=yori] [data-yori-intro] h1{max-width:14ch}
+[data-editorial-shell=yori] [data-yori-wallwash]{background:
+ linear-gradient(90deg,#2c2632ee 0%,#2c2632c9 49%,#312a3665 100%),
+ linear-gradient(0deg,#292332 3%,transparent 66%),
+ url('/brand/evolution/ink-yori-desk.webp') center top/cover}
+[data-editorial-shell=yori] [data-yori-arrival]{background:#302736}
+[data-editorial-shell=yori] [data-yori-primary]{background:transparent;color:#fff1e7}
+@media(max-width:480px){
+ [data-yori-signature] img{width:110px}
+ [data-editorial-shell=yori] [data-yori-intro] h1{font-size:clamp(46px,13vw,62px)}
+}
+
+body:has([data-home-globe]) #saimor-mobile-menu>div:first-child{background:linear-gradient(155deg,#49334e,#292333 75%)}
+
+
+/* Durchgang v2 · 05.12.2026: Abschluss und Footer bleiben in der hellen Papierwelt.
+   Erdaufgang-Hero, „Dem Faden folgen“ und die MÔRA-Tür bleiben unverändert. */
+[data-editorial-shell] [data-public-footer]{color:#34263d;border-color:#ad8ba366}

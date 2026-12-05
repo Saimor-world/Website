@@ -131,15 +131,16 @@ export default function CookieBanner() {
           exit={{ y: 20, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
           aria-label={copy.title}
+          data-cookie-consent
           className="fixed bottom-3 left-3 right-3 z-[10000] sm:bottom-4 sm:left-4 sm:right-auto"
         >
-          <div className="max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[#d8c69c]/20 bg-[#0b291e]/95 shadow-[0_8px_32px_rgba(2,18,10,.35)] backdrop-blur-xl sm:max-w-none">
-            <div className="h-px bg-gradient-to-r from-[#d6a848]/60 via-[#7fd4c1]/40 to-transparent" />
+          <div className="max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[#dcb9c9]/30 bg-[#302538]/[.97] shadow-[0_8px_28px_rgba(36,24,43,.34)] backdrop-blur-xl sm:max-w-none">
+            <div className="h-px bg-gradient-to-r from-[#ecc1be]/70 via-[#d2bbec]/55 to-transparent" />
 
             <div className="p-3">
               {!showDetails ? (
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#a9d3b6]/25 bg-[#a9d3b6]/[0.06] text-[#b8dec3]">
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e2c6e0]/25 bg-[#e2c6e0]/[0.06] text-[#f6dcea]">
                     <Shield className="h-3.5 w-3.5" />
                   </div>
                   <span className="flex-1 min-w-[120px] text-[13px] leading-snug text-white/80">{copy.body}</span>
@@ -154,7 +155,7 @@ export default function CookieBanner() {
                     <button
                       type="button"
                       onClick={acceptAll}
-                      className="min-h-[44px] min-w-[44px] rounded-full bg-[#f4efde] px-3 py-2 text-[13px] font-semibold text-[#102b1d] transition hover:bg-white"
+                      className="min-h-[44px] min-w-[44px] rounded-full bg-[#f5e2e8] px-3 py-2 text-[13px] font-semibold text-[#33243c] transition hover:bg-white"
                     >
                       {copy.acceptAll}
                     </button>
@@ -176,7 +177,7 @@ export default function CookieBanner() {
                 <div className="w-[min(340px,calc(100vw-2rem))]">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#a9d3b6]/25 bg-[#a9d3b6]/[0.06] text-[#b8dec3]">
+                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e2c6e0]/25 bg-[#e2c6e0]/[0.06] text-[#f6dcea]">
                         <Shield className="h-3.5 w-3.5" />
                       </div>
                       <h2 className="text-[13px] font-semibold text-white/90">{copy.title}</h2>
@@ -194,10 +195,10 @@ export default function CookieBanner() {
                   <div className="mt-3 space-y-2">
                     <div className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2">
                       <div className="flex items-center gap-2">
-                        <Check className="h-3.5 w-3.5 text-[#7fd4c1]" />
+                        <Check className="h-3.5 w-3.5 text-[#e5c7e4]" />
                         <span className="text-[13px] text-white/80">{copy.essentialTitle}</span>
                       </div>
-                      <span className="font-mono text-[12px] uppercase tracking-[.1em] text-[#7fd4c1]/70">ON</span>
+                      <span className="font-mono text-[12px] uppercase tracking-[.1em] text-[#e5c7e4]/70">ON</span>
                     </div>
 
                     <button
@@ -206,10 +207,10 @@ export default function CookieBanner() {
                       className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-left transition hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center gap-2">
-                        {analyticsEnabled ? <Eye className="h-3.5 w-3.5 text-[#e7cd8c]" /> : <EyeOff className="h-3.5 w-3.5 text-white/40" />}
+                        {analyticsEnabled ? <Eye className="h-3.5 w-3.5 text-[#f3d9ce]" /> : <EyeOff className="h-3.5 w-3.5 text-white/40" />}
                         <span className="text-[13px] text-white/80">{copy.analyticsTitle}</span>
                       </div>
-                      <span className={`font-mono text-[12px] uppercase tracking-[.1em] ${analyticsEnabled ? 'text-[#e7cd8c]' : 'text-white/35'}`}>
+                      <span className={`font-mono text-[12px] uppercase tracking-[.1em] ${analyticsEnabled ? 'text-[#f3d9ce]' : 'text-white/35'}`}>
                         {analyticsEnabled ? 'ON' : 'OFF'}
                       </span>
                     </button>
@@ -222,7 +223,7 @@ export default function CookieBanner() {
                     <button
                       type="button"
                       onClick={acceptSelected}
-                      className="min-h-[44px] rounded-full border border-[#d6a848]/25 px-4 py-2 text-[13px] font-semibold text-[#e7cd8c] transition hover:border-[#d6a848]/50 hover:bg-[#d6a848]/10"
+                      className="min-h-[44px] rounded-full border border-[#e5c2c7]/25 px-4 py-2 text-[13px] font-semibold text-[#f3d9ce] transition hover:border-[#e5c2c7]/50 hover:bg-[#e5c2c7]/10"
                     >
                       {copy.save}
                     </button>

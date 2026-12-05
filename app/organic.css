@@ -1,0 +1,158 @@
+/*
+ * Naturgebunden (Regel von Marius, 05.12.2026): keine Rechtecke.
+ * Jede Form hat einen Grund aus der Geschichte (Erdaufgang → Fluss → Steine → goldener Faden → MÔRA):
+ *   Kiesel      – Dinge, die im Fluss liegen und vom Wasser rund geschliffen sind: Bilder von Steinen/Kugeln, ruhende Karten.
+ *   Trittstein  – flacher Stein im Fluss: der Hauptknopf ist der nächste Schritt auf dem Weg des Fadens.
+ *   Welle       – Strömung statt Lineal: jede Trennlinie, jede Unterstreichung. Der Fußbereich beginnt mit einer Uferlinie.
+ *   Planetenrand– der Morgenlicht-Übergang unter dem Hero steigt als flacher Bogen wie der Rand der Erde.
+ *   Umlaufbahn  – MÔRAs Ellipse rahmt ihr Bild an der Kante, die zum Text zeigt.
+ *   Türbogen    – die Skizze zeigt eine Tür („Eine andere Tür“): ihr Rahmen ist der Bogen der Tür.
+ *   Blatt       – der Druckbogen, der vom Tisch gehoben wird.
+ *   Uferkurve   – Bilder, die vom Seitenrand hereinfließen, enden an ihrer Innenseite in einer Flussbiegung.
+ */
+:root{
+  --org-wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='7' viewBox='0 0 26 7'%3E%3Cpath d='M0 3.5C3.2 1 9.8 1 13 3.5S22.8 6 26 3.5' fill='none' stroke='%23000' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --org-stone-a:54% 46% 58% 42% / 46% 54% 46% 54%;
+  --org-card:34px 52px 40px 56px / 44px 34px 50px 38px;
+  --org-step:56% 44% 52% 48% / 54% 46% 54% 46%;
+}
+
+/* ---- Welle: Trennlinien und Unterstreichungen ---- */
+:is(
+  [class*="HomeEditorial_wayfinding"] li,
+  [class*="HomeEditorial_offers"] li,
+  [class*="HomeEditorial_offers"] a,
+  [class*="StudioWorld_service__"],
+  [class*="StudioWorld_details"],
+  [class*="WorkWithUs_chapter"],
+  [class*="WorkWithUs_colophon"],
+  [class*="MoraEditorial_disclosure"],
+  [class*="ResponsiveDetails_disclosure"],
+  footer .border-b,
+  footer.border-t
+){position:relative}
+[class*="HomeEditorial_wayfinding"] ol{border-top:0!important}
+[class*="HomeEditorial_wayfinding"] li,
+[class*="HomeEditorial_offers"] a,
+[class*="StudioWorld_service__"],
+[class*="StudioWorld_details"],
+footer .border-b{border-bottom:0!important}
+[class*="HomeEditorial_offers"]{border-top:0!important}
+[class*="HomeEditorial_offers"] li{border-bottom:0}
+[class*="StudioWorld_services"]{border-top:0!important}
+[class*="StudioWorld_details"],
+[class*="WorkWithUs_chapter"],
+[class*="WorkWithUs_colophon"],
+[class*="MoraEditorial_disclosure"]{border-top:0!important}
+footer.border-t{border-top:0!important}
+:is(
+  [class*="HomeEditorial_wayfinding"] li,
+  [class*="HomeEditorial_offers"] li,
+  [class*="StudioWorld_service__"],
+  [class*="StudioWorld_details"],
+  [class*="WorkWithUs_chapter"],
+  [class*="WorkWithUs_colophon"],
+  [class*="MoraEditorial_disclosure"],
+  footer .border-b
+)::after,
+:is([class*="StudioWorld_details"],[class*="WorkWithUs_chapter"],[class*="WorkWithUs_colophon"],[class*="MoraEditorial_disclosure"])::before{
+  content:"";position:absolute;left:0;right:0;height:7px;pointer-events:none;background:currentColor;opacity:.34;
+  -webkit-mask:var(--org-wave) repeat-x 0 50%/26px 7px;mask:var(--org-wave) repeat-x 0 50%/26px 7px}
+:is(
+  [class*="HomeEditorial_wayfinding"] li,
+  [class*="HomeEditorial_offers"] li,
+  [class*="StudioWorld_service__"],
+  [class*="StudioWorld_details"],
+  footer .border-b
+)::after{bottom:-3px}
+:is([class*="StudioWorld_details"],[class*="WorkWithUs_chapter"],[class*="WorkWithUs_colophon"],[class*="MoraEditorial_disclosure"])::before{top:-3px}
+/* Uferlinie: der Fußbereich beginnt mit einer Welle. */
+footer.border-t::before{content:"";position:absolute;left:0;right:0;top:-3px;height:7px;pointer-events:none;background:#ad8ba3;opacity:.7;
+  -webkit-mask:var(--org-wave) repeat-x 0 50%/26px 7px;mask:var(--org-wave) repeat-x 0 50%/26px 7px}
+
+/* Text-Knöpfe: Strich als Strömung statt Lineal */
+:is(
+  [class*="HomeEditorial_entry"],
+  [class*="HomeEditorial_down"],
+  [class*="MoraEditorial_textLink"],
+  [class*="MoraEditorial_secondary"],
+  [class*="StudioWorld_secondary"],
+  [class*="StudioWorld_endBack"],
+  [class*="StudioWorld_serviceLink"]
+){position:relative;border-bottom:0!important;border-radius:18px!important;padding-bottom:7px}
+:is(
+  [class*="HomeEditorial_entry"],
+  [class*="HomeEditorial_down"],
+  [class*="MoraEditorial_textLink"],
+  [class*="MoraEditorial_secondary"],
+  [class*="StudioWorld_secondary"],
+  [class*="StudioWorld_endBack"],
+  [class*="StudioWorld_serviceLink"]
+)::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:7px;pointer-events:none;background:currentColor;opacity:.72;
+  -webkit-mask:var(--org-wave) repeat-x 0 50%/26px 7px;mask:var(--org-wave) repeat-x 0 50%/26px 7px}
+[class*="HomeEditorial_wayfinding"] a{border-radius:30px 40px 34px 44px / 34px 28px 36px 30px!important}
+
+/* ---- Trittstein: Hauptknöpfe ---- */
+:is([class*="MoraEditorial_primary"],[class*="StudioWorld_primary"],[class*="WorkWithUs_panel"] a[href^="mailto:"]){border-radius:var(--org-step)!important}
+.min-h-12.rounded-full{border-radius:var(--org-step)!important}
+
+/* ---- Kiesel: Bilder von Steinen, ruhende Karten ---- */
+[class*="HomeEditorial_jade"]{border-radius:var(--org-stone-a)!important;overflow:hidden}
+[class*="WorkWithUs_panel"],
+[class*="MoraSecondLook_invitation"],
+[class*="MoraSecondLook_depth"]{border-radius:var(--org-card)!important}
+footer .border.rounded-none,
+footer div.flex.items-center.gap-2.border,
+footer button{border-radius:var(--org-step)!important}
+a[href*="/login"]{border-radius:var(--org-step)!important}
+[class*="MoraSecondLook_depth"] figure{border-radius:22px!important}
+
+/* ---- Blatt: Druckbogen ---- */
+[class*="HomeEditorial_press"]{border-radius:14% 58% 12% 58% / 16% 54% 14% 54%!important;overflow:hidden}
+
+/* ---- Uferkurve: Bilder, die vom Rand hereinfließen ---- */
+@media(min-width:761px){
+  [class*="HomeEditorial_worktable"]>figure{border-radius:0 38% 46% 0 / 0 40% 52% 0!important}
+  [class*="HomeEditorial_outroArt"]{border-radius:46% 0 0 54% / 62% 0 0 38%!important;overflow:hidden}
+  /* Umlaufbahn: MÔRAs Ellipse an der Textkante ihres Bildes */
+  [class*="MoraEditorial_art"]{border-radius:50% 0 0 50% / 50% 0 0 50%!important;overflow:hidden}
+}
+@media(max-width:760px){
+  [class*="HomeEditorial_worktable"]>figure{border-radius:0 0 46% 54% / 0 0 16% 11%!important}
+  [class*="MoraEditorial_art"]{border-radius:0 0 50% 50% / 0 0 18% 18%!important;overflow:hidden}
+}
+
+/* ---- Türbogen: die Skizze der Tür ---- */
+[class*="MoraSecondLook_sketch"]{border-radius:50% 50% 0 0 / 82% 82% 0 0!important;overflow:hidden}
+
+/* ---- Planetenrand: Morgenlicht steigt als flacher Bogen ---- */
+[class*="HomeEditorial_dawnEdge"]{background:
+  radial-gradient(92% 100% at 50% 118%,#f7e0d0 0,#f7e0d0 50%,#f7e0d000 100%),
+  linear-gradient(180deg,#f7e0d000 0%,#f7e0d000 62%,#f7e0d0 100%)}
+
+@media(max-width:767px){
+  [class*="ResponsiveDetails_disclosure"]{position:relative;border:0!important}
+  [class*="ResponsiveDetails_disclosure"]::before,[class*="ResponsiveDetails_disclosure"]::after{content:"";position:absolute;left:0;right:0;height:7px;pointer-events:none;background:currentColor;opacity:.34;-webkit-mask:var(--org-wave) repeat-x 0 50%/26px 7px;mask:var(--org-wave) repeat-x 0 50%/26px 7px}
+  [class*="ResponsiveDetails_disclosure"]::before{top:-3px}
+  [class*="ResponsiveDetails_disclosure"]::after{bottom:-3px}
+}
+/* Kopfzeile: Einzel-Gesten rund (Stein im Wasser), Zugangs-Knopf als Trittstein */
+[data-public-header] .h-9.min-w-9{border-radius:50%!important}
+
+/* ---- YORI-Seite (nur Formen, kein Inhalt): Atelier-Räume als Kiesel im Fluss ---- */
+[class*="YoriHousePreview_sheet"]{border-radius:var(--org-card)!important;overflow:hidden}
+[class*="YoriHousePreview_rooms"]{position:relative;border:0!important}
+[class*="YoriHousePreview_rooms"]::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:7px;pointer-events:none;background:currentColor;opacity:.34;-webkit-mask:var(--org-wave) repeat-x 0 50%/26px 7px;mask:var(--org-wave) repeat-x 0 50%/26px 7px}
+[class*="YoriHousePreview_rooms"] button,
+[class*="YoriHousePreview_hotspot"]{border-radius:var(--org-step)!important}
+[class*="PublicDirection_yori"] header.border-b{border-radius:var(--org-card)!important}
+[class*="PublicDirection_yori"] a.inline-flex.min-h-11.border{border-radius:var(--org-step)!important}
+[data-yori-arrival]{border-bottom:0!important}
+[data-yori-arrival]::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:7px;pointer-events:none;background:#f4ecdf;opacity:.3;-webkit-mask:var(--org-wave) repeat-x 0 50%/26px 7px;mask:var(--org-wave) repeat-x 0 50%/26px 7px}
+/* Ton-Schalter: ein runder Stein im Wasser (eine einzige Geste); Lautstärke-Fenster als Kiesel */
+[class*="ScrollAmbient_control"][data-embedded="true"],
+[class*="ScrollAmbient_control"][data-embedded="true"]>button{border-radius:50%!important}
+[class*="ScrollAmbient_level"],[class*="ScrollAmbient_error"]{border-radius:var(--org-card)!important}
+/* Planetenrand, zweiter Bogen: das erste helle Kapitel steigt wie der Rand der Erde über den Faden-Abschnitt. */
+[class*="HomeEditorial_system"]{position:relative;z-index:1;margin-top:-44px;border-radius:50% 50% 0 0 / 44px 44px 0 0!important}
+[class*="HomeEditorial_threshold"]{padding-bottom:44px}

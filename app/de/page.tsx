@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import LivingForestWorld from '@/components/LivingForestWorld';
 
-const PAGE_TITLE = 'Saimôr – Klarheit im Wandel';
-const PAGE_DESCRIPTION = 'Saimôr verbindet Arbeit, Daten und Intelligenz zu einem System, das Kontext über Apps, Modelle und Chats hinweg behält. Mit MÔRA, Saimôr OS, YORI sowie Beratung, Workshops und Umsetzung.';
+const PAGE_TITLE = 'SAIMÔR – Make work fun again.';
+const PAGE_DESCRIPTION = 'SAIMÔR ist ein Arbeitsraum für Teams. Wissen, Aufgaben und Entscheidungen bleiben zusammen. Entdecke MÔRA, YORI und Studio.';
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: '/de',
-    siteName: 'Saimôr',
-    images: ['/og'],
+    siteName: 'SAIMÔR',
+    images: ['/brand/evolution/share-saimor-de.jpg'],
     locale: 'de_DE',
     type: 'website',
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ['/og'],
+    images: ['/brand/evolution/share-saimor-de.jpg'],
   },
 };
 
