@@ -44,9 +44,6 @@ const copy = {
         action: 'Projektidee teilen',
       },
     ],
-    noteEyebrow: 'KEINE PAKETE VON DER STANGE',
-    noteTitle: 'Der richtige Anfang ist oft kleiner, als man denkt.',
-    noteText: 'Keine Pakete von der Stange. Erst klären wir Ziel und Umfang, dann das Format, das passt.',
     footerTitle: 'Erzähl uns, was dich gerade beschäftigt.',
     footerBody: 'Eine kurze Nachricht reicht. Du musst noch kein fertiges Briefing haben.',
     footerCTA: 'Kontakt aufnehmen',
@@ -91,9 +88,6 @@ const copy = {
         action: 'Share a project idea',
       },
     ],
-    noteEyebrow: 'NO ONE-SIZE-FITS-ALL PACKAGES',
-    noteTitle: 'The right first step may be smaller than you think.',
-    noteText: 'No off-the-shelf packages. First we agree on goal and scope, then on the format that fits.',
     footerTitle: 'Tell us what is on your mind.',
     footerBody: 'A short message is enough. You do not need a complete brief.',
     footerCTA: 'Get in touch',
@@ -155,13 +149,6 @@ export default function StudioWorld({ locale }: { locale: Locale }) {
               );
             })}
           </div>
-        </div>
-      </section>
-      <section className={styles.note}>
-        <div className={styles.inner}>
-          <p className={styles.sectionLabel}>{c.noteEyebrow}</p>
-          <h2>{c.noteTitle}</h2>
-          <p>{c.noteText}</p>
         </div>
       </section>
       <section className={styles.contact}>

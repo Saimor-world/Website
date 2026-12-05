@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { DoorOpen, Pause, Play } from 'lucide-react';
 import type { MoraMood } from './MoraCharacter';
 import JadePresence from './JadePresence';
 import GlassPlanet, { type GlassBiome } from './GlassPlanet';
@@ -34,11 +34,9 @@ const COPY = {
     ],
     exampleEyebrow: 'EIN ZUSAMMENHANG',
     exampleTitle: 'Drei Signale. Eine Arbeitslage.',
-    exampleBody: 'Ein Dokument wurde geändert. Ein Termin rückt näher. Eine Freigabe fehlt. Statt drei Apps und einen Chat neu zusammenzusetzen, bleibt daraus eine gemeinsame Lage.',
-    deepEyebrow: 'DEEP VIEW',
-    deepTitle: 'Verstehe, was dich bei der Arbeit verbindet.',
-    deepText: 'Erkunde, wie Arbeitsräume, Wissen, Vorgänge, Agenten und Zugriffsgrenzen zusammenspielen. MÔRA und CORE machen daraus eine verbundene Arbeitswelt.',
-    deepCta: 'Deep View entdecken',
+    exampleBody: 'Statt drei Apps und einem Chat bleibt eine gemeinsame Lage.',
+    deepDoor: 'Woher weiß MÔRA das?',
+    deepDoorLabel: 'Woher weiß MÔRA das? Hinter der Tür: Deep View',
   },
   en: {
     file: 'Files',
@@ -63,11 +61,9 @@ const COPY = {
     ],
     exampleEyebrow: 'ONE CONTEXT',
     exampleTitle: 'Three signals. One working state.',
-    exampleBody: 'A document changed. A meeting is getting closer. An approval is missing. Instead of rebuilding the situation across three apps and a chat, it stays one coherent state.',
-    deepEyebrow: 'DEEP VIEW',
-    deepTitle: 'Discover what connects your work.',
-    deepText: 'Explore how workspaces, knowledge, processes, agents and access boundaries work together. MÔRA and CORE connect them into one working world.',
-    deepCta: 'Explore Deep View',
+    exampleBody: 'Instead of three apps and a chat, one shared picture.',
+    deepDoor: 'How does MÔRA know?',
+    deepDoorLabel: 'How does MÔRA know? Behind the door: Deep View',
   },
 };
 
@@ -90,16 +86,16 @@ export default function MoraProductPage({ locale }: Props) {
   }, []);
   const still = paused || hidden;
   const deepHref = `${locale === 'de' ? '/mora/deep-view' : '/en/mora/deep-view'}?from=mora`;
-  const securityHref = locale === 'de' ? '/de/einstieg/security-check' : '/en/entry/security-check';
 
   return (
     <div className={styles.page} data-testid="mora-product" data-paused={still}>
-      <section className="border-y border-white/[.08] bg-[#52468f] px-5 py-20 sm:px-8 md:py-28 lg:px-10">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.78fr_1.22fr] lg:items-center">
+      {/* Die MÔRA-Szene. Deep View liegt hinter einer kleinen Tür an der Quelle, nicht als eigener Abschnitt. */}
+      <section id="deep-view" className={styles.scene}>
+        <div className={styles.sceneGrid}>
           <div>
-            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#9fe3c2]">{c.exampleEyebrow}</p>
-            <h2 className="mt-5 font-sans text-4xl font-bold leading-[.96] tracking-[-.055em] text-white/95 sm:text-6xl">{c.exampleTitle}</h2>
-            <p className="mt-6 max-w-xl text-[17px] leading-7 text-[#e5dfea]/90 sm:text-lg">{c.exampleBody}</p>
+            <p className={styles.sceneEyebrow}>{c.exampleEyebrow}</p>
+            <h2 className={styles.sceneTitle}>{c.exampleTitle}</h2>
+            <p className={styles.sceneBody}>{c.exampleBody}</p>
           </div>
           <div className={styles.contextBlock}>
             <div className={styles.contextMap} role="group" aria-label={c.contextHint}>
@@ -112,10 +108,15 @@ export default function MoraProductPage({ locale }: Props) {
                 className={[styles.files, styles.calendar, styles.openWork][i]} label={label}
                 icon={<span className={styles.planetDot}><GlassPlanet biome={NODES[i]} size={24} still={still || reduced} /></span>} />)}
             </div>
-            <div className={`${styles.contextReadout} ${styles.bubble}`} aria-live="polite" data-testid="mora-context-preview">
-              <span>{c.sample}</span>
-              <h3>{c.contexts[context][0]}</h3>
-              <p>{c.contexts[context][1]}</p>
+            <div className={`${styles.contextReadout} ${styles.bubble}`} data-testid="mora-context-preview">
+              <div aria-live="polite">
+                <span>{c.sample}</span>
+                <h3>{c.contexts[context][0]}</h3>
+                <p>{c.contexts[context][1]}</p>
+              </div>
+              <Link href={deepHref} className={styles.door} aria-label={c.deepDoorLabel} data-deep-door>
+                <DoorOpen size={15} strokeWidth={1.6} aria-hidden="true" />{c.deepDoor}
+              </Link>
             </div>
             <button type="button" className={styles.motion} aria-pressed={paused} onClick={() => setPaused(value => !value)}>
               {paused ? <Play size={13} /> : <Pause size={13} />}
@@ -124,20 +125,6 @@ export default function MoraProductPage({ locale }: Props) {
           </div>
         </div>
       </section>
-
-      <section id="deep-view" className="relative scroll-mt-24 overflow-hidden px-5 py-24 sm:px-8 md:py-32 lg:px-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(104,190,155,.12),transparent_26%)]" aria-hidden="true" />
-        <div className="relative mx-auto max-w-3xl text-center [&_p]:mx-auto">
-          <div>
-            
-            <p className="font-mono text-[12px] font-semibold tracking-[.2em] text-[#9fe3c2]">{c.deepEyebrow}</p>
-            <h2 className="mt-5 font-sans text-5xl font-bold leading-[.92] tracking-[-.06em] sm:text-7xl">{c.deepTitle}</h2>
-            <p className="mt-6 max-w-xl text-[17px] leading-7 text-[#e5dfea]/90 sm:text-lg">{c.deepText}</p>
-            <Link href={deepHref} className="group mt-8 inline-flex min-h-11 items-center gap-2 text-base font-semibold text-[#ffc1d1] transition hover:text-[#ffe4ee]">{c.deepCta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
-          </div>
-        </div>
-      </section>
-
     </div>
   );
 }

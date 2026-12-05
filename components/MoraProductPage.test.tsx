@@ -30,14 +30,17 @@ describe('MÔRA product page below the hero', () => {
     expect(screen.getByTestId('mora-product')).toHaveAttribute('data-paused', 'true');
   });
 
-  it('invites visitors to explore the connected world', () => {
-    render(<MoraProductPage locale="de" />);
-    expect(screen.getByRole('heading', { name: 'Verstehe, was dich bei der Arbeit verbindet.' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Deep View entdecken' })).toHaveAttribute('href', '/mora/deep-view?from=mora');
+  it('keeps the Deep View as a small door at the source, inside the scene', () => {
+    const { container } = render(<MoraProductPage locale="de" />);
+    expect(screen.queryByRole('heading', { name: 'Verstehe, was dich bei der Arbeit verbindet.' })).toBeNull();
+    const door = screen.getByRole('link', { name: /Woher weiß MÔRA das\?/ });
+    expect(door).toHaveAttribute('href', '/mora/deep-view?from=mora');
+    expect(screen.getByTestId('mora-context-preview')).toContainElement(door);
+    expect(container.querySelector('#deep-view')).toContainElement(door);
   });
 
-  it('links the Deep View in English', () => {
+  it('links the Deep View door in English', () => {
     render(<MoraProductPage locale="en" />);
-    expect(screen.getAllByRole('link', { name: 'Explore Deep View' })[0]).toHaveAttribute('href', '/en/mora/deep-view?from=mora');
+    expect(screen.getByRole('link', { name: /How does MÔRA know\?/ })).toHaveAttribute('href', '/en/mora/deep-view?from=mora');
   });
 });

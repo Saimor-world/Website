@@ -35,10 +35,10 @@ export default function Page() {
               ))}
             </ol>
           </section>
-          <section data-contact-direct aria-labelledby="contact-direct" className="self-start rounded-[28px] bg-[#292844] p-7 text-[#fff7fb] shadow-[0_40px_80px_-40px_rgba(37,34,62,.6)] border border-[#b6a6ff55] sm:p-10">
-            <p className="font-mono text-[10px] tracking-[.2em] text-[#ffd3a0]">DIREKTER KONTAKT</p>
+          <section data-contact-direct aria-labelledby="contact-direct" className="self-start rounded-[28px] border border-[#cfc6ea] bg-[radial-gradient(70%_60%_at_100%_0%,#dce9df,transparent_70%),linear-gradient(160deg,#ffffff,#f4effd)] p-7 text-[#292844] shadow-[0_30px_60px_-40px_rgba(41,40,68,.45)] sm:p-10">
+            <p className="font-mono text-[10px] tracking-[.2em] text-[#2f6f58]">DIREKTER KONTAKT</p>
             <h2 id="contact-direct" className="mb-5 mt-4 font-sans text-4xl font-bold tracking-[-.04em] leading-tight">Schreib uns.</h2>
-            <ContactForm locale="de" />
+            <ContactForm locale="de" tone="day" />
           </section>
         </div>
       </div>

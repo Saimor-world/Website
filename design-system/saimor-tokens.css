@@ -100,3 +100,26 @@ html [data-world-hero] [data-world-eyebrow] { font: 600 12px/1.6 var(--saimor-fo
 html [data-world-hero] [data-world-lead] { color: #e1dbf7; }
 html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline: 3px solid #ff8fb6; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html [data-world-hero] * { transition: none !important; } }
+
+/* Durchgang 05.12.2026 · Weltseiten-Hero im selben Morgenlicht wie die Startseite (Flieder, Salbei, Papier).
+   Tinte als Schrift, Iris und Rosé als Akzent. Der untere Rand läuft ins Papier der Seite aus. */
+html [data-world-hero] {
+  color: var(--saimor-ink);
+  background:
+    radial-gradient(ellipse at 86% 26%, #dce9df 0%, #dce9df00 52%),
+    radial-gradient(ellipse at 12% 14%, #f1eafb 0%, #f1eafb00 60%),
+    linear-gradient(176deg, #d9d4ee 0%, #e6dff2 52%, #eef0ea 84%, var(--saimor-paper) 100%);
+}
+html [data-world-hero]::before {
+  background:
+    linear-gradient(112deg, transparent 0 56%, #ffffff40 60%, transparent 66%),
+    linear-gradient(118deg, transparent 0 68%, #ffe6d340 70%, transparent 74%);
+}
+html [data-world-hero]::after { opacity: .7; background:
+  radial-gradient(120% 100% at 20% 100%, transparent 58%, #6fae9333 59%, transparent 60%),
+  radial-gradient(80% 90% at 50% 100%, transparent 66%, #c02e6522 67%, transparent 68%); }
+html [data-world-hero] h1 { color: var(--saimor-ink); }
+html [data-world-hero] h1 em { background: none; -webkit-text-fill-color: currentColor; color: #5141ac; }
+html [data-world-hero] [data-world-eyebrow] { color: #5141ac; }
+html [data-world-hero] [data-world-lead] { color: #403b55; }
+html [data-world-hero] a:focus-visible, html [data-world-hero] button:focus-visible { outline-color: #a52e62; }

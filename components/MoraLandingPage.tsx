@@ -28,8 +28,7 @@ const COPY = {
       'Datenflüsse und Aktionen sollen nachvollziehbar bleiben.',
     ],
     osTitle: 'MÔRA lebt im Arbeitsraum.',
-    osText: 'In der Mitte des Arbeitsplatzes: MÔRA. Probier es in der Demo aus, sie läuft mit Beispieldaten und getrennt von echten Daten.',
-    note: 'Echte Oberfläche · Demo-Café „Morgenrot“ mit Beispieldaten',
+    note: 'Echte Oberfläche · Demo-Café „Morgenrot“ mit Beispieldaten, getrennt von echten Daten',
     glanceTitle: 'MÔRA, heute früh',
     glance: ['Zwei Dateien gehören zum Angebot Nordsee.', 'Um 14:00 wartet das Teamgespräch, alles liegt bereit.', 'Eine Nachricht braucht nur ein Ja.'],
   },
@@ -50,8 +49,7 @@ const COPY = {
       'Data flows and actions are designed to remain traceable.',
     ],
     osTitle: 'MÔRA lives in the workspace.',
-    osText: 'At the centre of the workspace: MÔRA. Try it in the demo, it runs on sample data, separate from real data.',
-    note: 'Real interface · demo café “Morgenrot” with sample data',
+    note: 'Real interface · demo café “Morgenrot” with sample data, separate from real data',
     glanceTitle: 'MÔRA, this morning',
     glance: ['Two files belong to the North Sea offer.', 'Your 2 pm team call is prepared.', 'One message only needs a yes.'],
   },
@@ -83,9 +81,8 @@ export default function MoraLandingPage({ locale, children }: Props) {
 
   return (
     <div className={styles.page} data-still={still}>
-      <div className={styles.sky} aria-hidden="true" />
-
       <section className={styles.hero} aria-labelledby="mora-hero-title">
+        <div className={styles.sky} aria-hidden="true" />
         <div className={styles.copy}>
           <p className={styles.eyebrow}>{c.eyebrow}</p>
           <h1 id="mora-hero-title" className={styles.title}>
@@ -130,7 +127,6 @@ export default function MoraLandingPage({ locale, children }: Props) {
 
       <section id="im-os" className={styles.os} aria-labelledby="mora-os">
         <h2 id="mora-os">{c.osTitle}</h2>
-        <p>{c.osText}</p>
         <figure className={styles.osShot}><Image src="/brand/views/os-cafe.webp" alt={locale === 'de' ? 'SAIMÔR OS mit MÔRA in der Mitte des Arbeitsplatzes' : 'SAIMÔR OS with MÔRA at the centre of the workspace'} width={2400} height={1460} sizes="(max-width: 900px) 100vw, 1100px" /></figure>
         <DemoLaunchButton locale={locale} label={c.cta} className={styles.cta} />
         <small>{c.note}</small>

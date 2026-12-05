@@ -76,3 +76,28 @@
 .page{background:#292c3b}.page h2,.contextReadout h3{font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-.05em;font-weight:600}.bubble{background:#303542;border-color:#dedfff45}.contextNode{border-radius:7px;background:#343343}.contextReadout>span{color:#d8bce6}
 .page a:focus-visible,.page button:focus-visible{outline-color:#ffc1d1}.contextNode svg{color:#d8bce6}.contextNode:hover{background:#494252;border-color:#dedfff}.contextReadout p{color:#e1dce7}.contextReadout h3{color:#fff3ee}.motion{color:#d4c7e0}
 .page{background:#292844}.bubble{background:#343351;border-color:#b3a8ee70}.contextNode{background:#383653}.contextNode[aria-pressed="true"]{background:#ffd3a0;border-color:#ffd3a0;color:#3b2540}.contextNode[aria-pressed="true"] svg{color:#3b2540}
+
+/* Durchgang 05.12.2026 · Helle MÔRA-Szene (Flieder, Salbei, Papier). Deep View als kleine Tür an der Quelle. */
+.page{background:#fcfaf7;color:#292844}
+.scene{position:relative;padding:96px clamp(20px,5vw,40px) 112px;color:#292844;scroll-margin-top:96px;
+  background:radial-gradient(45% 60% at 82% 40%,#ffffffb0 0%,transparent 70%),linear-gradient(180deg,#e9efe8 0%,#f1eef8 55%,#fcfaf7 100%)}
+.sceneGrid{max-width:80rem;margin:0 auto;display:grid;grid-template-columns:.78fr 1.22fr;gap:48px;align-items:center}
+.sceneEyebrow{margin:0;font:600 12px/1.6 var(--saimor-font-mono,monospace);letter-spacing:.2em;color:#2f6f58}
+.sceneTitle{margin:20px 0 0;font:700 clamp(40px,4.6vw,64px)/.98 var(--saimor-font-ui,system-ui);letter-spacing:-.055em;color:#292844}
+.sceneBody{margin:24px 0 0;max-width:30rem;font-size:18px;line-height:1.6;color:#4c4560}
+.orbit{border-color:#63598a40;background:radial-gradient(ellipse,#dce9df80,transparent 68%)}
+.contextNode{background:#ffffffd9;border-color:#63598a40;color:#292844;border-radius:999px}
+.contextNode:hover{background:#fff;border-color:#53458a}
+.contextNode[aria-pressed="true"]{background:#53458a;border-color:#53458a;color:#fff}
+.bubble{background:#ffffffd9;border:1px solid #cfc6ea;border-radius:12px;box-shadow:0 18px 40px -28px #29284455}
+.contextReadout>div>span{font:600 12px/1.7 var(--saimor-font-mono,monospace);letter-spacing:.12em;color:#2f6f58}
+.contextReadout h3{color:#292844}
+.contextReadout p{color:#4c4560}
+.door{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:10px;padding-top:6px;border-top:1px dashed #cfc6ea;width:100%;
+  font-size:13px;font-weight:600;color:#5141ac;opacity:.82;transition:opacity .2s,gap .2s}
+.door:hover{opacity:1;gap:10px}
+.door svg{flex:none;color:#2f6f58}
+.motion{color:#5a5470}
+.page a:focus-visible,.page button:focus-visible{outline:2px solid #a52e62;outline-offset:4px}
+@media(max-width:900px){.sceneGrid{grid-template-columns:1fr;gap:28px}.scene{padding:72px 22px 84px}.sceneBody{font-size:17px}}
+.scene{background:radial-gradient(45% 60% at 82% 40%,#ffffffb0 0%,transparent 70%),linear-gradient(180deg,#e8e8ed 0%,#ebf0ea 28%,#f1eef8 62%,#fcfaf7 100%)}

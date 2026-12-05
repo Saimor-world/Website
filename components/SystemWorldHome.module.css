@@ -474,3 +474,7 @@
   .slogan{font-size:clamp(22px,6.1vw,30px);margin-top:14px!important}
   .actions{margin-top:20px}
 }
+
+/* Durchgang 05.12.2026 (nur der Abschluss, Hero und Kopfzeile bleiben bei Work): der Kontakt-Abschnitt
+   blendet oben aus dem Papier der Wege ein und unten in den hellen Footer-Abschluss, ohne Kante. */
+.gift{background:linear-gradient(180deg,#fcfaf7 0%,#fcfaf700 24%,#fcfaf700 72%,#fcfaf7 100%),radial-gradient(42% 55% at 10% 62%,#ffe6d3,transparent 70%),radial-gradient(45% 55% at 90% 36%,#dce9df,transparent 70%),linear-gradient(135deg,#e6e1fb 0%,#f3eefd 55%,#fdf0f2 100%)}

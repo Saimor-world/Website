@@ -66,3 +66,27 @@
 /* Runde 3 · Telefon: Pause als echte Tippfläche, Lesetext 17 px */
 .pause{width:44px;height:44px}
 @media(max-width:700px){.sub{font-size:17px}}
+
+/* Durchgang 05.12.2026 · Morgenlicht statt Nacht: derselbe Flieder-Salbei-Himmel wie die Startseite, Tinte als Schrift. */
+.page{background:#fcfaf7;color:#292844}
+.sky{background:radial-gradient(ellipse at 74% 34%,#ffffffc0 0%,transparent 38%),radial-gradient(ellipse at 86% 20%,#dce9df 0%,transparent 52%),radial-gradient(ellipse at 10% 12%,#f1eafb 0%,transparent 60%),linear-gradient(170deg,#d9d4ee 0%,#e6dff2 48%,#e9efe8 100%)}
+.hero .eyebrow{color:#5141ac}
+.title{color:#292844}.title span:first-child{color:#2f6f58}
+.sub{color:#403b55}
+.cta{background:#53458a;color:#fff;border-radius:999px;box-shadow:0 12px 30px -13px #53458a99}
+.cta:hover{background:#443574;box-shadow:0 14px 34px -12px #53458aaa}
+.stage::before{border:1px solid #63598a40}
+.stage .signalLabel{color:#3b3556}
+.pause{background:#ffffffb3;border-color:#63598a55;color:#3b3556}
+.trust h2,.os h2{color:#292844}
+.trust li{background:#ffffffc0;border:1px solid #e1dcef;border-left:2px solid #6fae93;color:#403b55;border-radius:0 8px 8px 0}
+.os{max-width:none;background:linear-gradient(180deg,#fcfaf7 0%,#f4effd 100%)}
+.os small{color:#6a6380}
+.osShot img{border-color:#cfc6ea;box-shadow:0 40px 80px -46px #29284499}
+.page a:focus-visible,.page button:focus-visible{outline-color:#a52e62}
+/* Der Himmel gehört nur zum Hero (volle Breite) und endet im Salbei, mit dem die Szene darunter beginnt. */
+.hero .sky{inset:0 auto 0 50%;width:100vw;transform:translateX(-50%)}
+.trust{max-width:none;background:#fcfaf7}
+.trust>*{max-width:1180px;margin-left:auto;margin-right:auto}
+.trust h2{margin-bottom:2.5rem}
+.os{background:#fcfaf7}

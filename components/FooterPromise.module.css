@@ -88,3 +88,30 @@
 .eyebrow{color:#ffa8c8}
 .text{color:#d9d2f0}
 .replay{background:#ffffff10;border-color:#dedfff44;color:#f3efff}.replay:hover{background:#ffffff1f;border-color:#ffd3a0}
+
+/* Durchgang 05.12.2026 · Zurück ins Morgenlicht: kein dunkles Band mehr. Der Abschluss ist Teil derselben hellen Seite,
+   oben offen zum Abschnitt davor, unten nahtlos in den Footer (#f4effd). Flieder, Pfirsich und Salbei als Licht, Iris und Rosé als Schrift. */
+.promise{color:#292844;background:
+  radial-gradient(55% 50% at 50% 42%,#fff3e4 0%,transparent 72%),
+  radial-gradient(40% 45% at 10% 92%,#ffe1ea 0%,transparent 70%),
+  radial-gradient(40% 45% at 90% 14%,#dce9df 0%,transparent 70%),
+  linear-gradient(180deg,#fcfaf7 0%,#f1ecfb 50%,#f4effd 100%)}
+.promise::after{opacity:.45;background:repeating-linear-gradient(100deg,#5141ac0c 0 1px,transparent 1px 110px);
+  -webkit-mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 45%,#000,transparent)}
+.bloom{background:radial-gradient(closest-side,#fff6dc 0%,#ffd3a055 36%,#dedfff66 62%,transparent 100%)}
+.dim{color:#5141ac2e;text-shadow:0 1px 0 #ffffffd0}
+.dim .fun{color:#c02e6540}
+.lit{background:linear-gradient(100deg,#5141ac 0%,#7b5cc8 32%,#c02e65 60%,#d98a3a 84%,#c9a14e 100%);-webkit-background-clip:text;background-clip:text}
+.cone{background:radial-gradient(closest-side,#fffaf0ee,#fff1c8aa 30%,#ffd3a044 55%,transparent 72%)}
+.mark>span:first-child{background:linear-gradient(180deg,#6a55cf 0%,#5141ac 45%,#3a2f86 75%,#2f6f58 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 20px 36px #5141ac40) drop-shadow(0 2px 0 #ffffffcc)}
+.eyebrow{color:#a52e62}
+.text{color:#4c4560}
+.replay{background:#ffffffb3;border-color:#5141ac33;color:#3a3357}.replay:hover{background:#fff;border-color:#5141ac}
+/* Ränder frei von Lichtflecken: oben Papier wie der Abschnitt davor, unten Flieder wie der Footer. */
+.promise{background:
+  linear-gradient(180deg,#fcfaf7 0%,#fcfaf700 22%,#f4effd00 80%,#f4effd 100%),
+  radial-gradient(50% 42% at 50% 46%,#fff3e4 0%,transparent 72%),
+  radial-gradient(34% 36% at 14% 70%,#ffe1ea 0%,transparent 70%),
+  radial-gradient(34% 36% at 86% 34%,#dce9df 0%,transparent 70%),
+  linear-gradient(180deg,#fcfaf7 0%,#f1ecfb 50%,#f4effd 100%)}

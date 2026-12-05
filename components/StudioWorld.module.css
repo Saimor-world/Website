@@ -83,3 +83,11 @@
   .pathsIntro p,.details .description{font-size:16px;line-height:1.65}
 }
 .world .contact{color:#292844}.world .contact p{color:#4c4560}.world .contact .primary{background:#5141ac;color:#fff}.world .contact .endBack{color:#5141ac}
+
+/* Durchgang 05.12.2026 · Heller Hero (Muster in saimor-tokens.css), ein Abschluss statt zwei. */
+.hero{background:none}
+.hero .primary{background:#53458a;color:#fff}.hero .primary:hover{background:#443574}
+.hero .secondary{color:#413672;border-bottom-color:#51417c66}
+.hero .process strong{color:#292844}.hero .process span{color:#5141ac}.hero .process>div{border-top-color:#63598a40}
+.world .contact{background:radial-gradient(50% 70% at 10% 100%,#ffe6d3,transparent 70%),radial-gradient(60% 70% at 90% 0%,#dce9df,transparent 70%),linear-gradient(180deg,#fcfaf7 0%,#f1ecfb 70%,#fcfaf7 100%)}
+.world .contact{background:linear-gradient(180deg,#fcfaf700 70%,#fcfaf7 100%),radial-gradient(40% 60% at 8% 55%,#ffe6d3,transparent 70%),radial-gradient(45% 60% at 92% 30%,#dce9df,transparent 70%),linear-gradient(180deg,#fcfaf7 0%,#f1ecfb 60%,#fcfaf7 100%)}

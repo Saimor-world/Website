@@ -25,7 +25,6 @@ const COPY = {
     caseMora: 'MÔRA: Angebot vorbereitet. Freigeben?',
     osEyebrow: 'SAIMÔR OS · das Flaggschiff',
     osTitle: 'Dein Geschäft auf einen Blick.',
-    osText: 'So sieht der Arbeitsplatz aus: oben deine Bereiche, in der Mitte MÔRA, unten das, was heute zählt.',
     osTruth: 'Echte Oberfläche · Demo-Café „Morgenrot“ mit Beispieldaten',
     demo: 'Demo ausprobieren', login: 'Anmelden',
     truthEyebrow: 'Vertrauen',
@@ -49,7 +48,6 @@ const COPY = {
     caseMora: 'MÔRA: quote prepared. Approve?',
     osEyebrow: 'SAIMÔR OS · the flagship',
     osTitle: 'Your business at a glance.',
-    osText: 'This is the workspace: your areas above, MÔRA in the middle, below what matters today.',
     osTruth: 'Real interface · demo café “Morgenrot” with sample data',
     demo: 'Try the demo', login: 'Log in',
     truthEyebrow: 'Trust',
@@ -118,7 +116,6 @@ export default function SystemWorldHome({ locale }: Props) {
         <div className={styles.osHead}>
           <p className={styles.eyebrowLight}>{c.osEyebrow}</p>
           <h2 id="os-title">{c.osTitle}</h2>
-          <p>{c.osText}</p>
         </div>
         <figure className={styles.osStage}>
           <div className={styles.osFrame}>
