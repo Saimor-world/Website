@@ -63,7 +63,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
         </div>
         <Link className={styles.moraStar} href={`${mora}#zusammenhang`} aria-label={c.moraLabel} data-hero-orb>
           <span className={styles.moraHalo} aria-hidden="true" />
-          <span className={styles.moraBody} aria-hidden="true"><MoraLight uid="mora-star" orbit /></span>
+          <span className={styles.moraBody} aria-hidden="true"><MoraLight orbit priority /></span>
           <span className={styles.moraName} aria-hidden="true">MÔRA</span>
         </Link>
         <div className={styles.dawnEdge} aria-hidden="true" />
@@ -101,7 +101,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
             <Link className={styles.entry} href={`${mora}#zusammenhang`}>{c.systemAction}<ArrowUpRight size={17} aria-hidden /></Link>
           </header>
           <figure className={styles.jade} id="blick" data-image-line="photo">
-            <MoraWorld uid="mora-home" sizes="(max-width:760px) 100vw, 52vw" />
+            <MoraWorld sizes="(max-width:760px) 100vw, 52vw" />
             <figcaption>MÔRA</figcaption>
           </figure>
         </div>

@@ -99,7 +99,7 @@ export default function MoraDeepView({ locale }: { locale: keyof typeof copy }) 
 
   return <main className={styles.page} data-deep-view>
     <div className={styles.landscape} aria-hidden="true">
-      <MoraWorld uid="mora-deep" sizes="100vw" priority />
+      <MoraWorld sizes="100vw" priority />
     </div>
     <header className={styles.top}>
       <Link href={backHref} className={styles.back}><ArrowLeft size={16} aria-hidden="true" />{backText}</Link>

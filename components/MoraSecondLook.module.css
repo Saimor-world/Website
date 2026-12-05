@@ -103,12 +103,12 @@
   content: '';
   display: inline-block;
   vertical-align: .08em;
-  width: .7rem;
-  height: .7rem;
+  width: .95rem;
+  height: .95rem;
   margin-right: .55rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 56%, #f1fff4 0, #a6f0c8 30%, #47b994 70%, #1f8267 100%);
-  box-shadow: 0 0 0 1.5px #efd08a, 0 0 9px 1px #a6f0c88c;
+  background: #d7efe3 url('/brand/worlds/mora-jade-sphere.webp') center / cover no-repeat;
+  box-shadow: 0 0 0 1.2px #efd08a, 0 0 8px 1px #c9fbe08c;
 }
 
 .reveal {
