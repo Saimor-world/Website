@@ -4,6 +4,8 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 
 import HeroThread from './HeroThread';
 import direction from './PublicDirection.module.css';
+import MoraWorld from './MoraWorld';
+import { MoraLight } from './MoraLight';
 import styles from './HomeEditorial.module.css';
 
 type Locale = 'de' | 'en';
@@ -61,8 +63,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
         </div>
         <Link className={styles.moraStar} href={`${mora}#zusammenhang`} aria-label={c.moraLabel} data-hero-orb>
           <span className={styles.moraHalo} aria-hidden="true" />
-          <span className={styles.moraRing} aria-hidden="true" />
-          <span className={styles.moraBody} aria-hidden="true" />
+          <span className={styles.moraBody} aria-hidden="true"><MoraLight uid="mora-star" orbit /></span>
           <span className={styles.moraName} aria-hidden="true">MÔRA</span>
         </Link>
         <div className={styles.dawnEdge} aria-hidden="true" />
@@ -100,13 +101,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
             <Link className={styles.entry} href={`${mora}#zusammenhang`}>{c.systemAction}<ArrowUpRight size={17} aria-hidden /></Link>
           </header>
           <figure className={styles.jade} id="blick" data-image-line="photo">
-            <Image src="/brand/evolution/mora-jade-water.webp" alt="" fill sizes="(max-width:760px) 100vw, 52vw" />
-            <svg className={styles.osOrbit} viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-              <ellipse cx="451" cy="290" rx="162" ry="115" transform="rotate(-23 451 290)" className={styles.osOrbitTrace} />
-              <ellipse cx="451" cy="290" rx="162" ry="115" transform="rotate(-23 451 290)" pathLength="100" strokeDasharray="28 72" strokeDashoffset="33" className={styles.osOrbitCatchlight}/>
-              <circle cx="347" cy="221" r="2" className={styles.osOrbitPoint}/>
-              <circle cx="579" cy="197" r="2.8" className={styles.osOrbitPoint}/>
-            </svg>
+            <MoraWorld uid="mora-home" sizes="(max-width:760px) 100vw, 52vw" />
             <figcaption>MÔRA</figcaption>
           </figure>
         </div>

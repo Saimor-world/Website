@@ -103,11 +103,12 @@
   content: '';
   display: inline-block;
   vertical-align: .08em;
-  width: .56rem;
-  height: .56rem;
+  width: .7rem;
+  height: .7rem;
   margin-right: .55rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #c3e1b5, #257855 72%);
+  background: radial-gradient(circle at 50% 56%, #f1fff4 0, #a6f0c8 30%, #47b994 70%, #1f8267 100%);
+  box-shadow: 0 0 0 1.5px #efd08a, 0 0 9px 1px #a6f0c88c;
 }
 
 .reveal {
@@ -119,8 +120,8 @@
 .depth {
   margin: 0 .45rem;
   padding: 1.35rem clamp(1rem, 4vw, 2rem);
-  background: #173c31;
-  color: #fff5e3;
+  background: #fff9ee;
+  color: #34263d;
   box-shadow: 0 6px 15px #38252d19;
   border-top: 1px solid #b49b69;
 }
@@ -133,7 +134,7 @@
 
 .depth figcaption {
   font-size: .81rem;
-  color: #ede3cb;
+  color: #6b5560;
 }
 
 .depth blockquote {

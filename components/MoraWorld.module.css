@@ -1,0 +1,10 @@
+.world{position:absolute;inset:0;display:block;overflow:hidden;container-type:size}
+.river{object-fit:cover;object-position:60% 80%;transform:scale(1.9);transform-origin:56% 84%}
+.sunrise{position:absolute;inset:0;background:radial-gradient(46% 40% at 62% 44%,#ffe6cdd9 0,#ffcfb466 46%,transparent 100%);mix-blend-mode:screen}
+.glitter{position:absolute;left:62%;top:52%;width:62cqmin;transform:translateX(-50%);mix-blend-mode:screen;animation:glint 7s ease-in-out infinite}
+.orb{position:absolute;left:62%;top:44%;width:36cqmin;aspect-ratio:1;transform:translate(-50%,-50%);animation:rise 1.8s cubic-bezier(.2,.7,.2,1) both,breathe 6s ease-in-out 1.8s infinite}
+.orb svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 22px #fff0d6b0)}
+@keyframes rise{from{opacity:0;transform:translate(-50%,-30%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+@keyframes glint{0%,100%{opacity:.82}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.orb,.glitter{animation:none}}

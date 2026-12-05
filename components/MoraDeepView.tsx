@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Menu } from 'lucide-react';
+import MoraWorld from './MoraWorld';
 import styles from './MoraDeepView.module.css';
 
 type Origin = 'portal' | 'mora' | null;
@@ -99,7 +99,7 @@ export default function MoraDeepView({ locale }: { locale: keyof typeof copy }) 
 
   return <main className={styles.page} data-deep-view>
     <div className={styles.landscape} aria-hidden="true">
-      <Image src="/brand/evolution/mora-jade-water.webp" alt="" fill sizes="100vw" className={styles.art} priority />
+      <MoraWorld uid="mora-deep" sizes="100vw" priority />
     </div>
     <header className={styles.top}>
       <Link href={backHref} className={styles.back}><ArrowLeft size={16} aria-hidden="true" />{backText}</Link>

@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import MoraWorld from './MoraWorld';
 import styles from './MoraEditorial.module.css';
 import direction from './PublicDirection.module.css';
 
@@ -34,7 +34,7 @@ export default function MoraLandingPage({ locale, children }: Props) {
   return <main className={`${styles.page} ${direction.welcomeMora}`} data-editorial-page="mora">
     <section className={styles.hero} aria-labelledby="mora-hero-title">
       <figure className={styles.art} data-mora-art data-image-line="photo">
-        <Image src="/brand/evolution/mora-jade-water.webp" alt="" fill priority sizes="(max-width: 760px) 100vw, 58vw" />
+        <MoraWorld uid="mora-hero" priority sizes="(max-width: 760px) 100vw, 58vw" />
       </figure>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>MÔRA · SAIMÔR OS</p>
