@@ -9,6 +9,7 @@ import '@fontsource/cormorant-garamond/latin-700.css';
 import '@fontsource/cormorant-garamond/latin-400-italic.css';
 import './globals.css';
 import './brand.css';
+import './organic.css';
 import ClientProviders from '../components/ClientProviders';
 import AuthProvider from '../components/AuthProvider';
 import LayoutWrapper from '../components/LayoutWrapper';
