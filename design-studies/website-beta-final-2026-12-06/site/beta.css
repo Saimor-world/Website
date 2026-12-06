@@ -5,90 +5,6 @@
   --beta-night: #2d2b45;
 }
 
-.context-story {
-  height: 153svh;
-  background: #e8dfeb;
-}
-
-.context-story .story-stage {
-  background:
-    radial-gradient(ellipse at 86% 52%, #ffebd4 0%, #efe3ed 22%, transparent 52%),
-    radial-gradient(ellipse at 73% 80%, #b8c2e0 0%, transparent 64%),
-    linear-gradient(147deg, #f8ece5 6%, #eae0ed 48%, #c1b6d2 100%);
-}
-
-.context-aura {
-  opacity: 1;
-  background:
-    linear-gradient(90deg, #f8eee8 0%, #f8eee8cf 29%, transparent 64%),
-    url('/art/context-sky.svg') 65% center / cover no-repeat;
-}
-
-.context-layout {
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr);
-  gap: clamp(24px, 4vw, 72px);
-}
-
-.context-kicker,
-.context-core {
-  color: #665370;
-}
-
-.context-story .story-text h2 {
-  font-size: clamp(54px, 6.05vw, 98px);
-  color: var(--beta-ink);
-}
-
-.context-story .story-text h2 em {
-  color: #705279;
-}
-
-.context-story .story-text p {
-  color: #4b3e57;
-}
-
-.context-map {
-  overflow: visible;
-  max-height: 72svh;
-  filter: drop-shadow(0 9px 22px #5143661c);
-}
-
-.context-orbits {
-  stroke: #65547e;
-  opacity: .46;
-}
-
-.context-constellations {
-  stroke: #756489;
-  opacity: .82;
-}
-
-.context-map text {
-  fill: #41354f;
-  font-weight: 600;
-  paint-order: stroke;
-  stroke: #f3e8ed;
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-.context-lines {
-  stroke-width: 1.7;
-  filter: drop-shadow(0 0 3px #fff3da);
-}
-
-.context-progress {
-  color: #554561;
-}
-
-.context-progress .progress {
-  background: #59446f35;
-}
-
-.context-progress .progress i {
-  background: #705780;
-}
-
 .subpage, .subnav, .beta-footer, .os-page .subnav, .os-page .beta-footer {
   color: var(--beta-ink);
   background: var(--beta-paper);
@@ -168,48 +84,6 @@ main :is(h1, h2)[id],
   font-variant-numeric: tabular-nums;
 }
 
-.context-story:not(.is-scrollytelling) {
-  height: auto;
-}
-
-.context-story:not(.is-scrollytelling) .story-stage {
-  position: relative;
-  height: auto;
-  min-height: 0;
-  padding: clamp(48px, 7vw, 104px) 0;
-}
-
-.context-story:not(.is-scrollytelling) .context-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 38px;
-}
-
-.context-story:not(.is-scrollytelling) .story-text {
-  opacity: 1;
-  transform: none;
-}
-
-.context-story:not(.is-scrollytelling) .context-center { opacity: 1; }
-.context-story:not(.is-scrollytelling) .context-lines path { stroke-dashoffset: 0; }
-.context-story:not(.is-scrollytelling) .context-progress { display: none; }
-
-@media (max-width: 880px) {
-  .context-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-
-  .context-story .story-text h2 { font-size: clamp(46px, 10.6vw, 80px); }
-  .context-map { max-height: 40svh; max-width: 490px; }
-  .context-aura {
-    background:
-      linear-gradient(180deg, #f8eee8e0 0%, #f8eee893 30%, transparent 60%),
-      url('/art/context-sky.svg') 73% 77% / auto 94% no-repeat;
-  }
-}
-
 @media (max-width: 750px) {
   .subnav nav, .os-page .subnav nav {
     background: var(--beta-paper);
@@ -218,17 +92,6 @@ main :is(h1, h2)[id],
   }
 
   .os-page .system-intro h1 { font-size: clamp(48px, 12vw, 78px); }
-  .context-map { width: min(100%, 400px); }
-  .context-story .context-progress { font-size: 10px; }
-}
-
-@media (max-height: 760px) and (max-width: 880px) {
-  .context-story .context-layout { padding-block: 0; }
-  .context-story .context-map { max-height: 425px; }
-}
-
-.context-story.is-scrollytelling .context-lines path {
-  stroke-dashoffset: var(--connection-offset, 1);
 }
 
 @media (max-width: 600px) {
@@ -237,4 +100,84 @@ main :is(h1, h2)[id],
     hyphens: auto;
     overflow-wrap: anywhere;
   }
+}
+/* A static plate between the orbital dawn and the OS bridge. */
+.orbital-chapter {
+  background: #343447;
+  color: #f7f2f4;
+  scroll-margin-top: 0 !important;
+}
+.chapter-opening {
+  padding-block: clamp(44px, 5.8vw, 92px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(220px, .7fr);
+  align-items: end;
+  gap: clamp(32px, 5vw, 86px);
+}
+.orbital-chapter :is(h2, h3) {
+  margin: 0;
+  font: 400 clamp(48px, 5.85vw, 94px)/.96 var(--serif);
+  letter-spacing: -.045em;
+  color: #f6eff1;
+}
+.orbital-chapter em { color: #d7cbe3; font-weight: inherit; }
+.orbital-chapter p {
+  max-width: 38ch;
+  font: 400 clamp(16px, 1.3vw, 20px)/1.6 var(--sans);
+  color: #e0dce5;
+  margin: 0;
+}
+.core-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(450px, 40vw, 655px);
+  background: #26293c;
+}
+.ring-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 48%;
+  z-index: -2;
+}
+.core-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #1b2033e6 0%, #222739a8 29%, transparent 64%),
+              linear-gradient(0deg, #2a2b40a6, transparent 40%);
+}
+.core-frame { width: 100%; padding-block: clamp(38px, 5vw, 80px); }
+.core-caption { max-width: 34rem; }
+.core-name {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  color: #b4e5d3;
+  font: 600 12px/1.3 var(--sans);
+  letter-spacing: .18em;
+  margin-bottom: 20px;
+}
+.core-name::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+.core-caption h3 { font-size: clamp(42px, 4.8vw, 78px); }
+.core-caption h3 em { display: block; color: #e1e8e5; }
+.core-caption p { margin-top: 20px; max-width: 36ch; color: #f1ecf3; }
+@media (max-width: 900px) {
+  .chapter-opening { grid-template-columns: 1.04fr .96fr; align-items: center; gap: 28px; }
+  .core-scene { min-height: clamp(440px, 64vw, 555px); }
+}
+@media (max-width: 600px) {
+  .chapter-opening { grid-template-columns: 1fr; gap: 18px; padding-block: 40px; }
+  .chapter-opening h2 { max-width: 11ch; }
+  .core-scene { min-height: 0; }
+  .ring-plate { position: relative; z-index: 0; height: auto; aspect-ratio: 1.68; object-position: 72% 40%; }
+  .core-scene::after { display: none; }
+  .core-frame { padding-block: 29px 45px; }
+  .core-caption h3 { font-size: clamp(38px, 11.4vw, 58px); }
+  .core-caption p { margin-top: 16px; }
 }
