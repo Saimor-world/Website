@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="depth" cx="73%" cy="59%" r="62%">
+      <stop stop-color="#f8e6e5" stop-opacity=".16"/>
+      <stop offset=".44" stop-color="#bdbbdd" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#615880" stop-opacity=".65"/>
+    </radialGradient>
+    <radialGradient id="veil">
+      <stop stop-color="#fff5df" stop-opacity=".92"/>
+      <stop offset=".35" stop-color="#f9dadd" stop-opacity=".62"/>
+      <stop offset=".68" stop-color="#e8cce8" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#d0b5db" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom">
+      <stop stop-color="#fffdf5" stop-opacity=".98"/>
+      <stop offset=".08" stop-color="#fff2df" stop-opacity=".9"/>
+      <stop offset=".25" stop-color="#fbe3d3" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#f4d0dc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbit-ink">
+      <stop stop-color="#735b85" stop-opacity=".2"/>
+      <stop offset=".58" stop-color="#fff7eb" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#f9e3ea" stop-opacity=".1"/>
+    </linearGradient>
+    <pattern id="stars" width="339" height="271" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+      <g fill="#fff9ee">
+        <circle cx="18" cy="68" r="1.1" opacity=".69"/><circle cx="79" cy="47" r=".7" opacity=".7"/>
+        <circle cx="58" cy="226" r="1.4" opacity=".85"/><circle cx="110" cy="153" r=".85" opacity=".74"/>
+        <circle cx="163" cy="25" r="1.7" opacity=".92"/><circle cx="233" cy="51" r=".8" opacity=".69"/>
+        <circle cx="280" cy="110" r="1.4" opacity=".83"/><circle cx="310" cy="141" r=".9" opacity=".76"/>
+        <circle cx="257" cy="183" r="1" opacity=".72"/><circle cx="169" cy="248" r="1.5" opacity=".89"/>
+        <circle cx="218" cy="216" r=".75" opacity=".74"/><circle cx="325" cy="230" r="1.1" opacity=".73"/>
+      </g>
+    </pattern>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="3" stitchTiles="stitch" seed="23"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#depth)"/>
+  <g transform="rotate(-23 1050 508)">
+    <ellipse cx="973" cy="506" rx="839" ry="265" fill="url(#veil)"/>
+    <ellipse cx="1110" cy="592" rx="750" ry="127" fill="url(#veil)" opacity=".8"/>
+    <ellipse cx="1095" cy="530" rx="522" ry="114" fill="url(#bloom)" opacity=".76"/>
+    <ellipse cx="1050" cy="508" rx="663" ry="245" fill="none" stroke="url(#orbit-ink)" stroke-width="1.15"/>
+    <ellipse cx="1050" cy="508" rx="704" ry="274" fill="none" stroke="url(#orbit-ink)" stroke-width=".8" stroke-dasharray="2 12"/>
+  </g>
+  <rect width="1600" height="1000" fill="#776981" opacity=".14" filter="url(#grain)" style="mix-blend-mode: soft-light"/>
+  <rect x="352" width="1248" height="1000" fill="url(#stars)" opacity=".84"/>
+  <g fill="#fffdf4" stroke="#fff9f0" stroke-width=".9">
+    <g transform="translate(1370 246)"><circle r="69" fill="url(#bloom)" stroke="none"/><path d="M-15 0h30M0-15v30" opacity=".73"/><circle r="2.4"/></g>
+    <g transform="translate(1205 441)"><circle r="92" fill="url(#bloom)" stroke="none"/><path d="M-21 0h42M0-19v38" opacity=".7"/><circle r="2.6"/></g>
+    <g transform="translate(795 702)"><circle r="42" fill="url(#bloom)" stroke="none"/><path d="M-10 0h20M0-10v20" opacity=".55"/><circle r="1.5"/></g>
+    <g transform="translate(1463 692)"><circle r="43" fill="url(#bloom)" stroke="none"/><path d="M-10 0h20M0-10v20" opacity=".53"/><circle r="1.7"/></g>
+    <g transform="translate(1020 152)"><circle r="34" fill="url(#bloom)" stroke="none"/><path d="M-8 0h16M0-8v16" opacity=".58"/><circle r="1.6"/></g>
+  </g>
+</svg>

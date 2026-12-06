@@ -1,0 +1,240 @@
+:root {
+  --beta-paper: #faf4ef;
+  --beta-ink: #302943;
+  --beta-muted: #64536d;
+  --beta-night: #2d2b45;
+}
+
+.context-story {
+  height: 153svh;
+  background: #e8dfeb;
+}
+
+.context-story .story-stage {
+  background:
+    radial-gradient(ellipse at 86% 52%, #ffebd4 0%, #efe3ed 22%, transparent 52%),
+    radial-gradient(ellipse at 73% 80%, #b8c2e0 0%, transparent 64%),
+    linear-gradient(147deg, #f8ece5 6%, #eae0ed 48%, #c1b6d2 100%);
+}
+
+.context-aura {
+  opacity: 1;
+  background:
+    linear-gradient(90deg, #f8eee8 0%, #f8eee8cf 29%, transparent 64%),
+    url('/art/context-sky.svg') 65% center / cover no-repeat;
+}
+
+.context-layout {
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr);
+  gap: clamp(24px, 4vw, 72px);
+}
+
+.context-kicker,
+.context-core {
+  color: #665370;
+}
+
+.context-story .story-text h2 {
+  font-size: clamp(54px, 6.05vw, 98px);
+  color: var(--beta-ink);
+}
+
+.context-story .story-text h2 em {
+  color: #705279;
+}
+
+.context-story .story-text p {
+  color: #4b3e57;
+}
+
+.context-map {
+  overflow: visible;
+  max-height: 72svh;
+  filter: drop-shadow(0 9px 22px #5143661c);
+}
+
+.context-orbits {
+  stroke: #65547e;
+  opacity: .46;
+}
+
+.context-constellations {
+  stroke: #756489;
+  opacity: .82;
+}
+
+.context-map text {
+  fill: #41354f;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #f3e8ed;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.context-lines {
+  stroke-width: 1.7;
+  filter: drop-shadow(0 0 3px #fff3da);
+}
+
+.context-progress {
+  color: #554561;
+}
+
+.context-progress .progress {
+  background: #59446f35;
+}
+
+.context-progress .progress i {
+  background: #705780;
+}
+
+.subpage, .subnav, .beta-footer, .os-page .subnav, .os-page .beta-footer {
+  color: var(--beta-ink);
+  background: var(--beta-paper);
+}
+
+.subnav, .os-page .subnav, .os-page .beta-footer {
+  border-color: #cfbdcd;
+}
+
+.subnav nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: #a181a1;
+  text-underline-offset: .43em;
+}
+
+.subnav .menu, .os-page .subnav .menu {
+  color: var(--beta-ink);
+  border-color: #a98eaa;
+}
+
+.os-page .footer-main p,
+.os-page .footer-group strong,
+.os-page .footer-group a,
+.os-page .quiet-secret,
+.os-page .footer-group a:hover,
+.os-page .footer-legal a:hover {
+  color: var(--beta-muted);
+}
+
+.os-page .footer-legal { border-color: #cfbdcd; }
+
+.subpage .text-intro,
+.subpage .legal-content {
+  position: relative;
+  isolation: isolate;
+}
+
+.subpage .text-intro::before,
+.subpage .legal-content::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(390px, 80%);
+  pointer-events: none;
+  background: radial-gradient(ellipse at 85% 12%, #ded4eb8c, transparent 62%);
+}
+
+main :is(h1, h2)[id],
+#story, #mora-wirkung { scroll-margin-top: 20px; }
+
+.os-page .system-zone {
+  background: radial-gradient(ellipse at 78% 6%, #6d627c 0%, transparent 48%),
+    linear-gradient(167deg, #38324e, var(--beta-night) 53%, #3b3e55);
+}
+
+.os-page .system-intro h1 {
+  margin: 0;
+  color: #fcf1ec;
+  font: 400 clamp(58px, 7.5vw, 117px)/.93 var(--serif);
+  letter-spacing: -.042em;
+  max-width: 12ch;
+}
+
+.os-page .system-intro h1 span { color: #ead0e6; }
+.os-page .system-intro p { max-width: 36ch; }
+
+.os-page .system-outro h2 {
+  font: 400 clamp(34px, 4.3vw, 63px)/1.02 var(--serif);
+  letter-spacing: -.025em;
+  max-width: 19ch;
+}
+
+.desktop-clock {
+  display: inline !important;
+  color: #f7ede8;
+  font-variant-numeric: tabular-nums;
+}
+
+.context-story:not(.is-scrollytelling) {
+  height: auto;
+}
+
+.context-story:not(.is-scrollytelling) .story-stage {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  padding: clamp(48px, 7vw, 104px) 0;
+}
+
+.context-story:not(.is-scrollytelling) .context-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 38px;
+}
+
+.context-story:not(.is-scrollytelling) .story-text {
+  opacity: 1;
+  transform: none;
+}
+
+.context-story:not(.is-scrollytelling) .context-center { opacity: 1; }
+.context-story:not(.is-scrollytelling) .context-lines path { stroke-dashoffset: 0; }
+.context-story:not(.is-scrollytelling) .context-progress { display: none; }
+
+@media (max-width: 880px) {
+  .context-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .context-story .story-text h2 { font-size: clamp(46px, 10.6vw, 80px); }
+  .context-map { max-height: 40svh; max-width: 490px; }
+  .context-aura {
+    background:
+      linear-gradient(180deg, #f8eee8e0 0%, #f8eee893 30%, transparent 60%),
+      url('/art/context-sky.svg') 73% 77% / auto 94% no-repeat;
+  }
+}
+
+@media (max-width: 750px) {
+  .subnav nav, .os-page .subnav nav {
+    background: var(--beta-paper);
+    color: var(--beta-ink);
+    box-shadow: 0 14px 24px #30294322;
+  }
+
+  .os-page .system-intro h1 { font-size: clamp(48px, 12vw, 78px); }
+  .context-map { width: min(100%, 400px); }
+  .context-story .context-progress { font-size: 10px; }
+}
+
+@media (max-height: 760px) and (max-width: 880px) {
+  .context-story .context-layout { padding-block: 0; }
+  .context-story .context-map { max-height: 425px; }
+}
+
+.context-story.is-scrollytelling .context-lines path {
+  stroke-dashoffset: var(--connection-offset, 1);
+}
+
+@media (max-width: 600px) {
+  .legal-content h1 {
+    font-size: clamp(34px, 10.6vw, 50px);
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}
