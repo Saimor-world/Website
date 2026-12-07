@@ -11,15 +11,14 @@ export function mountBridge() {
     toggle = document.getElementById("mora-toggle"),
     feedback = document.getElementById("desktop-feedback"),
     narrow = matchMedia("(max-width:650px)");
-  const views = document.querySelectorAll("[data-bridge-mode]");
   const reset = document.getElementById("reset-desktop");
   const arrange = document.getElementById("arrange-desktop");
   const taskLists = [...root.querySelectorAll("[data-task-list]")];
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let handover;
   let z = 4,
-    visible = new Set(["post", "today"]),
-    active = "post";
+    visible = new Set(),
+    active = "";
   const names = {
     post: "Post",
     today: "Heute",
@@ -33,12 +32,6 @@ export function mountBridge() {
     feedback.textContent = t;
   }
   function layout() {
-    views.forEach((view) =>
-      view.setAttribute(
-        "aria-pressed",
-        String(view.dataset.bridgeMode === root.dataset.mode),
-      ),
-    );
     windows.forEach((w) => {
       const id = w.dataset.window;
       w.hidden = !visible.has(id) || (narrow.matches && id !== active);
@@ -237,12 +230,12 @@ export function mountBridge() {
     taskLists.forEach((list) => {
       list.hidden = list.dataset.taskList !== "event";
     });
-    visible = new Set(["post", "today"]);
-    active = "post";
+    visible = new Set();
+    active = "";
     document.getElementById("workspace-name").textContent = "Arbeitsfläche";
-    desk.querySelector(".desktop-caption strong").textContent = "Arbeitsfläche";
+    desk.querySelector(".desktop-caption strong").textContent = "Universe";
     desk.querySelector(".desktop-caption small").textContent =
-      "Wähle eine Aufgabe oder ein Programm.";
+      "Ausblick aus dem SAIMÔR OS";
     document.getElementById("work-title").textContent =
       "Veranstaltung vorbereiten";
     document.getElementById("mora-response").textContent =
@@ -267,12 +260,6 @@ export function mountBridge() {
     clearPositions();
     layout();
   });
-  views.forEach((view) =>
-    on(view, "click", () => {
-      context(view.dataset.bridgeMode);
-      showMora(false);
-    }),
-  );
   const demo = new URLSearchParams(location.search).get("demo");
   if (demo === "tag") context("day");
   else if (demo === "mora") showMora(true);

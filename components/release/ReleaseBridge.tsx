@@ -16,13 +16,12 @@ export default function ReleaseBridge() {
               <h1 id="bridge-title">Die Brücke deines OS.</h1>
             </div>
             <p>
-              Die Brücke ist die Steuerleiste des SAIMÔR OS. Öffne Programme,
-              ordne Fenster oder lass MÔRA die Arbeitsfläche für eine Aufgabe
-              vorbereiten.
+              Vor dir liegt das Universum. Unten im Dock steuerst du Programme,
+              Fenster und MÔRA.
             </p>
           </div>
           <div className="workstation" id="workstation" data-mode="bridge">
-            <div className="systembar">
+            <div className="systembar" id="os">
               <div className="system-brand">
                 <img src="/release/seal.webp" alt="" />
                 <b>SAIMÔR</b>
@@ -43,231 +42,14 @@ export default function ReleaseBridge() {
                 </time>
               </div>
             </div>
-            <section
-              id="os"
-              className="os-bridge"
-              aria-labelledby="bridge-label"
-            >
-              <div className="bridge-control-heading">
-                <h2 id="bridge-label">Brücke</h2>
-                <div
-                  className="bridge-layout-controls"
-                  role="group"
-                  aria-label="Arbeitsfläche steuern"
-                >
-                  <button
-                    type="button"
-                    id="arrange-desktop"
-                    aria-pressed="false"
-                    aria-controls="desktop"
-                  >
-                    Fenster ordnen
-                  </button>
-                  <button type="button" id="focus-mode" aria-pressed="false">
-                    Fokus
-                  </button>
-                  <button
-                    type="button"
-                    id="reset-desktop"
-                    title="Arbeitsfläche zurücksetzen"
-                    aria-label="Arbeitsfläche zurücksetzen"
-                  >
-                    Zurücksetzen
-                  </button>
-                </div>
-              </div>
-              <div className="desktop-bottom">
-                <div className="dock" aria-label="Programme">
-                  <button
-                    type="button"
-                    className="dock-item"
-                    data-app="post"
-                    aria-label="Post"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="5" width="18" height="14" rx="1" />
-                      <path d="m3 6 9 7 9-7" />
-                    </svg>
-                    <span>Post</span>
-                    <i></i>
-                  </button>
-                  <button
-                    type="button"
-                    className="dock-item"
-                    data-app="today"
-                    aria-label="Heute"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="4" y="5" width="16" height="16" rx="2" />
-                      <path d="M8 3v5m8-5v5M4 10h16m-12 5h3m3 0h3" />
-                    </svg>
-                    <span>Heute</span>
-                    <i></i>
-                  </button>
-                  <button
-                    type="button"
-                    className="dock-item"
-                    data-app="mora"
-                    aria-label="MÔRA"
-                  >
-                    <img src="/release/mora.webp" alt="" />
-                    <span>MÔRA</span>
-                    <i></i>
-                  </button>
-                  <button
-                    type="button"
-                    className="dock-item"
-                    data-app="work"
-                    aria-label="Werkstatt"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="4" width="18" height="16" rx="1" />
-                      <path d="M3 9h18M10 9v11" />
-                    </svg>
-                    <span>Werkstatt</span>
-                    <i></i>
-                  </button>
-                  <button
-                    type="button"
-                    className="dock-item"
-                    data-app="money"
-                    aria-label="Finanzen"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M4 19h16M6 16v-5m6 5V5m6 11V8" />
-                    </svg>
-                    <span>Finanzen</span>
-                    <i></i>
-                  </button>
-                </div>
-                <div className="dock-secondary">
-                  <button
-                    type="button"
-                    data-app="core"
-                    aria-label="CORE"
-                    title="CORE"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="3" />
-                      <circle cx="5" cy="5" r="2" />
-                      <circle cx="19" cy="5" r="2" />
-                      <circle cx="12" cy="20" r="2" />
-                      <path d="m7 7 3 3m4 0 3-3m-5 8v3" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    data-app="team"
-                    aria-label="Team"
-                    title="Team"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="9" cy="8" r="3" />
-                      <path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    data-app="files"
-                    aria-label="Dateien"
-                    title="Dateien"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.45"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M3 6h7l2 2h9v12H3Z" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div className="bridge-entry">
-                <div
-                  className="bridge-views"
-                  role="group"
-                  aria-label="Beispielaufgabe wählen"
-                >
-                  <button
-                    type="button"
-                    className="bridge-view"
-                    data-bridge-mode="day"
-                    aria-pressed="false"
-                  >
-                    Tag planen
-                  </button>
-                  <button
-                    type="button"
-                    className="bridge-view"
-                    data-bridge-mode="event"
-                    aria-pressed="false"
-                  >
-                    Sommerfest vorbereiten
-                  </button>
-                </div>
-                <p className="bridge-example">Demo mit Beispieldaten</p>
-              </div>
-            </section>
             <div className="desktop" id="desktop">
               <div className="desktop-wall"></div>
               <div className="space-grid" aria-hidden="true"></div>
               <div className="desktop-nebula"></div>
               <div className="desktop-axis"></div>
               <div className="desktop-caption">
-                <strong>Arbeitsfläche</strong>
-                <small>Wähle eine Aufgabe oder ein Programm.</small>
+                <strong>Universe</strong>
+                <small>Ausblick aus dem SAIMÔR OS</small>
               </div>
               <button
                 type="button"
@@ -284,6 +66,7 @@ export default function ReleaseBridge() {
                 className="sys-window win-post"
                 data-window="post"
                 tabIndex={0}
+                hidden
                 aria-label="Post"
               >
                 <div className="win-bar">
@@ -351,6 +134,7 @@ export default function ReleaseBridge() {
                 className="sys-window win-today"
                 data-window="today"
                 tabIndex={0}
+                hidden
                 aria-label="Heute"
               >
                 <div className="win-bar">
@@ -763,14 +547,202 @@ export default function ReleaseBridge() {
                 </button>
               </div>
             </div>
+            <section className="os-bridge" aria-labelledby="bridge-label">
+              <div className="bridge-control-heading">
+                <h2 id="bridge-label">Brücke</h2>
+                <div
+                  className="bridge-layout-controls"
+                  role="group"
+                  aria-label="Arbeitsfläche steuern"
+                >
+                  <button
+                    type="button"
+                    id="arrange-desktop"
+                    aria-pressed="false"
+                    aria-controls="desktop"
+                  >
+                    Fenster ordnen
+                  </button>
+                  <button type="button" id="focus-mode" aria-pressed="false">
+                    Fokus
+                  </button>
+                  <button
+                    type="button"
+                    id="reset-desktop"
+                    title="Arbeitsfläche zurücksetzen"
+                    aria-label="Arbeitsfläche zurücksetzen"
+                  >
+                    Zurücksetzen
+                  </button>
+                </div>
+              </div>
+              <div className="desktop-bottom">
+                <div className="dock" aria-label="Programme">
+                  <button
+                    type="button"
+                    className="dock-item"
+                    data-app="post"
+                    aria-label="Post"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.45"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="1" />
+                      <path d="m3 6 9 7 9-7" />
+                    </svg>
+                    <span>Post</span>
+                    <i></i>
+                  </button>
+                  <button
+                    type="button"
+                    className="dock-item"
+                    data-app="today"
+                    aria-label="Heute"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.45"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="4" y="5" width="16" height="16" rx="2" />
+                      <path d="M8 3v5m8-5v5M4 10h16m-12 5h3m3 0h3" />
+                    </svg>
+                    <span>Heute</span>
+                    <i></i>
+                  </button>
+                  <button
+                    type="button"
+                    className="dock-item"
+                    data-app="mora"
+                    aria-label="MÔRA"
+                  >
+                    <img src="/release/mora.webp" alt="" />
+                    <span>MÔRA</span>
+                    <i></i>
+                  </button>
+                  <button
+                    type="button"
+                    className="dock-item"
+                    data-app="work"
+                    aria-label="Werkstatt"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.45"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="1" />
+                      <path d="M3 9h18M10 9v11" />
+                    </svg>
+                    <span>Werkstatt</span>
+                    <i></i>
+                  </button>
+                  <button
+                    type="button"
+                    className="dock-item"
+                    data-app="money"
+                    aria-label="Finanzen"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.45"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 19h16M6 16v-5m6 5V5m6 11V8" />
+                    </svg>
+                    <span>Finanzen</span>
+                    <i></i>
+                  </button>
+                </div>
+                <div className="dock-secondary">
+                  <button
+                    type="button"
+                    data-app="core"
+                    aria-label="CORE"
+                    title="CORE"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.45"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="12" r="3" />
+                      <circle cx="5" cy="5" r="2" />
+                      <circle cx="19" cy="5" r="2" />
+                      <circle cx="12" cy="20" r="2" />
+                      <path d="m7 7 3 3m4 0 3-3m-5 8v3" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    data-app="team"
+                    aria-label="Team"
+                    title="Team"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.45"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <circle cx="9" cy="8" r="3" />
+                      <path d="M3 20v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    data-app="files"
+                    aria-label="Dateien"
+                    title="Dateien"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.45"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 6h7l2 2h9v12H3Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </section>
             <div className="system-bottom">
               <span id="desktop-feedback" aria-live="polite">
-                Hier siehst du, was MÔRA für die Aufgabe geöffnet hat.
+                Öffne ein Programm oder lass MÔRA eine Aufgabe vorbereiten.
               </span>
             </div>
           </div>
           <div className="study-note">
-            <span>Interaktive Vorschau des SAIMÔR OS.</span>
+            <span>Interaktive Vorschau mit Beispieldaten.</span>
             <a href="https://hq.saimor.world">
               Zum echten OS{" "}
               <svg
