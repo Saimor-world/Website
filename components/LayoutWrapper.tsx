@@ -14,6 +14,7 @@ import './PublicMobile.css';
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const locale = usePublicLocale();
+  const hasCustomHomepage = pathname === '/de';
   const isYori = pathname === '/yori' || pathname === '/en/yori';
   const isClientWorld = pathname?.startsWith('/world/');
   // Owner console (login, chat, finance, …) is its own surface. Marketing
@@ -43,10 +44,10 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
       {isImmersive ? isEncounter || isYori ? <div data-public-site>{children}</div> : children : <div data-public-site>
       <DesktopDiscoveries />
       <CommandPalette />
-      <ScrollProgress />
-      <Navbar locale={locale} />
+      {!hasCustomHomepage && <ScrollProgress />}
+      {!hasCustomHomepage && <Navbar locale={locale} />}
       {children}
-      <Footer locale={locale} />
+      {!hasCustomHomepage && <Footer locale={locale} />}
     </div>}
     </>
   );

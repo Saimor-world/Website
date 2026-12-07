@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import LivingForestWorld from '@/components/LivingForestWorld';
+import ReleaseHome from '@/components/release/ReleaseHome';
 
 const PAGE_TITLE = 'Saimôr – Klarheit im Wandel';
 const PAGE_DESCRIPTION = 'Saimôr verbindet Arbeit, Daten und Intelligenz zu einem System, das Kontext über Apps, Modelle und Chats hinweg behält. Mit MÔRA, Saimôr OS, YORI sowie Beratung, Workshops und Umsetzung.';
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <LivingForestWorld locale="de" />
+      <ReleaseHome />
     </>
   );
 }
