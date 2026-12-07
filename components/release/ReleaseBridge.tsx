@@ -13,34 +13,26 @@ export default function ReleaseBridge() {
           <div className="bridge-intro">
             <div>
               <p className="sys-label">SAIMÔR OS</p>
-              <h1 id="bridge-title">Dein Arbeitsuniversum.</h1>
+              <h1 id="bridge-title">Woran arbeitest du heute?</h1>
             </div>
             <p>
-              MÔRA bringt die passenden Fenster, Programme und Quellen für deine
-              Aufgabe zusammen. Probiere es auf der Brücke aus.
+              Wähle eine Aufgabe. MÔRA öffnet den passenden Zusammenhang. Im
+              Dock kannst du weitere Programme dazunehmen.
             </p>
           </div>
           <div id="os" className="bridge-entry">
             <div
               className="bridge-views"
               role="group"
-              aria-label="Ansicht wählen"
+              aria-label="Beispielaufgabe wählen"
             >
-              <button
-                type="button"
-                className="bridge-view"
-                data-bridge-mode="bridge"
-                aria-pressed="true"
-              >
-                Freie Brücke
-              </button>
               <button
                 type="button"
                 className="bridge-view"
                 data-bridge-mode="day"
                 aria-pressed="false"
               >
-                Tagesplanung
+                Tag planen
               </button>
               <button
                 type="button"
@@ -48,7 +40,7 @@ export default function ReleaseBridge() {
                 data-bridge-mode="event"
                 aria-pressed="false"
               >
-                Sommerfest
+                Sommerfest vorbereiten
               </button>
             </div>
             <p className="bridge-example">Demo mit Beispieldaten</p>
@@ -63,7 +55,7 @@ export default function ReleaseBridge() {
               <div className="system-space">
                 <span className="online-dot"></span> Café Morgenrot{" "}
                 <span className="system-divider">/</span>{" "}
-                <span id="workspace-name">Brücke</span>
+                <span id="workspace-name">Arbeitsfläche</span>
               </div>
               <div className="system-status">
                 <time
@@ -89,8 +81,8 @@ export default function ReleaseBridge() {
               <div className="desktop-nebula"></div>
               <div className="desktop-axis"></div>
               <div className="desktop-caption">
-                <strong>Brücke</strong>
-                <small>Alles im Zusammenhang.</small>
+                <strong>Arbeitsfläche</strong>
+                <small>Wähle eine Aufgabe oder ein Programm.</small>
               </div>
               <button
                 type="button"
@@ -150,7 +142,13 @@ export default function ReleaseBridge() {
                   </div>
                 </div>
                 <div className="win-body">
-                  <button className="mail-row" id="mail-open" type="button">
+                  <button
+                    className="mail-row"
+                    id="mail-open"
+                    type="button"
+                    aria-controls="mail-preview"
+                    aria-expanded="false"
+                  >
                     <span className="mail-dot"></span>
                     <span>
                       <b>Sommerfest im Café</b>
@@ -333,15 +331,30 @@ export default function ReleaseBridge() {
                   <div className="work-title" id="work-title">
                     Veranstaltung vorbereiten
                   </div>
-                  <label className="task">
-                    <input type="checkbox" /> Kapazität prüfen
-                  </label>
-                  <label className="task">
-                    <input type="checkbox" /> Angebot vorbereiten
-                  </label>
-                  <label className="task">
-                    <input type="checkbox" /> Rückmeldung abstimmen
-                  </label>
+                  <div data-task-list="event">
+                    <label className="task">
+                      <input type="checkbox" /> Kapazität für 18 Gäste prüfen
+                    </label>
+                    <label className="task">
+                      <input type="checkbox" /> Angebot vorbereiten
+                    </label>
+                    <button
+                      className="work-source"
+                      type="button"
+                      data-open-request
+                    >
+                      Anfrage lesen ↗
+                    </button>
+                  </div>
+                  <div data-task-list="day" hidden>
+                    <label className="task">
+                      <input type="checkbox" /> Teamrunde um 10 Uhr vorbereiten
+                    </label>
+                    <label className="task">
+                      <input type="checkbox" /> Lieferung um 11:30 Uhr
+                      entgegennehmen
+                    </label>
+                  </div>
                 </div>
               </article>
               <article
@@ -725,7 +738,7 @@ export default function ReleaseBridge() {
             </div>
             <div className="system-bottom">
               <span id="desktop-feedback" aria-live="polite">
-                Öffne ein Programm oder klicke auf MÔRA.
+                Hier siehst du, was MÔRA für die Aufgabe geöffnet hat.
               </span>
               <button type="button" id="focus-mode" aria-pressed="false">
                 Fokus ↗
@@ -733,7 +746,7 @@ export default function ReleaseBridge() {
             </div>
           </div>
           <div className="study-note">
-            <span>MÔRA öffnen oder ein Programm im Dock wählen.</span>
+            <span>Die Programme im Dock bleiben jederzeit verfügbar.</span>
             <a href="https://hq.saimor.world">
               Zum echten OS{" "}
               <svg
@@ -808,7 +821,7 @@ export default function ReleaseBridge() {
             </li>
           </ol>
           <a href="#os" className="os-guide-link">
-            An der Brücke ausprobieren ↑
+            Eine Aufgabe ausprobieren ↑
           </a>
           <Link className="os-guide-link" href="/mora">
             MÔRA entdecken ↗

@@ -683,3 +683,34 @@
 @media (prefers-reduced-motion: reduce) {
   .saimor-release .desktop-wall { transition: none; }
 }
+
+.saimor-release .bridge-view {
+  padding-inline: 14px;
+  border: 1px solid #e8c9dd55;
+  border-radius: 6px;
+}
+.saimor-release .bridge-view[aria-pressed="true"] {
+  background: #e7c69826;
+}
+.saimor-release .bridge-views { gap: 7px; }
+.saimor-release .work-source {
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  color: #3e4c61;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  font-size: .79rem;
+  font-weight: 600;
+}
+@media (max-width: 650px) {
+  .saimor-release .system-bottom {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .saimor-release .system-bottom #desktop-feedback {
+    display: block;
+    font-size: .73rem;
+    line-height: 1.25;
+  }
+}

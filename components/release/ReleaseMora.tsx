@@ -18,7 +18,7 @@ export default function ReleaseMora() {
             Weiterarbeiten brauchst.
           </p>
           <Link className="mora-cta" href="/os?demo=mora#os">
-            MÔRA auf der Brücke öffnen <span aria-hidden="true">↗</span>
+            MÔRA im OS öffnen <span aria-hidden="true">↗</span>
           </Link>
           <p className="bridge-example">Demo mit Beispieldaten</p>
         </div>

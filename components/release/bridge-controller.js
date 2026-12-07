@@ -13,6 +13,9 @@ export function mountBridge() {
     narrow = matchMedia("(max-width:650px)");
   const views = document.querySelectorAll("[data-bridge-mode]");
   const reset = document.getElementById("reset-desktop");
+  const taskLists = [...root.querySelectorAll("[data-task-list]")];
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let handover;
   let z = 4,
     visible = new Set(["post", "today"]),
     active = "post";
@@ -141,9 +144,17 @@ export function mountBridge() {
     on(bar, "pointerup", () => (drag = null));
     on(bar, "pointercancel", () => (drag = null));
   });
-  on(document.getElementById("mail-open"), "click", () => {
-    const p = document.getElementById("mail-preview");
-    p.hidden = !p.hidden;
+  const mail = document.getElementById("mail-open");
+  const mailPreview = document.getElementById("mail-preview");
+  function expandMail(open) {
+    mailPreview.hidden = !open;
+    mail.setAttribute("aria-expanded", String(open));
+  }
+  on(mail, "click", () => expandMail(mailPreview.hidden));
+  on(root.querySelector("[data-open-request]"), "click", () => {
+    front("post");
+    expandMail(true);
+    mail.focus({ preventScroll: true });
   });
   function clearPositions() {
     windows.forEach((w) => {
@@ -160,6 +171,9 @@ export function mountBridge() {
       event ? ["post", "core", "work"] : ["today", "team", "work"],
     );
     active = event ? "work" : "today";
+    taskLists.forEach((list) => {
+      list.hidden = list.dataset.taskList !== mode;
+    });
     const name = event ? "Sommerfest" : "Tagesplanung";
     document.getElementById("workspace-name").textContent = name;
     desk.querySelector(".desktop-caption strong").textContent = name;
@@ -173,30 +187,51 @@ export function mountBridge() {
       ? "Post, Kundenkontext und Werkstatt sind jetzt zusammen geöffnet."
       : "Heute, Team und Werkstatt sind jetzt zusammen geöffnet.";
     layout();
-    announce("Arbeitsfläche angepasst: " + name);
+    announce(
+      event
+        ? "MÔRA hat Post, CORE und Werkstatt geöffnet."
+        : "MÔRA hat Heute, Team und Werkstatt geöffnet.",
+    );
+    handover?.cancel();
+    if (!motion.matches) {
+      const shown = windows.filter((window) => !window.hidden);
+      handover = shown
+        .find((window) => window.dataset.window === active)
+        ?.animate([{ opacity: 0.68 }, { opacity: 1 }], {
+          duration: 180,
+          easing: "ease-out",
+        });
+    }
   }
   root.querySelectorAll("[data-context]").forEach((b) =>
     on(b, "click", () => {
       context(b.dataset.context);
       showMora(false);
+      windows
+        .find((window) => window.dataset.window === active)
+        ?.focus({ preventScroll: true });
     }),
   );
   on(reset, "click", () => {
+    handover?.cancel();
     clearPositions();
     root.dataset.mode = "bridge";
+    taskLists.forEach((list) => {
+      list.hidden = list.dataset.taskList !== "event";
+    });
     visible = new Set(["post", "today"]);
     active = "post";
-    document.getElementById("workspace-name").textContent = "Brücke";
-    desk.querySelector(".desktop-caption strong").textContent = "Brücke";
+    document.getElementById("workspace-name").textContent = "Arbeitsfläche";
+    desk.querySelector(".desktop-caption strong").textContent = "Arbeitsfläche";
     desk.querySelector(".desktop-caption small").textContent =
-      "Alles im Zusammenhang.";
+      "Wähle eine Aufgabe oder ein Programm.";
     document.getElementById("work-title").textContent =
       "Veranstaltung vorbereiten";
     document.getElementById("mora-response").textContent =
       "Ich kann die Arbeitsumgebung für deine nächste Aufgabe zusammenstellen.";
     showMora(false);
     layout();
-    announce("Brücke wiederhergestellt.");
+    announce("Arbeitsfläche zurückgesetzt.");
   });
   const focus = document.getElementById("focus-mode");
   on(focus, "click", () => {
@@ -216,17 +251,16 @@ export function mountBridge() {
   });
   views.forEach((view) =>
     on(view, "click", () => {
-      if (view.dataset.bridgeMode === "bridge") {
-        reset.click();
-      } else {
-        context(view.dataset.bridgeMode);
-        showMora(false);
-      }
+      context(view.dataset.bridgeMode);
+      showMora(false);
     }),
   );
   const demo = new URLSearchParams(location.search).get("demo");
   if (demo === "tag") context("day");
   else if (demo === "mora") showMora(true);
   else layout();
-  return () => controller.abort();
+  return () => {
+    handover?.cancel();
+    controller.abort();
+  };
 }
