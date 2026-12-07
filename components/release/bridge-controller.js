@@ -11,6 +11,8 @@ export function mountBridge() {
     toggle = document.getElementById("mora-toggle"),
     feedback = document.getElementById("desktop-feedback"),
     narrow = matchMedia("(max-width:650px)");
+  const views = document.querySelectorAll("[data-bridge-mode]");
+  const reset = document.getElementById("reset-desktop");
   let z = 4,
     visible = new Set(["post", "today"]),
     active = "post";
@@ -27,6 +29,12 @@ export function mountBridge() {
     feedback.textContent = t;
   }
   function layout() {
+    views.forEach((view) =>
+      view.setAttribute(
+        "aria-pressed",
+        String(view.dataset.bridgeMode === root.dataset.mode),
+      ),
+    );
     windows.forEach((w) => {
       const id = w.dataset.window;
       w.hidden = !visible.has(id) || (narrow.matches && id !== active);
@@ -173,7 +181,7 @@ export function mountBridge() {
       showMora(false);
     }),
   );
-  on(document.getElementById("reset-desktop"), "click", () => {
+  on(reset, "click", () => {
     clearPositions();
     root.dataset.mode = "bridge";
     visible = new Set(["post", "today"]);
@@ -206,8 +214,19 @@ export function mountBridge() {
     clearPositions();
     layout();
   });
-  if (new URLSearchParams(location.search).get("demo") === "tag")
-    context("day");
+  views.forEach((view) =>
+    on(view, "click", () => {
+      if (view.dataset.bridgeMode === "bridge") {
+        reset.click();
+      } else {
+        context(view.dataset.bridgeMode);
+        showMora(false);
+      }
+    }),
+  );
+  const demo = new URLSearchParams(location.search).get("demo");
+  if (demo === "tag") context("day");
+  else if (demo === "mora") showMora(true);
   else layout();
   return () => controller.abort();
 }

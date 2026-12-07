@@ -1,22 +1,27 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 
 const links = [
-  ["#story", "Die Idee"],
+  ["/de#story", "Die Idee"],
   ["/os", "OS & MÔRA"],
   ["/yori", "YORI"],
   ["/studio", "Studio"],
   ["/de/ueber", "Über uns"],
 ];
 
-export default function ReleaseHeader() {
+export default function ReleaseHeader({
+  current = "home",
+}: {
+  current?: "home" | "os" | "mora";
+}) {
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLButtonElement>(null);
 
   return (
     <header
-      className={open ? "open" : undefined}
+      className={open ? "release-header open" : "release-header"}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
@@ -24,14 +29,24 @@ export default function ReleaseHeader() {
         }
       }}
     >
-      <a href="#home" className="brand" aria-label="SAIMÔR Startseite">
+      <Link href="/de" className="brand" aria-label="SAIMÔR Startseite">
         <img src="/release/goldkordel.webp" alt="" width="58" height="58" />
-      </a>
+        <span className="release-wordmark" aria-hidden="true">
+          SAIMÔR
+        </span>
+      </Link>
       <nav id="release-nav" aria-label="Hauptnavigation">
         {links.map(([href, label]) => (
-          <a key={href} href={href} onClick={() => setOpen(false)}>
+          <Link
+            key={href}
+            href={href}
+            aria-current={
+              href === "/os" && current === "os" ? "page" : undefined
+            }
+            onClick={() => setOpen(false)}
+          >
             {label}
-          </a>
+          </Link>
         ))}
       </nav>
       <a className="header-access" href="https://hq.saimor.world">

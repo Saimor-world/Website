@@ -451,3 +451,235 @@
 .saimor-release.os-page .system-zone { padding-top: clamp(90px, 12vw, 130px); }
 .saimor-release .os-guide-link + .os-guide-link { margin-left: 1.25rem; }
 .saimor-release [hidden] { display: none; }
+
+/* Common masthead for the German homepage and the two product pages. */
+.saimor-release .release-header .brand {
+  display: inline-flex;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.saimor-release .release-header .brand .release-wordmark {
+  color: #fff3e6;
+  font: 600 clamp(25px, 3.2vw, 36px)/1 var(--serif);
+  letter-spacing: .12em;
+  text-shadow: 0 2px 8px #2c203c;
+}
+
+.saimor-release .release-header .brand img {
+  flex: none;
+  width: clamp(36px, 4vw, 52px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.saimor-release .release-header nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .4em;
+}
+
+.saimor-release:is(.os-page, .mora-page) {
+  position: relative;
+  background: #222133;
+  color: #fbefe8;
+}
+
+.saimor-release:is(.os-page, .mora-page) .release-header {
+  color: #fbefe8;
+  border-bottom: 1px solid #e8c9dd28;
+}
+
+.saimor-release.os-page .system-zone {
+  padding-top: clamp(110px, 12vw, 150px);
+  background: radial-gradient(ellipse at 74% 14%, #554562 0, transparent 53%), #242339;
+}
+
+.saimor-release .bridge-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .42fr);
+  align-items: end;
+  gap: clamp(20px, 6vw, 90px);
+  padding: 0 0 clamp(20px, 3vw, 44px);
+}
+
+.saimor-release .bridge-intro h1 {
+  margin-top: .22em;
+  font: 400 clamp(46px, 7vw, 112px)/.93 var(--serif);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.saimor-release .bridge-intro > p {
+  max-width: 39ch;
+  color: #eee1ed;
+  font-size: clamp(.9rem, 1.65vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.saimor-release .bridge-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-bottom: 12px;
+  scroll-margin-top: 16px;
+}
+
+.saimor-release .bridge-views {
+  display: flex;
+  gap: 2px 20px;
+  flex-wrap: wrap;
+}
+
+.saimor-release .bridge-view {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: #e2dbe9;
+  font-size: .87rem;
+}
+
+.saimor-release .bridge-view[aria-pressed="true"] {
+  border-color: #e7c698;
+  color: #fff0d6;
+  font-weight: 600;
+}
+
+.saimor-release .bridge-example {
+  color: #ded0e0;
+  font-size: .79rem;
+}
+
+.saimor-release .desktop-wall {
+  background-image: linear-gradient(90deg, #12142399, transparent 68%),
+    url('/release/bridge-dawn.webp');
+  background-position: center, center 56%;
+}
+
+.saimor-release .mora-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 64px);
+  min-height: min(760px, 92svh);
+  padding-top: clamp(124px, 15vw, 170px);
+  padding-bottom: clamp(48px, 9vw, 105px);
+}
+
+.saimor-release.mora-page {
+  background: radial-gradient(ellipse at 73% 27%, #514967, transparent 53%),
+    linear-gradient(#2c273d, #232234 74%, #2f2c46);
+}
+
+.saimor-release .mora-copy h1 {
+  margin-top: .2em;
+  font: 400 clamp(53px, 7.7vw, 114px)/.87 var(--serif);
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+
+.saimor-release .mora-copy h1 em {
+  color: #e6bed5;
+}
+
+.saimor-release .mora-copy > p:not(.sys-label, .bridge-example),
+.saimor-release .mora-story p:not(.sys-label) {
+  max-width: 47ch;
+  margin-top: 1.25rem;
+  color: #ede3eb;
+  line-height: 1.65;
+}
+
+.saimor-release a.mora-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  margin: 21px 0 5px;
+  padding: 8px 17px;
+  background: #f1dece;
+  color: #33283c;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.saimor-release .mora-celestial {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: min(100%, 520px);
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse, #97c5ad37, #78729c1c 48%, transparent 70%);
+}
+
+.saimor-release .mora-celestial img {
+  width: 79%;
+  height: auto;
+}
+
+.saimor-release .mora-track {
+  position: absolute;
+  z-index: -1;
+  width: 95%;
+  height: 38%;
+  border: 1px solid #e5c4a875;
+  border-radius: 50%;
+  transform: rotate(-17deg);
+}
+
+.saimor-release .mora-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px 60px;
+  align-items: end;
+  padding-top: clamp(34px, 6vw, 83px);
+  padding-bottom: clamp(48px, 8vw, 112px);
+  border-top: 1px solid #e8c9dd35;
+}
+
+.saimor-release .mora-story h2 {
+  margin-top: .3em;
+  font-size: clamp(36px, 6vw, 72px);
+}
+
+.saimor-release .mora-story-links {
+  display: grid;
+}
+
+.saimor-release .mora-story-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #e7c69860;
+  color: #ffebd4;
+  font-size: .9rem;
+}
+
+@media (min-width: 751px) and (max-width: 1050px) {
+  .saimor-release .release-header { gap: 14px; padding-inline: 25px; }
+  .saimor-release .release-header nav { gap: 18px; }
+  .saimor-release .release-header .brand .release-wordmark { font-size: 24px; }
+}
+
+@media (max-width: 750px) {
+  .saimor-release :is(.bridge-intro, .mora-intro, .mora-story) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .saimor-release .bridge-intro { gap: 12px; }
+  .saimor-release .bridge-views { gap: 2px 13px; }
+  .saimor-release .bridge-entry { gap: 3px 14px; }
+  .saimor-release .mora-intro { min-height: auto; padding-bottom: 30px; }
+  .saimor-release .mora-celestial { width: min(85%, 330px); }
+  .saimor-release .desktop-wall { background-position: center, 60% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saimor-release .desktop-wall { transition: none; }
+}

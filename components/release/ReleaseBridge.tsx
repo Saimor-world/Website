@@ -1,36 +1,57 @@
 import Link from "next/link";
 import { BridgeController } from "./ReleaseEffects";
 import "./release.css";
+import ReleaseHeader from "./ReleaseHeader";
 
 export default function ReleaseBridge() {
   return (
     <div className="saimor-release os-page">
       <BridgeController />
-      <section id="mora" className="system-zone">
-        <div className="system-grain"></div>
-        <div className="system-top wrap">
-          <div className="system-intro">
-            <div>
-              <span className="sys-label">SAIMÔR OS</span>
-              <h1>
-                Dein eigenes <span>Universum.</span>
-              </h1>
-            </div>
-            <div>
-              <p>
-                MÔRA wirkt im ganzen SAIMÔR OS. Sie öffnet passende Werkzeuge,
-                ordnet Fenster und bringt den Kontext für deine Aufgabe
-                zusammen.
-              </p>
-            </div>
-          </div>
-        </div>
+      <ReleaseHeader current="os" />
+      <section id="mora" className="system-zone" aria-labelledby="bridge-title">
         <div className="system-visual wrap">
-          <div id="os" className="desk-heading">
-            <span>Ein Blick in die Brücke</span>
-            <a className="desk-route" href="#mora-wirkung">
-              Wie MÔRA mitarbeitet ↓
-            </a>
+          <div className="bridge-intro">
+            <div>
+              <p className="sys-label">SAIMÔR OS</p>
+              <h1 id="bridge-title">Dein Arbeitsuniversum.</h1>
+            </div>
+            <p>
+              MÔRA bringt die passenden Fenster, Programme und Quellen für deine
+              Aufgabe zusammen. Probiere es auf der Brücke aus.
+            </p>
+          </div>
+          <div id="os" className="bridge-entry">
+            <div
+              className="bridge-views"
+              role="group"
+              aria-label="Ansicht wählen"
+            >
+              <button
+                type="button"
+                className="bridge-view"
+                data-bridge-mode="bridge"
+                aria-pressed="true"
+              >
+                Freie Brücke
+              </button>
+              <button
+                type="button"
+                className="bridge-view"
+                data-bridge-mode="day"
+                aria-pressed="false"
+              >
+                Tagesplanung
+              </button>
+              <button
+                type="button"
+                className="bridge-view"
+                data-bridge-mode="event"
+                aria-pressed="false"
+              >
+                Sommerfest
+              </button>
+            </div>
+            <p className="bridge-example">Demo mit Beispieldaten</p>
           </div>
           <div className="workstation" id="workstation" data-mode="bridge">
             <div className="systembar">
@@ -712,7 +733,7 @@ export default function ReleaseBridge() {
             </div>
           </div>
           <div className="study-note">
-            <span>Interaktive Vorschau mit Beispieldaten.</span>
+            <span>MÔRA öffnen oder ein Programm im Dock wählen.</span>
             <a href="https://hq.saimor.world">
               Zum echten OS{" "}
               <svg
