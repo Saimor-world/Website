@@ -41,6 +41,7 @@ export default function ReleaseMora() {
         <div className="mora-story-links">
           <Link href="/os?demo=mora#os">Beispiel ausprobieren ↗</Link>
           <Link href="/de/trust">Quellen und Zugriffsrechte ↗</Link>
+          <Link href="/demo">Separaten Demo-Arbeitsraum öffnen ↗</Link>
           <Link href="/mora/deep-view">Deep View entdecken ↗</Link>
         </div>
       </section>
