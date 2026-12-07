@@ -714,3 +714,99 @@
     line-height: 1.25;
   }
 }
+
+/* The bridge controls the work surface below it. */
+.saimor-release .os-bridge {
+  position: relative;
+  z-index: 3;
+  padding: clamp(10px, 2vw, 23px) clamp(12px, 3vw, 30px);
+  border-block: 1px solid #e8c9dd40;
+  background: linear-gradient(106deg, #393247, #35354c 72%, #3c4656);
+  color: #fff3e7;
+  scroll-margin-top: 12px;
+}
+.saimor-release .bridge-control-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+}
+.saimor-release .bridge-control-heading h2 {
+  font: 500 clamp(26px, 3.2vw, 38px)/1 var(--serif);
+  letter-spacing: -.03em;
+}
+.saimor-release .bridge-layout-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+}
+.saimor-release .bridge-layout-controls button {
+  min-height: 44px;
+  padding: 2px 6px;
+  border: 0;
+  border-bottom: 1px solid #c9b9d44f;
+  background: transparent;
+  color: #f3e5ef;
+  font-size: .79rem;
+}
+.saimor-release .bridge-layout-controls button[aria-pressed="true"] {
+  border-color: #e7c698;
+  color: #ffe4bb;
+}
+.saimor-release .os-bridge .desktop-bottom {
+  position: static;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  width: auto;
+  max-width: none;
+  padding: 7px 0;
+  border: 0;
+  border-top: 1px solid #e8c9dd29;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  transform: none;
+}
+.saimor-release .os-bridge .bridge-entry { margin: 0; }
+.saimor-release .os-bridge .dock-item span { font-size: .68rem; }
+.saimor-release .workstation .system-bottom {
+  min-height: 42px;
+}
+.saimor-release .workstation .system-bottom #desktop-feedback {
+  white-space: normal;
+}
+@media (min-width: 651px) {
+  .saimor-release .desktop[data-layout="tiles"] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
+    align-content: center;
+    align-items: start;
+    gap: 12px;
+    padding: 96px 24px 24px;
+    overflow: auto;
+  }
+  .saimor-release .desktop[data-layout="tiles"] .sys-window:not([hidden]) {
+    position: relative;
+    inset: auto !important;
+    width: auto;
+    max-width: none;
+    height: auto;
+    transform: none;
+  }
+}
+@media (max-width: 650px) {
+  .saimor-release .desktop[data-layout="tiles"] .sys-window:not([hidden]) {
+    top: 31% !important;
+    width: 94%;
+  }
+  .saimor-release .bridge-layout-controls { gap: 2px 8px; }
+  .saimor-release .os-bridge .dock-item {
+    width: clamp(44px, 13vw, 58px);
+  }
+  .saimor-release .os-bridge .dock-secondary button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

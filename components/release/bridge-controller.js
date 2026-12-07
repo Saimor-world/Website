@@ -13,6 +13,7 @@ export function mountBridge() {
     narrow = matchMedia("(max-width:650px)");
   const views = document.querySelectorAll("[data-bridge-mode]");
   const reset = document.getElementById("reset-desktop");
+  const arrange = document.getElementById("arrange-desktop");
   const taskLists = [...root.querySelectorAll("[data-task-list]")];
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let handover;
@@ -93,6 +94,7 @@ export function mountBridge() {
     on(w.querySelector("[data-min]"), "click", () => close(id));
     on(w.querySelector("[data-max]"), "click", () => {
       front(id);
+      if (desk.dataset.layout === "tiles") setArrangement(false);
       w.classList.toggle("maximized");
       announce(
         w.classList.contains("maximized")
@@ -107,6 +109,7 @@ export function mountBridge() {
         e.pointerType !== "mouse" ||
         e.target.closest("button") ||
         narrow.matches ||
+        desk.dataset.layout === "tiles" ||
         w.classList.contains("maximized")
       )
         return;
@@ -163,6 +166,18 @@ export function mountBridge() {
         w.style[k] = "";
     });
   }
+  function setArrangement(tiled) {
+    clearPositions();
+    desk.dataset.layout = tiled ? "tiles" : "free";
+    arrange.setAttribute("aria-pressed", String(tiled));
+  }
+  on(arrange, "click", () => {
+    const tiled = desk.dataset.layout !== "tiles";
+    setArrangement(tiled);
+    announce(
+      tiled ? "Offene Fenster sind angeordnet." : "Freie Fensteranordnung.",
+    );
+  });
   function context(mode) {
     clearPositions();
     root.dataset.mode = mode;
@@ -215,6 +230,9 @@ export function mountBridge() {
   on(reset, "click", () => {
     handover?.cancel();
     clearPositions();
+    setArrangement(false);
+    root.classList.remove("focused");
+    focus.setAttribute("aria-pressed", "false");
     root.dataset.mode = "bridge";
     taskLists.forEach((list) => {
       list.hidden = list.dataset.taskList !== "event";
@@ -238,7 +256,7 @@ export function mountBridge() {
     const on = root.classList.toggle("focused");
     focus.setAttribute("aria-pressed", String(on));
     if (on)
-      root.scrollIntoView({
+      document.getElementById("os").scrollIntoView({
         block: "start",
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
           ? "auto"
