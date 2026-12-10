@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import ResponsiveDetails from './ResponsiveDetails';
 import AmbientParticleField from './AmbientParticleField';
 
@@ -24,8 +25,8 @@ const COPY = {
     back: '← SAIMÔR',
     brandSub: '縁 · CREATIVE HOUSE BY SAIMÔR',
     eyebrow: 'YORI · CREATIVE HOUSE',
-    title: 'Ein Haus für deine Arbeit.\nNicht noch ein Dashboard.',
-    lead: 'YORI ist ein ruhiger, räumlicher Arbeitsort für Creator. Drei klare Räume — Schreibtisch, Werkstatt und Cash — halten Ideen, Schnitte, Verträge und verbundene Werkzeuge im selben Zusammenhang.',
+    title: 'Dein Studio,\nRaum für Raum.',
+    lead: 'Plane eigene Formate, arbeite mit deiner Crew an Kundenaufträgen und behalte im Blick, wofür du bezahlt wirst.',
     ruleBadge: 'Produktregel · Der Schreibtisch zeigt Arbeit, keine Kennzahlen',
     enterDemo: 'In den Raum eintreten',
     loginLabel: 'Mit Konto anmelden',
@@ -341,13 +342,13 @@ export default function YoriLanding({ locale }: Props) {
                 {c.eyebrow}
               </div>
               <h1 className="mt-6 whitespace-pre-line font-serif text-[clamp(2.85rem,5.6vw,5.6rem)] font-light leading-[.92] tracking-[-.04em] text-[#f4ecdf]">
-                <span data-yori-desktop>{c.title}</span><span data-yori-mobile className="hidden">{de ? 'Ein Haus für deine Arbeit.' : 'A house for your work.'}</span>
+                <span data-yori-desktop>{c.title}</span><span data-yori-mobile className="hidden">{de ? 'Dein Studio, Raum für Raum.' : 'A house for your work.'}</span>
               </h1>
             </div>
 
             <div className="lg:pb-2">
               <p className="max-w-xl text-[16px] leading-7 text-[#f4ecdf]/76 sm:text-[17px] sm:leading-8">
-                <span data-yori-desktop>{c.lead}</span><span data-yori-mobile className="hidden">{de ? 'Schreibtisch, Werkstatt und Cash. Drei Räume für Ideen, Entscheidungen und das, was daraus wird.' : 'Desk, workshop and cash. Three rooms for ideas, decisions and what comes next.'}</span>
+                <span data-yori-desktop>{c.lead}</span><span data-yori-mobile className="hidden">{de ? c.lead : 'Desk, workshop and cash. Three rooms for ideas, decisions and what comes next.'}</span>
               </p>
               <p data-yori-rule className="mt-4 font-mono text-[10px] uppercase tracking-[.18em] text-[#d6ad6d]">
                 {c.ruleBadge}
@@ -398,6 +399,34 @@ export default function YoriLanding({ locale }: Props) {
               </ResponsiveDetails>
             </div>
           </div>
+
+          {de && (
+            <section aria-labelledby="yori-desk-proof" className="mt-14 grid items-center gap-6 border-y border-[#f4ecdf]/15 py-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-10">
+              <div>
+                <p className="text-sm text-[#d6ad6d]">Auf dem Schreibtisch · Beispiel aus der Demo</p>
+                <h2 id="yori-desk-proof" className="mt-3 font-serif text-4xl leading-tight">
+                  Drei Reels, eine Story. Zu welchen Bedingungen?
+                </h2>
+                <p className="mt-4 max-w-md text-base leading-7 text-[#f4ecdf]/80">
+                  Northwind bietet 2.400 Euro und fragt nach unbegrenzten Nutzungsrechten.
+                  Angebot, Einschätzung deiner Crew und Antwortentwurf liegen zusammen.
+                  Du entscheidest, ob du zwölf Monate vorschlägst.
+                </p>
+                <a href={demoHref} className="mt-4 inline-flex min-h-11 items-center gap-2 text-[#f4ecdf] underline underline-offset-4">
+                  Den Schreibtisch in der Demo öffnen <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <Image
+                src="/release/yori-northwind-demo.jpg"
+                alt="YORI-Demoraum mit dem Northwind-Angebot auf dem Schreibtisch"
+                width={1440}
+                height={960}
+                loading="lazy"
+                unoptimized
+                className="h-auto w-full"
+              />
+            </section>
+          )}
 
           {/* ACTUAL YORI SPATIAL HOUSE STAGE */}
           <div className="mt-12">

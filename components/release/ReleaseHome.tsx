@@ -1,12 +1,12 @@
 import Link from "next/link";
 import ReleaseHeader from "./ReleaseHeader";
-import { RingDaylight } from "./ReleaseEffects";
+import { HomeDaylight } from "./ReleaseEffects";
 import "./release.css";
 
 export default function ReleaseHome() {
   return (
     <div id="home" className="saimor-release">
-      <RingDaylight />
+      <HomeDaylight />
       <section className="hero" aria-labelledby="headline">
         <img
           className="hero-photo"
@@ -26,7 +26,7 @@ export default function ReleaseHome() {
         <div className="hero-inner wrap">
           <div className="hero-copy">
             <h1 id="headline">
-              Make work <em>fun</em> again.
+              One founder. <em>A whole company.</em>
             </h1>
           </div>
         </div>
@@ -52,7 +52,7 @@ export default function ReleaseHome() {
       >
         <div className="wrap chapter-opening">
           <h2 id="chapter-title">
-            Arbeit gehört <em>zusammen.</em>
+            Build your business. <em>Not your overhead.</em>
           </h2>
         </div>
         <div className="core-scene">
@@ -70,9 +70,8 @@ export default function ReleaseHome() {
             <div className="core-caption">
               <span className="core-name">CORE</span>
               <p className="core-explain">
-                CORE hält fest, was deine Firma weiß, wer zuständig ist und wie
-                Entscheidungen entstanden sind. Diesen Zusammenhang nutzt MÔRA
-                im OS.
+                CORE hält Quellen, Zusagen und Entscheidungen zusammen. MÔRA
+                greift den Zusammenhang auf und bringt ihn an den Arbeitsplatz.
               </p>
             </div>
           </div>
@@ -114,8 +113,9 @@ export default function ReleaseHome() {
         <div className="orbit-proof wrap">
           <p className="orbit-proof-brand">SAIMÔR OS</p>
           <h2 id="home-orbit-title">
-            Die Arbeit gibt die <em>Ansicht vor.</em>
+            Your business. <em>Your world.</em>
           </h2>
+          <p className="orbit-proof-context">Im OS liegen der nächste Termin und offene Arbeit dort, wo du sie brauchst.</p>
           <Link
             className="orbit-proof-link"
             href="/os?demo=tag#os"

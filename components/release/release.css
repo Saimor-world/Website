@@ -885,3 +885,21 @@
     height: clamp(410px, 69svh, 650px);
   }
 }
+
+/* Founder headline: two deliberate lines where space allows, no hero animation. */
+.saimor-release#home .hero h1 {
+  font-size: clamp(56px, 8.25vw, 138px);
+  max-width: 13ch;
+  line-height: .96;
+}
+.saimor-release#home .hero h1 em { display: block; }
+@media (max-width:620px) {
+  .saimor-release#home .hero h1 { font-size: clamp(43px, 11vw, 68px); }
+}
+
+.saimor-release#home .orbit-proof-context {
+  max-width: 39ch;
+  margin: 0 auto 1rem;
+  color: #f2e4ec;
+  font-size: clamp(15px, 2vw, 18px);
+}
