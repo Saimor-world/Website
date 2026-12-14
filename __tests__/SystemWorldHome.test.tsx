@@ -12,12 +12,13 @@ describe('The SAIMÔR public arrival', () => {
     const de=locale==='de', prefix=de?'':'/en';
     const {container}=render(<SystemWorldHome locale={locale}/>);
     const hero=screen.getByRole('region',{name:/Make work\s*fun again/});
-    expect(hero.querySelectorAll('img')).toHaveLength(1);
+    expect(hero.querySelectorAll('img[data-world-art]')).toHaveLength(1);
     expect(hero.querySelector('img')).toHaveAttribute('src','/brand/evolution/world-daybreak.webp');
     expect(hero.querySelector('img')).toHaveAttribute('alt','');
     expect(hero.querySelector('canvas')).not.toBeInTheDocument();
+    expect(hero.querySelector('[data-hero-orb] img')).toHaveAttribute('src','/brand/worlds/mora-jade-light.webp');
     expect(screen.getAllByRole('heading',{level:1})).toHaveLength(1);
-    expect(screen.getByRole('link',{name:de?'SAIMÔR entdecken':'Discover SAIMÔR'})).toHaveAttribute('href','#products');
+    expect(screen.getByRole('link',{name:de?'Dem Faden folgen':'Follow the thread'})).toHaveAttribute('href','#products');
     expect(container.querySelector('#products')).toBeInTheDocument();
     for(const [name,href] of [
       [de?'MÔRA kennenlernen':'Meet MÔRA',prefix+'/mora'],

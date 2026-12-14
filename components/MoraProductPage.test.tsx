@@ -1,17 +1,30 @@
-import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import MoraProductPage from './MoraProductPage';
 
-describe('MÔRA second look', () => {
-  it.each([['de','Zeig mir den Unterschied','Heute empfängt das Atelier seine Gäste im Hof.'],['en','Show me the difference','Today the studio is welcoming guests in the courtyard.']] as const)('shows a quiet, bilingual example (%s)', (locale, prompt, intro) => {
-    const { container }=render(<MoraProductPage locale={locale}/>);
-    const scene=screen.getByTestId('mora-product');
-    expect(within(scene).getByText(intro)).toBeInTheDocument();
-    expect(scene.querySelector('summary')).toHaveTextContent(prompt);
-    expect(scene.querySelector('details')).not.toHaveAttribute('open');
-    expect(scene.querySelectorAll('figure svg')).toHaveLength(1);
-    expect(within(scene).getByText('MÔRA',{exact:true})).toBeInTheDocument();
-    expect(scene).not.toHaveTextContent(/Nora/i);
-    expect(container.querySelector('video, audio, iframe, form')).toBeNull();
+afterEach(cleanup);
+describe('MÔRA source review', () => {
+  it.each([
+    ['de', 'Quelle ansehen', 'Haupteingang', 'Hofeingang', 'Teamnotiz', 'Versand offen'],
+    ['en', 'View source', 'main entrance', 'courtyard entrance', 'Team note', 'Awaiting send'],
+  ] as const)('compares the draft with its sources without sending (%s)', (locale, prompt, old, next, source, status) => {
+    render(<MoraProductPage locale={locale} />);
+    const scene = screen.getByTestId('mora-product');
+    const details = scene.querySelector('details')!;
+    const summary = details.querySelector('summary')!;
+    expect(summary).toHaveTextContent(prompt);
+    expect(summary.querySelector('del')).toHaveTextContent(old);
+    expect(summary.querySelector('ins')).toHaveTextContent(next);
+    expect(details.open).toBe(false);
+    summary.click();
+    expect(details.open).toBe(true);
+    expect(within(details).getByText(source)).toBeVisible();
+    const evidence = details.querySelectorAll('blockquote');
+    expect(evidence[0]).toHaveTextContent(next);
+    expect(evidence[1]).toHaveTextContent(old);
+    summary.click();
+    expect(details.open).toBe(false);
+    expect(within(scene).getByText(status)).toBeVisible();
+    expect(scene.querySelector('form,iframe,video,audio')).toBeNull();
   });
 });

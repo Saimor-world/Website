@@ -12,7 +12,8 @@ describe('SAIMÔR editorial work pages', () => {
   ])('links the founder, direct contact and existing Studio anchors ($locale)', ({locale,about,contactPath,contact,email,studio,studioPath}) => {
     const {unmount} = render(<AboutFounder locale={locale}/>);
     expect(screen.getByRole('heading',{level:1,name:about})).toBeVisible();
-    expect(screen.getAllByText('Marius Fahrländer')).toHaveLength(1);
+    expect(screen.getByText('Marius')).toBeVisible();
+    expect(screen.getByText(/26, .*Stuttgart/)).toBeVisible();
     expect(screen.getByRole('link',{name:contact})).toHaveAttribute('href',contactPath);
     unmount();
     render(<ContactEditorial locale={locale}/>);

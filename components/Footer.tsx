@@ -2,7 +2,7 @@
 
 import BrandSigil from './BrandSigil';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ResponsiveDetails from './ResponsiveDetails';
 import ShareButton from '@/components/ShareButton';
 
@@ -10,6 +10,7 @@ type Locale = 'de' | 'en';
 type SystemStatus = 'checking' | 'available' | 'limited' | 'unknown';
 
 export default function Footer({ locale }: { locale: Locale }) {
+  const footer = useRef<HTMLElement>(null);
   const [year, setYear] = useState('2026');
   const [systemStatus, setSystemStatus] = useState<SystemStatus>('checking');
 
@@ -21,7 +22,7 @@ export default function Footer({ locale }: { locale: Locale }) {
     const controller = new AbortController();
     let active = true;
 
-    fetch('/api/health', { cache: 'no-store', signal: controller.signal })
+    const check = () => fetch('/api/health', { cache: 'no-store', signal: controller.signal })
       .then(async (response) => {
         const payload = (await response.json().catch(() => null)) as { ok?: boolean } | null;
         if (!active) return;
@@ -32,7 +33,15 @@ export default function Footer({ locale }: { locale: Locale }) {
         setSystemStatus('unknown');
       });
 
+    const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer?.disconnect();
+      void check();
+    }, {rootMargin:'320px'});
+    if (observer && footer.current) observer.observe(footer.current);
+    else void check();
     return () => {
+      observer?.disconnect();
       active = false;
       controller.abort();
     };
@@ -40,24 +49,24 @@ export default function Footer({ locale }: { locale: Locale }) {
 
   const c = locale === 'de'
     ? {
-        system: 'System', overview: 'Übersicht', about: 'Über uns', studio: 'Studio', entry: 'Wissenswertes', access: 'Zugang', legal: 'Rechtliches',
+        system: 'System', overview: 'Übersicht', about: 'Gründer', studio: 'Studio', entry: 'Wissenswertes', access: 'Zugang', legal: 'Rechtliches',
         trust: 'Sicherheit', imprint: 'Impressum', privacy: 'Datenschutz', terms: 'AGB', refund: 'Widerruf',
         tagline: 'Arbeitsraum, Kontext und KI in einem System.',
         status: {
           checking: 'Status wird geprüft',
-          available: 'System erreichbar',
-          limited: 'System eingeschränkt',
+          available: 'Website erreichbar',
+          limited: 'Website eingeschränkt',
           unknown: 'Status unbekannt',
         },
       }
     : {
-        system: 'System', overview: 'Overview', about: 'About', studio: 'Studio', entry: 'Reading room', access: 'Access', legal: 'Legal',
+        system: 'System', overview: 'Overview', about: 'Founder', studio: 'Studio', entry: 'Reading room', access: 'Access', legal: 'Legal',
         trust: 'Security', imprint: 'Imprint', privacy: 'Privacy', terms: 'Terms', refund: 'Refund',
         tagline: 'Workspace, context and AI in one system.',
         status: {
           checking: 'Checking system status',
-          available: 'System available',
-          limited: 'System limited',
+          available: 'Website available',
+          limited: 'Website limited',
           unknown: 'Status unknown',
         },
       };
@@ -82,7 +91,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       : 'bg-white/30';
 
   return (
-    <footer data-public-footer className="relative border-t border-[#ad8ba366] bg-[#faf1ec] px-5 py-10 text-[#34263d] sm:px-8 lg:px-10">
+    <footer ref={footer} data-public-footer className="relative border-t border-[#ad8ba366] bg-[#faf1ec] px-5 py-10 text-[#34263d] sm:px-8 lg:px-10">
       <div className="pointer-events-none absolute inset-0 opacity-[.35] [background-image:linear-gradient(rgba(52,38,61,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(52,38,61,.03)_1px,transparent_1px)] [background-size:44px_44px]" />
 
       <div className="relative mx-auto max-w-7xl">
@@ -127,7 +136,8 @@ export default function Footer({ locale }: { locale: Locale }) {
             <span>EU / REMOTE</span>
           </div>
 
-          <div className="flex items-center gap-3 [&_button]:!border-[#34263d]/15 [&_button]:!bg-[#34263d]/5 [&_button]:!text-[#34263d]">
+          <div className="flex flex-wrap items-center gap-3 [&_button]:!border-[#34263d]/15 [&_button]:!bg-[#34263d]/5 [&_button]:!text-[#34263d]">
+            <button type="button" className="min-h-11 px-3 text-xs" onClick={() => window.dispatchEvent(new Event('saimor-consent-open'))}>Cookies</button>
             <ShareButton locale={locale} />
             <div
               role="status"

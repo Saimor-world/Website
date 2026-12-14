@@ -11,27 +11,27 @@ import styles from './HomeEditorial.module.css';
 type Locale = 'de' | 'en';
 const copy = {
   de: {
-    promise: 'Post, Termine und Entscheidungen an einem ruhigen Ort. MÔRA hält den Faden.',
+    promise: 'SAIMÔR bringt Post, Aufgaben und Termine zusammen. MÔRA zeigt dir, wo du weitermachen kannst.',
     scroll: 'Dem Faden folgen', talk: 'Gespräch vereinbaren', moraLabel: 'MÔRA kennenlernen',
     thread: 'Arbeit, die im Zusammenhang bleibt.',
     threadLabel: 'Drei Wege durch SAIMÔR',
     turns: [['Den Überblick behalten', 'SAIMÔR OS', 'system'], ['Einen Auftrag umsetzen', 'YORI', 'atelier'], ['Etwas Neues entwickeln', 'Studio', 'studio']],
-    systemTitle: 'Ein Ort, an dem der Faden nicht reißt.',
-    systemIntro: 'In SAIMÔR OS bleibt sichtbar, was besprochen, entschieden und angefangen wurde.',
-    systemAction: 'MÔRA kennenlernen',
+    systemTitle: 'Was hat sich seit gestern geändert?',
+    systemIntro: 'Ein Kunde verschiebt den Termin. Deine Antwort ist schon geschrieben. In SAIMÔR OS siehst du die neue Nachricht neben deinem Entwurf und entscheidest, was du änderst.',
+    systemAction: 'Änderung am Beispiel ansehen',
     studioHeadline: 'Etwas Eigenes vor?',
     offers: [['Beratung','beratung'], ['Workshops','workshops'], ['Umsetzung','umsetzung']],
     contactHeading: 'Arbeit kann sich anders anfühlen.', contactNote: 'Erzähl uns, was sich ändern soll.', contactEyebrow: 'Im Gespräch', contactLink: 'Kontakt aufnehmen',
   },
   en: {
-    promise: 'Mail, appointments and decisions in one calm place. MÔRA keeps the thread.',
+    promise: 'SAIMÔR brings mail, tasks and meetings together. MÔRA shows you where to pick up.',
     scroll: 'Follow the thread', talk: 'Book a conversation', moraLabel: 'Meet MÔRA',
     thread: 'Keep the pieces of work connected.',
     threadLabel: 'Three paths through SAIMÔR',
     turns: [['Keep track of work', 'SAIMÔR OS', 'system'], ['Take a brief to delivery', 'YORI', 'atelier'], ['Make something new', 'Studio', 'studio']],
-    systemTitle: 'A place to pick up where you left off.',
-    systemIntro: 'SAIMÔR OS keeps conversations, decisions and work in progress together.',
-    systemAction: 'Meet MÔRA',
+    systemTitle: 'What changed since yesterday?',
+    systemIntro: 'A client moves a meeting. You’ve already drafted your reply. SAIMÔR OS shows the new message beside your draft so you can decide what to change.',
+    systemAction: 'See a change in context',
     studioHeadline: 'Something of your own in mind?',
     offers: [['Consulting','beratung'], ['Workshops','workshops'], ['Implementation','umsetzung']],
     contactHeading: 'Work can feel different.', contactNote: 'Tell us what you’d like to change.', contactEyebrow: 'In conversation', contactLink: 'Get in touch',
@@ -49,7 +49,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
   return (
     <div className={`${direction.home} ${styles.edition}`} data-home-globe data-public-edition="graphite">
       <section className={styles.hero} aria-labelledby="world-title" data-hero-section>
-        <Image src="/brand/evolution/world-daybreak.webp" alt="" fill priority sizes="100vw"
+        <Image src="/brand/evolution/world-daybreak.webp" alt="" fill priority fetchPriority="high" sizes="100vw"
           className={styles.terrain} data-world-art="" />
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
@@ -61,7 +61,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-        <Link className={styles.moraStar} href={`${mora}#zusammenhang`} aria-label={c.moraLabel} data-hero-orb>
+        <Link className={styles.moraStar} href={mora} aria-label={c.moraLabel} data-hero-orb>
           <span className={styles.moraHalo} aria-hidden="true" />
           <span className={styles.moraBody} aria-hidden="true"><MoraLight orbit priority /></span>
           <span className={styles.moraName} aria-hidden="true">MÔRA</span>
@@ -73,7 +73,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
       <section id="products" className={styles.threshold} aria-labelledby="thread-title">
         <div className={styles.thresholdInner}>
           <div className={styles.thresholdHeading}>
-            <p className={styles.imprint}>{de ? 'DER ROTE FADEN' : 'THE THREAD'}</p>
+            <p className={styles.imprint}>{de ? 'DREI WEGE' : 'THREE PATHS'}</p>
             <h2 id="thread-title">{c.thread}</h2>
           </div>
           <nav className={styles.wayfinding} aria-label={c.threadLabel}>

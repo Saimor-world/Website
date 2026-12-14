@@ -3,13 +3,13 @@ import { render, screen } from '@testing-library/react';
 import SaimorShowcase from './SaimorShowcase';
 
 describe('SaimorShowcase', () => {
-  it('offers three working journeys and identifies artwork as illustrative', () => {
+  it('offers three working journeys and describes the illustrative ink drawing', () => {
     render(<SaimorShowcase locale="de" />);
-    expect(screen.getByRole('heading', { name: /Ein Zusammenhang.*Mehr Raum für das Wesentliche/i })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Produkte/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /MÔRA im Detail entdecken/ }).getAttribute('href')).toBe('/mora');
     expect(screen.getByRole('link', { name: /Das YORI-Haus entdecken/ }).getAttribute('href')).toBe('/yori');
     expect(screen.getByRole('link', { name: /Studio entdecken/ }).getAttribute('href')).toBe('/studio');
-    expect(screen.getByRole('img', { name: /Prinzipdarstellung · keine Live-Daten/ })).toBeTruthy();
+    expect(screen.getByRole('img', { name: /Tuschezeichnung/ })).toBeTruthy();
   });
 
   it('preserves English product routes', () => {

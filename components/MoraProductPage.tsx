@@ -59,6 +59,7 @@ export default function MoraProductPage({ locale }: { locale: keyof typeof copy 
               <span className={styles.invitationFoot}>
                 <span className={styles.mora}>{c.change}</span>
                 <span className={styles.reveal}>{c.reveal}</span>
+                <span className={styles.hideSource}>{locale==='de'?'Quelle schließen':'Hide source'}</span>
               </span>
             </summary>
             <div className={styles.depth}>

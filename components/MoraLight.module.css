@@ -12,3 +12,6 @@
 .soft .stone{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 50%,transparent 74%);mask-image:radial-gradient(circle at 50% 50%,#000 50%,transparent 74%)}
 .soft .rim{background:radial-gradient(ellipse at 50% 80%,#ffcfb4ee 0 30%,#efd08a66 50%,transparent 70%);mix-blend-mode:screen}
 .soft .setting{filter:saturate(1.05)}
+/* Clip the transparent halo from the original render inside the gold setting. */
+.setting{overflow:hidden}
+.stone{transform:scale(1.47)}

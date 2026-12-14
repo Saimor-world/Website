@@ -117,13 +117,13 @@
 .moraStar:focus-visible{outline:2px solid #fff1df;outline-offset:8px}
 .dawnEdge{position:absolute;z-index:1;left:0;right:0;bottom:-1px;height:clamp(170px,27svh,300px);pointer-events:none;background:linear-gradient(180deg,#f7e0d000 0%,#f2c4ae38 24%,#f6d6c4a8 56%,#f7e0d0f0 86%,#f7e0d0 100%)}
 @media(prefers-reduced-motion:no-preference){
- .moraStar{animation:moraRise 3.4s cubic-bezier(.16,.8,.24,1) both}
- .moraBody{animation:moraBreath 7s ease-in-out 3.4s infinite alternate}
- .moraHalo{animation:moraHalo 7s ease-in-out 3.4s infinite alternate}
+ .moraStar{animation:moraRise 1.6s cubic-bezier(.16,.8,.24,1) both}
+ .moraBody{animation:moraBreath 3.3s ease-in-out 1.6s 1}
+ .moraHalo{animation:moraHalo 3.3s ease-in-out 1.6s 1}
 }
 @keyframes moraRise{from{opacity:0;transform:translateY(34px) scale(.82)}to{opacity:1;transform:none}}
-@keyframes moraBreath{from{transform:scale(1)}to{transform:scale(1.055)}}
-@keyframes moraHalo{from{opacity:.72;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+@keyframes moraBreath{50%{transform:translateY(-4px) scale(1.035)}}
+@keyframes moraHalo{50%{opacity:.76;transform:scale(1.04)}}
 @media(min-width:761px){.hero{--orb:84px;--orb-x:78%;--orb-y:30%}.moraName{font-size:11px}.heroActions{margin-top:26px}.heroInner{padding-bottom:clamp(140px,20svh,240px)}}
 
 /* Hell ab hier: das Morgenlicht läuft in den ersten hellen Abschnitt aus. */
@@ -134,3 +134,19 @@
 .wayfinding a:hover{background:#b0626f14}
 .wayfinding small{color:#7a5368}
 .turnIndex,.wayfinding svg{color:#a65b6f}
+
+/* The first stone starts the tour. Keep the second route a quiet text link. */
+.hero .heroActions .talk{background:#ffdfca;color:#36243f;font-weight:650;font-size:15px;min-height:48px;padding:0 24px;border-radius:var(--org-step);text-shadow:none;box-shadow:0 4px 24px #29173329}
+.hero .heroActions .talk:hover{background:#fff1df;text-decoration:none}
+.hero .heroActions .down{font-size:15px;color:#fff9ef}
+.hero .heroPromise{max-width:39ch;text-wrap:pretty}
+.hero .heroActions{gap:10px 24px}
+.hero .moraName{font-size:12px;line-height:1.35;color:#fff8e4;text-shadow:0 1px 3px #201324,0 0 7px #201324}
+@media(max-width:760px){
+ .hero .heroActions{gap:10px 16px}
+ .hero .heroActions .talk{padding-inline:16px;font-size:14px}
+ .hero .heroActions .down{font-size:14px}
+ .hero .heroPromise{max-width:min(35ch,88%);font-size:16px}
+ .hero .heroInner{padding-bottom:clamp(96px,15svh,155px)}
+}
+@media(max-width:370px){.hero .heroActions{flex-direction:column;align-items:start}}

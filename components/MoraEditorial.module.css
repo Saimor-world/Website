@@ -157,3 +157,18 @@
  .seam{width:76px;height:76px;left:86%;top:clamp(260px,43svh,380px);transform:translate(-50%,-42%)}
  .seamThread{width:100px;height:150px;transform:translate(-20%,0)}
 }
+
+/* Anchor Jade on the paper side, with the thread fastened to its lower edge. */
+.hero .seam{--size:clamp(64px,5.6vw,92px);width:var(--size);height:var(--size);left:43%;top:54%;transform:translate(-72%,-50%)}
+.hero .seamThread{top:88%;transform:translateX(-37.5%)}
+.hero .heroCopy{max-width:35vw}
+.hero .heroCopy h1{font-size:clamp(54px,6.6vw,108px);line-height:1.01}
+@media(max-width:760px){
+ .hero .heroCopy{max-width:none}
+ .hero .heroCopy h1{font-size:clamp(44px,12.5vw,71px);max-width:9ch}
+ .hero .seam{left:86%;top:clamp(260px,43svh,380px);transform:translate(-50%,-52%);--size:clamp(50px,14vw,68px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .seamOrb{animation:drift 4.8s ease-in-out 1}
+ @keyframes drift{50%{transform:translate(3px,-6px) scale(1.035)}}
+}

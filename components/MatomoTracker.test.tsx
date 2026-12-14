@@ -39,16 +39,16 @@ it('starts on same-tab consent, strips private URLs, tracks navigation once, and
   expect(window._paq).toContainEqual(['forgetConsentGiven']);
   expect(window._paq).toContainEqual(['disableHeartBeatTimer']);
 });
-it('counts once through the actual providers and never queues private URLs after revocation', () => {
+it('counts once in the opt-in tracker and never queues private URLs after revocation', () => {
   localStorage.setItem('analytics_enabled', 'true');
-  const { rerender } = render(<ClientProviders />);
+  const { rerender } = render(<MatomoTracker />);
   expect(window._paq?.filter(command => command[0] === 'trackPageView')).toHaveLength(1);
   expect(JSON.stringify(window._paq)).not.toMatch(/private-name|secret|token/);
   act(() => {
     localStorage.setItem('analytics_enabled', 'false');
     window.dispatchEvent(new Event('saimor-consent-change'));
   });
-  route.path = '/de/mora'; rerender(<ClientProviders />);
+  route.path = '/de/mora'; rerender(<MatomoTracker />);
   expect(window._paq?.filter(command => command[0] === 'trackPageView')).toHaveLength(1);
   act(() => {
     localStorage.setItem('analytics_enabled', 'true');
@@ -56,4 +56,11 @@ it('counts once through the actual providers and never queues private URLs after
   });
   expect(window._paq?.filter(command => command[0] === 'trackPageView')).toHaveLength(2);
   expect(JSON.stringify(window._paq)).not.toMatch(/private-name|secret|token/);
+});
+
+it('keeps Matomo disconnected from the public preview even with stored consent', () => {
+  localStorage.setItem('analytics_enabled', 'true');
+  render(<ClientProviders />);
+  expect(window._paq).toBeUndefined();
+  expect(document.querySelector('script[data-saimor-analytics]')).toBeNull();
 });

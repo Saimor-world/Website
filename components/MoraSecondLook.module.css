@@ -107,7 +107,7 @@
   height: .95rem;
   margin-right: .55rem;
   border-radius: 50%;
-  background: #d7efe3 url('/brand/worlds/mora-jade-sphere.webp') center / cover no-repeat;
+  background: #d7efe3 url('/brand/worlds/mora-jade-light.webp') center / 147% no-repeat;
   box-shadow: 0 0 0 1.2px #efd08a, 0 0 8px 1px #c9fbe08c;
 }
 
@@ -156,3 +156,5 @@
   .invitation { transition: none; }
   .layers[open] .invitation { transform: none; }
 }
+.hideSource,.layers[open] .reveal{display:none}
+.layers[open] .hideSource{display:inline;font-size:14px;text-decoration:underline;text-underline-offset:4px}

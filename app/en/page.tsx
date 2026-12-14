@@ -1,28 +1,11 @@
-import type { Metadata } from 'next';
+import { publicMetadata } from '@/lib/publicMetadata';
 import LivingForestWorld from '@/components/LivingForestWorld';
 
-const PAGE_TITLE = 'SAIMÔR – Make work fun again.';
-const PAGE_DESCRIPTION = 'SAIMÔR is a workspace for teams that keeps knowledge, tasks and decisions together. Explore MÔRA, YORI and Studio.';
-
-export const metadata: Metadata = {
-  title: { absolute: PAGE_TITLE },
-  description: PAGE_DESCRIPTION,
-  openGraph: {
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    url: '/en',
-    siteName: 'SAIMÔR',
-    images: ['/brand/evolution/share-saimor-en.jpg'],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    images: ['/brand/evolution/share-saimor-en.jpg'],
-  },
-};
+export const metadata = publicMetadata(
+  'en', { de: '/de', en: '/en' },
+  'SAIMÔR – Make work fun again.',
+  'SAIMÔR OS brings mail, tasks and meetings together. See how MÔRA highlights changes, YORI helps manage client projects and Studio brings ideas to life.',
+);
 
 export default function Page() {
   return (

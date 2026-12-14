@@ -1,9 +1,10 @@
+import { publicMetadata } from '@/lib/publicMetadata';
 import StudioWorld from '@/components/StudioWorld';
 
-export const metadata = {
-  title: 'Studio – Consulting, workshops and implementation',
-  description: 'SAIMÔR Studio: make sense of AI, design better workflows together and build meaningful prototypes.',
-  alternates: { canonical: '/en/studio', languages: { de: '/studio', en: '/en/studio' } },
-};
+export const metadata = publicMetadata(
+  'en', { de: '/studio', en: '/en/studio' },
+  'Studio – Consulting, workshops and implementation | SAIMÔR',
+  'SAIMÔR Studio helps your team explore AI, work through practical questions in workshops and build prototypes for everyday work.',
+);
 
 export default function StudioPage() { return <StudioWorld locale="en" />; }

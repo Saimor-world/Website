@@ -24,6 +24,12 @@ beforeEach(() => {
   mocks.fetch.mockReset();
   mocks.push.mockReset();
   vi.stubGlobal('fetch', mocks.fetch);
+  vi.stubGlobal('IntersectionObserver', class {
+    constructor(private callback: IntersectionObserverCallback) {}
+    observe(target: Element) { this.callback([{ target, isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver); }
+    disconnect() {}
+    unobserve() {}
+  });
 });
 
 afterEach(() => {
