@@ -190,3 +190,13 @@ a[href*="/login"]{border-radius:var(--org-step)!important}
 @media(prefers-reduced-motion:reduce){
  [data-public-site] *,[data-public-site] *::before,[data-public-site] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* 404 is a light page: dark header text, like Kontakt and Gründer. */
+body:has([data-not-found]) [data-public-header] nav a,
+body:has([data-not-found]) [data-header-wordmark] span{color:#34263d!important}
+body:has([data-not-found]) [data-public-header] a[aria-label^="Switch language"]{color:#34263d!important;border-color:#34263d33!important;background:#34263d0d!important}
+
+/* Wissenswertes: Kiesel und Kiesel-Knöpfe statt Rechtecke. */
+main[class*="PublicDirection_entry"] :is(section,div,a,article)[class*="rounded-2xl"],
+main[class*="PublicDirection_entry"] :is(section,div)[class*="rounded-\[2rem\]"]{border-radius:var(--org-card)!important}
+main[class*="PublicDirection_entry"] :is(a,button)[class*="rounded-xl"]{border-radius:var(--org-step)!important}

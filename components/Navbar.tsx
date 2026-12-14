@@ -136,7 +136,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
               : 'md:border-transparent md:bg-transparent')
           }`}>
             <Link href={homeHref} data-header-brand className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#17392a]/15 bg-[#17392a]/90' : 'border-[#c4dfca]/25 bg-[#0d3024]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
-              <span className="block h-9 w-9 shrink-0"><BrandSigil priority /></span>
+              <span className="block h-9 w-9 shrink-0"><BrandSigil priority decorative /></span>
               <span data-header-wordmark className="hidden sm:block">
                 <span className={`block font-serif text-lg font-light leading-none tracking-[.075em] ${isLightPage ? 'text-[#17392a]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
               </span>

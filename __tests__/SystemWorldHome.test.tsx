@@ -27,7 +27,7 @@ describe('The SAIMÔR public arrival', () => {
       ['Workshops',prefix+'/studio#workshops'],
       [de?'Umsetzung':'Implementation',prefix+'/studio#umsetzung'],
       [de?'Kontakt aufnehmen':'Get in touch',de?'/de/kontakt':'/en/contact'],
-    ]) expect(screen.getByRole('link',{name,exact:true})).toHaveAttribute('href',href);
+    ]) expect(screen.getByRole('link',{name})).toHaveAttribute('href',href);
     const closing=screen.getByRole('region',{name:de?'Arbeit kann sich anders anfühlen.':'Work can feel different.'});
     expect(closing.previousElementSibling).toHaveAttribute('id','studio');
     expect(closing.querySelector('img')).toHaveAttribute('src','/brand/evolution/ink-river.webp');

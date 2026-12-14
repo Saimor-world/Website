@@ -25,7 +25,7 @@ describe('Navbar logo treatment', () => {
   it('does not box the seal in a flat white tile', () => {
     render(<Navbar locale="de" />);
 
-    const seal = screen.getByAltText('Saimôr');
+    const seal = screen.getByRole('link', { name: 'Saimôr Startseite' }).querySelector('img')!;
     const container = seal.parentElement;
 
     expect(container?.className ?? '').not.toMatch(/\bbg-white\b/);
@@ -34,7 +34,7 @@ describe('Navbar logo treatment', () => {
   it('uses the approved master without a navbar-specific blend mode', () => {
     render(<Navbar locale="de" />);
 
-    const seal = screen.getByAltText('Saimôr');
+    const seal = screen.getByRole('link', { name: 'Saimôr Startseite' }).querySelector('img')!;
 
     expect(seal.getAttribute('src')).toBe('/brand/saimor-sigil-restored-v1.webp');
     expect(seal.className).not.toMatch(/mix-blend-screen/);

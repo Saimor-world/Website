@@ -98,7 +98,7 @@ export default function Footer({ locale }: { locale: Locale }) {
         <div data-footer-grid className="grid gap-10 border-b border-[#ad8ba366] pb-10 md:grid-cols-[1.2fr_.8fr_.8fr]">
           <div data-footer-brand>
             <Link href={homeHref} className="inline-flex items-center gap-3">
-              <span className="block h-11 w-11 shrink-0"><BrandSigil /></span>
+              <span className="block h-11 w-11 shrink-0"><BrandSigil decorative /></span>
               <span>
                 <span className="block font-serif text-2xl font-light leading-none text-[#34263d]">Saimôr</span>
               </span>
