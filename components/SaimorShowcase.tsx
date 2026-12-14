@@ -39,6 +39,7 @@ export default function SaimorShowcase({ locale }: { locale: Locale }) {
     <section id="products" className={styles.section} data-evolution="gallery" aria-labelledby="products-title">
       <div className={styles.inner}>
         <h2 id="products-title" className="sr-only">{locale === 'de' ? 'Produkte' : 'Products'}</h2>
+        <Link className={styles.featureLink} href={locale === "de" ? "/studio" : "/en/studio"}>{locale === "de" ? "Studio entdecken" : "Explore Studio"}<ArrowUpRight size={18} aria-hidden /></Link>
 
         <article className={`${styles.feature} ${styles.mora}`} data-evolution="mora-story">
           <div className={styles.featureCopy}>

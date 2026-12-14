@@ -5,6 +5,7 @@ import CookieBanner from '@/components/CookieBanner';
 const route = vi.hoisted(() => ({ path: '/de' }));
 vi.mock('next/navigation', () => ({ usePathname: () => route.path }));
 vi.mock('framer-motion', () => ({
+  useReducedMotion: () => true,
   AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
   motion: {
     aside: ({ children, initial: _initial, animate: _animate, exit: _exit, transition: _transition, ...props }: any) => <aside {...props}>{children}</aside>,

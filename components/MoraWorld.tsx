@@ -19,7 +19,7 @@ export default function MoraWorld({
 }) {
   return (
     <span className={styles.world} data-mora-scene={scene} aria-hidden="true">
-      <Image className={styles.river} src="/brand/evolution/world-daybreak.webp" alt="" fill sizes={sizes} priority={priority} />
+      <Image className={styles.river} src={scene === 'plain' ? '/brand/evolution/river-valley.webp' : '/brand/evolution/world-daybreak.webp'} unoptimized={scene === 'plain'} alt="" fill sizes={sizes} priority={priority} />
       {scene === 'dawn' ? (
         <>
           <span className={styles.tint} />

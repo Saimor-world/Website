@@ -37,11 +37,11 @@ export function MoraLight({
       <span className={styles.setting}>
         <Image
           className={styles.stone}
-          src="/brand/worlds/mora-jade-sphere.webp"
+          src="/brand/worlds/mora-jade-light.webp"
           alt=""
           width={512}
           height={512}
-          sizes="(max-width: 760px) 40vw, 280px"
+          sizes="(max-width: 760px) 96px, 144px"
           priority={priority}
           draggable={false}
         />

@@ -71,24 +71,16 @@
 }
 
 .sentence {
-  display: block;
-  font: clamp(1.55rem, 3.2vw, 2.85rem)/1.22 Georgia, serif;
-  letter-spacing: -.035em;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr));
+  gap: 1.4rem;
+  font: clamp(1.45rem, 2.2vw, 2.1rem)/1.22 Georgia, serif;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
   margin: .65em 0 1em;
 }
-
-.sentence del {
-  color: #6b5861;
-  text-decoration-color: #9c6570;
-  text-decoration-thickness: 1px;
-}
-
-.sentence ins {
-  color: #17593e;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
-}
+.sentence .label { display: block; margin-bottom: .65rem; }
+.sentence > span:last-child { color: #17593e; }
 
 .invitationFoot,
 .status {
@@ -107,7 +99,7 @@
   height: .95rem;
   margin-right: .55rem;
   border-radius: 50%;
-  background: #d7efe3 url('/brand/worlds/mora-jade-sphere.webp') center / cover no-repeat;
+  background: #d7efe3 url('/brand/worlds/mora-jade-light.webp') center / 147% no-repeat;
   box-shadow: 0 0 0 1.2px #efd08a, 0 0 8px 1px #c9fbe08c;
 }
 
@@ -156,3 +148,5 @@
   .invitation { transition: none; }
   .layers[open] .invitation { transform: none; }
 }
+.hideSource,.layers[open] .reveal{display:none}
+.layers[open] .hideSource{display:inline;font-size:14px;text-decoration:underline;text-underline-offset:4px}

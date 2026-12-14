@@ -32,7 +32,7 @@ const COPY = {
 
 export default function MoraLandingPage({ locale, children }: Props) {
   const c = COPY[locale];
-  return <main className={`${styles.page} ${direction.welcomeMora}`} data-editorial-page="mora">
+  return <div className={`${styles.page} ${direction.welcomeMora}`} data-editorial-page="mora">
     <section className={styles.hero} aria-labelledby="mora-hero-title">
       <figure className={styles.art} data-mora-art data-image-line="photo">
         <MoraWorld scene="plain" priority sizes="(max-width: 760px) 100vw, 58vw" />
@@ -75,5 +75,5 @@ export default function MoraLandingPage({ locale, children }: Props) {
         </details>
       </div>
     </section>
-  </main>;
+  </div>;
 }

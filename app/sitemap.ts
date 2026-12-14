@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://saimor.world';
+  const base = 'https://www.saimor.world';
   const now = new Date();
 
   return [

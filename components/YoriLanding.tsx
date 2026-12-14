@@ -51,7 +51,7 @@ export default function YoriLanding({ locale }: Props) {
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
           <header data-yori-top className="flex items-center justify-between border-b border-[#f4ecdf]/10 pb-5">
-            <Link href={de ? '/yori' : '/en/yori'} aria-label={de ? 'YORI Start' : 'YORI home'} data-yori-signature className="flex min-h-11 flex-col items-start justify-center">
+            <Link href="#yori-house-stage" aria-label={`YORI · ${c.brandSub}`} data-yori-signature className="flex min-h-11 flex-col items-start justify-center">
               <Image src="/brand/yori/zwischenraum-lockup.svg" alt="" width={154} height={48} priority />
               <span>{c.brandSub}</span>
             </Link>

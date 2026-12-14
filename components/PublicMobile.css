@@ -1,6 +1,5 @@
 /* Public marketing surfaces only. Account, owner and client worlds are excluded. */
 @media(max-width:767px){
- html[data-public-ready="true"]{scroll-padding-top:88px}
  [data-public-site]{--mobile-gutter:22px}
  [data-public-header][data-scrolled="true"]{background:linear-gradient(180deg,#071910f7 0%,#0b261ff0 46%,#0b261fbb 74%,#0b261f00 100%);-webkit-backdrop-filter:blur(16px) saturate(1.08);backdrop-filter:blur(16px) saturate(1.08);padding-bottom:22px}
  [data-public-header][data-scrolled="true"][data-light="true"]{background:linear-gradient(#f4f1e8,#f4f1e8ed 78%,#f4f1e800);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}

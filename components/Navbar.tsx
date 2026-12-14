@@ -3,7 +3,7 @@
 import BrandSigil from './BrandSigil';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LogIn, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { MatomoEvents } from '@/lib/matomo';
 import { localizedLegalHref } from '@/lib/legal-routes';
@@ -39,14 +39,14 @@ export default function Navbar({ locale }: { locale: Locale }) {
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const links = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a,button') || []);
-    links()[0]?.focus();
+    links()[1]?.focus();
     const keyboard = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         toggleRef.current?.focus();
       }
       if (event.key !== 'Tab') return;
-      const items = [toggleRef.current, ...links()].filter(Boolean) as HTMLElement[];
+      const items = links();
       if (event.shiftKey && document.activeElement === items[0]) {
         event.preventDefault(); items.at(-1)?.focus();
       } else if (!event.shiftKey && document.activeElement === items.at(-1)) {
@@ -107,16 +107,13 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const homeHref = `/${locale}`;
   const isHome = pathname === homeHref || (locale === 'de' && pathname === '/');
   const anchorHref = (id: string) => (isHome ? `#${id}` : `${homeHref}#${id}`);
-  const moraHref = locale === 'de' ? '/mora' : '/en/mora';
-  const loginHref = `/login?callbackUrl=%2Faccount%2Fbridge${locale === 'en' ? '&lang=en' : ''}`;
 
   const copy = locale === 'de'
-    ? { system: 'Produkte', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Über uns', login: 'Zugang', menu: 'Menü' }
-    : { system: 'Products', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'About', login: 'Access', menu: 'Menu' };
+    ? { system: 'Produkte', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Gründer', menu: 'Menü' }
+    : { system: 'Products', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Founder', menu: 'Menu' };
 
   const navItems = [
     { href: anchorHref('products'), label: copy.system },
-    { href: moraHref, label: copy.mora },
     { href: locale === 'de' ? '/yori' : '/en/yori', label: copy.yori },
     { href: locale === 'de' ? '/studio' : '/en/studio', label: copy.studio },
     { href: locale === 'de' ? '/de/ueber' : '/en/about', label: copy.about },
@@ -136,8 +133,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
               ? 'md:border-[#b8dbc5]/[0.18] md:bg-[#10251c]/[.92] md:shadow-[0_8px_24px_rgba(3,15,10,.16)]'
               : 'md:border-transparent md:bg-transparent')
           }`}>
-            <Link href={homeHref} data-header-brand className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#17392a]/15 bg-[#17392a]/90' : 'border-[#c4dfca]/25 bg-[#0d3024]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => track('Saimôr')}>
-              <span className="block h-9 w-9 shrink-0"><BrandSigil priority /></span>
+            <Link href={homeHref} data-header-brand className={`group flex h-12 w-12 items-center justify-center rounded-full border shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl md:h-auto md:w-auto md:justify-start md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none ${isLightPage ? 'border-[#17392a]/15 bg-[#17392a]/90' : 'border-[#c4dfca]/25 bg-[#0d3024]/90'}`} aria-label={locale === 'de' ? 'Saimôr Startseite' : 'Saimôr home'} onClick={() => { window.dispatchEvent(new CustomEvent('saimor-logo-click')); track('Saimôr'); }}>
+              <span className="block h-9 w-9 shrink-0"><BrandSigil priority decorative /></span>
               <span data-header-wordmark className="hidden sm:block">
                 <span className={`block font-serif text-lg font-light leading-none tracking-[.075em] ${isLightPage ? 'text-[#17392a]' : 'text-[#f5f3e9]'}`}>SAIMÔR</span>
               </span>
@@ -145,7 +142,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
             <nav className="hidden items-center gap-1 md:flex" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => track(item.label)} className={`px-3 py-2 font-mono text-[12px] font-semibold uppercase tracking-[.14em] transition ${isLightPage ? 'text-[#17392a]/70 hover:text-[#17392a]' : 'text-[#d9eadf]/70 hover:text-[#fffdf2]'}`}>
+                <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined} onClick={() => track(item.label)} className={`px-3 py-2 font-mono text-[12px] font-semibold uppercase tracking-[.14em] transition ${isLightPage ? 'text-[#17392a]/70 hover:text-[#17392a]' : 'text-[#d9eadf]/70 hover:text-[#fffdf2]'}`}>
                   {item.label}
                 </Link>
               ))}
@@ -155,13 +152,10 @@ export default function Navbar({ locale }: { locale: Locale }) {
               <ScrollAmbient locale={locale} embedded />
               <Link href={getSwitchHref()} className={`hidden h-9 min-w-9 items-center justify-center border px-2 font-mono text-[12px] font-semibold tracking-[.1em] transition sm:flex ${isLightPage ? 'border-[#17392a]/20 bg-[#17392a]/8 text-[#17392a]/70 hover:border-[#17392a]/40 hover:text-[#17392a]' : 'border-[#a8cdb5]/20 bg-[#18382b]/62 text-[#e4eee7]/70 hover:border-[#b6d9c3]/34 hover:text-white'}`} aria-label={`Switch language to ${otherLocale.toUpperCase()}`}>{otherLocale.toUpperCase()}</Link>
 
-              <a href={loginHref} className={`hidden h-9 items-center gap-2 border px-3 font-mono text-[12px] font-semibold uppercase tracking-[.1em] transition lg:flex ${isLightPage ? 'border-[#17392a]/20 bg-[#17392a]/8 text-[#17392a]/70 hover:border-[#17392a]/40 hover:text-[#17392a]' : 'border-[#a8cdb5]/20 bg-[#18382b]/62 text-[#e4eee7]/70 hover:border-[#b6d9c3]/34 hover:text-white'}`} onClick={() => track(copy.login)}>
-                <LogIn className="h-3.5 w-3.5" />{copy.login}
-              </a>
 
 
 
-              <button ref={toggleRef} type="button" onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#0d3024]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
+              <button ref={toggleRef} type="button" onClick={() => setMenuOpen((value) => !value)} className="grid h-12 w-12 place-items-center rounded-full border border-[#c7dfcf]/28 bg-[#0d3024]/90 text-[#f2f7f3]/92 shadow-[0_7px_22px_rgba(3,21,12,.34)] backdrop-blur-xl transition hover:border-[#e5e6bf]/60 hover:text-white md:hidden" aria-expanded={menuOpen} aria-haspopup="dialog" aria-controls="saimor-mobile-menu" aria-label={locale === 'de' ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : (menuOpen ? 'Close menu' : 'Open menu')}>
                 {menuOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
               </button>
             </div>
@@ -171,6 +165,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
       {menuOpen && (
         <div ref={menuRef} id="saimor-mobile-menu" role="dialog" aria-modal="true" aria-label={copy.menu} className="fixed inset-0 z-40 overflow-y-auto bg-[#18392b] px-5 pb-8 pt-24 md:hidden">
+          <button type="button" className="sr-only focus:not-sr-only" onClick={() => {setMenuOpen(false);toggleRef.current?.focus()}}>{locale === 'de' ? 'Menü schließen' : 'Close menu'}</button>
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_4%_12%,rgba(116,190,139,.27),transparent_34%),radial-gradient(ellipse_at_96%_18%,rgba(102,166,121,.24),transparent_35%),radial-gradient(ellipse_at_50%_88%,rgba(79,143,101,.18),transparent_42%),linear-gradient(180deg,#1a402f_0%,#153529_52%,#1a3b2d_100%)]" />
           <div className="pointer-events-none absolute left-1/2 top-[35%] h-72 w-72 -translate-x-1/2 rounded-full border border-[#e8d394]/30" />
           <div className="pointer-events-none absolute left-1/2 top-[35%] h-48 w-48 -translate-x-1/2 translate-y-12 rounded-full border border-[#9ad4bc]/25" />
@@ -180,7 +175,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
             <nav className="mt-7 border-t border-[#cce0d2]/22">
               {navItems.map((item, index) => (
-                <Link key={item.href} href={item.href} onClick={() => { setMenuOpen(false); track(item.label); }} className="flex items-center justify-between border-b border-[#cce0d2]/20 py-4">
+                <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined} onClick={() => { setMenuOpen(false); track(item.label); }} className="flex items-center justify-between border-b border-[#cce0d2]/20 py-4">
                   <span className="font-serif text-[32px] font-light tracking-[-.03em] text-[#fbfbf4]">{item.label}</span>
                   <span className="font-mono text-[12px] tracking-[.18em] text-[#d5e4d9]/62">0{index + 1}</span>
                 </Link>
@@ -189,11 +184,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
             <div className="mt-auto grid gap-2">
 
-              <div className="grid grid-cols-2 gap-2">
-                <a href={loginHref} className="flex min-h-12 items-center justify-center gap-2 border border-[#c7dfcf]/24 bg-[#204636]/72 text-xs font-semibold text-[#eef5ef]/86">
-                  <LogIn className="h-3.5 w-3.5" />{copy.login}
-                </a>
-                <Link href={getSwitchHref()} className="flex min-h-12 items-center justify-center border border-[#c7dfcf]/24 bg-[#204636]/72 font-mono text-[12px] font-semibold tracking-[.18em] text-[#eef5ef]/82">{otherLocale.toUpperCase()}</Link>
+              <div className="flex justify-center">
+                <Link href={getSwitchHref()} aria-label={locale === "de" ? "Zu Englisch wechseln" : "Switch to German"} className="flex min-h-12 min-w-12 items-center justify-center border border-[#c7dfcf]/24 bg-[#204636]/72 font-mono text-[12px] font-semibold tracking-[.18em] text-[#eef5ef]/82">{otherLocale.toUpperCase()}</Link>
               </div>
             </div>
           </div>

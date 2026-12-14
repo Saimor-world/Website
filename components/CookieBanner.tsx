@@ -1,7 +1,7 @@
 'use client';
 import { usePublicLocale } from '@/lib/use-public-locale';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Eye, EyeOff, Shield, X } from 'lucide-react';
@@ -47,11 +47,23 @@ export default function CookieBanner() {
   const locale = usePublicLocale();
   const copy = COPY[locale];
 
+  const reduced = useReducedMotion();
+  const opener = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const reopen = () => {
+      opener.current = document.activeElement as HTMLElement;
+      setAnalyticsEnabled(localStorage.getItem('analytics_enabled') === 'true');
+      setShowDetails(true);
+      setIsVisible(true);
+    };
+    window.addEventListener('saimor-consent-open', reopen);
+    return () => window.removeEventListener('saimor-consent-open', reopen);
+  }, []);
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
-  const asideRef = useRef<HTMLElement | null>(null);
+  const asideRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -66,6 +78,14 @@ export default function CookieBanner() {
       return () => window.clearTimeout(timer);
     }
   }, [mounted, isEncounter]);
+
+  useEffect(() => {
+    if (isVisible && (opener.current || showDetails)) asideRef.current?.querySelector('button')?.focus();
+    if (!isVisible && opener.current) {
+      opener.current.focus();
+      opener.current = null;
+    }
+  }, [showDetails, isVisible]);
 
   const acceptAll = () => {
     localStorage.setItem('cookie_consent', 'all');
@@ -122,13 +142,13 @@ export default function CookieBanner() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.aside
+        <motion.div
           ref={asideRef}
           role="dialog"
           aria-modal={false}
-          initial={{ y: 20, opacity: 0 }}
+          initial={reduced ? false : { y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 20, opacity: 0 }}
+          exit={{ y: reduced ? 0 : 20, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
           aria-label={copy.title}
           data-cookie-consent
@@ -174,7 +194,7 @@ export default function CookieBanner() {
                   </a>
                 </div>
               ) : (
-                <div className="w-[min(340px,calc(100vw-2rem))]">
+                <div data-options className="w-[min(340px,calc(100vw-2rem))]">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e2c6e0]/25 bg-[#e2c6e0]/[0.06] text-[#f6dcea]">
@@ -203,7 +223,7 @@ export default function CookieBanner() {
 
                     <button
                       type="button"
-                      onClick={() => setAnalyticsEnabled((value) => !value)}
+                      aria-pressed={analyticsEnabled} onClick={() => setAnalyticsEnabled((value) => !value)}
                       className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-left transition hover:bg-white/[0.04]"
                     >
                       <div className="flex items-center gap-2">
@@ -232,7 +252,7 @@ export default function CookieBanner() {
               )}
             </div>
           </div>
-        </motion.aside>
+        </motion.div>
       )}
     </AnimatePresence>
   );

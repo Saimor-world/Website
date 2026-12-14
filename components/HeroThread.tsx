@@ -21,7 +21,10 @@ export default function HeroThread({ orbSelector, endSelector, heroSelector }: {
   useEffect(() => {
     const root = svg.current?.parentElement;
     if (!root) return;
-    setStill(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+    const preference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setStill(preference?.matches ?? false);
+    updatePreference();
+    preference?.addEventListener?.('change', updatePreference);
 
     const measure = () => {
       const orb = document.querySelector(orbSelector);
@@ -50,7 +53,7 @@ export default function HeroThread({ orbSelector, endSelector, heroSelector }: {
     ro?.observe(root);
     window.addEventListener('resize', measure);
     const late = window.setTimeout(measure, 600); // Bilder/Fonts verschieben Abschnitte
-    return () => { ro?.disconnect(); window.removeEventListener('resize', measure); window.clearTimeout(late); };
+    return () => { preference?.removeEventListener?.('change', updatePreference); ro?.disconnect(); window.removeEventListener('resize', measure); window.clearTimeout(late); };
   }, [orbSelector, endSelector, heroSelector]);
 
   useEffect(() => {
@@ -69,8 +72,8 @@ export default function HeroThread({ orbSelector, endSelector, heroSelector }: {
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => { window.removeEventListener('scroll', onScroll); if (frame) cancelAnimationFrame(frame); };
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    return () => { document.removeEventListener('scroll', onScroll, true); if (frame) cancelAnimationFrame(frame); };
   }, [geo, still]);
 
   useEffect(() => {

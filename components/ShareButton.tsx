@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Share2, Link2, Check, Twitter, Linkedin, Mail } from 'lucide-react';
 
@@ -17,14 +18,17 @@ export default function ShareButton({
   url,
   locale = 'de',
 }: ShareButtonProps) {
+  const pathname = usePathname();
+  const [manual, setManual] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [currentUrl, setCurrentUrl] = useState('');
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setCurrentUrl(url || window.location.href);
-  }, [url]);
+    setCurrentUrl(url || new URL(pathname || '/', window.location.origin).href);
+    setIsOpen(false);
+  }, [url, pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -33,11 +37,19 @@ export default function ShareButton({
       }
     };
 
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    if (!isOpen) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        menuRef.current?.querySelector('button')?.focus();
+      }
+    };
+    document.addEventListener('keydown', escape);
+    document.addEventListener('pointerdown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', escape);
+      document.removeEventListener('pointerdown', handleClickOutside);
+    };
   }, [isOpen]);
 
   const copyToClipboard = async () => {
@@ -45,8 +57,8 @@ export default function ShareButton({
       await navigator.clipboard.writeText(currentUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    } catch {
+      setManual(true);
     }
   };
 
@@ -58,11 +70,11 @@ export default function ShareButton({
           text: description,
           url: currentUrl,
         });
-      } catch {
-        // Native share was cancelled or unavailable for this attempt.
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) setIsOpen(true);
       }
     } else {
-      setIsOpen(true);
+      setIsOpen(value => !value);
     }
   };
 
@@ -107,7 +119,7 @@ export default function ShareButton({
   return (
     <div className="relative" ref={menuRef}>
       <motion.button
-        onClick={shareNative}
+        aria-expanded={isOpen} onClick={shareNative}
         className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
@@ -119,20 +131,21 @@ export default function ShareButton({
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="absolute bottom-full mb-2 right-0 w-48"
+            className="absolute bottom-full mb-2 left-0 w-48 z-20"
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.15 }}
           >
             <div
-              className="rounded-xl overflow-hidden shadow-xl"
+              className="overflow-hidden shadow-xl"
               style={{
-                background: 'linear-gradient(135deg, rgba(8, 20, 16, 0.98) 0%, rgba(16, 32, 24, 0.95) 100%)',
+                background: '#fff3e7', borderRadius: 'var(--org-card)', padding: '12px 8px', color: '#36243f',
                 border: '1px solid rgba(16, 185, 129, 0.2)',
                 backdropFilter: 'blur(20px)',
               }}
             >
+              {manual && <input readOnly aria-label={locale==='de'?'Link zum Kopieren':'Link to copy'} className="w-full rounded-full px-3 py-2" value={currentUrl} onFocus={e=>e.target.select()} />}
               {shareLinks.map((link, i) => (
                 <motion.button
                   key={link.name}

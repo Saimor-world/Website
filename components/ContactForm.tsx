@@ -30,10 +30,11 @@ export default function ContactForm({ locale = 'de', compact = false }: {locale?
           </a>
         ) : null}
       </div>
-      {(!compact||cal)&&<p className="text-xs leading-6 text-[#b8c9b9]">
+      <p className="text-sm select-all">contact@saimor.world</p>
+      {cal&&<p className="text-xs leading-6 text-[#b8c9b9]">
         {de
-          ? 'Kontakt per E-Mail; bei Terminbuchungen öffnet sich der externe Kalenderanbieter.'
-          : 'Email contact; if online booking is available, it opens the external calendar provider.'}
+          ? 'Für die Buchung öffnet sich der externe Kalender.'
+          : 'Booking opens the external calendar.'}
       </p>}
     </div>
   );

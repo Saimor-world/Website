@@ -2,7 +2,7 @@ import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {afterEach,describe,expect,it} from 'vitest';
 import YoriHousePreview from './YoriHousePreview';
 afterEach(cleanup);
-const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name,exact:true}));
+const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name}));
 describe('YORI public example',()=>{
  it('does not make the invoice available before approval, and resets cleanly',()=>{
   render(<YoriHousePreview locale="de"/>);
