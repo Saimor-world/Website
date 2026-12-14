@@ -109,11 +109,11 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const anchorHref = (id: string) => (isHome ? `#${id}` : `${homeHref}#${id}`);
 
   const copy = locale === 'de'
-    ? { system: 'Produkte', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Gründer', menu: 'Menü' }
-    : { system: 'Products', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Founder', menu: 'Menu' };
+    ? { system: 'SAIMÔR OS', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Gründer', menu: 'Menü' }
+    : { system: 'SAIMÔR OS', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Founder', menu: 'Menu' };
 
   const navItems = [
-    { href: anchorHref('products'), label: copy.system },
+    { href: anchorHref('system'), label: copy.system },
     { href: locale === 'de' ? '/yori' : '/en/yori', label: copy.yori },
     { href: locale === 'de' ? '/studio' : '/en/studio', label: copy.studio },
     { href: locale === 'de' ? '/de/ueber' : '/en/about', label: copy.about },

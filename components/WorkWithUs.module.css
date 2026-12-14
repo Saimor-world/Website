@@ -28,3 +28,7 @@
 
 /* Kontakt endet mit dem Formular; kein leerer Bildschirm vor dem Footer. */
 .page[data-contact-page]{min-height:0}
+.letter{display:grid;grid-template-columns:2fr 3fr;gap:6vw;margin-top:clamp(42px,6vw,82px);padding-top:36px;border-top:1px solid var(--work-rule)}
+.letter h2{font:450 clamp(36px,4.2vw,58px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.letter p{font-size:clamp(17px,1.3vw,20px);line-height:1.6;margin:0 0 1.15em}
+@media(max-width:720px){.letter{grid-template-columns:1fr}}

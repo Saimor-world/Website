@@ -7,10 +7,14 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import CommandPalette from './CommandPalette';
 import ScrollProgress from './ScrollProgress';
+import RetroRun from './RetroRun';
+import { getAchievementManager } from '@/lib/achievements';
 import DesktopDiscoveries from './DesktopDiscoveries';
 import ScrollAmbient from './ScrollAmbient';
 import './PublicMobile.css';
 import './EditorialPublic.css';
+
+const unlockRetro = () => { getAchievementManager().unlock('konami'); };
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -42,6 +46,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   // Deep View / YORI keep a compact header-band control instead.
   return (
     <>
+      {(isEncounter || isYori) && <RetroRun onUnlock={unlockRetro} />}
       {isEncounter ? <ScrollAmbient locale={locale} /> : null}
       {isImmersive ? isEncounter || isYori ? <div data-public-site data-editorial-shell={isYori ? 'yori' : undefined}>{children}{isYori ? <Footer locale={locale} /> : null}</div> : children : <div data-public-site data-editorial-shell={editorial ? 'subpage' : undefined}>
       <DesktopDiscoveries />

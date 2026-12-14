@@ -1,3 +1,4 @@
+import MoraExamples from './MoraExamples';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
@@ -62,6 +63,7 @@ export default function MoraLandingPage({ locale, children }: Props) {
       </div>
     </section>
     {children}
+    <MoraExamples locale={locale} />
     <section id="im-os" className={styles.demo} aria-labelledby="mora-demo-title">
       <div className={styles.inner}>
         <div>
