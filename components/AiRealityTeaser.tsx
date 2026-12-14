@@ -17,7 +17,7 @@ const COPY = {
     example: [
       ['Ausgangslage', 'Eine Kundin möchte ihren Auftrag morgen statt Freitag bekommen.'],
       ['Was MÔRA zusammenführt', 'Die Werkstatt meldet: fertig. Der Kurier hat morgen Platz, die Buchung muss bis 16 Uhr raus. In der Kundenakte fehlt die Versandfreigabe.'],
-      ['Was du noch entscheidest', 'Die Mail zur Freigabe und der Abholauftrag sind vorbereitet. Nichts wurde gesendet oder gebucht.'],
+      ['Was du noch entscheidest', 'Wer kann den Versand rechtzeitig freigeben? Davon hängt ab, welchen Liefertermin du zusagen kannst.'],
     ],
   },
   en: {
@@ -34,7 +34,7 @@ const COPY = {
     example: [
       ['What changed', 'A client asks to receive an order tomorrow instead of Friday.'],
       ['What MÔRA connects', 'The workshop reports it is ready. A courier has space tomorrow, but needs the booking by 4 pm. The customer record shows that shipping approval is still missing.'],
-      ['What you still decide', 'The approval email and the pickup request are drafted. Nothing has been sent or booked.'],
+      ['What you still decide', 'Who can approve shipping in time? That determines which delivery date you can promise.'],
     ],
   },
 } as const;

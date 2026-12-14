@@ -5,16 +5,17 @@ import MoraProductPage from './MoraProductPage';
 afterEach(cleanup);
 describe('MÔRA source review', () => {
   it.each([
-    ['de', 'Quelle ansehen', 'Haupteingang', 'Hofeingang', 'Teamnotiz', 'Versand offen'],
-    ['en', 'View source', 'main entrance', 'courtyard entrance', 'Team note', 'Awaiting send'],
-  ] as const)('compares the draft with its sources without sending (%s)', (locale, prompt, old, next, source, status) => {
+    ['de', 'Beide Quellen ansehen', 'Haupteingang', 'Hofeingang', 'Teamnotiz', 'Du entscheidest, wen du informierst.'],
+    ['en', 'View both sources', 'main entrance', 'courtyard entrance', 'Team note', 'You decide who to tell.'],
+  ] as const)('compares two sources without rewriting the invitation (%s)', (locale, prompt, old, next, source, status) => {
     render(<MoraProductPage locale={locale} />);
     const scene = screen.getByTestId('mora-product');
     const details = scene.querySelector('details')!;
     const summary = details.querySelector('summary')!;
     expect(summary).toHaveTextContent(prompt);
-    expect(summary.querySelector('del')).toHaveTextContent(old);
-    expect(summary.querySelector('ins')).toHaveTextContent(next);
+    expect(summary.querySelector('del,ins,textarea')).toBeNull();
+    expect(summary).toHaveTextContent(old);
+    expect(summary).toHaveTextContent(next);
     expect(details.open).toBe(false);
     summary.click();
     expect(details.open).toBe(true);

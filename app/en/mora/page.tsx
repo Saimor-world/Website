@@ -4,8 +4,8 @@ import MoraProductPage from '@/components/MoraProductPage';
 
 export const metadata = publicMetadata(
   'en', { de: '/mora', en: '/en/mora' },
-  'MÔRA – From a note to a draft | SAIMÔR',
-  'See how MÔRA uses a team note to prepare a change to an invitation in SAIMÔR OS. Check the original source and decide what to send.',
+  'MÔRA – Spot what changed | SAIMÔR',
+  'MÔRA shows you where the invitation and the latest team note disagree. Check both sources and decide who to tell.',
 );
 
 export default function MoraPage() {

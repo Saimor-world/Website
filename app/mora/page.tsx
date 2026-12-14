@@ -4,8 +4,8 @@ import MoraProductPage from '@/components/MoraProductPage';
 
 export const metadata = publicMetadata(
   'de', { de: '/mora', en: '/en/mora' },
-  'MÔRA – Vom Hinweis zum Entwurf | SAIMÔR',
-  'Eine Einladung ändert sich. Sieh am Beispiel, wie MÔRA in SAIMÔR OS die Quelle zeigt und eine Korrektur vorbereitet. Du entscheidest über den Versand.',
+  'MÔRA – Änderungen im Blick | SAIMÔR',
+  'MÔRA zeigt dir, wo sich die Einladung und die neue Teamnotiz widersprechen. Schau dir beide Quellen an und entscheide, wen du informierst.',
 );
 
 export default function MoraPage() {

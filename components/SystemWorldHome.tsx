@@ -1,3 +1,4 @@
+import HomeAtelier from './HomeAtelier';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
@@ -11,26 +12,26 @@ import styles from './HomeEditorial.module.css';
 type Locale = 'de' | 'en';
 const copy = {
   de: {
-    promise: 'SAIMÔR bringt Post, Aufgaben und Termine zusammen. MÔRA zeigt dir, wo du weitermachen kannst.',
+    promise: 'SAIMÔR bringt Post, Aufgaben und Termine zusammen. Du siehst, wo du weitermachen kannst.',
     scroll: 'Dem Faden folgen', talk: 'Gespräch vereinbaren', moraLabel: 'MÔRA kennenlernen',
     thread: 'Arbeit, die im Zusammenhang bleibt.',
     threadLabel: 'Drei Wege durch SAIMÔR',
     turns: [['Den Überblick behalten', 'SAIMÔR OS', 'system'], ['Einen Auftrag umsetzen', 'YORI', 'atelier'], ['Etwas Neues entwickeln', 'Studio', 'studio']],
     systemTitle: 'Was hat sich seit gestern geändert?',
-    systemIntro: 'Ein Kunde verschiebt den Termin. Deine Antwort ist schon geschrieben. In SAIMÔR OS siehst du die neue Nachricht neben deinem Entwurf und entscheidest, was du änderst.',
+    systemIntro: 'In der Einladung steht noch der Haupteingang. Dein Team hat den Empfang inzwischen in den Hof verlegt. MÔRA zeigt dir beide Angaben, damit du rechtzeitig Bescheid geben kannst.',
     systemAction: 'Änderung am Beispiel ansehen',
     studioHeadline: 'Etwas Eigenes vor?',
     offers: [['Beratung','beratung'], ['Workshops','workshops'], ['Umsetzung','umsetzung']],
     contactHeading: 'Arbeit kann sich anders anfühlen.', contactNote: 'Erzähl uns, was sich ändern soll.', contactEyebrow: 'Im Gespräch', contactLink: 'Kontakt aufnehmen',
   },
   en: {
-    promise: 'SAIMÔR brings mail, tasks and meetings together. MÔRA shows you where to pick up.',
+    promise: 'SAIMÔR brings mail, tasks and meetings together. See where to pick up.',
     scroll: 'Follow the thread', talk: 'Book a conversation', moraLabel: 'Meet MÔRA',
     thread: 'Keep the pieces of work connected.',
     threadLabel: 'Three paths through SAIMÔR',
     turns: [['Keep track of work', 'SAIMÔR OS', 'system'], ['Take a brief to delivery', 'YORI', 'atelier'], ['Make something new', 'Studio', 'studio']],
     systemTitle: 'What changed since yesterday?',
-    systemIntro: 'A client moves a meeting. You’ve already drafted your reply. SAIMÔR OS shows the new message beside your draft so you can decide what to change.',
+    systemIntro: 'The invitation still says main entrance. Your team has since moved the welcome desk to the courtyard. MÔRA shows you both sources so you can let your guests know in time.',
     systemAction: 'See a change in context',
     studioHeadline: 'Something of your own in mind?',
     offers: [['Consulting','beratung'], ['Workshops','workshops'], ['Implementation','umsetzung']],
@@ -56,19 +57,14 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
             <h1 id="world-title" lang="en">Make work<br /><em>fun</em> again.</h1>
             <p className={styles.heroPromise}>{c.promise}</p>
             <div className={styles.heroActions}>
-              <a className={styles.down} href="#products"><span>{c.scroll}</span><ArrowDown size={16} aria-hidden /></a>
+              <a data-thread-start className={styles.down} href="#products"><span>{c.scroll}</span><ArrowDown size={16} aria-hidden /></a>
               <Link className={styles.talk} href={contact}>{c.talk}</Link>
             </div>
           </div>
         </div>
-        <Link className={styles.moraStar} href={mora} aria-label={c.moraLabel} data-hero-orb>
-          <span className={styles.moraHalo} aria-hidden="true" />
-          <span className={styles.moraBody} aria-hidden="true"><MoraLight orbit priority /></span>
-          <span className={styles.moraName} aria-hidden="true">MÔRA</span>
-        </Link>
         <div className={styles.dawnEdge} aria-hidden="true" />
       </section>
-      <HeroThread orbSelector="[data-hero-orb]" endSelector="#blick" heroSelector="[data-hero-section]" />
+      <HeroThread orbSelector="[data-thread-start]" endSelector="#blick" heroSelector="[data-hero-section]" />
 
       <section id="products" className={styles.threshold} aria-labelledby="thread-title">
         <div className={styles.thresholdInner}>
@@ -102,17 +98,19 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
           </header>
           <figure className={styles.jade} id="blick" data-image-line="photo">
             <MoraWorld scene="plain" sizes="(max-width:760px) 100vw, 52vw" />
-            <figcaption>MÔRA</figcaption>
+                    <Link className={styles.moraStar} href={mora} aria-label={c.moraLabel} data-river-light>
+          <span className={styles.moraHalo} aria-hidden="true" />
+          <span className={styles.moraBody} aria-hidden="true"><MoraLight orbit /></span>
+          <span className={styles.moraName} aria-hidden="true">MÔRA</span>
+        </Link>
+
           </figure>
         </div>
       </section>
 
       <section id="atelier" className={styles.worktable} aria-labelledby="yori-title">
-        <figure data-image-line="ink"><Image src="/brand/evolution/ink-yori-desk.webp" alt={de ? 'Ateliertisch mit Zeichnungen am Fenster.' : 'Drawings on a studio desk by the window.'} fill sizes="(max-width:760px) 100vw, 57vw" /></figure>
-        <div className={styles.house}>
-          <p className={styles.imprint}><span className={styles.chapter} aria-hidden="true">02</span>{de ? 'ATELIER FÜR KREATIVE' : 'ATELIER FOR CREATIVES'}</p>
-          <h2 id="yori-title" className={styles.yoriLabel}>YORI</h2>
-          <p className={styles.lead}>{de ? 'Raum für Kundenaufträge, vom ersten Briefing bis zur Rechnung.' : 'A space for client work, from the first brief to the invoice.'}</p>
+        <HomeAtelier de={de}/>
+        <div className={styles.visit}>
           <Link href={yori} className={styles.entry}>{de ? 'YORI-Atelier entdecken' : 'Explore the YORI atelier'} <ArrowUpRight size={17} aria-hidden /></Link>
         </div>
       </section>

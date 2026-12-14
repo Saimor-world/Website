@@ -3,33 +3,33 @@ import styles from './MoraSecondLook.module.css';
 
 const copy = {
   de: {
-    heading: 'Eine andere Tür.',
-    draft: 'Einladung · Entwurf',
-    sentence: 'Wir empfangen Sie am',
+    heading: 'Welcher Eingang stimmt?',
+    invitation: 'Einladung',
+    note: 'Neue Teamnotiz',
     before: 'Haupteingang',
     after: 'Hofeingang',
-    change: 'MÔRA · Änderung vorbereitet',
-    reveal: 'Quelle ansehen',
+    change: 'MÔRA · Unterschied gefunden',
+    reveal: 'Beide Quellen ansehen',
     source: 'Teamnotiz',
     quote: '„Empfang am Hofeingang.“',
     previous: 'Bisherige Einladung',
     old: '„Bitte den Haupteingang benutzen.“',
-    pending: 'Versand offen',
+    pending: 'Du entscheidest, wen du informierst.',
     example: 'Beispiel mit fiktiven Daten',
   },
   en: {
-    heading: 'A different door.',
-    draft: 'Invitation · Draft',
-    sentence: 'We’ll welcome you at the',
+    heading: 'Which entrance is it?',
+    invitation: 'Invitation',
+    note: 'New team note',
     before: 'main entrance',
     after: 'courtyard entrance',
-    change: 'MÔRA · Change prepared',
-    reveal: 'View source',
+    change: 'MÔRA · Details differ',
+    reveal: 'View both sources',
     source: 'Team note',
     quote: '“Welcome guests at the courtyard entrance.”',
     previous: 'Previous invitation',
     old: '“Please use the main entrance.”',
-    pending: 'Awaiting send',
+    pending: 'You decide who to tell.',
     example: 'Example with fictional data',
   },
 } as const;
@@ -50,16 +50,14 @@ export default function MoraProductPage({ locale }: { locale: keyof typeof copy 
         <div className={styles.work}>
           <details className={styles.layers}>
             <summary className={styles.invitation}>
-              <span className={styles.label}>{c.draft}</span>
               <span className={styles.sentence}>
-                {c.sentence}{' '}
-                <del>{c.before}</del>{' '}
-                <ins>{c.after}</ins>.
+                <span><span className={styles.label}>{c.invitation}</span>{c.before}</span>
+                <span><span className={styles.label}>{c.note}</span>{c.after}</span>
               </span>
               <span className={styles.invitationFoot}>
                 <span className={styles.mora}>{c.change}</span>
                 <span className={styles.reveal}>{c.reveal}</span>
-                <span className={styles.hideSource}>{locale==='de'?'Quelle schließen':'Hide source'}</span>
+                <span className={styles.hideSource}>{locale==='de'?'Quellen schließen':'Hide sources'}</span>
               </span>
             </summary>
             <div className={styles.depth}>

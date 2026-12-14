@@ -15,7 +15,7 @@
 @media(prefers-reduced-motion:no-preference){.hero::after{animation:rise 3.2s ease-out both}}
 .heroInner{position:relative;z-index:2;display:grid;align-content:end;grid-template-columns:1fr auto;align-items:end;gap:26px;min-height:min(960px,92svh);max-width:1480px;margin:auto;padding:130px var(--gutter) clamp(36px,7vw,94px)}
 .heroCopy h1{font:450 clamp(82px,11vw,168px)/.79 'Cormorant Garamond',Georgia,serif;letter-spacing:-.053em;margin:0;text-shadow:0 2px 26px #241a2d4d}
-.heroCopy h1 em{font-weight:450;color:#ffcfb4}
+.heroCopy h1 em{font-weight:450;color:#ffbb9f}
 .heroPromise{font-size:clamp(16px,1.5vw,20px);line-height:1.55;max-width:37ch;color:#fff5ee;margin:34px 0 0;text-shadow:0 1px 5px #231929}
 .down{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:0 3px;border-bottom:1px solid #ffebdcc3;color:#fff3e7;text-decoration:none;font-size:14px;font-weight:650;text-shadow:0 1px 7px #231929}
 .down:hover{color:#ffd2b8;border-color:#ffd2b8}.hero .down:focus-visible{outline-color:#fff1df}
@@ -150,3 +150,45 @@
  .hero .heroInner{padding-bottom:clamp(96px,15svh,155px)}
 }
 @media(max-width:370px){.hero .heroActions{flex-direction:column;align-items:start}}
+
+.jade{--orb:clamp(54px,5vw,82px);--orb-x:53%;--orb-y:55%;overflow:hidden}
+.jade .moraStar{display:block;position:absolute;border-radius:50%}
+.jade .moraName{color:white;text-shadow:0 1px 5px #312039,0 1px 10px #312039}
+.jade .moraBody img{object-fit:contain}
+.worktable{display:block;padding:clamp(60px,8vw,130px) 0;background:radial-gradient(ellipse at 2% 55%,#ffd4af88,transparent 58%),linear-gradient(#f6e8df,#f2dfdd 72%,#eedce5)}
+.worktable>.house{text-align:center;padding:0 var(--gutter) clamp(30px,5vw,72px)}
+.worktable>.house p{margin-inline:auto}
+.story{display:grid;grid-template-columns:55% 45%;align-items:center}
+.story figure{border-radius:0 53% 40% 0 / 0 46% 52% 0}
+.story .house{padding:28px clamp(22px,4vw,82px);min-width:0;margin:0}
+.story button{min-height:44px;border:0;border-bottom:1px solid #77446644;background:none;color:#633850;font-size:clamp(13px,1vw,17px);font-weight:550;padding:9px 12px;cursor:pointer}
+.story button[aria-pressed=true]{background:#57344f;color:white;border-radius:58% 42% 52% 48% / 52% 58% 42% 48%}
+.story button:focus-visible{outline:2px solid #673152;outline-offset:3px}
+.story h3{font:500 clamp(32px,3.8vw,68px)/1.04 'Cormorant Garamond',Georgia,serif;letter-spacing:-.03em;margin:28px 0 15px}
+.story [aria-live]{min-height:15rem}
+.visit{text-align:center;padding:20px}
+@media(max-width:760px){
+ .story{display:block}
+ .story figure{width:96%;aspect-ratio:1.55}
+ .story button{font-size:13px;padding:8px}
+ .story [aria-live]{min-height:12rem}
+ .visit{padding-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .story img{animation:inkIn .9s ease-out both}
+ .jade .moraStar{animation:drift 4.8s ease-in-out both}
+ .jade .moraStar:hover .moraBody{scale:1.12}
+ @supports(animation-timeline:view()){
+  .jade .moraStar{animation:currentLight linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  .story figure{animation:inkIn linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ }
+}
+@keyframes currentLight{0%{translate:-9vw 5vh}55%{translate:0 -2vh}100%{translate:6vw -6vh}}
+@keyframes drift{from{translate:-40px 20px}to{translate:0 0}}
+@keyframes inkIn{from{opacity:.42;transform:scale(1.05)}to{opacity:1;transform:none}}
+.story .house>.lead{margin:18px 0 32px}
+.story .house>.imprint{margin-bottom:14px}
+.story h3{font-size:clamp(30px,3vw,54px)}
+.story [aria-live]{min-height:12rem}
+.story figure{height:clamp(440px,47vw,760px)}
+@media(max-width:760px){.story figure{height:auto}.story [aria-live]{min-height:10rem}}

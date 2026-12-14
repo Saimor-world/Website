@@ -107,7 +107,6 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const homeHref = `/${locale}`;
   const isHome = pathname === homeHref || (locale === 'de' && pathname === '/');
   const anchorHref = (id: string) => (isHome ? `#${id}` : `${homeHref}#${id}`);
-  const moraHref = locale === 'de' ? '/mora' : '/en/mora';
 
   const copy = locale === 'de'
     ? { system: 'Produkte', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Gründer', menu: 'Menü' }
@@ -115,7 +114,6 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
   const navItems = [
     { href: anchorHref('products'), label: copy.system },
-    { href: moraHref, label: copy.mora },
     { href: locale === 'de' ? '/yori' : '/en/yori', label: copy.yori },
     { href: locale === 'de' ? '/studio' : '/en/studio', label: copy.studio },
     { href: locale === 'de' ? '/de/ueber' : '/en/about', label: copy.about },
