@@ -50,8 +50,11 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
   return (
     <div className={`${direction.home} ${styles.edition}`} data-home-globe data-public-edition="graphite">
       <section className={styles.hero} aria-labelledby="world-title" data-hero-section>
-        <Image src="/brand/evolution/world-daybreak.webp" alt="" fill priority fetchPriority="high" sizes="100vw"
-          className={styles.terrain} data-world-art="" />
+        <picture>
+          <source media="(max-aspect-ratio: 4/5)" srcSet="/brand/evolution/orbit-portrait.webp" />
+          <Image src="/brand/evolution/orbit-horizon.webp" alt="" fill unoptimized fetchPriority="high" loading="eager"
+            className={styles.terrain} data-world-art="" />
+        </picture>
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <h1 id="world-title" lang="en">Make work<br /><em>fun</em> again.</h1>
@@ -62,7 +65,6 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
-        <div className={styles.dawnEdge} aria-hidden="true" />
       </section>
       <HeroThread orbSelector="[data-thread-start]" endSelector="#blick" heroSelector="[data-hero-section]" />
 
@@ -98,12 +100,12 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
           </header>
           <figure className={styles.jade} id="blick" data-image-line="photo">
             <MoraWorld scene="plain" sizes="(max-width:760px) 100vw, 52vw" />
-                    <Link className={styles.moraStar} href={mora} aria-label={c.moraLabel} data-river-light>
-          <span className={styles.moraHalo} aria-hidden="true" />
-          <span className={styles.moraBody} aria-hidden="true"><MoraLight orbit /></span>
-          <span className={styles.moraName} aria-hidden="true">MÔRA</span>
-        </Link>
-
+            <Link className={styles.moraStar} href={mora} aria-label={c.moraLabel} data-river-light>
+              <span className={styles.moraHalo} aria-hidden="true" />
+              <span className={styles.waterLight} aria-hidden="true"><i /><i /><i /></span>
+              <span className={styles.moraBody} aria-hidden="true"><MoraLight /></span>
+              <span className={styles.moraName} aria-hidden="true">{c.moraLabel} <ArrowUpRight size={14} /></span>
+            </Link>
           </figure>
         </div>
       </section>

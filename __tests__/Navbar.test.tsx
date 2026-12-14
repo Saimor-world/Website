@@ -47,3 +47,18 @@ describe('Navbar logo treatment', () => {
     expect(screen.getAllByRole('link', { name: 'Switch language to DE' })[0]).toHaveAttribute('href', '/earth');
   });
 });
+
+it('passes a real brand click to the discoveries listener', () => {
+  navigation.path = '/de';
+  const listener = vi.fn();
+  window.addEventListener('saimor-logo-click', listener);
+  try {
+    render(<Navbar locale="de" />);
+    const link = screen.getByRole('link', {name:'Saimôr Startseite'});
+    link.addEventListener('click', event => event.preventDefault());
+    link.click();
+    expect(listener).toHaveBeenCalledTimes(1);
+  } finally {
+    window.removeEventListener('saimor-logo-click', listener);
+  }
+});

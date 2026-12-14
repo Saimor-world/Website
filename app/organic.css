@@ -200,3 +200,11 @@ body:has([data-not-found]) [data-public-header] a[aria-label^="Switch language"]
 main[class*="PublicDirection_entry"] :is(section,div,a,article)[class*="rounded-2xl"],
 main[class*="PublicDirection_entry"] :is(section,div)[class*="rounded-\[2rem\]"]{border-radius:var(--org-card)!important}
 main[class*="PublicDirection_entry"] :is(a,button)[class*="rounded-xl"]{border-radius:var(--org-step)!important}
+
+/* Keep the home signature legible over the sunrise and on the scrolled bar. */
+body:has([data-home-globe]) [data-public-header] [data-header-brand] > span:first-child{width:clamp(40px,3.3vw,49px);height:auto;aspect-ratio:1}
+body:has([data-home-globe]) [data-public-header] [data-header-wordmark] > span{font-size:clamp(21px,1.8vw,28px);font-weight:600;letter-spacing:.09em;line-height:1.15}
+@media(max-width:767px){
+ body:has([data-home-globe]) [data-public-header] [data-header-brand] > span:first-child{width:35px}
+ body:has([data-home-globe]) [data-public-header] [data-header-wordmark] > span{font-size:18px;letter-spacing:.055em}
+}

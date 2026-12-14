@@ -13,7 +13,7 @@ describe('The SAIMÔR public arrival', () => {
     const {container}=render(<SystemWorldHome locale={locale}/>);
     const hero=screen.getByRole('region',{name:/Make work\s*fun again/});
     expect(hero.querySelectorAll('img[data-world-art]')).toHaveLength(1);
-    expect(hero.querySelector('img')).toHaveAttribute('src','/brand/evolution/world-daybreak.webp');
+    expect(hero.querySelector('img')).toHaveAttribute('src','/brand/evolution/orbit-horizon.webp');
     expect(hero.querySelector('img')).toHaveAttribute('alt','');
     expect(hero.querySelector('canvas')).not.toBeInTheDocument();
     expect(hero.querySelector('[data-hero-orb]')).toBeNull();
