@@ -4,4 +4,4 @@ Quelle ist der bereitgestellte Git-Commit 378daed6db51f07700a929ad9270415dd1a249
 
 Das Deployment dpl_6ckhs33J9j8yyzBF7kXFf21ckabm lieferte eine unvollständige Dateiliste. Alle 26 dort sichtbaren abweichenden SHA-1-Prüfsummen stimmen mit den Originaldateien im Bundle überein. Für die übrigen neun Änderungen ist das Bundle der Beleg.
 
-Gegenüber 378daed weichen nur dieser Nachweis, die beiden Playwright-Dateien und die branchbezogene Sperre für automatische Vercel-Previews in vercel.json ab. Die Komponenten und Bilder einschließlich der violetten Farbwelt und MÔRA sind unverändert.
+Gegenüber 378daed weichen nur dieser Nachweis, die beiden Playwright-Dateien, der zweisprachige Startseiten-Unit-Test und die branchbezogene Sperre für automatische Vercel-Previews in vercel.json ab. Die Komponenten und Bilder einschließlich der violetten Farbwelt und MÔRA sind unverändert.
