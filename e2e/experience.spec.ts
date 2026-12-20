@@ -194,7 +194,7 @@ test('mobile navigation: escape, keyboard focus and readable entry', async ({ pa
   await expect(menu).toBeFocused();
 });
 
-test('mobile priorities: first scroll, optional fields and direct contact stay usable', async ({ page }, info) => {
+test('mobile priorities: first scroll, permission and direct contact stay usable', async ({ page }, info) => {
   test.skip((info.project.use.viewport?.width || 390) >= 768, 'Phone priorities');
   for (const locale of ['de', 'en']) {
     const de = locale === 'de';
@@ -207,16 +207,14 @@ test('mobile priorities: first scroll, optional fields and direct contact stay u
     await expect(page.getByRole('link', { name: de ? 'E-Mail schreiben' : 'Send an email', exact: true })).toBeInViewport();
     await visit(page, de ? '/de/einstieg/security-check' : '/en/entry/security-check');
     await page.locator('a[href="#domain-check"]').first().click();
-    const optional = page.locator('[data-scan-optional] details');
-    await expect(optional).not.toHaveAttribute('open', '');
-    const company = page.getByPlaceholder(de ? 'Firmenname' : 'Company name', { exact: true });
-    await expect(company).not.toBeVisible();
-    await expect(page.getByRole('button', { name: de ? 'Scan starten' : 'Start scan', exact: true })).toBeInViewport();
-    await optional.locator('summary').click();
-    await company.fill('QA example');
-    await optional.locator('summary').click();
-    await optional.locator('summary').click();
-    await expect(company).toHaveValue('QA example');
+    const form = page.locator('#domain-check form');
+    await expect(form.locator('#review-domain')).toBeInViewport();
+    await expect(form.locator('#review-email')).toHaveAttribute('type','email');
+    const permission = form.getByRole('checkbox');
+    await expect(permission).not.toBeChecked();
+    await expect(permission).toHaveAttribute('required', '');
+    await expect(form.getByRole('button', { name: de ? 'Prüfung starten' : 'Run check' })).toBeVisible();
+    await noOverflow(page);
   }
 });
 
@@ -243,11 +241,14 @@ test('demo failures and scanner failures are visible in both languages (controll
     await expect(page.getByRole('alert').filter({ hasText: locale === 'de' ? 'gerade nicht erreichbar' : 'currently unavailable' })).toBeVisible();
     await page.route('**/api/security-scan', route => route.fulfill({ status: 503, json: { success: false, error: 'QA controlled scanner failure' } }));
     await visit(page, locale === 'de' ? '/de/einstieg/security-check' : '/en/entry/security-check');
-    await page.getByPlaceholder(locale === 'de' ? 'deine-domain.de' : 'your-domain.com').fill('example.com');
-    await page.getByPlaceholder(locale === 'de' ? 'dein@email.de' : 'you@example.com').fill('qa@example.com');
-    await page.getByRole('button', { name: locale === 'de' ? 'Scan starten' : 'Start scan', exact: true }).click();
-    await expect(page.getByText('QA controlled scanner failure', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: locale === 'de' ? 'Erneut versuchen' : 'Try again', exact: true }).click();
-    await expect(page.getByRole('button', { name: locale === 'de' ? 'Scan starten' : 'Start scan', exact: true })).toBeVisible();
+    const form = page.locator('#domain-check form');
+    await form.locator('#review-domain').fill('example.com');
+    await form.locator('#review-email').fill('qa@example.com');
+    await form.getByRole('checkbox').check();
+    const submit = form.getByRole('button', { name: locale === 'de' ? 'Prüfung starten' : 'Run check' });
+    await submit.click();
+    await expect(form.getByRole('alert')).toContainText(locale === 'de' ? 'Die Prüfung konnte nicht abgeschlossen werden' : 'The check could not be completed');
+    await expect(form.locator('#review-domain')).toHaveValue('example.com');
+    await expect(submit).toBeEnabled();
   }
 });
