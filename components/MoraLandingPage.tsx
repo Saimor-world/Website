@@ -3,7 +3,6 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import MoraWorld from './MoraWorld';
-import { MoraLight } from './MoraLight';
 import styles from './MoraEditorial.module.css';
 import direction from './PublicDirection.module.css';
 
@@ -40,7 +39,14 @@ export default function MoraLandingPage({ locale, children }: Props) {
       </figure>
       <div className={styles.seam} aria-hidden="true">
         <span className={styles.seamOrb} data-mora-seam>
-          <MoraLight tone="calm" priority />
+          <svg className={styles.seamMark} viewBox="0 0 108 108" focusable="false">
+            <ellipse cx="52" cy="58" rx="40" ry="32" fill="#d2bce6" />
+            <ellipse cx="40" cy="46" rx="22" ry="17" fill="#efe4f7" />
+            <circle cx="76" cy="34" r="16" fill="#c3aad9" />
+            <circle cx="30" cy="74" r="11" fill="#e4d4f0" />
+            <path d="M12 78c20 22 64 24 88-8" fill="none" stroke="#5141ac" strokeWidth="2" strokeLinecap="round" opacity=".78" />
+            <path d="M18 30c20-22 56-24 74 6" fill="none" stroke="#c02e65" strokeWidth="1.5" strokeLinecap="round" opacity=".48" />
+          </svg>
         </span>
         <svg className={styles.seamThread} viewBox="0 0 240 340" overflow="visible" focusable="false">
           <defs>

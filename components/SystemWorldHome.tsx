@@ -14,7 +14,7 @@ const copy = {
   de: {
     promise: 'SAIMÔR bringt Post, Aufgaben und Termine zusammen. Du siehst, wo du weitermachen kannst.',
     scroll: 'Dem Faden folgen', talk: 'Gespräch vereinbaren', moraLabel: 'MÔRA kennenlernen',
-    thread: 'Arbeit, die im Zusammenhang bleibt.',
+    thread: 'Drei Wege durch SAIMÔR',
     threadLabel: 'Drei Wege durch SAIMÔR',
     turns: [['Den Überblick behalten', 'SAIMÔR OS', 'system'], ['Einen Auftrag umsetzen', 'YORI', 'atelier'], ['Etwas Neues entwickeln', 'Studio', 'studio']],
     systemTitle: 'Was hat sich seit gestern geändert?',
@@ -27,7 +27,7 @@ const copy = {
   en: {
     promise: 'SAIMÔR brings mail, tasks and meetings together. See where to pick up.',
     scroll: 'Follow the thread', talk: 'Book a conversation', moraLabel: 'Meet MÔRA',
-    thread: 'Keep the pieces of work connected.',
+    thread: 'Three paths through SAIMÔR',
     threadLabel: 'Three paths through SAIMÔR',
     turns: [['Keep track of work', 'SAIMÔR OS', 'system'], ['Take a brief to delivery', 'YORI', 'atelier'], ['Make something new', 'Studio', 'studio']],
     systemTitle: 'What changed since yesterday?',
@@ -71,7 +71,6 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
       <section id="products" className={styles.threshold} aria-labelledby="thread-title">
         <div className={styles.thresholdInner}>
           <div className={styles.thresholdHeading}>
-            <p className={styles.imprint}>{de ? 'DREI WEGE' : 'THREE PATHS'}</p>
             <h2 id="thread-title">{c.thread}</h2>
           </div>
           <nav className={styles.wayfinding} aria-label={c.threadLabel}>
