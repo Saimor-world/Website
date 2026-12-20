@@ -210,3 +210,26 @@
  @keyframes rippleAgain{from{transform:scale(.5);opacity:.2}to{transform:scale(1.15);opacity:.8}}
 }
 @media(max-width:760px){.edition .jade{aspect-ratio:1.13;--orb-y:50%}.jade .moraName{top:220%;font-size:12px;padding:5px 10px}}
+
+/* Give the first chapter room before introducing the detailed OS workflow. */
+.systemInner{padding-block:clamp(72px,9vw,140px)}
+.systemCopy h2{max-width:15ch;font-size:clamp(2.85rem,5vw,5.25rem);line-height:.98;text-wrap:balance}
+.systemCopy .lead{margin:18px 0 15px}
+.systemCopy .entry{color:var(--ink);border-color:#65506188}
+.systemCopy .entry:hover{color:#82435e;border-color:currentColor}
+.hero .talk{gap:14px}
+.studio .press img{object-fit:contain;object-position:center;padding:clamp(15px,4vw,60px)}
+.edition #system{scroll-margin-top:106px}
+.edition .jade{
+ width:100%;max-width:560px;justify-self:end;aspect-ratio:1.75;
+ border-radius:49% 47% 25% 24% / 39% 48% 21% 28%;overflow:hidden
+}
+.edition .jade .moraStar{
+ scale:1;top:auto;bottom:15px;left:50%;transform:translateX(-50%);
+ width:max-content;height:auto;max-width:90%;display:block;aspect-ratio:auto;animation:none
+}
+.edition .jade .moraName{position:static;transform:none;width:max-content;max-width:100%;min-height:44px;margin:0;display:grid;grid-auto-flow:column;align-items:center}
+@media(max-width:760px){
+ .systemInner{padding-block:clamp(78px,22vw,105px) 57px;gap:40px}
+ .edition .jade{justify-self:center;max-width:440px;aspect-ratio:1.66}
+}

@@ -1,114 +1,64 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
-import direction from './PublicDirection.module.css';
-import ScrollAmbient from './ScrollAmbient';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import YoriHousePreview from './YoriHousePreview';
-
 import { yoriOrigin } from '@/lib/product-origins';
+import s from './YoriEditorialHouse.module.css';
 
 type Props = { locale: 'de' | 'en' };
-
 const YORI_ORIGIN = yoriOrigin() || 'https://yori.saimor.world';
-
-const COPY = {
+const copy = {
   de: {
-    back: '← SAIMÔR',
-    brandSub: 'Ein Atelier von SAIMÔR',
-    eyebrow: 'Für selbstständige Kreative',
-    title: 'Raum für deine Arbeit.',
-    lead: 'Ein Atelier für deine Kundenaufträge. Vom ersten Briefing bis zum Honorar.',
-    enterDemo: 'Atelier erkunden',
-    loginLabel: 'Mit Konto anmelden',
+    brand:'Creative House von SAIMÔR', back:'Zu SAIMÔR', login:'Anmelden',
+    overline:'Ein Atelier für selbstständige Kreative', title:'Deine Arbeit hat jetzt ein Zuhause.',
+    intro:'Am Schreibtisch fängt ein Auftrag an. In der Werkstatt nimmt er Form an. Und wenn er fertig ist, findest du die Freigabe und das Honorar wieder, ohne neu suchen zu müssen.',
+    demo:'Einen Auftrag durchs Haus begleiten', format:'Illustrierte Hausansicht',
+    routeTitle:'Ein Auftrag. Kein Neuanfang.',
+    routeIntro:'Nordlicht braucht ein kurzes Reel. Öffne das Briefing, prüfe das Storyboard und geh mit demselben Auftrag bis zum Rechnungsentwurf.',
+    rooms:[['Schreibtisch','Das Briefing verstehen'],['Werkstatt','Das Storyboard prüfen'],['Cash','Abrechnung vorbereiten']],
+    end:'Das ist ein Arbeitsbeispiel, keine Vorschau auf ein persönliches Kundenhaus.',
   },
   en: {
-    back: '← SAIMÔR',
-    brandSub: 'An atelier by SAIMÔR',
-    eyebrow: 'For independent creatives',
-    title: 'Make room for your work.',
-    lead: 'An atelier for client work, from the first brief to the final invoice.',
-    enterDemo: 'Explore the atelier',
-    loginLabel: 'Sign in with account',
+    brand:'Creative House by SAIMÔR', back:'Back to SAIMÔR', login:'Sign in',
+    overline:'An atelier for independent creatives', title:'Give your work a place to live.',
+    intro:'A commission starts at the desk and takes shape in the workshop. When it’s done, the approval and the fee are still with the project.',
+    demo:'Follow a commission through the house', format:'Illustrated house view',
+    routeTitle:'One commission. No starting over.',
+    routeIntro:'Nordlicht needs a short reel. Open the brief, review its storyboard and follow the same commission through to a draft invoice.',
+    rooms:[['Desk','Read the brief'],['Workshop','Review the storyboard'],['Cash','Prepare the invoice']],
+    end:'This is a work example, not a preview of a personal client house.',
   },
 } as const;
 
 export default function YoriLanding({ locale }: Props) {
-  const de = locale === 'de';
-  const c = COPY[locale];
-  const homeHref = de ? '/de' : '/en';
-
-  const loginHref = `${YORI_ORIGIN}/login`;
-
-  return (
-    <main data-editorial-page="yori" data-yori-public className={`min-h-[100svh] overflow-hidden ${direction.yori}`}>
-      {/* HERO + INTERACTIVE ROOM-FIRST HOUSE STAGE */}
-      <section data-yori-arrival className="relative border-b border-[#f4ecdf]/10 pb-20 pt-6 sm:pb-28">
-        <div
-          aria-hidden="true" data-yori-wallwash
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(62,143,139,.14),transparent_38%),radial-gradient(circle_at_22%_38%,rgba(214,173,109,.10),transparent_42%),linear-gradient(180deg,#0c0a08_0%,#111617_52%,#0c0a08_100%)]"
-        />
-
-        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-14">
-          <header data-yori-top className="flex items-center justify-between border-b border-[#f4ecdf]/10 pb-5">
-            <Link href="#yori-house-stage" aria-label={`YORI · ${c.brandSub}`} data-yori-signature className="flex min-h-11 flex-col items-start justify-center">
-              <Image src="/brand/yori/zwischenraum-lockup.svg" alt="" width={154} height={48} priority />
-              <span>{c.brandSub}</span>
-            </Link>
-
-            <div data-yori-controls className="flex items-center gap-5">
-              <ScrollAmbient locale={locale} embedded />
-              <a
-                data-yori-top-login
-                href={loginHref}
-                className="hidden font-mono text-[10px] uppercase tracking-[.18em] text-[#f4ecdf]/68 transition hover:text-[#f4ecdf] sm:inline-block"
-              >
-                {c.loginLabel}
-              </a>
-              <Link
-                href={homeHref}
-                className="font-mono text-[10px] uppercase tracking-[.2em] text-[#d6ad6d]/85 transition hover:text-[#f4ecdf]"
-              >
-                {c.back}
-              </Link>
-            </div>
-          </header>
-
-          {/* Top Editorial Intro */}
-          <div data-yori-intro className="mt-12 grid items-end gap-10 lg:grid-cols-[1.08fr_.92fr] lg:gap-14">
-            <div>
-              <p data-yori-category className="font-mono text-[11px] font-semibold uppercase tracking-[.17em] text-[#f4c6b5]">{c.eyebrow}</p>
-              <h1 className="mt-6 whitespace-pre-line font-serif text-[clamp(2.85rem,5.6vw,5.6rem)] font-light leading-[.92] tracking-[-.04em] text-[#f4ecdf]">
-                {c.title}
-              </h1>
-            </div>
-
-            <div className="lg:pb-2">
-              <p className="max-w-xl text-[16px] leading-7 text-[#f4ecdf]/76 sm:text-[17px] sm:leading-8">
-                {c.lead}
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#yori-house-stage" data-yori-primary
-                  className="inline-flex min-h-11 items-center gap-2.5 border-b border-[#e9c2ba] pb-1 text-sm font-semibold text-[#fff1e7] hover:border-white hover:text-white"
-                >
-                  {c.enterDemo} →
-                </a>
-                <a
-                  href={loginHref}
-                  className="inline-flex min-h-11 items-center pb-1 pl-2 text-sm font-medium text-[#f6e5e8] underline-offset-4 hover:underline"
-                >
-                  {c.loginLabel}
-                </a>
-              </div>
-
-            </div>
-          </div>
-
-          <YoriHousePreview locale={locale} />
-
-        </div>
-      </section>
-    </main>
-  );
+  const de=locale==='de',c=copy[locale];
+  const home=de?'/de':'/en';
+  const login=YORI_ORIGIN+'/login';
+  return <main className={s.house} data-editorial-page="yori-house-new" id="main-content">
+    <header className={s.top}>
+      <Link href={home} aria-label={c.back} className={s.word}>YORI<span>{c.brand}</span></Link>
+      <nav aria-label="YORI"><Link href={home}>{c.back}</Link><Link href={de?'/de/einstieg':'/en/entry'}>{de?'Wissen':'Knowledge'}</Link><a href={login}>{c.login}<ArrowUpRight size={14} /></a></nav>
+    </header>
+    <section className={s.arrival} aria-labelledby="yori-title">
+      <div className={s.welcome}>
+        <p className={s.kicker}>{c.overline}</p>
+        <h1 id="yori-title">{c.title}</h1>
+        <p className={s.lead}>{c.intro}</p>
+        <a href="#yori-house-stage" className={s.button}>{c.demo}<ArrowDown size={16}/></a>
+      </div>
+      <figure className={s.heroImage}>
+        <Image src="/brand/views/yori-haus.webp" alt={de?'Blick in ein warmes Kreativatelier':'A warm creative atelier'} width={2000} height={1163} sizes="(max-width:760px) 100vw, 60vw" unoptimized priority />
+        <figcaption>{c.format}</figcaption>
+      </figure>
+    </section>
+    <section className={s.route} aria-labelledby="yori-route-title">
+      <div>
+        <p className={s.kicker}>NORDLICHT · REEL 04</p>
+        <h2 id="yori-route-title">{c.routeTitle}</h2>
+        <p>{c.routeIntro}</p>
+      </div>
+      <ol>{c.rooms.map(([name,job],i)=><li key={name}><span>0{i+1}</span><div><strong>{name}</strong><small>{job}</small></div></li>)}</ol>
+    </section>
+    <div className={s.lab}><YoriHousePreview locale={locale}/><p className={s.limit}>{c.end}</p></div>
+  </main>;
 }

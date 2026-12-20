@@ -17,7 +17,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const isLightPage = pathname === '/de/kontakt' || pathname === '/en/contact' || pathname === '/de/ueber' || pathname === '/en/about' || pathname === '/earth' || pathname === '/en/earth';
+  const isLightPage = pathname?.startsWith('/de/einstieg') || pathname?.startsWith('/en/entry') || pathname === '/de/kontakt' || pathname === '/en/contact' || pathname === '/de/ueber' || pathname === '/en/about' || pathname === '/earth' || pathname === '/en/earth';
   const otherLocale = locale === 'de' ? 'en' : 'de';
 
   // globals.css gibt html UND body height:100% plus overflow-x:hidden - dadurch
@@ -105,17 +105,17 @@ export default function Navbar({ locale }: { locale: Locale }) {
   };
 
   const homeHref = `/${locale}`;
-  const isHome = pathname === homeHref || (locale === 'de' && pathname === '/');
-  const anchorHref = (id: string) => (isHome ? `#${id}` : `${homeHref}#${id}`);
 
   const copy = locale === 'de'
-    ? { system: 'SAIMÔR OS', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Gründer', menu: 'Menü' }
-    : { system: 'SAIMÔR OS', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', about: 'Founder', menu: 'Menu' };
+    ? { system: 'SAIMÔR OS', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', knowledge: 'Wissen', about: 'Gründer', menu: 'Menü' }
+    : { system: 'SAIMÔR OS', mora: 'MÔRA', yori: 'YORI', studio: 'Studio', knowledge: 'Knowledge', about: 'Founder', menu: 'Menu' };
 
   const navItems = [
-    { href: anchorHref('system'), label: copy.system },
+    { href: `${homeHref}/os`, label: copy.system },
+    { href: locale === 'de' ? '/mora' : '/en/mora', label: copy.mora },
     { href: locale === 'de' ? '/yori' : '/en/yori', label: copy.yori },
     { href: locale === 'de' ? '/studio' : '/en/studio', label: copy.studio },
+    { href: locale === 'de' ? '/de/einstieg' : '/en/entry', label: copy.knowledge },
     { href: locale === 'de' ? '/de/ueber' : '/en/about', label: copy.about },
   ];
 
@@ -142,7 +142,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
 
             <nav className="hidden items-center gap-1 md:flex" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
               {navItems.map((item) => (
-                <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined} onClick={() => track(item.label)} className={`px-3 py-2 font-mono text-[12px] font-semibold uppercase tracking-[.14em] transition ${isLightPage ? 'text-[#17392a]/70 hover:text-[#17392a]' : 'text-[#d9eadf]/70 hover:text-[#fffdf2]'}`}>
+                <Link key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined} onClick={() => track(item.label)} className={`px-2 lg:px-3 py-2 font-mono text-[11px] lg:text-[12px] font-semibold uppercase tracking-[.14em] transition ${isLightPage ? 'text-[#17392a]/70 hover:text-[#17392a]' : 'text-[#d9eadf]/70 hover:text-[#fffdf2]'}`}>
                   {item.label}
                 </Link>
               ))}
