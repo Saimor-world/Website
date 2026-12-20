@@ -76,6 +76,11 @@ const nextConfig = {
       { source: '/de/mora', destination: '/mora', permanent: false },
       { source: '/de/yori', destination: '/yori', permanent: false },
       { source: '/de/earth', destination: '/earth', permanent: false },
+      // Short legal URLs without locale → German legal pages
+      { source: '/impressum', destination: '/de/rechtliches/impressum', permanent: true },
+      { source: '/datenschutz', destination: '/de/rechtliches/datenschutz', permanent: true },
+      { source: '/agb', destination: '/de/rechtliches/agb', permanent: true },
+      { source: '/widerruf', destination: '/de/rechtliches/widerruf', permanent: true },
     ]
   },
 };

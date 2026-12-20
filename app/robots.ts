@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
         '/en/yori',
       ],
     },
-    sitemap: 'https://saimor.world/sitemap.xml',
-    host: 'https://saimor.world',
+    sitemap: 'https://www.saimor.world/sitemap.xml',
+    host: 'https://www.saimor.world',
   };
 }
