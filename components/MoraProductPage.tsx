@@ -1,3 +1,4 @@
+import MoraMission from './MoraMission';
 import Image from 'next/image';
 import styles from './MoraSecondLook.module.css';
 
@@ -48,7 +49,8 @@ export default function MoraProductPage({ locale }: { locale: keyof typeof copy 
         </div>
 
         <div className={styles.work}>
-          <details className={styles.layers}>
+          <MoraMission locale={locale} />
+          <details className={`${styles.layers} ${styles.reference}`} data-source-comparison>
             <summary className={styles.invitation}>
               <span className={styles.sentence}>
                 <span><span className={styles.label}>{c.invitation}</span>{c.before}</span>

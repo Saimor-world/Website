@@ -14,10 +14,11 @@ test('Vom Erdaufgang über den Beleg zum Kontakt und zurück zu den Cookie-Einst
   await expect(consent).toBeHidden();
   await expect(page.locator('[data-public-header]')).not.toContainText('Zugang');
 
-  await page.locator('a[href="#products"]:visible').first().click();
-  await page.locator('a[href="#system"]').click();
+  await page.locator('[data-thread-start]').click();
   await expect(page.locator('#system')).toBeInViewport();
-  await page.locator('#system a').click();
+  await page.locator('#system a[href="/de/os"]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dein Unternehmen. Ein Arbeitsraum.');
+  await page.locator('main a[href="/mora"]').first().click();
   const source = page.locator('#zusammenhang summary');
   await source.focus();
   await page.keyboard.press('Enter');

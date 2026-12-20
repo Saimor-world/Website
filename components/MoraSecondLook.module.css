@@ -150,3 +150,5 @@
 }
 .hideSource,.layers[open] .reveal{display:none}
 .layers[open] .hideSource{display:inline;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+
+.reference{margin-top:20px}

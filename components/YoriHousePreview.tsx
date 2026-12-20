@@ -12,6 +12,7 @@ const text = {
   de: {
     title:'Ein Auftrag, drei Räume.', rooms:['Schreibtisch','Werkstatt','Cash'], roomHeadings:['Briefing','Storyboard','Abrechnung'],
     disclaimer:'Interaktives Beispiel · nichts wird versendet.',
+    roomHint:['Ein neues Briefing ist eingegangen.', 'Das Storyboard wartet auf deine Entscheidung.', 'Der Rechnungsentwurf hängt von der Freigabe ab.'],
     paper:['Briefing öffnen','Storyboard öffnen','Rechnungsentwurf öffnen'],
     briefing:'20 Sekunden. Auftakt im Wald, dann Fluss und Erdaufgang.',
     boards:['Auftakt','Fluss','Erdaufgang'],
@@ -23,6 +24,7 @@ const text = {
   en: {
     title:'One job, three rooms.', rooms:['Desk','Workshop','Cash'], roomHeadings:['Brief','Storyboard','Billing'],
     disclaimer:'Interactive example · nothing is sent.',
+    roomHint:['A new brief has arrived.', 'The storyboard is ready for your decision.', 'The invoice draft depends on approval.'],
     paper:['Open the brief','Open the storyboard','Open the invoice draft'],
     briefing:'20 seconds. First the forest, then the river and Earthrise.',
     boards:['Opening','River','Earthrise'],
@@ -82,6 +84,7 @@ export default function YoriHousePreview({locale}:{locale:'de'|'en'}){
       </div>
       <div id="yori-work-note" className={styles.note}>
         <h3 className={styles.project}>{c.roomHeadings[room]}</h3>
+        {!open&&<p>{c.roomHint[room]}</p>}
         <div aria-live="polite">
           {approved&&room!==2&&<p className={styles.status}><Check size={17} aria-hidden />{c.done}</p>}
           {room===0&&open&&<p>{c.briefing}</p>}

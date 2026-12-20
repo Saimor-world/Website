@@ -94,7 +94,8 @@ export function buildHqUrl(results: any) {
   return url.toString();
 }
 
-export default function ScanPage({ locale = 'de' }: { locale: string }) {
+export default function ScanPage({ locale = 'de', afterGuide = false }: { locale: string; afterGuide?: boolean }) {
+  const Heading = afterGuide ? 'h2' : 'h1';
   const t = (text: string) => locale === 'en' ? SCAN_EN[text] ?? text : text;
   const [step, setStep]               = useState(1);
   const [target, setTarget]           = useState('');
@@ -362,9 +363,9 @@ export default function ScanPage({ locale = 'de' }: { locale: string }) {
           <div data-scan-entry className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
             <header className="space-y-4">
               <p className="text-[10px] uppercase tracking-[0.3em] text-emerald-400 font-bold">Nightwatch Quickscan</p>
-              <h1 className="text-[clamp(44px,8vw,64px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              <Heading className="text-[clamp(44px,8vw,64px)] font-light leading-[1.06] tracking-[-.035em]" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
                 {locale === 'de' ? <>Was sieht das <span className="italic">Internet</span> über dein Unternehmen?</> : <>What does the <span className="italic">internet</span> know about your business?</>}
-              </h1>
+              </Heading>
               <p className="text-white/65 max-w-lg text-sm">{t("Nightwatch prüft nur öffentliche Signale. Danach übersetzt Saimôr OS die Befunde in einen isolierten HQ-Workspace.")}</p>
             </header>
 

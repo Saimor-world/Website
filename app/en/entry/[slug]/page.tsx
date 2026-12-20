@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation';
 import EntryArticle from '@/components/EntryArticle';
-import ScanPage from '@/components/ScanPage';
+import SecurityGuide from '@/components/SecurityGuide';
 import { entryContent } from '@/lib/entry-content';
 
 type Props = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{finding?: string|string[]; report?: string|string[]}>;
 };
 
 export async function generateStaticParams() {
@@ -22,10 +23,13 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-export default async function EntryArticlePageEn({ params }: Props) {
+export default async function EntryArticlePageEn({ params, searchParams }: Props) {
   const { slug } = await params;
 
-  if (slug === 'security-check') return <ScanPage locale="en" />;
+  if (slug === 'security-check') {
+    const {finding,report}=await searchParams;
+    return <><SecurityGuide locale="en" restore={report==="tab"} finding={typeof finding==='string'?finding:undefined}/><EntryArticle locale="en" slug="security-check" embedded/></>;
+  }
   const article = entryContent.en.find((item) => item.slug === slug);
 
   if (!article) {

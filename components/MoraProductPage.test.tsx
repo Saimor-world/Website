@@ -10,7 +10,7 @@ describe('MÔRA source review', () => {
   ] as const)('compares two sources without rewriting the invitation (%s)', (locale, prompt, old, next, source, status) => {
     render(<MoraProductPage locale={locale} />);
     const scene = screen.getByTestId('mora-product');
-    const details = scene.querySelector('details')!;
+    const details = scene.querySelector<HTMLDetailsElement>('details[data-source-comparison]')!;
     const summary = details.querySelector('summary')!;
     expect(summary).toHaveTextContent(prompt);
     expect(summary.querySelector('del,ins,textarea')).toBeNull();

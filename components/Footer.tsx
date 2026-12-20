@@ -108,7 +108,7 @@ export default function Footer({ locale }: { locale: Locale }) {
 
           <ResponsiveDetails title={c.system}>
             <div className="mt-4 grid gap-3 text-sm text-[#5b425d]">
-              <Link className="transition hover:text-[#34263d]" href={`${homeHref}#system`}>{c.overview}</Link>
+              <Link className="transition hover:text-[#34263d]" href={`${homeHref}/os`}>{c.overview}</Link>
               <Link className="transition hover:text-[#34263d]" href={locale === 'de' ? '/de/ueber' : '/en/about'}>{c.about}</Link>
               <Link className="transition hover:text-[#34263d]" href={moraHref}>MÔRA</Link>
               <Link className="transition hover:text-[#34263d]" href={yoriHref}>YORI</Link>

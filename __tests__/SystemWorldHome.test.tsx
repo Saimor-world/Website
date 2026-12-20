@@ -17,11 +17,12 @@ describe('The SAIMÔR public arrival', () => {
     expect(hero.querySelector('img')).toHaveAttribute('alt','');
     expect(hero.querySelector('canvas')).not.toBeInTheDocument();
     expect(hero.querySelector('[data-hero-orb]')).toBeNull();
-    expect(container.querySelector('#blick [data-river-light] img')).toHaveAttribute('src','/brand/worlds/mora-jade-light.webp');
+    expect(container.querySelector('#blick [data-river-light]')).toHaveAttribute('href',prefix+'/mora');
     expect(screen.getAllByRole('heading',{level:1})).toHaveLength(1);
-    expect(screen.getByRole('link',{name:de?'Dem Faden folgen':'Follow the thread'})).toHaveAttribute('href','#products');
+    expect(screen.getByRole('link',{name:de?'Arbeitsraum entdecken':'Discover the workspace'})).toHaveAttribute('href','#system');
     expect(container.querySelector('#products')).toBeInTheDocument();
     for(const [name,href] of [
+      [de?'Zum SAIMÔR OS':'Explore SAIMÔR OS','/'+locale+'/os'],
       [de?'MÔRA kennenlernen':'Meet MÔRA',prefix+'/mora'],
       [de?'YORI-Atelier entdecken':'Explore the YORI atelier',prefix+'/yori'],
       [de?'Beratung':'Consulting',prefix+'/studio#beratung'],
