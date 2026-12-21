@@ -37,7 +37,9 @@ export default function HeroThread({ orbSelector, endSelector, heroSelector }: {
       const h = hero.getBoundingClientRect();
       const width = Math.min(base.width, document.documentElement.clientWidth);
       const cx = o.left - base.left + o.width / 2;
-      const startY = o.top - base.top + o.height * 0.5 + Math.min(o.width * 0.55, 40);
+      const actionsBottom = orb.parentElement?.getBoundingClientRect().bottom ?? o.bottom;
+      // On narrow screens the contact link wraps below the first action.
+      const startY = Math.max(o.top + o.height * 0.5 + Math.min(o.width * 0.55, 40), actionsBottom + 14) - base.top;
       const edge = Math.max(13, Math.min(30, width * 0.02));
       const ex = width - edge;
       const endY = e.top - base.top + e.height * 0.52;
@@ -51,6 +53,8 @@ export default function HeroThread({ orbSelector, endSelector, heroSelector }: {
     measure();
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
     ro?.observe(root);
+    const actions = document.querySelector(orbSelector)?.parentElement;
+    if (actions) ro?.observe(actions);
     window.addEventListener('resize', measure);
     const late = window.setTimeout(measure, 600); // Bilder/Fonts verschieben Abschnitte
     return () => { preference?.removeEventListener?.('change', updatePreference); ro?.disconnect(); window.removeEventListener('resize', measure); window.clearTimeout(late); };
