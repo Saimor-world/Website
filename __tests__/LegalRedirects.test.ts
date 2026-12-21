@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const config = require('../next.config.js');
 
 describe('Rechts-Adressen', () => {
