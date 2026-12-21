@@ -82,6 +82,8 @@ export default function Navbar({ locale }: { locale: Locale }) {
       '/de/ueber': '/en/about',
       '/en/about': '/de/ueber',
       '/en/contact': '/de/kontakt',
+      // Die Bestenliste gibt es nur auf Deutsch: EN führt zur englischen MÔRA-Seite.
+      '/mora/leaderboard': '/en/mora',
       '/mora/analog-affect': '/en/mora/deep-view',
       '/en/mora/analog-affect': '/mora/deep-view',
       '/studio': '/en/studio',
