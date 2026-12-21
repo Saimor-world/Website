@@ -1,5 +1,4 @@
 {
-  "git": { "deploymentEnabled": { "astra/stand10-journey": false } },
-  "buildCommand": "npx next build",
+  "buildCommand": "npm run build",
   "installCommand": "npm install"
 }
