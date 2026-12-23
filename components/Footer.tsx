@@ -100,7 +100,7 @@ export default function Footer({ locale }: { locale: Locale }) {
             <Link href={homeHref} className="inline-flex items-center gap-3">
               <span className="block h-11 w-11 shrink-0"><BrandSigil decorative /></span>
               <span>
-                <span className="block font-serif text-2xl font-light leading-none text-[#34263d]">Saimôr</span>
+                <span className="block font-serif text-2xl font-light leading-none text-[#34263d]">SAIMÔR</span>
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-[#5b425d]">{c.tagline}</p>

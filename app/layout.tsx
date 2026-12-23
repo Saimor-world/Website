@@ -106,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de" data-saimor="pb-1.2" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        <script dangerouslySetInnerHTML={{ __html: "if(/^\\/en(\\/|$)/.test(location.pathname))document.documentElement.lang='en'" }} />
         <script dangerouslySetInnerHTML={{ __html: LITE_MODE_SCRIPT }} />
         <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
         <link rel="manifest" href="/manifest.json" />

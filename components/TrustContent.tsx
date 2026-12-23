@@ -29,7 +29,7 @@ const copy = {
 export default function TrustContent({locale='de'}:{locale?:'de'|'en'}) {
   const c=copy[locale];
   const de=locale==='de';
-  return <main data-editorial-trust className="min-h-screen px-6 pb-24 pt-32 sm:px-10 sm:pt-40">
+  return <div data-editorial-trust className="min-h-screen px-6 pb-24 pt-32 sm:px-10 sm:pt-40">
     <article className="mx-auto max-w-5xl">
       <p className="font-mono text-xs font-semibold tracking-[.18em] text-[#75425e]">{c.tag}</p>
       <h1 className="mt-4 max-w-3xl font-serif text-[clamp(3.2rem,7vw,6.8rem)] leading-[.9] tracking-[-.045em]">{c.title}</h1>
@@ -44,5 +44,5 @@ export default function TrustContent({locale='de'}:{locale?:'de'|'en'}) {
         <Link className="inline-flex min-h-11 items-center gap-2 border-b border-current font-semibold" href={de?'/de/kontakt':'/en/contact'}>{c.contact}<ArrowUpRight size={16} aria-hidden /></Link>
       </div>
     </article>
-  </main>;
+  </div>;
 }

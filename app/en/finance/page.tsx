@@ -16,9 +16,9 @@ export default function FinancePageEN() {
         <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-emerald-900/10 blur-[120px] rounded-full" />
         <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-cyan-900/10 blur-[150px] rounded-full" />
       </div>
-      <main className="relative z-10 max-w-4xl mx-auto px-6">
+      <div className="relative z-10 max-w-4xl mx-auto px-6">
         <FinanceSection locale="en" />
-      </main>
+      </div>
     </div>
   );
 }

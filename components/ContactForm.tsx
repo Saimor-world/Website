@@ -24,7 +24,7 @@ export default function ContactForm({ locale = 'de', compact = false }: {locale?
             href={cal}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#d9ddc6]/60 px-6 py-3 text-sm font-semibold text-[#fbf5e9] transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#33263c]/45 px-6 py-3 text-sm font-semibold text-[#33263c] transition hover:bg-[#33263c]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
           >
             {de ? 'Gespräch buchen' : 'Book a call'}
           </a>

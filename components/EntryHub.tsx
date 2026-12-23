@@ -17,7 +17,7 @@ export default function EntryHub({locale}:{locale:EntryLocale}){
  const [filter,setFilter]=useState<Filter>('all'),[query,setQuery]=useState('');
  const needle=query.trim().toLocaleLowerCase(locale);
  const results=entryContent[locale].filter(a=>(filter==='all'||a.pillar===filter)&&[a.title,a.excerpt,a.category,...a.tags].join(' ').toLocaleLowerCase(locale).includes(needle));
- return <main className={s.field} id="main-content">
+ return <div className={s.field}>
   <header className={s.hero}><p className={s.kicker}><BookOpen size={16}/> SAIMÔR · {de?'WISSEN':'KNOWLEDGE'}</p><h1>{de?'Fang mit deiner Frage an.':'Start with your question.'}</h1><p>{de?'Konkrete Einstiege in KI, Zusammenarbeit und Sicherheit für deinen Betrieb. Alle vier Beiträge überarbeitet am 16. Dezember 2026.':'Practical starting points for AI, collaboration and security. All four articles revised on 16 December 2026.'}</p></header>
   <div className={s.layout}>
    <aside>
@@ -31,5 +31,5 @@ export default function EntryHub({locale}:{locale:EntryLocale}){
    </div>
   </div>
   <div className={s.actions}><Link className={s.button} href={path+'/security-check'}>{de?'Security Check ausprobieren':'Try the Security Check'}<ArrowUpRight size={16}/></Link><p>{de?'Erst ein Beispiel. Keine Eingabe nötig.':'Start with a sample. No input required.'}</p></div>
- </main>;
+ </div>;
 }

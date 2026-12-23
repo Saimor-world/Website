@@ -97,7 +97,7 @@ export default function LegalShell({ children, locale }: LegalShellProps) {
           className={[
             'overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.035]',
             'shadow-[0_28px_100px_rgba(0,0,0,0.24)] backdrop-blur-sm',
-            '[&_main.section]:!py-10 sm:[&_main.section]:!py-14',
+            '[&_.section]:!py-10 sm:[&_.section]:!py-14',
             '[&_h1]:font-serif [&_h1]:!text-white',
             '[&_h2]:!text-white [&_h3]:!text-white/90',
             '[&_.text-slate-800]:!text-white [&_.text-slate-700]:!text-white/70 [&_.text-slate-600]:!text-white/50',

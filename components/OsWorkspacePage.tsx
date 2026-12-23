@@ -21,7 +21,7 @@ const scenes = [
 export default function OsWorkspacePage({locale}:{locale:'de'|'en'}){
  const c=content[locale], [current,select]=useState<0|1>(0),active=scenes[current];
  const mora=locale==='de'?'/mora':'/en/mora';
- return <main className={s.page} id="main-content">
+ return <div className={s.page}>
   <header className={s.hero}>
    <div><p className={s.kicker}>{c.tag}</p><h1>{c.title}</h1><p>{c.intro}</p>
    <div className={s.links}><a href="#os-workflow">{c.try}<ArrowDown size={16}/></a><Link href={mora}>{c.mora}<ArrowUpRight size={16}/></Link></div></div>
@@ -38,5 +38,5 @@ export default function OsWorkspacePage({locale}:{locale:'de'|'en'}){
    </figure>
   </header>
   <section id="os-workflow" className={s.workflow}><div><p className={s.kicker}>SAIMÔR OS · MÔRA · CORE</p><h2>{c.demo}</h2><p>{c.footer}</p></div><MoraMission locale={locale}/></section>
- </main>;
+ </div>;
 }

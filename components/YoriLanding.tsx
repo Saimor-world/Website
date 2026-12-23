@@ -34,7 +34,7 @@ export default function YoriLanding({ locale }: Props) {
   const de=locale==='de',c=copy[locale];
   const home=de?'/de':'/en';
   const login=YORI_ORIGIN+'/login';
-  return <main className={s.house} data-editorial-page="yori-house-new" id="main-content">
+  return <div className={s.house} data-editorial-page="yori-house-new">
     <header className={s.top}>
       <Link href={home} aria-label={c.back} className={s.word}>YORI<span>{c.brand}</span></Link>
       <nav aria-label="YORI"><Link href={home}>{c.back}</Link><Link href={de?'/de/einstieg':'/en/entry'}>{de?'Wissen':'Knowledge'}</Link><a href={login}>{c.login}<ArrowUpRight size={14} /></a></nav>
@@ -60,5 +60,5 @@ export default function YoriLanding({ locale }: Props) {
       <ol>{c.rooms.map(([name,job],i)=><li key={name}><span>0{i+1}</span><div><strong>{name}</strong><small>{job}</small></div></li>)}</ol>
     </section>
     <div className={s.lab}><YoriHousePreview locale={locale}/><p className={s.limit}>{c.end}</p></div>
-  </main>;
+  </div>;
 }
