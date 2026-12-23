@@ -10,11 +10,11 @@ export default function SecurityDemoRoom({locale,finding}:{locale:'de'|'en';find
  if(finding==='own-report')return <LocalReportDemo locale={locale}/>;
  const selected=findingFromParam(finding),de=locale==='de',section=de?'/de/einstieg':'/en/entry';
  const back=section+'/security-check'+(selected?'?finding='+selected:'')+'#sample-security';
- if(!selected)return <main id="main-content" className={s.field}><div className={s.article}>
+ if(!selected)return <div className={s.field}><div className={s.article}>
   <p className={s.kicker}>SAIMÔR OS · {de?'DEMO':'DEMO'}</p><h1>{de?'Wähle zuerst einen Befund.':'Choose a finding first.'}</h1>
   <p>{de?'Dann siehst du hier genau die Quelle, die du mitgenommen hast.':'Then this room will show the exact source you brought over.'}</p>
   <Link className={s.button} href={back}>{de?'Zum Beispiel-Check':'Open the sample check'}<ArrowRight size={16}/></Link>
- </div></main>;
+ </div></div>;
  return <DemoWork key={selected} locale={locale} selected={selected} back={back}/>;
 }
 
@@ -33,7 +33,7 @@ function DemoWork({locale,selected,back}:{locale:'de'|'en';selected:FindingId;ba
   try{sessionStorage.setItem(key,normalized);setSaved(normalized);setDraft(normalized);setSaveError(false);}
   catch{setSaveError(true);}
  }
- return <main id="main-content" className={`${s.field} ${s.demoRoom}`}>
+ return <div className={`${s.field} ${s.demoRoom}`}>
   <header className={s.hero}><div className={s.inlineActions}><Link className={s.articleBack} href={back}><ArrowLeft size={16}/>{de?'Zum ursprünglichen Befund':'Back to the original finding'}</Link><span className={s.kicker}>SAIMÔR OS · {de?'ISOLIERTE DEMO':'ISOLATED DEMO'}</span></div>
     <h1>{de?'Dein Befund ist schon da.':'Your finding is already here.'}</h1><p>{de?'Kein leeres Cockpit. Du startest mit der Beobachtung, ihrem Beleg und einem möglichen nächsten Schritt.':'No empty dashboard. Start with the observation, its evidence and a possible next step.'}</p>
   </header>
@@ -54,7 +54,7 @@ function DemoWork({locale,selected,back}:{locale:'de'|'en';selected:FindingId;ba
     <p role="status">{saveError?(de?'Dieser Browser erlaubt keine lokale Speicherung. Der Entwurf bleibt offen.':'This browser does not allow local storage. The draft stays open.'):saved?(saved===draft?.trim()?(de?'In diesem Browser-Tab gespeichert. Nichts wurde versendet.':'Saved in this browser tab. Nothing was sent.'):(de?'Du hast ungespeicherte Änderungen.':'You have unsaved changes.')):(de?'Keine Live-Verbindung. Es wird keine Nachricht verschickt.':'No live connection. Nothing is sent.')}</p>
    </section>
   </div>
- </main>;
+ </div>;
 }
 
 
@@ -87,7 +87,7 @@ function LocalReportDemo({locale}:{locale:'de'|'en'}){
   try{sessionStorage.setItem(draftKey,draft.trim());setSaved(true);setFailure(false);}
   catch{setFailure(true);}
  }
- return <main id="main-content" className={`${s.field} ${s.demoRoom}`}>
+ return <div className={`${s.field} ${s.demoRoom}`}>
   <header className={s.hero}><p className={s.kicker}>SAIMÔR OS · {de?'ISOLIERTE DEMO':'ISOLATED DEMO'}</p><h1>{de?'Arbeite mit deinem Befund weiter.':'Continue with your finding.'}</h1>
    <Link href={back} className={s.articleBack}><ArrowLeft size={16}/>{de?'Zurück zur Domainprüfung':'Back to the domain check'}</Link>
   </header>
@@ -100,5 +100,5 @@ function LocalReportDemo({locale}:{locale:'de'|'en'}){
       <p role="status">{failure?(de?'Dieses Browser-Tab erlaubt keine Speicherung.':'This tab blocked local storage.'):saved?(de?'In diesem Tab gespeichert. Nichts wurde versendet.':'Saved in this tab. Nothing was sent.'):(de?'Die Demo schreibt nicht ins echte HQ.':'The demo does not write to the real HQ.')}</p>
     </section>
    </div>}
- </main>;
+ </div>;
 }

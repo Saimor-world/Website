@@ -24,8 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/en/earth`, lastModified: now, priority: 0.5 },
     { url: `${base}/studio`, lastModified: now, priority: 0.6 },
     { url: `${base}/en/studio`, lastModified: now, priority: 0.55 },
-    { url: `${base}/yori`, lastModified: now, priority: 0.55 },
-    { url: `${base}/en/yori`, lastModified: now, priority: 0.5 },
     { url: `${base}/de/ueber`, lastModified: now, priority: 0.45 },
     { url: `${base}/en/about`, lastModified: now, priority: 0.4 },
     { url: `${base}/de/kontakt`, lastModified: now, priority: 0.45 },
