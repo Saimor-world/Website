@@ -9,6 +9,12 @@ import { CORE_BASE_URL, OWNER_CONSOLE_CORE_TOKEN, fetchCoreOwnerJson } from '@/l
 import { buildOsAuditUrl } from '@/lib/os-links';
 import { signWebsiteEntryToken } from '@/lib/entry-token';
 import { deriveWallTag } from '@/lib/wall-entry-service';
+import {
+  formatBerlinDateTime,
+  formatBuesumDuration,
+  summarizeBuesumVisits,
+  type BuesumVisitEventRow,
+} from '@/lib/buesum-visits';
 
 export const dynamic = 'force-dynamic';
 
@@ -476,7 +482,16 @@ function readinessItems() {
 }
 
 async function getOwnerData() {
-  const [securityAudits, userCount, waitlistCount, contacts, wallEntries, corePreviewLedger, coreHost] = await Promise.all([
+  const [
+    securityAudits,
+    userCount,
+    waitlistCount,
+    contacts,
+    wallEntries,
+    buesumEvents,
+    corePreviewLedger,
+    coreHost,
+  ] = await Promise.all([
     prisma.securityAudit.findMany({ 
       orderBy: { createdAt: 'desc' }, 
       take: 20,
@@ -490,6 +505,27 @@ async function getOwnerData() {
       take: 100,
       select: { status: true },
     }),
+    prisma.websiteEvent?.findMany
+      ? prisma.websiteEvent
+          .findMany({
+            where: { event: { startsWith: 'buesum.' } },
+            orderBy: { createdAt: 'desc' },
+            take: 500,
+            select: {
+              id: true,
+              event: true,
+              path: true,
+              sessionId: true,
+              visitorId: true,
+              payload: true,
+              createdAt: true,
+            },
+          })
+          .catch((error): BuesumVisitEventRow[] => {
+            console.warn('owner buesum events unavailable', error);
+            return [];
+          })
+      : Promise.resolve([] as BuesumVisitEventRow[]),
     fetchCoreOwnerJson<CorePreviewLedger>('/v3/entry/website-previews?raw=true&limit=50'),
     fetchCoreOwnerJson<CoreHostOverview>('/v3/system/owner/host?raw=true'),
   ]);
@@ -499,6 +535,7 @@ async function getOwnerData() {
     waitlistCount,
     contacts,
     wallEntries,
+    buesumEvents,
     corePreviews: corePreviewLedger?.previews || [],
     corePreviewCount: corePreviewLedger?.count || corePreviewLedger?.previews?.length || 0,
     coreHost,
@@ -533,6 +570,7 @@ export default async function OwnerDashboard() {
   }));
   const duplicateGroups = duplicateLeadGroups(data.securityAudits);
   const priorityLeads = buildPriorityLeads(auditsWithPreview);
+  const buesumVisits = summarizeBuesumVisits(data.buesumEvents);
 
   return (
     <main className="min-h-screen bg-[#060a09] text-white p-8 md:p-16">
@@ -603,6 +641,107 @@ export default async function OwnerDashboard() {
              detail="Nur Eintraege, die bewusst freigegeben werden muessen."
            />
         </div>
+
+        <section className="rounded-3xl border border-cyan-400/15 bg-cyan-400/[0.035] p-6 md:p-8 space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.28em] text-cyan-200/65">
+                Büsum-Gruß · Besucherübersicht
+              </p>
+              <h2 className="mt-2 text-2xl font-light" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+                Büsum · buesum.saimor.xyz
+              </h2>
+            </div>
+            <a
+              href="https://buesum.saimor.xyz"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/25 px-4 py-2 text-xs text-white/70 hover:text-white hover:border-cyan-300/30 transition-colors"
+            >
+              buesum.saimor.xyz
+              <ExternalLink size={13} />
+            </a>
+          </div>
+
+          {buesumVisits.uniqueSessions === 0 ? (
+            <div className="rounded-2xl border border-white/10 bg-black/20 px-5 py-6 text-sm text-white/60">
+              Noch keine Aufrufe von buesum.saimor.xyz eingegangen.
+            </div>
+          ) : (
+            <>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">Aufrufe</p>
+                  <p className="mt-2 text-2xl font-light text-white">{buesumVisits.totalViews}</p>
+                  <p className="mt-1 text-[11px] text-white/40">Seitenaufrufe gesamt</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">Besuche</p>
+                  <p className="mt-2 text-2xl font-light text-white">{buesumVisits.uniqueSessions}</p>
+                  <p className="mt-1 text-[11px] text-white/40">Einzelne Sessions</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">Letzter Besuch</p>
+                  <p className="mt-2 text-base font-medium text-white">
+                    {formatBerlinDateTime(buesumVisits.latestVisitAt)}
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/40">Europe/Berlin</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">Verweildauer</p>
+                  <p className="mt-2 text-2xl font-light text-white">
+                    {formatBuesumDuration(buesumVisits.maxDurationMs)}
+                  </p>
+                  <p className="mt-1 text-[11px] text-white/40">
+                    Längste · Gesamt {formatBuesumDuration(buesumVisits.totalDurationMs)}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-white/45">Demo-Klicks</p>
+                  <p className="mt-2 text-2xl font-light text-emerald-300">{buesumVisits.demoClicks}</p>
+                  <p className="mt-1 text-[11px] text-white/40">Klicks auf Demo-Ziele</p>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-white/45">
+                  Letzte Besuche ({Math.min(buesumVisits.sessions.length, 10)} von {buesumVisits.sessions.length})
+                </p>
+                <div className="divide-y divide-white/5 rounded-2xl border border-white/10 bg-black/20">
+                  {buesumVisits.sessions.slice(0, 10).map((visit) => (
+                    <div
+                      key={visit.sessionId}
+                      className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs"
+                    >
+                      <div className="flex flex-wrap items-center gap-3 min-w-0">
+                        <span className="font-mono text-white/80">
+                          {formatBerlinDateTime(visit.lastSeenAt)}
+                        </span>
+                        <span className="rounded-md bg-white/5 px-2 py-0.5 font-mono text-[11px] text-cyan-200/85 truncate max-w-[240px]">
+                          {visit.path}
+                        </span>
+                        {visit.views > 1 && (
+                          <span className="text-[11px] text-white/45">{visit.views} Aufrufe</span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/75">
+                          {formatBuesumDuration(visit.durationMs)}
+                        </span>
+                        {visit.demoClicks > 0 && (
+                          <span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] text-emerald-200">
+                            Demo-Klick{visit.demoClicks > 1 ? ` (${visit.demoClicks})` : ''}
+                            {visit.demoTargets.length > 0 ? ` · ${visit.demoTargets.join(', ')}` : ''}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+        </section>
 
         <section className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 md:p-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
