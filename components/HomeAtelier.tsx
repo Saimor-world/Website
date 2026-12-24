@@ -27,6 +27,6 @@ export default function HomeAtelier({de}:{de:boolean}) {
     </div>
     <div aria-live="polite" aria-atomic="true"><h3>{scene[1]}</h3><p className={styles.lead}>{scene[2]}</p></div>
    </div>
-   <figure data-image-line="ink"><Image key={index} src={'/brand/evolution/'+['ink-yori-desk','ink-dawn','ink-yori-ledger'][index]+'.webp'} alt={scene[3]} fill sizes="(max-width:760px) 100vw, 55vw"/></figure>
+   <figure data-image-line="ink"><Image key={index} src={'/brand/evolution/'+['ink-yori-desk','ink-dawn','ink-yori-ledger'][index]+'.webp'} alt={scene[3]} fill unoptimized loading={index === 0 ? "lazy" : "eager"} sizes="(max-width:760px) 100vw, 55vw"/></figure>
  </div>;
 }

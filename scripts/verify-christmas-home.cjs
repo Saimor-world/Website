@@ -18,15 +18,35 @@ const host='http://127.0.0.1:4362';
   assert.deepEqual(await nav.getByRole('link').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),['/'+locale+'/os',locale==='de'?'/mora':'/en/mora']);
   assert.ok(!(await page.locator('#blick a').count()));
   await page.locator('#system').screenshot({path:'home-review-screenshots/system-'+locale+'-'+width+'.png'});
-  const stages=page.locator('#atelier [role="group"]'); await stages.getByRole('button').nth(1).click();
-  assert.equal(await stages.getByRole('button').nth(1).getAttribute('aria-pressed'),'true');
-  await stages.getByRole('button').nth(2).click();
-  assert.equal(await stages.getByRole('button').nth(2).getAttribute('aria-pressed'),'true');
-  assert.equal(await page.getByText('Nordlicht · Reel 04',{exact:true}).count(),1);
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  const stages=page.locator('#atelier [role="group"]');
   const photo=page.locator('#atelier figure');
   const groupTop=(await stages.boundingBox()).y,photoTop=(await photo.boundingBox()).y;
   if(width<761) assert.ok(groupTop<photoTop);
+  const files=['ink-yori-desk.webp','ink-dawn.webp','ink-yori-ledger.webp'];
+  for(let stage=0; stage<files.length; stage++){
+    await stages.getByRole('button').nth(stage).click();
+    assert.equal(await stages.getByRole('button').nth(stage).getAttribute('aria-pressed'),'true');
+    const art=photo.locator('img');
+    await art.scrollIntoViewIfNeeded();
+    await page.waitForFunction(({filename})=>{
+      const img=document.querySelector('#atelier figure img');
+      if(!img||!img.currentSrc.includes(filename)||!img.complete||img.naturalWidth<=0||img.naturalHeight<=0)return false;
+      const rect=img.getBoundingClientRect();
+      if(rect.width<=0||rect.height<=0)return false;
+      for(let node=img;node;node=node.parentElement){
+        const css=getComputedStyle(node);
+        if(Number(css.opacity)<.95||css.visibility!=='visible'||css.display==='none')return false;
+      }
+      return true;
+    },{filename:files[stage]});
+    await art.evaluate(async img=>{await img.decode();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    const capture=await art.evaluate(img=>({src:img.currentSrc,width:img.naturalWidth,height:img.naturalHeight,opacity:getComputedStyle(img).opacity}));
+    assert.ok(capture.src.includes(files[stage])&&capture.width>0&&capture.height>0&&Number(capture.opacity)>=.95);
+    console.log('ART',locale,width,stage+1,capture);
+    await page.locator('#atelier').screenshot({path:'home-review-screenshots/atelier-'+locale+'-'+width+'-stage-'+(stage+1)+'.png'});
+  }
+  assert.equal(await page.getByText('Nordlicht · Reel 04',{exact:true}).count(),1);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   await page.locator('#atelier').screenshot({path:'home-review-screenshots/atelier-'+locale+'-'+width+'.png'});
   await page.locator('#studio').scrollIntoViewIfNeeded();
   await page.locator('#contact').scrollIntoViewIfNeeded();
