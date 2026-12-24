@@ -1,0 +1,43 @@
+name: Stand 10 home review
+on:
+  push:
+    branches:
+      - review/compagnon-stand10-christmas-20261224
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CI: true
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXTAUTH_SECRET: saimor-ephemeral-ci-only
+      NEXTAUTH_URL: http://127.0.0.1:4362
+      NEXT_PUBLIC_MATOMO_URL: ""
+      NEXT_PUBLIC_MATOMO_SITE_ID: ""
+      NEXT_PUBLIC_ENABLE_SPEED_INSIGHTS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --run
+      - run: npx next build
+      - run: npx playwright install --with-deps chromium
+      - name: Check desktop and narrow homepage
+        run: |
+          npx next start -H 127.0.0.1 -p 4362 > /tmp/stand10-home.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl --fail --silent http://127.0.0.1:4362/de >/dev/null && break; sleep 1; done
+          node scripts/verify-christmas-home.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stand10-home-local-fixtures
+          path: home-review-screenshots/
+          retention-days: 7
+          if-no-files-found: ignore
