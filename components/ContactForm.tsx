@@ -31,7 +31,7 @@ export default function ContactForm({ locale = 'de', compact = false }: {locale?
         ) : null}
       </div>
       <p className="text-sm select-all">contact@saimor.world</p>
-      {cal&&<p className="text-xs leading-6 text-[#b8c9b9]">
+      {cal&&<p className={compact ? "text-xs leading-6 text-[#5b425d]" : "text-xs leading-6 text-[#b8c9b9]"}>
         {de
           ? 'Für die Buchung öffnet sich der externe Kalender.'
           : 'Booking opens the external calendar.'}
