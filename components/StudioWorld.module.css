@@ -26,7 +26,7 @@
 .pathsIntro p{font-size:16px;line-height:1.85;color:#4a6552;max-width:450px;margin:0}
 .services{border-top:1px solid #66856c72}
 .service{display:grid;grid-template-columns:minmax(150px,.38fr) minmax(0,1fr);gap:55px;border-bottom:1px solid #66856c72;padding:52px 0 62px;scroll-margin-top:110px}
-.serviceNumber{display:flex;justify-content:space-between;max-width:145px;color:#69836d;font:600 13px ui-monospace,SFMono-Regular,monospace}
+.serviceNumber{display:flex;justify-content:space-between;max-width:145px;color:#4f6a54;font:600 13px ui-monospace,SFMono-Regular,monospace}
 .serviceNumber svg{color:#477158}
 .serviceMain h3{font:400 clamp(51px,5.6vw,80px)/.93 "Cormorant Garamond",Georgia,serif;letter-spacing:-.045em;margin:13px 0 5px}
 .serviceLead{font:400 clamp(26px,2.6vw,35px)/1.2 "Cormorant Garamond",Georgia,serif;color:#52715b;margin:0 0 17px}

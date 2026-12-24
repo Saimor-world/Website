@@ -289,12 +289,18 @@ body:has([data-public-site]) {
   overflow-x: clip !important;
 }
 
-html:has([data-home-globe]) footer[data-public-footer] {
+html:has([data-home-globe]):not(:has([data-home-outro])) footer[data-public-footer] {
   border-top-width: 0;
   background-color: #050706;
   /* Contact is paper; let it settle into the night instead of a hard edge. */
   padding-top: 168px;
   background-image: linear-gradient(180deg, #f6f4ec 0%, #dfe4d9 34px, #8e9c8f 78px, #2f3f37 122px, #101a15 160px, #050706 200px);
+}
+
+/* The river section already fades into the shared footer. */
+html:has([data-home-outro]) footer[data-public-footer] {
+  border-top: 1px solid #e8c9dd28;
+  background: #2c2334;
 }
 
 /* ── Lite mode: set by lib/lite-mode-script.ts on weak hardware (software GPU, ≤4 cores, …).
@@ -331,3 +337,15 @@ html.lite [class*="pulseLayer"] {
 [data-mora-focus="true"]{box-shadow:inset 4px 0 0 #d9b24c}
 /* While MÔRA is docked bottom-left, the phone achievement toast sits above her instead of on top of her. */
 @media (max-width: 1023px){body[data-mora-dock="true"] [data-achievement-toast]{bottom:7.5rem}}
+
+
+/* ===== Bildlinie (Vorschlag 2026-12-05): gleiche Behandlung für alle Bilder unterhalb des Heros ===== */
+[data-image-line]{isolation:isolate}
+[data-image-line]::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(158deg,#ffcfb4 0%,#f3c3d6 50%,#c9bdf0 100%);mix-blend-mode:soft-light;opacity:.62}
+[data-image-line="ink"]::before{mix-blend-mode:color;opacity:.46}
+[data-image-line="photo"]::before{mix-blend-mode:soft-light;opacity:.5}
+
+/* Kontakt endet mit dem Formular: kein leerer Bildschirm vor dem Footer. */
+.min-h-screen:has([data-contact-page]){min-height:0}
+html:has([data-public-site]),body:has([data-public-site]){background:#faf1ec}

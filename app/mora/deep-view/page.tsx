@@ -1,12 +1,5 @@
-import type { Metadata } from 'next';
-import MoraDeepView from '@/components/MoraDeepView';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: 'MÔRA Deep View',
-  description: 'Eine filmische Begegnung mit MÔRA: aus der Ungewissheit der KI in die Klarheit. Erlebe ihre Präsenz und sieh durch ihre Augen.',
-  alternates: { canonical: '/mora/deep-view' },
-};
-
-export default function MoraDeepViewPage() {
-  return <MoraDeepView locale="de" />;
+export default function OldMoraDeepViewPage() {
+  redirect('/mora#zusammenhang');
 }

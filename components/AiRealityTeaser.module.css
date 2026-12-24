@@ -15,3 +15,14 @@
 .link:hover{gap:25px;color:#fff5db}.link:focus-visible{outline:2px solid #e6c98d;outline-offset:5px}
 @media(max-width:700px){.intro{max-width:290px}.signals{gap:20px}.ending{margin-top:25px}}
 @media(prefers-reduced-motion:reduce){.link{transition:none}}
+
+/* Optional example; it leaves the existing product paths and Deep View in place. */
+.workflow{margin-top:24px;border-top:1px solid #cdb5be57;max-width:39ch}
+.workflow summary{display:flex;align-items:center;gap:12px;min-height:44px;width:fit-content;cursor:pointer;list-style:none;color:#f5d9c8;font-size:13px;font-weight:600}
+.workflow summary::-webkit-details-marker{display:none}
+.workflow summary::before{content:"+";font:500 17px/1 system-ui}
+.workflow[open] summary::before{content:"−"}
+.workflow summary:focus-visible{outline:2px solid #e6c98d;outline-offset:3px}
+.workflow dl{margin:0;padding:4px 0 0;display:grid;gap:14px}
+.workflow dt{margin:0 0 2px;color:#e5c4d2;font-size:12px;font-weight:650}
+.workflow dd{margin:0;color:#f2e7ec;font-size:14px;line-height:1.55}

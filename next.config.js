@@ -81,6 +81,11 @@ const nextConfig = {
       { source: '/datenschutz', destination: '/de/rechtliches/datenschutz', permanent: true },
       { source: '/agb', destination: '/de/rechtliches/agb', permanent: true },
       { source: '/widerruf', destination: '/de/rechtliches/widerruf', permanent: true },
+      // Naheliegende Rechts-Adressen mit Sprache → die echten Seiten
+      { source: '/de/impressum', destination: '/de/rechtliches/impressum', permanent: true },
+      { source: '/de/datenschutz', destination: '/de/rechtliches/datenschutz', permanent: true },
+      { source: '/en/imprint', destination: '/en/legal/imprint', permanent: true },
+      { source: '/en/privacy', destination: '/en/legal/privacy', permanent: true },
     ]
   },
 };

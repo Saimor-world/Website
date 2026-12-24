@@ -1,8 +1,8 @@
-export const metadata = { title: { absolute: 'Datenschutz – Saimôr' } };
+export const metadata = { alternates: { canonical: '/de/rechtliches/datenschutz', languages: { de: '/de/rechtliches/datenschutz', en: '/en/legal/privacy' } }, title: { absolute: 'Datenschutz – Saimôr' } };
 
 export default function Page() {
   return (
-    <main className="section">
+    <div className="section">
       <div className="max-w-3xl mx-auto px-6">
         <h1 className="text-[28px] md:text-[34px] font-medium mb-8">Datenschutz</h1>
 
@@ -103,6 +103,6 @@ export default function Page() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

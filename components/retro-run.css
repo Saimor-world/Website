@@ -1,0 +1,26 @@
+html[data-retro] [data-public-site] :is(h1,h2,h3,p,a,button,summary,small,span,em){
+ font-family:"Courier New",monospace!important;font-style:normal!important;
+}
+html[data-retro] [data-public-site] :is(h1,h2){
+ font-weight:900!important;letter-spacing:-.06em!important;line-height:1!important;
+ text-shadow:3px 3px #f653a7,6px 6px #39154b!important;overflow-wrap:anywhere;
+}
+html[data-retro] [data-hero-section] h1 {font-size:clamp(38px,8.1vw,132px)!important;color:#fff4af!important}
+html[data-retro] [data-hero-section] h1 em{color:#66ffd6!important}
+html[data-retro] [data-public-site] :is(img,video){filter:url(#retro-palette) saturate(1.45)!important;image-rendering:pixelated}
+html[data-retro] [data-public-site] :is(figure,button,[data-public-header]>div>div){border-radius:3px!important}
+html[data-retro] [data-public-site] :is(a,button):focus-visible{outline:3px solid #ff4aaf!important}
+html[data-retro] body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9995;background:repeating-linear-gradient(transparent 0 3px,#13062428 3px 4px);box-shadow:inset 0 0 0 3px #46fdd5,inset 0 0 0 6px #f358a9}
+html[data-retro] .retro-run{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:18px;white-space:nowrap;background:#180e36;color:#fff7cd;border:2px solid #7efce2;border-radius:2px!important;box-shadow:4px 4px #ff56ac;padding:5px 12px 8px;font:bold 16px/1.1 monospace}
+.retro-run time{font:inherit;color:#7efce2}
+.retro-run b{color:#ffdc58}
+.retro-run button{min-height:40px;padding:4px;color:#ff98d2;font:inherit;cursor:pointer;background:none;border:0}
+.retro-run i{position:absolute;height:3px;background:#ffdc58;left:0;bottom:0}
+@media(max-width:600px){html[data-retro] .retro-run{font-size:14px;gap:10px}.retro-run strong{display:none}}
+.retro-run .retro-xrp{position:relative;display:flex;align-items:center;justify-content:center;min-width:44px;gap:8px;color:#7efce2}
+.retro-xrp:focus-visible,.retro-xrp:hover{outline:2px solid #ffdc58}
+@media(prefers-reduced-motion:no-preference){
+ .retro-xrp[aria-pressed=true]::before,.retro-xrp[aria-pressed=true]::after{content:'';position:absolute;left:17px;top:50%;width:44px;height:44px;border:2px solid #7efce2;border-radius:50%;pointer-events:none;animation:xrp-wave 1.4s ease-out both}
+ .retro-xrp[aria-pressed=true]::after{animation-delay:.22s;border-color:#ffdc58}
+}
+@keyframes xrp-wave{from{transform:translate(-50%,-50%) scale(.5)}to{transform:translate(-50%,-50%) scale(9);opacity:0}}

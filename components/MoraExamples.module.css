@@ -1,0 +1,10 @@
+.examples{background:radial-gradient(ellipse at 10% 110%,#614667,transparent 71%),#30273e;color:#fff4ec;padding:clamp(54px,7vw,100px) max(6vw,(100vw - 1120px)/2)}
+.examples small{display:block;color:#ecd9d3;letter-spacing:.055em;font-size:13px}
+.examples button{color:inherit;border:0;background:none;min-height:44px;padding:8px 16px;font-size:16px;cursor:pointer;margin:20px 2px 6px}
+.examples button[aria-pressed=true]{color:#362638;background:#ffddbc;border-radius:52% 48% 53% 47% / 57% 42% 58% 43%}
+.examples button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:7vw;margin:35px 0}
+.examples .reading h2{color:#fff4ec;font:450 clamp(42px,5vw,76px)/1.01 Georgia,serif;letter-spacing:-.05em;text-wrap:balance;margin:0}
+.reading p{color:#fff4ec;font:400 clamp(17px,1.35vw,22px)/1.48 system-ui;margin:0 0 15px}
+.reading strong{font-weight:550;color:#a8f4dc}
+@media(max-width:760px){.reading{grid-template-columns:1fr;gap:22px}.examples button{font-size:14px;padding:6px 8px;margin:9px 0}.examples small{line-height:1.55}}

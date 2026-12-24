@@ -1,19 +1,12 @@
-import type { Metadata } from 'next';
+import { publicMetadata } from '@/lib/publicMetadata';
 import MoraLandingPage from '@/components/MoraLandingPage';
 import MoraProductPage from '@/components/MoraProductPage';
 
-export const metadata: Metadata = {
-  title: 'MÔRA: Klarheit im Wandel',
-  description:
-    'MÔRA ist dein ruhender Begleiter für Fokus und Orientierung. Sie arbeitet im Saimôr OS mit Dateien, Terminen und Kontext.',
-  alternates: {
-    canonical: '/mora',
-    languages: {
-      de: '/mora',
-      en: '/en/mora',
-    },
-  },
-};
+export const metadata = publicMetadata(
+  'de', { de: '/mora', en: '/en/mora' },
+  'MÔRA – Änderungen im Blick | SAIMÔR',
+  'MÔRA zeigt dir, wo sich die Einladung und die neue Teamnotiz widersprechen. Schau dir beide Quellen an und entscheide, wen du informierst.',
+);
 
 export default function MoraPage() {
   return (

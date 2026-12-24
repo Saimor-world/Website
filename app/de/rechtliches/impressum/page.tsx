@@ -1,8 +1,8 @@
-export const metadata = { title: { absolute: 'Impressum – Saimôr' } };
+export const metadata = { alternates: { canonical: '/de/rechtliches/impressum', languages: { de: '/de/rechtliches/impressum', en: '/en/legal/imprint' } }, title: { absolute: 'Impressum – Saimôr' } };
 
 export default function Page() {
   return (
-    <main className="section">
+    <div className="section">
       <div className="max-w-3xl mx-auto px-6">
         <h1 className="text-[28px] md:text-[34px] font-medium mb-8">Impressum</h1>
 
@@ -68,6 +68,6 @@ export default function Page() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

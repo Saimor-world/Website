@@ -1,8 +1,8 @@
-export const metadata = { title: { absolute: 'Widerruf & Erstattung – Saimôr' } };
+export const metadata = { alternates: { canonical: '/de/rechtliches/widerruf', languages: { de: '/de/rechtliches/widerruf', en: '/en/legal/refund' } }, title: { absolute: 'Widerruf & Erstattung – Saimôr' } };
 
 export default function Page() {
   return (
-    <main className="section">
+    <div className="section">
       <div className="max-w-3xl mx-auto px-6">
         <h1 className="text-[28px] md:text-[34px] font-medium mb-8">Widerruf &amp; Erstattung</h1>
 
@@ -48,6 +48,6 @@ export default function Page() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

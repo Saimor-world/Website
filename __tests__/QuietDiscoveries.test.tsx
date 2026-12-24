@@ -85,3 +85,23 @@ describe('quiet discoveries', () => {
     window.removeEventListener('saimor-achievement-menu-open', opened);
   });
 });
+
+it('runs for 71 seconds, reveals XRP and exits on Escape',async()=>{
+  vi.useFakeTimers();
+  localStorage.clear(); sessionStorage.clear();
+  await renderDiscoveries();
+  const play=()=>act(()=>{for(const key of ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','B','A']) window.dispatchEvent(new KeyboardEvent('keydown',{key}))});
+  play();
+  expect(screen.getByRole('timer')).toHaveTextContent('1:11');
+  expect(screen.queryByText('XRP · 589')).toBeNull();
+  act(()=>screen.getByRole('button',{name:/XRP/}).click());
+  expect(screen.getByText('XRP · 589')).toBeVisible();
+  act(()=>{vi.advanceTimersByTime(70000)});
+  expect(screen.getByRole('timer')).toHaveTextContent('0:01');
+  act(()=>{vi.advanceTimersByTime(1000)});
+  expect(document.documentElement.dataset.retro).toBeUndefined();
+  play();
+  act(()=>{window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))});
+  expect(screen.queryByRole('timer')).toBeNull();
+  history.replaceState(null,'','#');vi.useRealTimers();
+});
