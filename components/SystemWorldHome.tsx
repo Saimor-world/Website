@@ -12,16 +12,20 @@ type Locale = 'de' | 'en';
 const copy = {
   de: {
     promise: 'Post, Termine und Aufgaben bleiben verbunden. Wenn sich etwas ändert, siehst du, was davon betroffen ist.',
-    scroll: 'Arbeitsraum entdecken', talk: 'Gespräch vereinbaren', moraLabel: 'MÔRA kennenlernen',
-    systemIntro: 'Vom ersten Hinweis bis zum nächsten Schritt bleibt der Zusammenhang sichtbar.',
+    scroll: 'Arbeitsraum entdecken', talk: 'Gespräch vereinbaren',
+    systemIntro: 'Ein Termin ändert sich. Was bedeutet das für den Rest der Arbeit? Im OS bleibt der Zusammenhang sichtbar.',
+    paths: [['Zum SAIMÔR OS', 'Der gemeinsame Arbeitsraum'], ['MÔRA kennenlernen', 'Intelligenz im Arbeitskontext']],
+    studioIntro: 'Gemeinsam herausfinden, was sich bei dir verändern kann – und es umsetzen.',
     studioHeadline: 'Etwas Eigenes vor?',
     offers: [['Beratung','beratung'], ['Workshops','workshops'], ['Umsetzung','umsetzung']],
     contactHeading: 'Arbeit kann sich anders anfühlen.', contactNote: 'Erzähl uns, was sich ändern soll.', contactEyebrow: 'Im Gespräch', contactLink: 'Kontakt aufnehmen',
   },
   en: {
     promise: 'Keep mail, appointments and tasks connected. When plans change, see what else is affected.',
-    scroll: 'Discover the workspace', talk: 'Book a conversation', moraLabel: 'Meet MÔRA',
-    systemIntro: 'From the first update to the next step, the context stays with you.',
+    scroll: 'Discover the workspace', talk: 'Book a conversation',
+    systemIntro: 'An appointment changes. What does that mean for the rest of the work? The OS keeps that context in view.',
+    paths: [['Explore SAIMÔR OS', 'The shared workspace'], ['Meet MÔRA', 'Intelligence in context']],
+    studioIntro: 'Together, we find what could work better for you and put it into practice.',
     studioHeadline: 'Something of your own in mind?',
     offers: [['Consulting','beratung'], ['Workshops','workshops'], ['Implementation','umsetzung']],
     contactHeading: 'Work can feel different.', contactNote: 'Tell us what you’d like to change.', contactEyebrow: 'In conversation', contactLink: 'Get in touch',
@@ -64,13 +68,15 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
             <p className={styles.imprint}><span className={styles.chapter} aria-hidden="true">01</span>SAIMÔR OS</p>
             <h2 id="saimor-os-title">{de ? 'Hier läuft deine Arbeit zusammen.' : 'Where your work comes together.'}</h2>
             <p className={styles.lead}>{c.systemIntro}</p>
-            <Link href={de ? '/de/os' : '/en/os'} className={styles.entry}>{de ? 'Zum SAIMÔR OS' : 'Explore SAIMÔR OS'} <ArrowUpRight size={17} aria-hidden /></Link>
+            <nav className={styles.productPaths} aria-label={de ? 'Arbeitsraum und MÔRA' : 'Workspace and MÔRA'}>
+              {c.paths.map(([label, hint], i) => <Link key={label} href={i === 0 ? (de ? '/de/os' : '/en/os') : mora} data-product-path={i === 0 ? 'os' : 'mora'} aria-label={label} aria-describedby={`home-product-hint-${i}`}>
+                <span><span className={styles.pathTitle}>{label}</span><small id={`home-product-hint-${i}`}>{hint}</small></span><ArrowUpRight size={17} aria-hidden />
+              </Link>)}
+            </nav>
           </header>
           <figure className={styles.jade} id="blick" data-image-line="photo">
             <MoraWorld scene="plain" sizes="(max-width:760px) 100vw, 52vw" />
-            <Link className={styles.moraStar} href={mora} aria-label={c.moraLabel} data-river-light>
-              <span className={styles.moraName} aria-hidden="true">{c.moraLabel} <ArrowUpRight size={14} /></span>
-            </Link>
+
           </figure>
         </div>
       </section>
@@ -87,6 +93,7 @@ export default function SystemWorldHome({ locale }: { locale: Locale }) {
           <div className={styles.studioHead}>
             <p className={styles.imprint}><span className={styles.chapter} aria-hidden="true">03</span>SAIMÔR STUDIO</p>
             <h2 id="studio-title">{c.studioHeadline}</h2>
+            <p className={styles.lead}>{c.studioIntro}</p>
           </div>
           <ul className={styles.offers}>
             {c.offers.map(([label,anchor]) => <li key={anchor}><Link href={`${studio}#${anchor}`}>{label}<ArrowUpRight size={17} aria-hidden /></Link></li>)}

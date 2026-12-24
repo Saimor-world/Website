@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SystemWorldHome from '@/components/SystemWorldHome';
 
@@ -17,7 +17,9 @@ describe('The SAIMÔR public arrival', () => {
     expect(hero.querySelector('img')).toHaveAttribute('alt','');
     expect(hero.querySelector('canvas')).not.toBeInTheDocument();
     expect(hero.querySelector('[data-hero-orb]')).toBeNull();
-    expect(container.querySelector('#blick [data-river-light]')).toHaveAttribute('href',prefix+'/mora');
+    expect(container.querySelector('#blick a')).toBeNull();
+    const productPaths=screen.getByRole('navigation',{name:de?'Arbeitsraum und MÔRA':'Workspace and MÔRA'});
+    expect(within(productPaths).getAllByRole('link').map(a=>a.getAttribute('href'))).toEqual(['/'+locale+'/os',prefix+'/mora']);
     expect(screen.getAllByRole('heading',{level:1})).toHaveLength(1);
     expect(screen.getByRole('link',{name:de?'Arbeitsraum entdecken':'Discover the workspace'})).toHaveAttribute('href','#system');
     expect(container.querySelector('#products')).toBeInTheDocument();
@@ -36,5 +38,15 @@ describe('The SAIMÔR public arrival', () => {
     expect(closing.querySelector('img')).toHaveAttribute('alt','');
     expect(container.querySelector('a[href*="deep-view"],a[href*="security-check"]')).toBeNull();
     expect(container).not.toHaveTextContent(/Universe OS/);
+    const stages=screen.getByRole('group',{name:de?'Arbeitsschritt':'Work stage'});
+    const actions=within(stages).getAllByRole('button');
+    expect(actions).toHaveLength(3);
+    expect(actions[0]).toHaveAttribute('aria-pressed','true');
+    fireEvent.click(actions[1]);
+    expect(actions[1]).toHaveAttribute('aria-pressed','true');
+    expect(screen.getByText(de?'Das Storyboard wartet':'The storyboard is ready for approval')).toBeInTheDocument();
+    fireEvent.click(actions[2]);
+    expect(actions[2]).toHaveAttribute('aria-pressed','true');
+    expect(screen.getAllByText('Nordlicht · Reel 04',{exact:true})).toHaveLength(1);
   });
 });

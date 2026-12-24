@@ -164,11 +164,11 @@ test('Deep View fits a narrow screen without motion', async ({page}) => {
   await noOverflow(page);
 });
 
-test('MÔRA light leads to the product, the evidence and contact', async ({page}, info) => {
+test('MÔRA path leads to the product, the evidence and contact', async ({page}, info) => {
   for (const locale of ['de','en']) {
     await visit(page, '/' + locale);
     await consent(page);
-    const light = page.locator('#system [data-river-light]');
+    const light = page.locator('#system [data-product-path="mora"]');
     await expect(light).toHaveCount(1);
     await light.click();
     await expect(page).toHaveURL(new RegExp('/' + (locale === 'de' ? '' : 'en/') + 'mora$'));
@@ -201,7 +201,7 @@ test('mobile priorities: first scroll, permission and direct contact stay usable
     await visit(page, `/${locale}`); await consent(page);
     await page.locator('[data-thread-start]').click();
     await expect(page.locator('#system')).toBeInViewport();
-    await expect(page.locator('#system [data-river-light]')).toHaveAttribute('href', de ? '/mora' : '/en/mora');
+    await expect(page.locator('#system [data-product-path="mora"]')).toHaveAttribute('href', de ? '/mora' : '/en/mora');
     await shot(page, info, `after-first-scroll-${locale}`);
     await visit(page, de ? '/de/kontakt' : '/en/contact');
     await expect(page.getByRole('link', { name: de ? 'E-Mail schreiben' : 'Send an email', exact: true })).toBeInViewport();
