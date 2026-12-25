@@ -50,7 +50,7 @@ export default function LegalShell({ children, locale }: LegalShellProps) {
   const copy = legalNavigation[locale];
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#081410] pb-24 pt-28 text-white selection:bg-emerald-400/25">
+    <div data-editorial-legal className="relative min-h-screen overflow-hidden bg-[#081410] pb-24 pt-28 text-white selection:bg-emerald-400/25">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -left-40 top-24 h-[34rem] w-[34rem] rounded-full bg-emerald-500/[0.07] blur-[130px]" />
         <div className="absolute -right-48 top-[28rem] h-[38rem] w-[38rem] rounded-full bg-cyan-400/[0.05] blur-[150px]" />
@@ -97,7 +97,7 @@ export default function LegalShell({ children, locale }: LegalShellProps) {
           className={[
             'overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.035]',
             'shadow-[0_28px_100px_rgba(0,0,0,0.24)] backdrop-blur-sm',
-            '[&_main.section]:!py-10 sm:[&_main.section]:!py-14',
+            '[&_.section]:!py-10 sm:[&_.section]:!py-14',
             '[&_h1]:font-serif [&_h1]:!text-white',
             '[&_h2]:!text-white [&_h3]:!text-white/90',
             '[&_.text-slate-800]:!text-white [&_.text-slate-700]:!text-white/70 [&_.text-slate-600]:!text-white/50',

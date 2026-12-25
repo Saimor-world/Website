@@ -1,8 +1,8 @@
-export const metadata = { title: { absolute: 'AGB – Saimôr' } };
+export const metadata = { alternates: { canonical: '/de/rechtliches/agb', languages: { de: '/de/rechtliches/agb', en: '/en/legal/terms' } }, title: { absolute: 'AGB – Saimôr' } };
 
 export default function Page() {
   return (
-    <main className="section">
+    <div className="section">
       <div className="max-w-3xl mx-auto px-6">
         <h1 className="text-[28px] md:text-[34px] font-medium mb-8">Allgemeine Geschäftsbedingungen</h1>
 
@@ -81,6 +81,6 @@ export default function Page() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

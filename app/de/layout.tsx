@@ -8,12 +8,12 @@ const description = 'Saimôr OS bringt Dateien, Termine, Aufgaben und Intelligen
 export const metadata: Metadata = {
   title,
   description,
-  metadataBase: new URL('https://saimor.world'),
+  metadataBase: new URL('https://www.saimor.world'),
   robots: 'index, follow',
   openGraph: {
     title,
     description,
-    url: 'https://saimor.world/de',
+    url: 'https://www.saimor.world/de',
     siteName: 'Saimôr',
     images: ['/og'],
     locale: 'de_DE',

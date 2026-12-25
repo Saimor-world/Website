@@ -9,6 +9,7 @@ import '@fontsource/cormorant-garamond/latin-700.css';
 import '@fontsource/cormorant-garamond/latin-400-italic.css';
 import './globals.css';
 import './brand.css';
+import './organic.css';
 import ClientProviders from '../components/ClientProviders';
 import AuthProvider from '../components/AuthProvider';
 import LayoutWrapper from '../components/LayoutWrapper';
@@ -22,7 +23,7 @@ const SYSTEM_TITLE = 'Saimôr – Arbeitsräume, die Kontext behalten';
 const SYSTEM_DESCRIPTION = 'Saimôr verbindet Arbeit, Daten und KI zu einem System, das Kontext behält. MÔRA hält den Zusammenhang; Saimôr OS und YORI machen ihn in unterschiedlichen Arbeitsräumen nutzbar.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://saimor.world'),
+  metadataBase: new URL('https://www.saimor.world'),
   title: {
     default: SYSTEM_TITLE,
     template: '%s – Saimôr',
@@ -105,11 +106,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de" data-saimor="pb-1.2" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
+        <script dangerouslySetInnerHTML={{ __html: "if(/^\\/en(\\/|$)/.test(location.pathname))document.documentElement.lang='en'" }} />
         <script dangerouslySetInnerHTML={{ __html: LITE_MODE_SCRIPT }} />
         <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#050706" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" />
 
         <script
           type="application/ld+json"
@@ -118,8 +119,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@context': 'https://schema.org',
               '@type': 'Organization',
               name: 'Saimôr',
-              url: 'https://saimor.world',
-              logo: 'https://saimor.world/brand/saimor-sigil-restored-v1.webp',
+              url: 'https://www.saimor.world',
+              logo: 'https://www.saimor.world/brand/saimor-sigil-restored-v1.webp',
               description: 'Produktstudio hinter Saimôr OS, YORI und MÔRA sowie Beratung, Workshops und Umsetzung rund um praktische KI-Arbeit.',
               foundingDate: '2024',
               contactPoint: {
@@ -141,7 +142,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               name: 'Saimôr OS',
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Web',
-              url: 'https://saimor.world/de',
+              url: 'https://www.saimor.world/de',
               description: 'Arbeitsraum für Dateien, Termine, Aufgaben, Integrationen und KI. MÔRA hält den Arbeitskontext und kann auf vorhandenem Kontext aufbauen.',
               featureList: [
                 'Gemeinsamer Arbeitskontext',

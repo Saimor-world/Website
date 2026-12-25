@@ -44,7 +44,7 @@ export default async function MoraLeaderboard({ searchParams }: { searchParams: 
   }
   const bs = badges(rows);
   return (
-    <main className="min-h-screen bg-[#0b0d10] text-[#e9e4d8] px-5 py-16">
+    <div className="min-h-screen bg-[#0b0d10] text-[#e9e4d8] px-5 pb-16 pt-32">
       <div className="mx-auto max-w-3xl">
         <p className="text-xs uppercase tracking-[0.25em] text-[#b9a77a]">SAIMÔR · .xyz-Universum{test ? ' · Testmodus' : ''}</p>
         <h1 className="mt-3 text-4xl font-light">MÔRA-Fänger</h1>
@@ -80,6 +80,6 @@ export default async function MoraLeaderboard({ searchParams }: { searchParams: 
         )}
         <p className="mt-10 text-sm text-[#9a9486]">Einträge werden automatisch geprüft; Links und Beleidigungen landen nicht auf der Liste. <Link className="underline" href="/de/rechtliches/datenschutz#mora-faenger">Datenschutz</Link></p>
       </div>
-    </main>
+    </div>
   );
 }

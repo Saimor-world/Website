@@ -1,10 +1,11 @@
+import { publicMetadata } from '@/lib/publicMetadata';
 import AboutFounder from '@/components/AboutFounder';
 
-export const metadata = {
-  title: 'Über uns – Saimôr',
-  description: 'SAIMÔR wird von Marius Fahrländer gebaut, Solo-Gründer aus Stuttgart mit Hintergrund in IT-Systemmanagement und technischer Beratung.',
-  alternates: { languages: { de: '/de/ueber', en: '/en/about' } },
-};
+export const metadata = publicMetadata(
+  'de', { de: '/de/ueber', en: '/en/about' },
+  'Marius – Gründer von SAIMÔR',
+  'Marius, 26, aus Stuttgart, baut SAIMÔR allein. Sein Hintergrund liegt im IT-Systemmanagement und in der technischen Beratung.',
+);
 
 export default function Page() {
   return <AboutFounder locale="de" />;
