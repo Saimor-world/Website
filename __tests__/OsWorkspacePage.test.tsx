@@ -9,42 +9,37 @@ vi.mock('next/image', () => ({
 afterEach(() => cleanup());
 
 describe('OsWorkspacePage', () => {
-  it('lets the German room settle around one impulse and keeps real exits', () => {
+  it('lets the German teaser switch from tab chaos to one calm overview', () => {
     render(<OsWorkspacePage locale="de" />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Der Faden\s*bleibt\./);
-    expect(screen.getByRole('link', { name: 'In die Tiefe' })).toHaveAttribute('href', '#os-room');
-    expect(screen.getByRole('link', { name: 'Weiter in die Stille' })).toHaveAttribute('href', '#os-workflow');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ein Raum statt zehn Tabs.');
+    expect(screen.getByRole('link', { name: 'Den Unterschied sehen' })).toHaveAttribute('href', '#os-room');
+    expect(screen.getByRole('link', { name: 'Gespräch anfragen' })).toHaveAttribute('href', '/de/kontakt');
     expect(screen.getByRole('link', { name: 'MÔRA kennenlernen' })).toHaveAttribute('href', '/mora');
-    expect(screen.getByRole('link', { name: 'Gespräch vereinbaren' })).toHaveAttribute('href', '/de/kontakt');
-    expect(screen.getByRole('link', { name: 'Wissen' })).toHaveAttribute('href', '/de/einstieg');
+    expect(screen.getByText('Postfach · 3 offen')).toBeVisible();
+    expect(screen.getByText('Ohne OS liegen die Signale verstreut.')).toBeVisible();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Hofeingang' }));
-    expect(screen.getByText('Die neuere Spur liegt neben der älteren.')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Mit SAIMÔR OS' }));
+    expect(screen.getByText('Entwurf bereit · du entscheidest')).toBeVisible();
+    expect(screen.getByText('Mit SAIMÔR OS liegt alles an einem Ort. MÔRA wartet auf dein Go.')).toBeVisible();
 
-    fireEvent.change(screen.getByLabelText('Eigenen Impuls legen'), { target: { value: 'Rückruf' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Impuls halten' }));
-    expect(screen.getByText('Rückruf. Dein Impuls bleibt. Der Rest wird still.')).toBeVisible();
-    expect(screen.getByText('Rückruf')).toBeVisible();
-
-    const workflow = document.getElementById('os-workflow');
-    expect(workflow).toBeTruthy();
+    const room = document.getElementById('os-room');
+    expect(room).toBeTruthy();
     const scrollIntoView = vi.fn();
-    workflow!.scrollIntoView = scrollIntoView;
-    fireEvent.click(screen.getByRole('link', { name: 'Weiter in die Stille' }));
+    room!.scrollIntoView = scrollIntoView;
+    fireEvent.click(screen.getByRole('link', { name: 'Den Unterschied sehen' }));
     expect(scrollIntoView).toHaveBeenCalled();
-    expect(window.location.hash).toBe('#os-workflow');
+    expect(window.location.hash).toBe('#os-room');
   });
 
-  it('keeps the English room and exits aligned', () => {
+  it('keeps the English teaser and exits aligned', () => {
     render(<OsWorkspacePage locale="en" />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/The thread\s*remains\./);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('One room instead of ten tabs.');
     expect(screen.getByRole('link', { name: 'Meet MÔRA' })).toHaveAttribute('href', '/en/mora');
-    expect(screen.getByRole('link', { name: 'Book a conversation' })).toHaveAttribute('href', '/en/contact');
-    expect(screen.getByRole('link', { name: 'Knowledge' })).toHaveAttribute('href', '/en/entry');
+    expect(screen.getByRole('link', { name: 'Request a conversation' })).toHaveAttribute('href', '/en/contact');
 
-    fireEvent.click(screen.getByRole('button', { name: 'courtyard' }));
-    expect(screen.getByText('The newer trace sits beside the older one.')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Turn the OS on' }));
+    expect(screen.getByText('Draft ready · you decide')).toBeVisible();
   });
 });

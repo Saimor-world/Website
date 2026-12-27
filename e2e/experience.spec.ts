@@ -98,14 +98,13 @@ test('Earthrise leads to the OS workspace and its source comparison in DE and EN
     await page.locator('#system a[href="/' + locale + '/os"]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '/os$'));
     await page.locator('a[href="#os-room"]').click();
-    await page.getByRole('button', {name: locale === 'de' ? 'Hofeingang' : 'courtyard', exact:true}).click();
-    await expect(page.getByText(locale === 'de' ? 'Die neuere Spur liegt neben der älteren.' : 'The newer trace sits beside the older one.')).toBeVisible();
-    await page.locator('a[href="#os-workflow"]').click();
-    await expect(page.locator('#os-workflow')).toBeInViewport();
+    await page.getByRole('button', {name: locale === 'de' ? 'Mit SAIMÔR OS' : 'With SAIMÔR OS', exact:true}).click();
+    await expect(page.getByText(locale === 'de' ? 'Entwurf bereit · du entscheidest' : 'Draft ready · you decide')).toBeVisible();
+    await expect(page.locator('#os-workflow')).toBeAttached();
     await page.locator('main a[href="' + (locale === 'de' ? '/mora' : '/en/mora') + '"]').first().click();
     await expect(page).toHaveURL(new RegExp((locale === 'de' ? '/mora' : '/en/mora') + '$'));
     await page.goBack();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? /Der Faden\s*bleibt\./ : /The thread\s*remains\./);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Ein Raum statt zehn Tabs.' : 'One room instead of ten tabs.');
     await page.locator('[data-header-brand]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '$'));
     for (const id of ['atelier','studio','contact']) {
