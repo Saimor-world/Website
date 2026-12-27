@@ -101,7 +101,7 @@ test('Earthrise leads to the OS workspace and its source comparison in DE and EN
     await page.getByRole('button', {name: locale === 'de' ? 'Hofeingang' : 'courtyard', exact:true}).click();
     await expect(page.getByText(locale === 'de' ? 'Die neuere Spur liegt neben der älteren.' : 'The newer trace sits beside the older one.')).toBeVisible();
     await page.locator('a[href="#os-workflow"]').click();
-    await expect(page.getByTestId('mora-mission')).toBeInViewport();
+    await expect(page.locator('#os-workflow')).toBeInViewport();
     await page.locator('main a[href="' + (locale === 'de' ? '/mora' : '/en/mora') + '"]').first().click();
     await expect(page).toHaveURL(new RegExp((locale === 'de' ? '/mora' : '/en/mora') + '$'));
     await page.goBack();

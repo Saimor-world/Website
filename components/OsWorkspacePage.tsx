@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { FormEvent, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import MoraMission from './MoraMission';
+import { MoraLight } from './MoraLight';
+import OsField from './OsField';
 import s from './OsWorkspacePage.module.css';
 
 function scrollToRoomTarget(id: string) {
@@ -20,7 +21,6 @@ function RoomJump({ href, className, children }: { href: `#${string}`; className
     if (!document.getElementById(id)) return;
     event.preventDefault();
     scrollToRoomTarget(id);
-    // Keep Next.js history state. A native hash click stores null and breaks Back.
     history.replaceState(history.state, '', href);
   };
   return <a className={className} href={href} onClick={onClick}>{children}</a>;
@@ -30,20 +30,27 @@ const content = {
   de: {
     kicker: 'SAIMÔR OS',
     title: ['Der Faden', 'bleibt.'] as const,
-    lead: 'Du kannst gehen. Die Arbeit nicht.',
-    enter: 'Weiter in den Raum',
+    lead: 'Draußen bleibt der Lärm. Drinnen bleibt, was zusammengehört.',
+    enter: 'In die Tiefe',
     talk: 'Gespräch',
-    roomTitle: 'Berühre einen Moment.',
-    roomLead: 'Der Rest bleibt in Reichweite.',
-    idle: 'Noch still. Ein Moment genügt.',
-    hold: 'Einen Vorgang halten',
-    moments: [
-      { id: 'time', label: '14:00', note: 'Die Zeit bleibt. Der Ort darf sich ändern.' },
+    roomTitle: 'Was treibt gerade durch den Tag?',
+    roomLead: 'Berühre einen Impuls. Der Raum antwortet.',
+    idle: 'Noch unruhig. Ein Griff genügt.',
+    hold: 'Weiter in die Stille',
+    own: 'Eigenen Impuls legen',
+    ownAction: 'Impuls halten',
+    release: 'Wieder öffnen',
+    signals: [
+      { id: 'open', label: 'noch offen', note: 'Was offen ist, bleibt sichtbar.' },
+      { id: 'time', label: '14:00', note: 'Die Zeit bleibt. Der Rest darf sich legen.' },
+      { id: 'who', label: 'wer kommt', note: 'Die Frage bleibt, bis du sie hältst.' },
+      { id: 'draft', label: 'der Entwurf', note: 'Du kommst zurück. Der Satz wartet.' },
       { id: 'place', label: 'Hofeingang', note: 'Die neuere Spur liegt neben der älteren.' },
-      { id: 'draft', label: 'offen', note: 'Du kommst zurück. Der Entwurf wartet.' },
+      { id: 'later', label: 'später', note: 'Später ist kein Verlust. Nur ein Abstand.' },
     ],
-    workflowTitle: 'Ein Vorgang. Du entscheidest.',
-    workflowLead: 'Beispieldaten. Es wird nichts gesendet.',
+    customNote: 'Dein Impuls bleibt. Der Rest wird still.',
+    depthTitle: 'Du gehst. Der Faden nicht.',
+    depthLead: 'Ein Zustand bleibt stehen, auch wenn der Tag weiterzieht.',
     closeTitle: 'Wenn du näherkommen willst.',
     mora: 'MÔRA kennenlernen',
     contact: 'Gespräch vereinbaren',
@@ -52,20 +59,27 @@ const content = {
   en: {
     kicker: 'SAIMÔR OS',
     title: ['The thread', 'remains.'] as const,
-    lead: 'You can leave. The work does not.',
-    enter: 'Further into the room',
+    lead: 'The noise stays outside. Inside, what belongs together remains.',
+    enter: 'Into the depth',
     talk: 'Talk',
-    roomTitle: 'Touch a moment.',
-    roomLead: 'The rest stays within reach.',
-    idle: 'Still quiet. One moment is enough.',
-    hold: 'Hold a job',
-    moments: [
-      { id: 'time', label: '2 pm', note: 'The time stays. The place may change.' },
+    roomTitle: 'What is drifting through the day?',
+    roomLead: 'Touch an impulse. The room answers.',
+    idle: 'Still restless. One hold is enough.',
+    hold: 'Further into the quiet',
+    own: 'Leave your own impulse',
+    ownAction: 'Hold',
+    release: 'Open again',
+    signals: [
+      { id: 'open', label: 'still open', note: 'What is open stays visible.' },
+      { id: 'time', label: '2 pm', note: 'The time stays. The rest may settle.' },
+      { id: 'who', label: 'who is coming', note: 'The question stays until you hold it.' },
+      { id: 'draft', label: 'the draft', note: 'You return. The sentence is waiting.' },
       { id: 'place', label: 'courtyard', note: 'The newer trace sits beside the older one.' },
-      { id: 'draft', label: 'open', note: 'You return. The draft is waiting.' },
+      { id: 'later', label: 'later', note: 'Later is not a loss. Only a distance.' },
     ],
-    workflowTitle: 'One job. You decide.',
-    workflowLead: 'Sample data. Nothing is sent.',
+    customNote: 'Your impulse stays. The rest goes quiet.',
+    depthTitle: 'You leave. The thread does not.',
+    depthLead: 'One state remains, even as the day moves on.',
     closeTitle: 'If you want to come closer.',
     mora: 'Meet MÔRA',
     contact: 'Book a conversation',
@@ -79,9 +93,14 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
   const mora = de ? '/mora' : '/en/mora';
   const contact = de ? '/de/kontakt' : '/en/contact';
   const knowledge = de ? '/de/einstieg' : '/en/entry';
-  const roomRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState<number | null>(null);
-  const note = active === null ? c.idle : c.moments[active].note;
+  const [held, setHeld] = useState<string | null>(null);
+  const [draft, setDraft] = useState('');
+  const [custom, setCustom] = useState('');
+  const [depth, setDepth] = useState(0);
+  const [core, setCore] = useState({ x: 0.62, y: 0.46 });
+  const heldSignal = useMemo(() => c.signals.find((signal) => signal.id === held) ?? null, [c.signals, held]);
+  const calm = held || custom ? 1 : Math.min(0.42, depth * 0.55);
+  const note = custom ? c.customNote : heldSignal ? heldSignal.note : c.idle;
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -91,47 +110,64 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
   }, []);
 
   useEffect(() => {
-    const room = roomRef.current;
-    if (!room || typeof window.matchMedia !== 'function') return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const fine = window.matchMedia('(pointer: fine)');
-    const reset = () => {
-      room.style.setProperty('--px', '0');
-      room.style.setProperty('--py', '0');
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(window.scrollY, document.body.scrollTop, document.documentElement.scrollTop);
+      setDepth(Math.min(1, y / max));
     };
-    const move = (event: globalThis.PointerEvent) => {
-      if (reduce.matches || !fine.matches) return;
-      const box = room.getBoundingClientRect();
-      const x = ((event.clientX - box.left) / box.width - 0.5) * 2;
-      const y = ((event.clientY - box.top) / box.height - 0.5) * 2;
-      room.style.setProperty('--px', x.toFixed(3));
-      room.style.setProperty('--py', y.toFixed(3));
-    };
-    room.addEventListener('pointermove', move);
-    room.addEventListener('pointerleave', reset);
-    return () => {
-      room.removeEventListener('pointermove', move);
-      room.removeEventListener('pointerleave', reset);
-    };
+    onScroll();
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+    return () => document.removeEventListener('scroll', onScroll, { capture: true });
   }, []);
 
-  const onHeroPointer = (event: PointerEvent<HTMLElement>) => {
-    if (typeof window.matchMedia !== 'function') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--hx', `${((event.clientX - box.left) / box.width) * 100}%`);
-    event.currentTarget.style.setProperty('--hy', `${((event.clientY - box.top) / box.height) * 100}%`);
+  useEffect(() => {
+    const measure = () => {
+      const node = document.querySelector('[data-os-core]');
+      if (!node) return;
+      const box = node.getBoundingClientRect();
+      const visible = box.bottom > 72 && box.top < window.innerHeight - 48;
+      if (!visible) return;
+      const next = {
+        x: Math.min(0.84, Math.max(0.16, (box.left + box.width / 2) / Math.max(window.innerWidth, 1))),
+        y: Math.min(0.78, Math.max(0.22, (box.top + box.height / 2) / Math.max(window.innerHeight, 1))),
+      };
+      setCore((current) => (
+        Math.abs(current.x - next.x) < 0.002 && Math.abs(current.y - next.y) < 0.002 ? current : next
+      ));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    document.addEventListener('scroll', measure, { passive: true, capture: true });
+    return () => {
+      window.removeEventListener('resize', measure);
+      document.removeEventListener('scroll', measure, { capture: true });
+    };
+  }, [held, custom]);
+
+  const holdSignal = (id: string) => {
+    setCustom('');
+    setHeld((current) => (current === id ? null : id));
+  };
+
+  const holdCustom = (event: FormEvent) => {
+    event.preventDefault();
+    const next = draft.trim().slice(0, 42);
+    if (!next) return;
+    setHeld(null);
+    setCustom(next);
+    setDraft('');
+  };
+
+  const release = () => {
+    setHeld(null);
+    setCustom('');
   };
 
   return (
-    <div className={s.page} data-os-room="">
-      <section className={s.hero} aria-labelledby="os-title" onPointerMove={onHeroPointer}>
-        <div className={s.heroGlow} aria-hidden="true" />
-        <svg className={s.heroThread} viewBox="0 0 1200 800" aria-hidden="true" focusable="false">
-          <path d="M560 168 C 690 118, 820 108, 960 156 S 1100 248, 1168 214" />
-          <path d="M610 548 C 760 508, 900 528, 1040 456 S 1140 392, 1180 368" />
-        </svg>
+    <div className={s.page} data-os-room="" data-os-calm={calm > 0.7 ? 'true' : 'false'} style={{ ['--depth' as string]: depth }}>
+      <OsField calm={calm} depth={depth} coreX={core.x} coreY={core.y} className={s.field} />
+
+      <section className={s.hero} aria-labelledby="os-title">
         <div className={s.heroInner}>
           <p className={s.kicker}>{c.kicker}</p>
           <h1 id="os-title">{c.title[0]}<br />{c.title[1]}</h1>
@@ -141,52 +177,66 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
             <Link className={s.talk} href={contact}>{c.talk}</Link>
           </div>
         </div>
-        <div className={s.horizon} aria-hidden="true" />
       </section>
 
-      <section
-        id="os-room"
-        ref={roomRef}
-        className={s.room}
-        aria-labelledby="os-room-title"
-        style={{ '--px': 0, '--py': 0 } as CSSProperties}
-      >
+      <section id="os-room" className={s.room} aria-labelledby="os-room-title">
         <div className={s.roomCopy}>
           <h2 id="os-room-title">{c.roomTitle}</h2>
           <p>{c.roomLead}</p>
-          <RoomJump className={s.talk} href="#os-workflow">{c.hold}</RoomJump>
         </div>
-        <div className={s.clearing}>
-          <svg className={s.roomThread} viewBox="0 0 640 420" aria-hidden="true" focusable="false">
-            <path d="M132 214 C 210 168, 268 158, 328 186 S 448 228, 518 176" />
-            <path d="M176 268 C 248 292, 338 298, 424 258" />
-          </svg>
-          <div className={s.moments} role="group" aria-label={c.roomTitle}>
-            {c.moments.map((moment, index) => (
-              <button
-                key={moment.id}
-                type="button"
-                className={s.pebble}
-                data-slot={index}
-                aria-pressed={active === index}
-                onClick={() => setActive(index)}
-              >
-                {moment.label}
-              </button>
-            ))}
+
+        <div className={s.stage}>
+          <div className={`${s.core} ${calm > 0.7 ? s.coreOn : ''}`} data-os-core="" aria-hidden={calm < 0.7}>
+            <MoraLight tone="soft" orbit />
           </div>
-          <p className={s.note} aria-live="polite">{note}</p>
+          <div className={s.signals} role="group" aria-label={c.roomTitle}>
+            {c.signals.map((signal, index) => {
+              const quiet = calm > 0.7 && held !== signal.id;
+              return (
+                <button
+                  key={signal.id}
+                  type="button"
+                  className={s.signal}
+                  data-slot={index}
+                  aria-pressed={held === signal.id}
+                  aria-hidden={quiet || undefined}
+                  tabIndex={quiet ? -1 : undefined}
+                  onClick={() => holdSignal(signal.id)}
+                >
+                  <span className={s.signalBody}>{signal.label}</span>
+                </button>
+              );
+            })}
+            {custom ? (
+              <p className={`${s.signal} ${s.customSignal}`} aria-live="polite">{custom}</p>
+            ) : null}
+          </div>
+          <p className={s.note} aria-live="polite">{custom ? `${custom}. ${note}` : note}</p>
+          {calm > 0.7 ? (
+            <button type="button" className={s.release} onClick={release}>{c.release}</button>
+          ) : null}
         </div>
+
+        <form className={s.own} onSubmit={holdCustom}>
+          <label className={s.ownLabel} htmlFor="os-impulse">{c.own}</label>
+          <div className={s.ownRow}>
+            <input
+              id="os-impulse"
+              className={s.ownInput}
+              value={draft}
+              maxLength={42}
+              onChange={(event) => setDraft(event.target.value)}
+              autoComplete="off"
+            />
+            <button type="submit" className={s.enter}>{c.ownAction}</button>
+          </div>
+        </form>
+        <RoomJump className={s.talk} href="#os-workflow">{c.hold}</RoomJump>
       </section>
 
-      <section id="os-workflow" className={s.workflow} aria-labelledby="os-workflow-title">
-        <div className={s.workflowCopy}>
-          <h2 id="os-workflow-title">{c.workflowTitle}</h2>
-          <p>{c.workflowLead}</p>
-        </div>
-        <div className={s.workflowStage}>
-          <MoraMission locale={locale} />
-        </div>
+      <section id="os-workflow" className={s.depth} aria-labelledby="os-depth-title">
+        <h2 id="os-depth-title">{c.depthTitle}</h2>
+        <p>{c.depthLead}</p>
       </section>
 
       <section className={s.close} aria-labelledby="os-close-title">
