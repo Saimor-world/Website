@@ -97,10 +97,15 @@ test('Earthrise leads to the OS workspace and its source comparison in DE and EN
     await shot(page, info, 'system-' + locale);
     await page.locator('#system a[href="/' + locale + '/os"]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '/os$'));
-    await page.getByRole('button', {name: locale === 'de' ? 'Post und Kalender' : 'Mail and Calendar', exact:true}).click();
-    await expect(page.locator('a[href$="lichtung-post-kalender.jpg"]')).toBeVisible();
+    await page.locator('a[href="#os-room"]').click();
+    await page.getByRole('button', {name: locale === 'de' ? 'Hofeingang' : 'courtyard', exact:true}).click();
+    await expect(page.getByText(locale === 'de' ? 'Die neuere Spur liegt neben der älteren.' : 'The newer trace sits beside the older one.')).toBeVisible();
     await page.locator('a[href="#os-workflow"]').click();
     await expect(page.getByTestId('mora-mission')).toBeInViewport();
+    await page.locator('main a[href="' + (locale === 'de' ? '/mora' : '/en/mora') + '"]').first().click();
+    await expect(page).toHaveURL(new RegExp((locale === 'de' ? '/mora' : '/en/mora') + '$'));
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? /Der Faden\s*bleibt\./ : /The thread\s*remains\./);
     await page.locator('[data-header-brand]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '$'));
     for (const id of ['atelier','studio','contact']) {

@@ -74,10 +74,10 @@ const de: EntryArticle[] = [
     sections:[
       {title:'Drei Wege zum selben Vorgang',body:'Du kannst über den Unternehmensbereich einsteigen, direkt die Post öffnen oder beim laufenden Vorgang weitermachen. Die gewählte Ansicht darf sich ändern. Die zugehörigen Quellen, Entwürfe und Entscheidungen müssen dieselben bleiben.'},
       {title:'Was sich anpassen darf',body:'Wenn es um einen Termin geht, kann der Kalender neben der Mail aufgehen. Brauchst du Ruhe, bleibt das Dokument im Vordergrund. Minimieren oder Zurückgehen darf deine Auswahl nicht löschen. Navigation und Rechte ändern sich nicht, nur weil die KI etwas vorschlägt.'},
-      {title:'Was du heute sehen kannst',body:'Die OS-Seite zeigt Originalaufnahmen aus dem Entwicklungsstand Lichtung und darunter einen klickbaren Ablauf mit Beispieldaten. Das ist kein Nachweis, dass jede Quelle im Live-HQ angebunden ist oder Entwürfe geräteübergreifend synchronisiert werden.'},
+      {title:'Was du heute sehen kannst',body:'Die OS-Seite führt zuerst in den Raum und lässt dich einen Moment berühren. Darunter liegt ein klickbarer Ablauf mit Beispieldaten. Das ist kein Nachweis, dass jede Quelle im Live-HQ angebunden ist oder Entwürfe geräteübergreifend synchronisiert werden.'},
       {title:'Woran wir echten Nutzen erkennen',body:'Spiel einen unterbrochenen Arbeitstag durch: Originalmail öffnen, Kalender daneben sehen, Entwurf beginnen, zurückkehren. Du solltest den konkreten Vorgang schneller wiederfinden, ohne dass Quelle oder Firmenkontext verloren gehen.'},
     ],
-    ctaLabel:'Lichtung und den Arbeitsablauf ansehen',ctaHref:'/de/os',
+    ctaLabel:'Den Raum und den Arbeitsablauf ansehen',ctaHref:'/de/os',
   },
 ];
 const en: EntryArticle[] = [
@@ -129,9 +129,9 @@ const en: EntryArticle[] = [
     sections:[
       {title:'Three ways back to the same job',body:'Start from a department, open mail directly, or pick up the task in progress. The view can change; sources, drafts and decisions should still belong to the same job.'},
       {title:'What may adapt',body:'The calendar can open beside the message. When you need to focus, the document can stay in front. Minimising or going back should not clear your selection. Navigation and access rights do not change just because AI suggests an action.'},
-      {title:'What you can see today',body:'The OS page shows genuine development captures from Lichtung and a clickable workflow with sample data. That does not prove all real sources are connected or that drafts sync across devices.'},
+      {title:'What you can see today',body:'The OS page first lets you enter the room and touch a moment. Below that is a clickable workflow with sample data. That does not prove all real sources are connected or that drafts sync across devices.'},
       {title:'What useful means',body:'Test an interrupted workday: open the original email, look at the calendar, begin a draft and come back. You should regain the exact work context without losing its source or company scope.'},
-    ],ctaLabel:'See Lichtung and try the workflow',ctaHref:'/en/os',
+    ],ctaLabel:'Enter the room and try the workflow',ctaHref:'/en/os',
   },
 ];
 export const entryContent: Record<EntryLocale,EntryArticle[]> = { de,en };

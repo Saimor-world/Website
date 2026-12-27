@@ -208,3 +208,16 @@ body:has([data-home-globe]) [data-public-header] [data-header-wordmark] > span{f
  body:has([data-home-globe]) [data-public-header] [data-header-brand] > span:first-child{width:35px}
  body:has([data-home-globe]) [data-public-header] [data-header-wordmark] > span{font-size:18px;letter-spacing:.055em}
 }
+
+/* OS-Raum: helle Stand-10-Fläche, dunkle Wegweisung in der Kopfzeile. */
+body:has([data-os-room]) [data-public-header] nav a,
+body:has([data-os-room]) [data-public-header] [data-header-wordmark] span{color:#34263d!important;text-shadow:none}
+body:has([data-os-room]) [data-public-header] a[aria-label^="Switch language"]{
+  color:#34263d!important;border-color:#34263d33!important;background:#fff6ee99!important;
+}
+body:has([data-os-room]) [data-public-header][data-scrolled="true"]{
+  background:linear-gradient(#f8f2edf2,#f8f2ed00);
+}
+body:has([data-os-room]) [data-public-header][data-scrolled="true"]>div>div{
+  background:#f7efe8f2;border-color:#c9a8bb66;
+}
