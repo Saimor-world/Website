@@ -215,10 +215,14 @@ html[data-os-flug] :is([data-public-header],[data-cookie-consent],[data-discover
 /* Im Schiff liegt MÔRA unten. Ein noch offener Cookie-Hinweis rückt deshalb nach oben. */
 body:has([data-os-phase="schiff"]) [data-cookie-consent]{top:84px;bottom:auto}
 /* Hier steht das Menü frei im Himmel, ohne Kasten vor den Planeten. */
-body:has([data-os-room]) [data-public-header] div:has(>[data-header-brand]){background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-body:has([data-os-room]) [data-public-header] nav a{color:#fff6ea!important;text-shadow:0 0 12px #1a0d2ccc,0 0 3px #1a0d2c99}
-body:has([data-os-room]) [data-header-wordmark]{text-shadow:0 0 14px #1a0d2ccc}
-@media(min-width:640px){body:has([data-os-room]) [data-public-header] a[aria-label^="Switch language"]{color:#fff6ea!important;background:#0d3024e6!important}}
+body:has(:is([data-os-room],[data-mora-room])) [data-public-header] div:has(>[data-header-brand]){background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body:has(:is([data-os-room],[data-mora-room])) [data-public-header] nav a{color:#fff6ea!important;text-shadow:0 0 12px #1a0d2ccc,0 0 3px #1a0d2c99}
+body:has(:is([data-os-room],[data-mora-room])) [data-header-wordmark]{text-shadow:0 0 14px #1a0d2ccc}
+@media(min-width:640px){body:has(:is([data-os-room],[data-mora-room])) [data-public-header] a[aria-label^="Switch language"]{color:#fff6ea!important;background:#0d3024e6!important}}
+/* Im Schiff steht der Name groß im Himmel, das kleine Logo vor dem Planeten braucht ihn nicht noch einmal. */
+[data-header-wordmark]{transition:opacity 1s ease}
+body:has([data-os-room]:not([data-os-phase="still"])) [data-header-wordmark]{opacity:0}
 body:has([data-os-room]){overflow:hidden}
 body:has([data-os-room]) footer,
-body:has([data-os-room]) .pointer-events-none.fixed.inset-x-0.top-0{display:none}
+body:has(:is([data-os-room],[data-mora-room])) .pointer-events-none.fixed.inset-x-0.top-0{display:none}
+body:has(:is([data-os-room],[data-mora-room])) [data-public-header] [data-header-brand]{background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

@@ -117,43 +117,35 @@ test('Earthrise leads to the OS workspace and its source comparison in DE and EN
 });
 
 for (const locale of ['de','en']) {
-  test('Deep View bookmark opens the source comparison in ' + locale, async ({page}, info) => {
+  test('Deep View bookmark leads to MÔRA, who asks twice and shows who it reaches, in ' + locale, async ({page}, info) => {
     const path = locale === 'de' ? '/mora' : '/en/mora';
+    const de = locale === 'de';
     const writes: string[] = [];
     page.on('request', r => { if (['POST','PATCH','DELETE','PUT'].includes(r.method())) writes.push(r.method()); });
     await visit(page, path + '/deep-view?from=mora');
     await consent(page);
     await expect(page).toHaveURL(new RegExp(path + '#zusammenhang$'));
-    const de = locale === 'de';
-    const mission = page.getByTestId('mora-mission');
-    await expect(mission.getByRole('heading')).toHaveText(de ? 'Zwei Meldungen. Ein Termin.' : 'Two messages. One appointment.');
-    const evidence = mission.getByRole('group').getByRole('button');
-    await expect(evidence.last()).toBeDisabled();
-    await mission.getByRole('button', {name:de ? 'MÔRA soll vergleichen' : 'Ask MÔRA to compare'}).click();
-    await evidence.first().click();
-    await expect(mission.locator('blockquote')).toContainText('Marktstraße');
-    await mission.getByRole('button', {name:de ? 'Neue Teamnotiz öffnen' : 'Open the new team note'}).click();
-    await expect(mission.locator('blockquote')).toContainText('Lindenstraße');
-    await mission.getByRole('button', {name:de ? 'Antwortentwurf vorbereiten' : 'Prepare a reply draft'}).click();
-    const draft = mission.getByRole('textbox');
-    await expect(draft).toBeFocused();
-    await expect(draft).toHaveValue(/Lindenstraße/);
-    await draft.fill(de ? 'Bitte prüfen' : 'Please review');
-    await expect(mission).toContainText(de ? 'Es wird nichts gesendet.' : 'Nothing will be sent.');
-    await mission.getByRole('button', {name:de ? 'Neu starten' : 'Start over'}).click();
-    await expect(draft).toHaveCount(0);
-    const sources = page.locator('#zusammenhang details');
-    const toggle = sources.locator('summary');
-    await expect(sources).not.toHaveAttribute('open', '');
-    await toggle.focus();
+    const mora = page.getByTestId('mora-room');
+    await mora.getByRole('button', {name: de ? 'Zeig mir das erste' : 'Show me the first'}).click();
+    await expect(mora.getByRole('heading', {level: 1})).toBeFocused();
+    const sources = mora.locator('details');
+    await sources.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(sources).toHaveAttribute('open', '');
-    await expect(sources.locator('blockquote')).toHaveCount(2);
-    await expect(sources.locator('blockquote').first()).toContainText(locale === 'de' ? 'Hofeingang' : 'courtyard entrance');
-    await expect(sources.locator('blockquote').last()).toContainText(locale === 'de' ? 'Haupteingang' : 'main entrance');
-    await shot(page, info, 'sources-' + locale);
-    await page.keyboard.press('Enter');
-    await expect(sources.locator('blockquote').first()).toBeHidden();
+    await expect(sources.locator('dt')).toHaveCount(3);
+    await shot(page, info, 'mora-question-' + locale);
+    await mora.getByRole('button', {name: de ? 'Jonas fährt' : 'Jonas goes'}).click();
+    await expect(mora.getByRole('listitem')).toHaveCount(2);
+    await expect(page.locator('[data-mora-room] svg path')).toHaveCount(4);
+    await shot(page, info, 'mora-reached-' + locale);
+    await mora.getByRole('button', {name: de ? 'Und das zweite?' : 'And the second?'}).click();
+    await mora.getByRole('button', {name: de ? 'Um einen Tag bitten' : 'Ask for one more day'}).click();
+    await expect(mora.getByRole('listitem')).toHaveCount(1);
+    await mora.getByRole('button', {name: de ? 'War das alles?' : 'Is that all?'}).click();
+    await expect(mora.getByRole('heading', {level: 1})).toHaveText(de ? 'Ja. Lea kann schlafen.' : 'Yes. Lea can sleep.');
+    await expect(mora.getByRole('listitem')).toHaveCount(4);
+    await noOverflow(page);
+    await shot(page, info, 'mora-end-' + locale);
     expect(writes).toEqual([]);
   });
 }
@@ -164,8 +156,9 @@ test('Deep View fits a narrow screen without motion', async ({page}) => {
   await visit(page, '/mora/deep-view?from=portal');
   await consent(page);
   await noOverflow(page);
+  await page.getByRole('button', {name: 'Zeig mir das erste'}).click();
   await page.locator('#zusammenhang summary').click();
-  await expect(page.locator('#zusammenhang blockquote').last()).toBeVisible();
+  await expect(page.locator('#zusammenhang dd').last()).toBeVisible();
   await noOverflow(page);
 });
 
@@ -177,10 +170,15 @@ test('MÔRA path leads to the product, the evidence and contact', async ({page},
     await expect(light).toHaveCount(1);
     await light.click();
     await expect(page).toHaveURL(new RegExp('/' + (locale === 'de' ? '' : 'en/') + 'mora$'));
-    await page.locator('a[href="#zusammenhang"]').first().click();
-    await expect(page.locator('#zusammenhang')).toBeInViewport();
+    const mora = page.getByTestId('mora-room');
+    await expect(mora.getByRole('heading', {level: 1})).toBeVisible({ timeout: 9000 });
     await shot(page, info, 'mora-' + locale);
-    await page.locator('#im-os a').first().click();
+    await mora.getByRole('button').click();
+    for (let matter = 0; matter < 2; matter += 1) {
+      await mora.getByRole('button').first().click();
+      await mora.getByRole('button').click();
+    }
+    await mora.locator('nav a').first().click();
     await expect(page).toHaveURL(locale === 'de' ? /de[/]kontakt$/ : /en[/]contact$/);
     await expect(page.locator('[data-contact-page] a[href^="mailto:contact@"]').first()).toBeVisible();
   }
@@ -225,8 +223,8 @@ test('mobile priorities: first scroll, permission and direct contact stay usable
 
 test('product states, workshop details and YORI example rooms respond', async ({ page }, info) => {
   await visit(page, '/mora'); await consent(page);
-  await page.getByTestId('mora-product').locator('summary').click();
-  await expect(page.locator('#zusammenhang details')).toHaveAttribute('open', '');
+  await page.locator('#im-os summary').click();
+  await expect(page.locator('#im-os details')).toHaveAttribute('open', '');
   await visit(page, '/studio');
   await page.locator('#workshops summary').click();
   await expect(page.locator('#workshops details')).toHaveAttribute('open', '');
