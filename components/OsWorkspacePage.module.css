@@ -15,24 +15,33 @@
 .film[data-on="false"]{opacity:0}
 .film[data-on="true"]{opacity:1;transition:opacity .5s linear}
 
-/* Ankommen */
+/* Ankommen: Der Satz steht im freien Himmel über dem Planeten, auch auf breiten, flachen Bildschirmen. */
 .arrival{
-  position:absolute;z-index:2;left:0;right:0;top:clamp(104px,21svh,240px);text-align:center;pointer-events:none;
+  position:absolute;z-index:2;left:20px;right:20px;top:clamp(92px,13svh,150px);text-align:center;pointer-events:none;
   animation:appear 3.4s .5s ease both;
 }
-.arrival h1{margin:0;font:400 clamp(46px,6vw,98px)/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:var(--cream)}
-.arrival small{display:block;margin-bottom:18px;font:500 clamp(16px,1.15vw,20px)/1 system-ui,sans-serif;letter-spacing:.12em;color:#ffcfae}
+.arrival h1{margin:0;font:400 min(5vw,9.6svh)/1.04 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:var(--cream);text-wrap:balance}
+.arrival small{display:block;margin-bottom:clamp(8px,1.6svh,18px);font:500 clamp(15px,1.05vw,19px)/1 system-ui,sans-serif;letter-spacing:.12em;color:#ffcfae}
+.page[data-format="hoch"] .arrival{top:22svh}
+.page[data-format="hoch"] .arrival h1{font-size:min(13vw,8svh)}
+.door{position:absolute;z-index:3;left:0;right:0;bottom:clamp(34px,8svh,90px);display:grid;justify-items:center;gap:10px;animation:appear 2.8s 1.6s ease both}
+.door p{margin:0;font-size:16px;color:#ffe6d2cc}
 .enter{
-  position:absolute;z-index:3;left:50%;bottom:clamp(70px,15svh,170px);width:132px;height:132px;margin-left:-66px;
-  border:0;border-radius:50%;cursor:pointer;color:var(--cream);background:transparent;
-  font:600 20px/1 system-ui,sans-serif;animation:appear 2.8s 1.6s ease both;
+  position:relative;width:168px;height:168px;border:0;border-radius:50%;cursor:pointer;color:var(--cream);background:transparent;
+  font:500 20px/1 system-ui,sans-serif;letter-spacing:.01em;
 }
+/* Ein Ring aus Licht wie bei einer Sonnenfinsternis, links oben am hellsten. */
+.enter::before,.enter::after{content:"";position:absolute;border-radius:50%;transition:scale 1.1s cubic-bezier(.2,.8,.2,1),opacity 1.1s ease}
 .enter::before{
-  content:"";position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,196,146,.62),rgba(255,172,122,.26) 44%,transparent 70%);
-  animation:glow 5.2s ease-in-out infinite;transition:scale .9s cubic-bezier(.2,.8,.2,1);
+  inset:14px;background:conic-gradient(from 300deg,#fff1de,#ffc493 14%,#ffb27a59 34%,#ffb27a26 58%,#ffb27a59 80%,#fff1de);
+  -webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  mask:radial-gradient(circle closest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
 }
-.enter:hover::before{scale:1.45}
+.enter::after{
+  inset:-34px;z-index:-1;background:radial-gradient(circle closest-side,rgba(14,8,14,.46) 50%,rgba(255,186,132,.34) 60%,rgba(255,176,120,.12) 76%,transparent);
+  animation:glow 5.2s ease-in-out infinite;
+}
+.enter:hover::before{scale:1.09}
 .enter span{position:relative}
 
 /* Worte im Flug: Größe und Ort hängen am Bild, nicht am Fenster. */
@@ -42,6 +51,8 @@
   opacity:0;filter:blur(9px);transition:opacity 1.5s ease,filter 1.5s ease;
 }
 .words p[data-on="true"]{opacity:1;filter:none;transition-duration:2.2s}
+.words small{display:block;margin-bottom:.35em;font:500 .36em/1 system-ui,sans-serif;letter-spacing:.1em;color:#ffcfae}
+.words .news{left:7%;right:62%;top:40%}
 .words .first{left:46%;right:7%;top:47%}
 .words .second{left:15%;right:15%;top:79%}
 .name{position:absolute;left:0;right:0;top:34%;text-align:center;opacity:0;filter:blur(9px)}
@@ -53,6 +64,7 @@
 .name p{font-size:2.95cqw;line-height:1.2;margin-top:.55cqw;text-shadow:0 0 34px #2a1240cc;opacity:0;transition:opacity 2.2s ease}
 .name p[data-on="true"]{opacity:1}
 .page[data-format="hoch"] .words p{left:12%;right:12%;top:82%;font-size:8cqw}
+.page[data-format="hoch"] .words .first{top:86%;font-size:7.2cqw}
 .page[data-format="hoch"] .name{top:43.4%}
 .page[data-format="hoch"] .name :is(h1,.ghost){font-size:9.4cqw;letter-spacing:.2em;padding-left:.2em}
 .page[data-format="hoch"] .name p{font-size:5.5cqw}
@@ -98,6 +110,6 @@
 @keyframes glow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
 @keyframes call{0%,100%{opacity:0;scale:.9}50%{opacity:.75;scale:1.12}}
 @media(prefers-reduced-motion:reduce){
-  .arrival,.enter,.enter::before,.helm,.controls,.mora[data-on="true"]{animation:none}
+  .arrival,.door,.enter::after,.helm,.controls,.mora[data-on="true"]{animation:none}
   .controls{opacity:1}.mora[data-on="true"]{opacity:.6}
 }

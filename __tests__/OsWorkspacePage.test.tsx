@@ -16,7 +16,7 @@ const film = () => document.querySelector('video') as HTMLVideoElement;
 describe('OsWorkspacePage', () => {
   it('waits quietly, flies on one click and ends in the ship', async () => {
     render(<OsWorkspacePage locale="de" />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('6:40 UhrLea ist krank.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Deine Firma ist schon wach.');
     expect(play).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Eintreten' }));
@@ -40,7 +40,7 @@ describe('OsWorkspacePage', () => {
   it('keeps flying without sound when the browser refuses it, and Escape goes straight to the ship', async () => {
     play.mockRejectedValueOnce(new Error('NotAllowedError'));
     render(<OsWorkspacePage locale="en" />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('6:40 amLea is ill.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Your company is already awake.');
     await act(async () => { fireEvent.wheel(window, { deltaY: 60 }); });
     expect(phase()).toBe('flug');
     expect(film().muted).toBe(true);

@@ -12,18 +12,18 @@ import s from './OsWorkspacePage.module.css';
 type Phase = 'still' | 'flug' | 'schiff';
 
 /** Der Film beginnt 1,5 s nach dem Nullpunkt der Partitur, alle Zeiten unten sind Filmzeiten in Sekunden. */
-const CUES = { firstIn: 13.4, firstOut: 19.2, secondIn: 21, secondOut: 27.4, brand: 34.2, line: 37, mora: 40 };
+const CUES = { newsIn: 5.4, newsOut: 11.4, firstIn: 13.4, firstOut: 19.2, secondIn: 21, secondOut: 27.4, brand: 34.2, line: 37, mora: 40 };
 
 const content = {
   de: {
-    time: '6:40 Uhr', open: 'Lea ist krank.', enter: 'Eintreten',
+    open: 'Deine Firma ist schon wach.', enter: 'Eintreten', hint: '45 Sekunden, am besten mit Ton', time: '6:40 Uhr', news: 'Lea ist krank.',
     first: 'Wer muss das jetzt wissen?', second: 'Alle, die es betrifft, wissen es schon.',
     brand: 'SAIMÔR', line: 'Sieh deine Firma.', mora: 'Guten Morgen. Zwei Dinge brauchen dich.',
     toMora: 'Zu MÔRA', talk: 'Gespräch', again: 'Noch einmal', skip: 'Überspringen', soundOff: 'Ton aus', soundOn: 'Ton an',
     film: 'Flug durch einen dunklen Himmel: Die Sonne geht hinter einem Planeten auf, sechs Planeten verbinden sich durch Lichtfäden, am Ende erwacht MÔRA im Schiff.',
   },
   en: {
-    time: '6:40 am', open: 'Lea is ill.', enter: 'Enter',
+    open: 'Your company is already awake.', enter: 'Enter', hint: '45 seconds, best with sound', time: '6:40 am', news: 'Lea is ill.',
     first: 'Who needs to know?', second: 'Everyone it affects already does.',
     brand: 'SAIMÔR', line: 'See your company.', mora: 'Good morning. Two things need you.',
     toMora: 'Go to MÔRA', talk: 'Talk', again: 'Once more', skip: 'Skip', soundOff: 'Sound off', soundOn: 'Sound on',
@@ -37,7 +37,7 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
   const c = content[locale];
   const de = locale === 'de';
   const [phase, setPhase] = useState<Phase>('still');
-  const [cue, setCue] = useState({ first: false, second: false, brand: false, line: false, mora: false });
+  const [cue, setCue] = useState({ news: false, first: false, second: false, brand: false, line: false, mora: false });
   const [format, setFormat] = useState<'quer' | 'hoch' | null>(null);
   const [alive, setAlive] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -64,7 +64,7 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
     flight.current?.pause();
     go('schiff');
     quiet(false);
-    setCue({ first: false, second: false, brand: true, line: true, mora: true });
+    setCue({ news: false, first: false, second: false, brand: true, line: true, mora: true });
     const loop = ship.current;
     if (loop) void loop.play()?.then(() => setAlive(true)).catch(() => setAlive(true));
   }, [go]);
@@ -74,7 +74,7 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
     if (!film || phaseRef.current === 'flug') return;
     ship.current?.pause();
     setAlive(false);
-    setCue({ first: false, second: false, brand: false, line: false, mora: false });
+    setCue({ news: false, first: false, second: false, brand: false, line: false, mora: false });
     film.currentTime = 0;
     film.muted = false;
     setMuted(false);
@@ -112,6 +112,7 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
       const t = flight.current.currentTime;
       if (t > 22 && ship.current?.preload === 'none') { ship.current.preload = 'auto'; ship.current.load(); }
       const next = {
+        news: t > CUES.newsIn && t < CUES.newsOut,
         first: t > CUES.firstIn && t < CUES.firstOut, second: t > CUES.secondIn && t < CUES.secondOut,
         brand: t > CUES.brand, line: t > CUES.line, mora: t > CUES.mora,
       };
@@ -178,6 +179,7 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
             </>
           ) : null}
           <div className={s.words}>
+            <p className={s.news} data-on={on(cue.news)} aria-hidden={!cue.news}><small>{c.time}</small>{c.news}</p>
             <p className={s.first} data-on={on(cue.first)} aria-hidden={!cue.first}>{c.first}</p>
             <p className={s.second} data-on={on(cue.second)} aria-hidden={!cue.second}>{c.second}</p>
           </div>
@@ -190,9 +192,14 @@ export default function OsWorkspacePage({ locale }: { locale: 'de' | 'en' }) {
       </div>
 
       <div className={s.arrival} data-on={on(phase === 'still')}>
-        {phase === 'still' ? <h1><small>{c.time}</small>{c.open}</h1> : null}
+        {phase === 'still' ? <h1><small>SAIMÔR OS</small>{c.open}</h1> : null}
       </div>
-      {phase === 'still' ? <button type="button" className={s.enter} onClick={enter}><span>{c.enter}</span></button> : null}
+      {phase === 'still' ? (
+        <div className={s.door}>
+          <button type="button" className={s.enter} onClick={enter}><span>{c.enter}</span></button>
+          <p>{c.hint}</p>
+        </div>
+      ) : null}
 
       {phase === 'flug' ? (
         <div className={s.controls} data-on={on(!cue.mora)}>
