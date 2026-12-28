@@ -1,17 +1,12 @@
 import { publicMetadata } from '@/lib/publicMetadata';
-import MoraLandingPage from '@/components/MoraLandingPage';
-import MoraProductPage from '@/components/MoraProductPage';
+import MoraRoom from '@/components/MoraRoom';
 
 export const metadata = publicMetadata(
   'de', { de: '/mora', en: '/en/mora' },
-  'MÔRA – Änderungen im Blick | SAIMÔR',
-  'MÔRA zeigt dir, wo sich die Einladung und die neue Teamnotiz widersprechen. Schau dir beide Quellen an und entscheide, wen du informierst.',
+  'MÔRA – Zwei Dinge brauchen dich | SAIMÔR',
+  'Lea fällt heute aus. MÔRA hat vorbereitet, wen das betrifft. Du entscheidest zweimal und siehst, wen es erreicht.',
 );
 
 export default function MoraPage() {
-  return (
-    <MoraLandingPage locale="de">
-      <MoraProductPage locale="de" />
-    </MoraLandingPage>
-  );
+  return <MoraRoom locale="de" />;
 }

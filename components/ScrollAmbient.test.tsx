@@ -55,6 +55,18 @@ it('suspends a hidden tab and resumes the enabled engine', async () => {
   await waitFor(() => expect(graph.resume).toHaveBeenCalledTimes(1));
 });
 
+it('stays quiet while a film is open and returns afterwards', async () => {
+  render(<ScrollAmbient locale="de" />);
+  fireEvent.click(screen.getByRole('button', { name: 'Ambient-Klang einschalten' }));
+  await screen.findByRole('button', { name: 'Ambient-Klang ausschalten' });
+  act(() => { window.dispatchEvent(new CustomEvent('saimor:film', { detail: true })); });
+  expect(graph.suspend).toHaveBeenCalledTimes(1);
+  act(() => document.dispatchEvent(new Event('visibilitychange')));
+  expect(graph.resume).not.toHaveBeenCalled();
+  act(() => { window.dispatchEvent(new CustomEvent('saimor:film', { detail: false })); });
+  await waitFor(() => expect(graph.resume).toHaveBeenCalledTimes(1));
+});
+
 it('retains only the chosen volume, without autoplay on the next load', async () => {
   localStorage.setItem('saimor.ambient.volume.v1', '27');
   render(<ScrollAmbient locale="de" />);

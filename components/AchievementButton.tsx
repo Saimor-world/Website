@@ -86,6 +86,7 @@ export default function AchievementButton() {
     <>
       {progress.unlocked > 0 && (
         <motion.button
+          data-discoveries=""
           type="button"
           onClick={openMenu}
           className="group fixed bottom-6 right-6 z-[9998] hidden h-10 w-10 items-center justify-center rounded-full text-white/45 transition-colors hover:text-white/85 focus-visible:text-white/85 lg:flex"

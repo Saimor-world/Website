@@ -29,6 +29,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   const editorial = /^(?:\/mora|\/studio|\/en\/(?:mora|studio|about|contact|trust|entry|legal)|\/de\/(?:ueber|kontakt|trust|einstieg|rechtliches))(?:\/|$)/.test(pathname ?? '') &&
     !(pathname ?? '').includes('/deep-view') && !(pathname ?? '').includes('/analog-affect') && !(pathname ?? '').includes('/leaderboard');
   const isImmersive = isYori || isClientWorld || isOwnerSurface || isEncounter;
+  const isOsRoom = pathname === '/de/os' || pathname === '/en/os';
 
   useEffect(() => {
     if (isClientWorld || isOwnerSurface) return;
@@ -54,7 +55,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
       <ScrollProgress />
       <Navbar locale={locale} />
       {children}
-      <Footer locale={locale} />
+      {isOsRoom ? null : <Footer locale={locale} />}
     </div>}
     </>
   );

@@ -16,12 +16,14 @@ export function MoraLight({
   className,
   style,
   priority = false,
+  sizes = '(max-width: 760px) 96px, 144px',
 }: {
   orbit?: boolean;
   tone?: 'calm' | 'soft';
   className?: string;
   style?: CSSProperties;
   priority?: boolean;
+  sizes?: string;
 }) {
   return (
     <span className={`${styles.light} ${tone === 'soft' ? styles.soft : ''} ${className ?? ''}`} style={style} data-mora-tone={tone}>
@@ -41,7 +43,7 @@ export function MoraLight({
           alt=""
           width={512}
           height={512}
-          sizes="(max-width: 760px) 96px, 144px"
+          sizes={sizes}
           priority={priority}
           draggable={false}
         />
