@@ -1,134 +1,103 @@
+/* Ein Bild, ein Weg. --w und --h sind die Maße des Films, wenn er den Bildschirm ganz füllt. */
 .page{
-  --ink:#2c2632;--heather:#5c4558;--px:0px;--py:0px;
-  position:relative;isolation:isolate;height:100svh;min-height:100svh;overflow:hidden;
-  color:var(--ink);touch-action:none;
-  background:#f3e4dc;
+  --cream:#fff3e6;--ratio:1.7778;
+  --w:max(100vw,calc(100svh*var(--ratio)));--h:calc(var(--w)/var(--ratio));
+  position:relative;isolation:isolate;height:100svh;overflow:hidden;overflow:clip;
+  background:#07050d;color:var(--cream);touch-action:none;
   font:400 16px/1.45 system-ui,sans-serif;
 }
-.page :is(a,button):focus-visible{outline:2px solid #93516e;outline-offset:4px}
-.pressure,.dawn,.horizon{position:absolute;inset:0;pointer-events:none}
-.pressure{
-  background:
-    radial-gradient(ellipse at 50% 46%,rgba(255,228,210,.62),transparent 26%),
-    radial-gradient(ellipse at 50% 52%,transparent 30%,rgba(78,48,68,.34) 68%,rgba(52,30,46,.5) 100%),
-    radial-gradient(ellipse at 14% 84%,rgba(78,46,68,.42),transparent 40%),
-    radial-gradient(ellipse at 90% 12%,rgba(128,74,98,.36),transparent 36%),
-    linear-gradient(165deg,#d4b0ae,#c19eae 46%,#a98490);
-  animation:press 7.5s ease-in-out infinite;
+.page[data-format="hoch"]{--ratio:.5625}
+.page :is(a,button):focus-visible{outline:2px solid #ffc7a6;outline-offset:5px}
+
+.frame{position:absolute;left:50%;top:calc((100svh - var(--h))*.72);width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2)}
+.picture{position:absolute;inset:0;will-change:transform;transform-origin:50% 60%;container-type:size}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.film[data-on="false"]{opacity:0}
+.film[data-on="true"]{opacity:1;transition:opacity .5s linear}
+
+/* Ankommen */
+.arrival{
+  position:absolute;z-index:2;left:0;right:0;top:clamp(104px,21svh,240px);text-align:center;pointer-events:none;
+  animation:appear 3.4s .5s ease both;
 }
-.pressure::after{
-  content:"";position:absolute;inset:-8%;
-  background:
-    radial-gradient(ellipse at 32% 38%,rgba(255,236,220,.22),transparent 28%),
-    radial-gradient(ellipse at 70% 64%,rgba(62,34,52,.28),transparent 34%);
-  animation:drift 9.5s ease-in-out infinite;
+.arrival h1{margin:0;font:400 clamp(46px,6vw,98px)/1.02 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:var(--cream)}
+.arrival small{display:block;margin-bottom:18px;font:500 clamp(16px,1.15vw,20px)/1 system-ui,sans-serif;letter-spacing:.12em;color:#ffcfae}
+.enter{
+  position:absolute;z-index:3;left:50%;bottom:clamp(70px,15svh,170px);width:132px;height:132px;margin-left:-66px;
+  border:0;border-radius:50%;cursor:pointer;color:var(--cream);background:transparent;
+  font:600 20px/1 system-ui,sans-serif;animation:appear 2.8s 1.6s ease both;
 }
-.dawn{
-  opacity:0;transition:opacity 1.1s ease;
-  background:
-    radial-gradient(ellipse at 78% 16%,rgba(255,196,158,.62),transparent 42%),
-    radial-gradient(ellipse at 12% 82%,rgba(206,168,216,.58),transparent 44%),
-    radial-gradient(ellipse at 52% 48%,rgba(168,214,186,.28),transparent 36%),
-    linear-gradient(160deg,#fbf4ee,#f4e6f0 50%,#f0e2d4);
+.enter::before{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,196,146,.62),rgba(255,172,122,.26) 44%,transparent 70%);
+  animation:glow 5.2s ease-in-out infinite;transition:scale .9s cubic-bezier(.2,.8,.2,1);
 }
-.page[data-os-act="1"] .dawn,
-.page[data-os-act="2"] .dawn,
-.page[data-os-act="3"] .dawn{opacity:1}
-.page[data-os-act="1"] .pressure,
-.page[data-os-act="2"] .pressure,
-.page[data-os-act="3"] .pressure{opacity:0;transition:opacity 1.1s ease}
-.horizon{
-  opacity:0;left:8%;right:8%;top:58%;bottom:auto;height:28%;
-  transition:opacity .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1);
-  background:radial-gradient(ellipse at 50% 0%,rgba(255,244,228,.0) 42%,rgba(255,232,206,.55) 58%,rgba(255,232,206,0) 72%);
-  transform:scaleX(.78);
+.enter:hover::before{scale:1.45}
+.enter span{position:relative}
+
+/* Worte im Flug: Größe und Ort hängen am Bild, nicht am Fenster. */
+.words p,.name p{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--cream)}
+.words p{
+  position:absolute;text-align:center;font-size:3.75cqw;line-height:1.16;text-wrap:balance;
+  opacity:0;filter:blur(9px);transition:opacity 1.5s ease,filter 1.5s ease;
 }
-.page[data-os-act="2"] .horizon{opacity:1;transform:scaleX(1)}
-.page[data-os-held="true"] .horizon{transform:scaleX(1.04);filter:brightness(1.06)}
-.page[data-os-held="true"] .dawn{filter:saturate(1.08) brightness(1.03)}
-.presence{
-  position:absolute;left:50%;top:38%;width:min(36vw,260px);height:min(36vw,260px);
-  transform:translate(calc(-50% + var(--px)), calc(-50% + var(--py)));
-  transition:transform .45s ease, width .8s ease, height .8s ease, top .8s ease;
-  animation:breathe 5.6s ease-in-out infinite;
+.words p[data-on="true"]{opacity:1;filter:none;transition-duration:2.2s}
+.words .first{left:46%;right:7%;top:47%}
+.words .second{left:15%;right:15%;top:79%}
+.name{position:absolute;left:0;right:0;top:34%;text-align:center;opacity:0;filter:blur(9px)}
+.name[data-on="true"]{opacity:1;filter:none;transition:opacity 3s ease,filter 3s ease}
+.name h1,.ghost{
+  display:block;margin:0;padding-left:.3em;color:var(--cream);
+  font:500 6.15cqw/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;
 }
-.page[data-os-act="2"] .presence{top:34%;width:min(28vw,200px);height:min(28vw,200px)}
-.page[data-os-held="true"] .presence{transform:translate(calc(-50% + var(--px)), calc(-50% + var(--py))) scale(1.04)}
-.halo{
-  position:absolute;inset:-38%;border-radius:50%;
-  background:radial-gradient(circle,rgba(214,255,226,.55),rgba(255,214,186,.18) 42%,transparent 68%);
+.name p{font-size:2.95cqw;line-height:1.2;margin-top:.55cqw;text-shadow:0 0 34px #2a1240cc;opacity:0;transition:opacity 2.2s ease}
+.name p[data-on="true"]{opacity:1}
+.page[data-format="hoch"] .words p{left:12%;right:12%;top:82%;font-size:8cqw}
+.page[data-format="hoch"] .name{top:43.4%}
+.page[data-format="hoch"] .name :is(h1,.ghost){font-size:9.4cqw;letter-spacing:.2em;padding-left:.2em}
+.page[data-format="hoch"] .name p{font-size:5.5cqw}
+
+/* MÔRA ist im Bild und lässt sich dort ansprechen. */
+.mora{
+  position:absolute;left:50%;top:78.25%;width:8.4cqw;height:8.4cqw;margin:-4.2cqw 0 0 -4.2cqw;border-radius:50%;
+  visibility:hidden;background:radial-gradient(circle,rgba(170,255,204,.0) 34%,rgba(140,255,190,.42) 52%,transparent 72%);
+  opacity:0;transition:opacity .8s ease,scale .8s cubic-bezier(.2,.8,.2,1);
 }
-.stone{position:absolute;inset:18%;display:block}
-.copy{
-  position:absolute;z-index:3;left:50%;top:70%;width:min(720px,88vw);
-  transform:translate(-50%,-50%);text-align:center;
+.mora[data-on="true"]{visibility:visible;animation:call 4.6s 1.2s ease-in-out infinite}
+.mora:is(:hover,:focus-visible){animation:none;opacity:1;scale:1.35}
+.page[data-format="hoch"] .mora{top:82.3%;width:20cqw;height:20cqw;margin:-10cqw 0 0 -10cqw}
+
+/* Am Steuer */
+.helm{
+  position:absolute;z-index:3;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));
+  display:grid;justify-items:center;gap:4px;animation:appear 2.4s ease both;
 }
-.page[data-os-act="0"] .copy{top:46%}
-.page[data-os-act="1"] .copy{top:72%}
-.page[data-os-act="2"] .copy{top:68%}
-.page[data-os-act="3"] .copy{top:44%}
-.copy h1{
-  margin:0;color:var(--ink);
-  font:450 clamp(40px,5.4vw,76px)/.96 'Cormorant Garamond',Georgia,serif;
-  letter-spacing:-.045em;
+/* Die Naht im Leder läuft hinter MÔRAs Worten sanft aus. */
+.helm::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-10px;bottom:-14px;width:min(620px,112vw);translate:-50% 0;
+  background:radial-gradient(ellipse at 50% 60%,#140a1b 48%,#140a1b00 72%);
 }
-.copy h1 span{display:block;white-space:nowrap}
-.page[data-os-act="0"] .copy h1{color:#3a2c38}
-.closeLine{margin:16px 0 0;color:var(--heather);font:450 clamp(22px,2.4vw,34px)/1.15 'Cormorant Garamond',Georgia,serif}
-.hold{
-  position:absolute;z-index:2;left:50%;top:42%;width:min(46vw,280px);height:min(46vw,280px);
-  transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;cursor:pointer;
+.helm p{margin:0;font:italic 400 clamp(20px,1.9vw,30px)/1.2 'Cormorant Garamond',Georgia,serif;color:#d9ffe6;text-align:center}
+.helm nav{display:flex;align-items:center;justify-content:center;gap:4px 20px}
+.helm :is(a,button){
+  display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:0;background:transparent;cursor:pointer;
+  color:#fff3e6d9;text-decoration:none;font:500 16px/1 system-ui,sans-serif;transition:color .3s ease;
 }
-.dock{
-  position:absolute;z-index:4;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));
-  display:grid;justify-items:center;gap:16px;
+.helm :is(a,button):hover{color:#fff}
+.helm .talk{padding:0 24px;min-height:42px;color:#34263d;background:#f3c7ad;border-radius:58% 42% 54% 46%/52% 48% 52% 48%;font-weight:650}
+.helm .talk:hover{color:#34263d;background:#ffd8c2}
+.controls{
+  position:absolute;z-index:3;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));
+  display:flex;gap:6px;opacity:0;transition:opacity 1.2s ease;animation:appear 2s 2.5s ease both;
 }
-.invite,.quiet{
-  display:inline-flex;align-items:center;justify-content:center;min-height:52px;
-  border:0;text-decoration:none;cursor:pointer;font:650 15px/1 system-ui,sans-serif;
-}
-.invite{
-  min-width:132px;padding:0 26px;color:#34263d;background:#f3c7ad;
-  border-radius:58% 42% 54% 46% / 52% 48% 52% 48%;
-  box-shadow:0 14px 32px rgba(140,84,72,.18);
-  animation:invite 3.8s ease-in-out infinite;
-}
-.invite:hover{background:#ffd8c2}
-.exits{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px}
-.quiet{min-height:44px;padding:0 8px;background:transparent;color:#6a5164;font-weight:550}
-.progress{display:flex;gap:10px;align-items:center}
-.mark{
-  width:28px;height:12px;padding:0;border:0;cursor:pointer;background:transparent;
-  border-radius:80% 40% 70% 50% / 60% 50% 60% 40%;
-  box-shadow:inset 0 -2px 0 rgba(90,58,74,.42);
-}
-.mark[data-on="true"]{box-shadow:inset 0 -2.5px 0 #6e3f4c;transform:scaleX(1.2)}
-@keyframes press{
-  0%,100%{transform:scale(1.04) translate3d(0,0,0)}
-  50%{transform:scale(1.1) translate3d(-1.5%,1%,0)}
-}
-@keyframes drift{
-  0%,100%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(2.4%,-1.6%,0) scale(1.06)}
-}
-@keyframes breathe{
-  0%,100%{filter:brightness(1)}
-  50%{filter:brightness(1.08)}
-}
-@keyframes invite{
-  0%,100%{box-shadow:0 14px 32px rgba(140,84,72,.16);filter:brightness(1)}
-  50%{box-shadow:0 18px 40px rgba(140,84,72,.26);filter:brightness(1.04)}
-}
-@media(max-width:760px){
-  .copy{top:72%}
-  .page[data-os-act="0"] .copy{top:44%}
-  .page[data-os-act="1"] .copy{top:74%}
-  .page[data-os-act="3"] .copy{top:40%}
-  .presence{width:min(52vw,220px);height:min(52vw,220px);top:36%}
-  .copy h1{font-size:clamp(34px,9.4vw,48px)}
-  .dock{gap:12px;bottom:max(16px,env(safe-area-inset-bottom))}
-  .invite{min-height:48px}
-}
+.controls[data-on="false"]{animation:none;opacity:0;pointer-events:none}
+.controls button{min-height:44px;padding:0 12px;border:0;background:transparent;color:#fff3e6b8;font:500 15px/1 system-ui,sans-serif;cursor:pointer}
+.controls button:hover{color:#fff}
+
+@keyframes appear{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+@keyframes glow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes call{0%,100%{opacity:0;scale:.9}50%{opacity:.75;scale:1.12}}
 @media(prefers-reduced-motion:reduce){
-  .pressure,.pressure::after,.dawn,.horizon,.presence,.invite,.mark{animation:none;transition:none}
+  .arrival,.enter,.enter::before,.helm,.controls,.mora[data-on="true"]{animation:none}
+  .controls{opacity:1}.mora[data-on="true"]{opacity:.6}
 }

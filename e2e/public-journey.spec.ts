@@ -17,12 +17,11 @@ test('Vom Erdaufgang über den Beleg zum Kontakt und zurück zu den Cookie-Einst
   await page.locator('[data-thread-start]').click();
   await expect(page.locator('#system')).toBeInViewport();
   await page.locator('#system a[href="/de/os"]').click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alles gleichzeitig. Nie ganz da.');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Lea ist krank.');
   await page.getByRole('button', { name: 'Eintreten', exact: true }).click();
-  await page.getByRole('button', { name: 'Weiter', exact: true }).click();
-  await page.getByRole('button', { name: 'Weiter', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('SAIMÔR OS.');
-  await page.locator('main a[href="/mora"]').first().click();
+  await page.getByRole('button', { name: 'Überspringen', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('SAIMÔR');
+  await page.locator('main nav a[href="/mora"]').click();
   const source = page.locator('#zusammenhang summary');
   await source.focus();
   await page.keyboard.press('Enter');

@@ -17,7 +17,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const isLightPage = pathname?.startsWith('/de/einstieg') || pathname?.startsWith('/en/entry') || pathname === '/de/kontakt' || pathname === '/en/contact' || pathname === '/de/ueber' || pathname === '/en/about' || pathname === '/earth' || pathname === '/en/earth' || pathname === '/de/os' || pathname === '/en/os';
+  const isLightPage = pathname?.startsWith('/de/einstieg') || pathname?.startsWith('/en/entry') || pathname === '/de/kontakt' || pathname === '/en/contact' || pathname === '/de/ueber' || pathname === '/en/about' || pathname === '/earth' || pathname === '/en/earth';
   const otherLocale = locale === 'de' ? 'en' : 'de';
 
   // globals.css gibt html UND body height:100% plus overflow-x:hidden - dadurch

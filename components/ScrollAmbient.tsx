@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { publicAmbientRoute, routeAmbientScene, type AmbientScene } from '@/lib/ambientScene';
+import { FILM_EVENT } from '@/lib/filmEvent';
 import type { AmbientAudio } from '@/lib/ambientAudio';
 import styles from './ScrollAmbient.module.css';
 
@@ -21,6 +22,7 @@ export default function ScrollAmbient({ locale, embedded = false }: { locale: 'd
   const operation = useRef(0);
   const scene = useRef<AmbientScene>('cosmos');
   const volumeRef = useRef(volume); volumeRef.current = volume;
+  const film = useRef(false);
   const de = locale === 'de';
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function ScrollAmbient({ locale, embedded = false }: { locale: 'd
 
   useEffect(() => {
     const visibility = () => {
-      if (document.hidden) engine.current?.suspend();
+      if (document.hidden || film.current) engine.current?.suspend();
       else {
         const active = engine.current;
         void active?.resume().catch(() => {
@@ -68,8 +70,17 @@ export default function ScrollAmbient({ locale, embedded = false }: { locale: 'd
         });
       }
     };
+    const onFilm = (event: Event) => {
+      const on = Boolean((event as CustomEvent<boolean>).detail);
+      if (film.current === on) return;
+      film.current = on; visibility();
+    };
     document.addEventListener('visibilitychange', visibility);
-    return () => document.removeEventListener('visibilitychange', visibility);
+    window.addEventListener(FILM_EVENT, onFilm);
+    return () => {
+      document.removeEventListener('visibilitychange', visibility);
+      window.removeEventListener(FILM_EVENT, onFilm);
+    };
   }, []);
 
   const toggle = async () => {
@@ -92,7 +103,7 @@ export default function ScrollAmbient({ locale, embedded = false }: { locale: 'd
       if (request !== operation.current) { if (context.state !== 'closed') await context.close(); return; }
       const audio = createAmbientAudio(context); opening.current = null; engine.current = audio;
       audio.setScene(scene.current); audio.setVolume(volumeRef.current / 100);
-      if (document.hidden) audio.suspend();
+      if (document.hidden || film.current) audio.suspend();
       setEnabled(true);
     } catch {
       if (context && context.state !== 'closed') await context.close().catch(() => {});

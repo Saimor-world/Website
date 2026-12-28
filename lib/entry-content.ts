@@ -74,7 +74,7 @@ const de: EntryArticle[] = [
     sections:[
       {title:'Drei Wege zum selben Vorgang',body:'Du kannst über den Unternehmensbereich einsteigen, direkt die Post öffnen oder beim laufenden Vorgang weitermachen. Die gewählte Ansicht darf sich ändern. Die zugehörigen Quellen, Entwürfe und Entscheidungen müssen dieselben bleiben.'},
       {title:'Was sich anpassen darf',body:'Wenn es um einen Termin geht, kann der Kalender neben der Mail aufgehen. Brauchst du Ruhe, bleibt das Dokument im Vordergrund. Minimieren oder Zurückgehen darf deine Auswahl nicht löschen. Navigation und Rechte ändern sich nicht, nur weil die KI etwas vorschlägt.'},
-      {title:'Was du heute sehen kannst',body:'Die OS-Seite führt in vier ruhigen Akten vom Druck der Arbeit in die Stille. Das ist kein Nachweis, dass jede Quelle im Live-HQ angebunden ist oder Entwürfe geräteübergreifend synchronisiert werden.'},
+      {title:'Was du heute sehen kannst',body:'Die OS-Seite ist ein kurzer Flug: Er zeigt, wie eine Nachricht alle erreicht, die sie betrifft. Das ist kein Nachweis, dass jede Quelle im Live-HQ angebunden ist oder Entwürfe geräteübergreifend synchronisiert werden.'},
       {title:'Woran wir echten Nutzen erkennen',body:'Spiel einen unterbrochenen Arbeitstag durch: Originalmail öffnen, Kalender daneben sehen, Entwurf beginnen, zurückkehren. Du solltest den konkreten Vorgang schneller wiederfinden, ohne dass Quelle oder Firmenkontext verloren gehen.'},
     ],
     ctaLabel:'Den Raum betreten',ctaHref:'/de/os',
@@ -129,7 +129,7 @@ const en: EntryArticle[] = [
     sections:[
       {title:'Three ways back to the same job',body:'Start from a department, open mail directly, or pick up the task in progress. The view can change; sources, drafts and decisions should still belong to the same job.'},
       {title:'What may adapt',body:'The calendar can open beside the message. When you need to focus, the document can stay in front. Minimising or going back should not clear your selection. Navigation and access rights do not change just because AI suggests an action.'},
-      {title:'What you can see today',body:'The OS page leads through four quiet acts, from the pressure of work into stillness. That does not prove all real sources are connected or that drafts sync across devices.'},
+      {title:'What you can see today',body:'The OS page is a short flight: it shows how one piece of news reaches everyone it affects. That does not prove all real sources are connected or that drafts sync across devices.'},
       {title:'What useful means',body:'Test an interrupted workday: open the original email, look at the calendar, begin a draft and come back. You should regain the exact work context without losing its source or company scope.'},
     ],ctaLabel:'Enter the room',ctaHref:'/en/os',
   },

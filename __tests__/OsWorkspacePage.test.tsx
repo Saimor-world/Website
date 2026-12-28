@@ -1,43 +1,54 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import OsWorkspacePage from '@/components/OsWorkspacePage';
 
-vi.mock('next/image', () => ({
-  default: (props: { alt?: string }) => <img alt={props.alt ?? ''} />,
-}));
+let play: ReturnType<typeof vi.spyOn>;
+beforeEach(() => {
+  play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined);
+  vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => undefined);
+});
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
-afterEach(() => cleanup());
+const phase = () => document.querySelector('[data-os-room]')?.getAttribute('data-os-phase');
+const film = () => document.querySelector('video') as HTMLVideoElement;
 
 describe('OsWorkspacePage', () => {
-  it('guides the German experience through four acts and keeps the exits', () => {
+  it('waits quietly, flies on one click and ends in the ship', async () => {
     render(<OsWorkspacePage locale="de" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('6:40 UhrLea ist krank.');
+    expect(play).not.toHaveBeenCalled();
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Alles gleichzeitig. Nie ganz da.');
     fireEvent.click(screen.getByRole('button', { name: 'Eintreten' }));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Und plötzlich wird es still.');
+    expect(phase()).toBe('flug');
+    expect(film().muted).toBe(false);
+    expect(document.documentElement.dataset.osFlug).toBe('1');
+    expect(screen.queryByRole('link', { name: 'Gespräch' })).toBeNull();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Weiter' }));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Du musst nichts suchen. Es ist schon da.');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Weiter' }));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SAIMÔR OS.');
-    expect(screen.getByText('Ein anderes Gefühl von Arbeit.')).toBeVisible();
+    await act(async () => { fireEvent.ended(film()); });
+    expect(phase()).toBe('schiff');
+    expect(document.documentElement.dataset.osFlug).toBeUndefined();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SAIMÔR');
+    expect(screen.getByText('Guten Morgen. Zwei Dinge brauchen dich.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Gespräch' })).toHaveAttribute('href', '/de/kontakt');
-    expect(screen.getByRole('link', { name: 'MÔRA' })).toHaveAttribute('href', '/mora');
+    expect(screen.getByRole('link', { name: 'Zu MÔRA' })).toHaveAttribute('href', '/mora');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Nochmal' }));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Alles gleichzeitig. Nie ganz da.');
+    fireEvent.click(screen.getByRole('button', { name: 'Noch einmal' }));
+    expect(phase()).toBe('flug');
   });
 
-  it('keeps the English acts and exits aligned', () => {
+  it('keeps flying without sound when the browser refuses it, and Escape goes straight to the ship', async () => {
+    play.mockRejectedValueOnce(new Error('NotAllowedError'));
     render(<OsWorkspacePage locale="en" />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('6:40 amLea is ill.');
+    await act(async () => { fireEvent.wheel(window, { deltaY: 60 }); });
+    expect(phase()).toBe('flug');
+    expect(film().muted).toBe(true);
+    expect(screen.getByRole('button', { name: 'Sound on' })).toBeInTheDocument();
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Everything at once. Never fully here.');
-    fireEvent.click(screen.getByRole('button', { name: 'Enter' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SAIMÔR OS.');
+    await act(async () => { fireEvent.keyDown(window, { key: 'Escape' }); });
+    expect(phase()).toBe('schiff');
     expect(screen.getByRole('link', { name: 'Talk' })).toHaveAttribute('href', '/en/contact');
-    expect(screen.getByRole('link', { name: 'MÔRA' })).toHaveAttribute('href', '/en/mora');
+    expect(screen.getByRole('link', { name: 'Go to MÔRA' })).toHaveAttribute('href', '/en/mora');
   });
 });

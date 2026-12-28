@@ -97,16 +97,15 @@ test('Earthrise leads to the OS workspace and its source comparison in DE and EN
     await shot(page, info, 'system-' + locale);
     await page.locator('#system a[href="/' + locale + '/os"]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '/os$'));
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Alles gleichzeitig. Nie ganz da.' : 'Everything at once. Never fully here.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(locale === 'de' ? 'Lea ist krank.' : 'Lea is ill.');
     await page.getByRole('button', {name: locale === 'de' ? 'Eintreten' : 'Enter', exact:true}).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Und plötzlich wird es still.' : 'And suddenly, it’s quiet.');
-    await page.getByRole('button', {name: locale === 'de' ? 'Weiter' : 'Continue', exact:true}).click();
-    await page.getByRole('button', {name: locale === 'de' ? 'Weiter' : 'Continue', exact:true}).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('SAIMÔR OS.');
-    await page.locator('main a[href="' + (locale === 'de' ? '/mora' : '/en/mora') + '"]').first().click();
+    await expect(page.locator('[data-os-room]')).toHaveAttribute('data-os-phase', 'flug');
+    await page.getByRole('button', {name: locale === 'de' ? 'Überspringen' : 'Skip', exact:true}).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('SAIMÔR');
+    await page.locator('main nav a[href="' + (locale === 'de' ? '/mora' : '/en/mora') + '"]').click();
     await expect(page).toHaveURL(new RegExp((locale === 'de' ? '/mora' : '/en/mora') + '$'));
     await page.goBack();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Alles gleichzeitig. Nie ganz da.' : 'Everything at once. Never fully here.');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(locale === 'de' ? 'Lea ist krank.' : 'Lea is ill.');
     await page.locator('[data-header-brand]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '$'));
     for (const id of ['atelier','studio','contact']) {
