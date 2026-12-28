@@ -221,3 +221,6 @@ body:has([data-os-room]) [data-public-header][data-scrolled="true"]{
 body:has([data-os-room]) [data-public-header][data-scrolled="true"]>div>div{
   background:#f7efe8f2;border-color:#c9a8bb66;
 }
+body:has([data-os-room]){overflow:hidden}
+body:has([data-os-room]) footer,
+body:has([data-os-room]) .pointer-events-none.fixed.inset-x-0.top-0{display:none}

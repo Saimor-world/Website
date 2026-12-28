@@ -62,7 +62,7 @@ const de: EntryArticle[] = [
       {title:'03 · Einen Entwurf vorbereiten',body:'Lass eine Antwort vorschlagen und miss, wie lange deine Korrektur dauert. Wenn Prüfung und Nacharbeit mehr Zeit kosten als die Antwort selbst, ist das noch keine gute Automation. Senden bleibt in der ersten Runde manuell.'},
       {title:'Wann du den Ablauf behältst',body:'Vergleiche zehn ähnliche Fälle mit und ohne Hilfe. Behalte den Ablauf nur, wenn er Zeit spart, wichtige Details nicht öfter verloren gehen und du ihn am nächsten Arbeitstag freiwillig wieder nutzt.'},
     ],
-    ctaLabel:'Den Ablauf in der OS-Vorschau durchspielen',ctaHref:'/de/os#os-workflow',
+    ctaLabel:'Den Raum betreten',ctaHref:'/de/os',
     sources:[{label:'Eurostat · KI-Nutzung in EU-Unternehmen, 15.12.2026',href:eurostat}],
   },
   {
@@ -74,7 +74,7 @@ const de: EntryArticle[] = [
     sections:[
       {title:'Drei Wege zum selben Vorgang',body:'Du kannst über den Unternehmensbereich einsteigen, direkt die Post öffnen oder beim laufenden Vorgang weitermachen. Die gewählte Ansicht darf sich ändern. Die zugehörigen Quellen, Entwürfe und Entscheidungen müssen dieselben bleiben.'},
       {title:'Was sich anpassen darf',body:'Wenn es um einen Termin geht, kann der Kalender neben der Mail aufgehen. Brauchst du Ruhe, bleibt das Dokument im Vordergrund. Minimieren oder Zurückgehen darf deine Auswahl nicht löschen. Navigation und Rechte ändern sich nicht, nur weil die KI etwas vorschlägt.'},
-      {title:'Was du heute sehen kannst',body:'Die OS-Seite zeigt das Universe und den Unterschied zwischen verstreuten Tabs und einem ruhigen Überblick. Das ist kein Nachweis, dass jede Quelle im Live-HQ angebunden ist oder Entwürfe geräteübergreifend synchronisiert werden.'},
+      {title:'Was du heute sehen kannst',body:'Die OS-Seite führt in vier ruhigen Akten vom Druck der Arbeit in die Stille. Das ist kein Nachweis, dass jede Quelle im Live-HQ angebunden ist oder Entwürfe geräteübergreifend synchronisiert werden.'},
       {title:'Woran wir echten Nutzen erkennen',body:'Spiel einen unterbrochenen Arbeitstag durch: Originalmail öffnen, Kalender daneben sehen, Entwurf beginnen, zurückkehren. Du solltest den konkreten Vorgang schneller wiederfinden, ohne dass Quelle oder Firmenkontext verloren gehen.'},
     ],
     ctaLabel:'Den Raum betreten',ctaHref:'/de/os',
@@ -118,7 +118,7 @@ const en: EntryArticle[] = [
       {title:'02 · Surface a change',body:'Pick a case with updated timing or delivery information. Check whether the older commitment and the new source are shown together, and whether details that did not change are preserved.'},
       {title:'03 · Prepare a reply',body:'Ask for a draft and time how long it takes to correct. If review costs more time than writing the reply yourself, it is not a good automation yet. Keep sending manual in the first round.'},
       {title:'When to keep it',body:'Compare ten similar cases with and without the workflow. Keep it only if it saves time without losing important details, and if you would choose to use it again tomorrow.'},
-    ],ctaLabel:'Try the workflow in the OS preview',ctaHref:'/en/os#os-workflow',sources:[{label:'Eurostat · AI use in EU enterprises, 15 Dec 2026',href:eurostat}],
+    ],ctaLabel:'Enter the room',ctaHref:'/en/os',sources:[{label:'Eurostat · AI use in EU enterprises, 15 Dec 2026',href:eurostat}],
   },
   {
     slug:'adaptive-os',pillar:'digital-self',category:'SAIMÔR OS',readTime:'3 min',
@@ -129,7 +129,7 @@ const en: EntryArticle[] = [
     sections:[
       {title:'Three ways back to the same job',body:'Start from a department, open mail directly, or pick up the task in progress. The view can change; sources, drafts and decisions should still belong to the same job.'},
       {title:'What may adapt',body:'The calendar can open beside the message. When you need to focus, the document can stay in front. Minimising or going back should not clear your selection. Navigation and access rights do not change just because AI suggests an action.'},
-      {title:'What you can see today',body:'The OS page shows the Universe and the difference between scattered tabs and one calm overview. That does not prove all real sources are connected or that drafts sync across devices.'},
+      {title:'What you can see today',body:'The OS page leads through four quiet acts, from the pressure of work into stillness. That does not prove all real sources are connected or that drafts sync across devices.'},
       {title:'What useful means',body:'Test an interrupted workday: open the original email, look at the calendar, begin a draft and come back. You should regain the exact work context without losing its source or company scope.'},
     ],ctaLabel:'Enter the room',ctaHref:'/en/os',
   },

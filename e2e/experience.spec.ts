@@ -97,14 +97,16 @@ test('Earthrise leads to the OS workspace and its source comparison in DE and EN
     await shot(page, info, 'system-' + locale);
     await page.locator('#system a[href="/' + locale + '/os"]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '/os$'));
-    await page.locator('a[href="#os-room"]').click();
-    await page.getByRole('button', {name: locale === 'de' ? 'Mit SAIMÔR OS' : 'With SAIMÔR OS', exact:true}).click();
-    await expect(page.getByText(locale === 'de' ? 'Entwurf bereit · du entscheidest' : 'Draft ready · you decide')).toBeVisible();
-    await expect(page.locator('#os-workflow')).toBeAttached();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Alles gleichzeitig. Nie ganz da.' : 'Everything at once. Never fully here.');
+    await page.getByRole('button', {name: locale === 'de' ? 'Eintreten' : 'Enter', exact:true}).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Und plötzlich wird es still.' : 'And suddenly, it’s quiet.');
+    await page.getByRole('button', {name: locale === 'de' ? 'Weiter' : 'Continue', exact:true}).click();
+    await page.getByRole('button', {name: locale === 'de' ? 'Weiter' : 'Continue', exact:true}).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('SAIMÔR OS.');
     await page.locator('main a[href="' + (locale === 'de' ? '/mora' : '/en/mora') + '"]').first().click();
     await expect(page).toHaveURL(new RegExp((locale === 'de' ? '/mora' : '/en/mora') + '$'));
     await page.goBack();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Ein Raum statt zehn Tabs.' : 'One room instead of ten tabs.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(locale === 'de' ? 'Alles gleichzeitig. Nie ganz da.' : 'Everything at once. Never fully here.');
     await page.locator('[data-header-brand]').click();
     await expect(page).toHaveURL(new RegExp('/' + locale + '$'));
     for (const id of ['atelier','studio','contact']) {

@@ -9,37 +9,35 @@ vi.mock('next/image', () => ({
 afterEach(() => cleanup());
 
 describe('OsWorkspacePage', () => {
-  it('lets the German teaser switch from tab chaos to one calm overview', () => {
+  it('guides the German experience through four acts and keeps the exits', () => {
     render(<OsWorkspacePage locale="de" />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ein Raum statt zehn Tabs.');
-    expect(screen.getByRole('link', { name: 'Den Unterschied sehen' })).toHaveAttribute('href', '#os-room');
-    expect(screen.getByRole('link', { name: 'Gespräch anfragen' })).toHaveAttribute('href', '/de/kontakt');
-    expect(screen.getByRole('link', { name: 'MÔRA kennenlernen' })).toHaveAttribute('href', '/mora');
-    expect(screen.getByText('Postfach · 3 offen')).toBeVisible();
-    expect(screen.getByText('Ohne OS liegen die Signale verstreut.')).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Alles gleichzeitig. Nie ganz da.');
+    fireEvent.click(screen.getByRole('button', { name: 'Eintreten' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Und plötzlich wird es still.');
 
-    fireEvent.click(screen.getByRole('button', { name: 'Mit SAIMÔR OS' }));
-    expect(screen.getByText('Entwurf bereit · du entscheidest')).toBeVisible();
-    expect(screen.getByText('Mit SAIMÔR OS liegt alles an einem Ort. MÔRA wartet auf dein Go.')).toBeVisible();
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Du musst nichts suchen. Es ist schon da.');
 
-    const room = document.getElementById('os-room');
-    expect(room).toBeTruthy();
-    const scrollIntoView = vi.fn();
-    room!.scrollIntoView = scrollIntoView;
-    fireEvent.click(screen.getByRole('link', { name: 'Den Unterschied sehen' }));
-    expect(scrollIntoView).toHaveBeenCalled();
-    expect(window.location.hash).toBe('#os-room');
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SAIMÔR OS.');
+    expect(screen.getByText('Ein anderes Gefühl von Arbeit.')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Gespräch' })).toHaveAttribute('href', '/de/kontakt');
+    expect(screen.getByRole('link', { name: 'MÔRA' })).toHaveAttribute('href', '/mora');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Nochmal' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Alles gleichzeitig. Nie ganz da.');
   });
 
-  it('keeps the English teaser and exits aligned', () => {
+  it('keeps the English acts and exits aligned', () => {
     render(<OsWorkspacePage locale="en" />);
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('One room instead of ten tabs.');
-    expect(screen.getByRole('link', { name: 'Meet MÔRA' })).toHaveAttribute('href', '/en/mora');
-    expect(screen.getByRole('link', { name: 'Request a conversation' })).toHaveAttribute('href', '/en/contact');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Turn the OS on' }));
-    expect(screen.getByText('Draft ready · you decide')).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Everything at once. Never fully here.');
+    fireEvent.click(screen.getByRole('button', { name: 'Enter' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('SAIMÔR OS.');
+    expect(screen.getByRole('link', { name: 'Talk' })).toHaveAttribute('href', '/en/contact');
+    expect(screen.getByRole('link', { name: 'MÔRA' })).toHaveAttribute('href', '/en/mora');
   });
 });

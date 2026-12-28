@@ -17,7 +17,11 @@ test('Vom Erdaufgang über den Beleg zum Kontakt und zurück zu den Cookie-Einst
   await page.locator('[data-thread-start]').click();
   await expect(page.locator('#system')).toBeInViewport();
   await page.locator('#system a[href="/de/os"]').click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ein Raum statt zehn Tabs.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Alles gleichzeitig. Nie ganz da.');
+  await page.getByRole('button', { name: 'Eintreten', exact: true }).click();
+  await page.getByRole('button', { name: 'Weiter', exact: true }).click();
+  await page.getByRole('button', { name: 'Weiter', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('SAIMÔR OS.');
   await page.locator('main a[href="/mora"]').first().click();
   const source = page.locator('#zusammenhang summary');
   await source.focus();
