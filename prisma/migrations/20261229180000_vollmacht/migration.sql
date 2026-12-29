@@ -3,6 +3,7 @@ CREATE TABLE "Mandate" (
     "id" TEXT NOT NULL,
     "ownerEmail" TEXT NOT NULL,
     "helper" TEXT NOT NULL,
+    "kind" TEXT NOT NULL DEFAULT 'helfer',
     "rules" JSONB NOT NULL,
     "validUntil" TEXT NOT NULL,
     "signature" TEXT NOT NULL,

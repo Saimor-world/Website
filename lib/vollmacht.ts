@@ -7,6 +7,8 @@ export interface Urteil { antwort: 'ja' | 'fragen' | 'nein'; grund: string }
 export interface Entschieden extends Bisher { erlaubt: boolean; wann: Date }
 export interface Vorschlag { schluessel: string; mal: number; regel: Regel }
 
+/** Was MÔRA im OS selbst tun kann. Dieselben Wörter stehen in CORE, services/vollmacht.py. */
+export const MORA_TATEN = ['Notizen anlegen', 'Notizen ändern', 'Ordner anlegen', 'Sich etwas merken'];
 export const FRIST_STUNDEN = 24; // so lange gilt eine Frage, und danach ein Ja
 export const OFT_GENUG = 10;
 const gleich = (s = '') => s.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('de');
@@ -54,15 +56,16 @@ const auf10 = (c: number) => Math.ceil(c / 1000) * 10;
 export function schlageVor(regeln: Regel[], entschieden: Entschieden[], weggelegt: Record<string, string> = {}): Vorschlag | null {
   const gruppen = new Map<string, Entschieden[]>();
   for (const e of [...entschieden].sort((a, b) => b.wann.getTime() - a.wann.getTime())) {
-    if (!e.bei) continue;
-    const k = `${gleich(e.tat)}|${gleich(e.bei)}`;
+    if (!e.bei && !MORA_TATEN.includes(e.tat)) continue; // ohne Gegenüber nur bei MÔRAs eigenen vier Dingen
+    const k = `${gleich(e.tat)}|${gleich(e.bei ?? '')}`;
     gruppen.set(k, [...(gruppen.get(k) ?? []), e]);
   }
   for (const [schluessel, alle] of gruppen) {
     const nein = alle.findIndex((e) => !e.erlaubt);
     const ja = (nein < 0 ? alle : alle.slice(0, nein)).filter((e) => !weggelegt[schluessel] || e.wann > new Date(weggelegt[schluessel]));
     if (ja.length < OFT_GENUG || ja.some((e) => (e.cent === null) !== (ja[0].cent === null))) continue;
-    const regel: Regel = { tat: ja[0].tat, art: 'allein', nur: ja[0].bei! };
+    const regel: Regel = { tat: ja[0].tat, art: 'allein', nur: ja[0].bei ?? undefined };
+    if (!regel.nur && regeln.some((r) => r.art === 'allein' && gleich(r.tat) === gleich(regel.tat))) continue; // eine vorhandene Grenze nie aufheben
     if (ja[0].cent !== null) {
       const monate: Record<string, number> = {};
       for (const e of ja) { const m = tag(e.wann).slice(0, 7); monate[m] = (monate[m] ?? 0) + e.cent!; }
@@ -76,9 +79,9 @@ export function schlageVor(regeln: Regel[], entschieden: Entschieden[], weggeleg
   return null;
 }
 /** Die neue Regel ersetzt eine ältere für genau dasselbe. */
-export const uebernimm = (regeln: Regel[], neu: Regel) => [...regeln.filter((r) => !(r.nur && gleich(r.tat) === gleich(neu.tat) && gleich(r.nur) === gleich(neu.nur))), neu];
+export const uebernimm = (regeln: Regel[], neu: Regel) => [...regeln.filter((r) => gleich(r.tat) !== gleich(neu.tat) || gleich(r.nur) !== gleich(neu.nur)), neu];
 
-export type Stand = 'offen' | 'erlaubt' | 'abgelehnt' | 'verboten' | 'verfallen' | 'erledigt';
+export type Stand = 'im_os_fragen' | 'offen' | 'erlaubt' | 'abgelehnt' | 'verboten' | 'verfallen' | 'erledigt';
 interface Zeile { status: string; createdAt: Date; decidedAt: Date | null; resultAt: Date | null }
 export function stand(z: Zeile, jetzt = Date.now()): Stand {
   if (z.resultAt) return 'erledigt';

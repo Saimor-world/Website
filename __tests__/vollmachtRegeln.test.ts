@@ -55,6 +55,14 @@ describe('Dazulernen', () => {
     const { schluessel } = schlageVor(blatt, ja(10))!;
     expect(schlageVor(blatt, ja(12), { [schluessel]: new Date(Date.UTC(2027, 1, 4)).toISOString() })).toBeNull();
   });
+  it('lernt bei MÔRAs eigenen Dingen auch ohne Gegenüber, sonst nicht', () => {
+    const zehn = (tat: string): Entschieden[] => ja(10, null).map((e) => ({ ...e, tat, bei: null }));
+    const mora: Regel[] = [{ tat: 'Notizen ändern', art: 'fragen' }, { tat: 'Ordner anlegen', art: 'nie' }];
+    const v = schlageVor(mora, zehn('Notizen ändern'))!;
+    expect(uebernimm(mora, v.regel)).toEqual([mora[1], { tat: 'Notizen ändern', art: 'allein', nur: undefined }]);
+    expect(schlageVor(mora, zehn('Ordner anlegen'))).toBeNull();
+    expect(schlageVor(blatt, zehn('Mail an neue Kunden'))).toBeNull();
+  });
   it('schlägt nie etwas Verbotenes vor', () => {
     expect(schlageVor([{ tat: 'Einkaufen', art: 'nie' }], ja(20))).toBeNull();
   });

@@ -219,6 +219,7 @@ model Mandate {
   id         String    @id
   ownerEmail String
   helper     String    // Name des Helfers, z. B. MÔRA
+  kind       String    @default("helfer") // helfer | mora (fragt im OS nach und meldet das Ja selbst)
   rules      Json      // Regel[] aus lib/vollmacht.ts
   validUntil String    // letzter gültiger Tag, YYYY-MM-DD in Berlin
   signature  String    // „pfad:…“ gezeichnet oder „name:…“ getippt
@@ -245,7 +246,7 @@ model MandateRequest {
   reason       String?   // Begründung des Helfers
   rule         String    // warum so geantwortet wurde, Wortlaut von damals
   status       String    // offen | erlaubt | abgelehnt | verboten
-  decidedBy    String?   // leer: nach Vollmacht, sonst Mail des Menschen
+  decidedBy    String?   // leer: nach Vollmacht, „im-os“: in MÔRA bestätigt, sonst Mail des Menschen
   signature    String?
   decidedAt    DateTime?
   result       String?

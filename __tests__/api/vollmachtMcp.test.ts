@@ -50,6 +50,33 @@ describe('Anschluss für KI-Helfer', () => {
   });
 });
 
+describe('MÔRAs Blatt', () => {
+  const mora = { ...m, kind: 'mora', helper: 'MÔRA', rules: [{ tat: 'Notizen anlegen', art: 'allein' }, { tat: 'Notizen ändern', art: 'fragen' }, { tat: 'Ordner anlegen', art: 'nie' }, { tat: 'Sich etwas merken', art: 'fragen' }] };
+  const mit = (blatt: unknown) => {
+    const create = vi.fn(async ({ data }) => ({ ...data, createdAt: new Date(), resultAt: null }));
+    db.mandate.findUnique.mockResolvedValue(blatt);
+    db.$transaction.mockImplementation((f) => f({ $queryRaw: vi.fn(), mandate: { findUnique: async () => blatt }, mandateRequest: { findMany: async () => [], count: async () => 0, create } }));
+    return create;
+  };
+  const stand = async (name: string, tat: string) => (await werkzeug(name, { tat, was: 'x' })).json.result;
+  it('fragt im OS statt per Mail und schreibt das Ja erst dann auf', async () => {
+    const create = mit(mora);
+    expect((await stand('darf_ich', 'Notizen ändern')).structuredContent.stand).toBe('im_os_fragen'); expect(create).not.toHaveBeenCalled();
+    expect((await stand('bestaetigt', 'Notizen ändern')).structuredContent.stand).toBe('erlaubt'); expect(create.mock.calls[0][0].data).toMatchObject({ status: 'erlaubt', decidedBy: 'im-os' });
+    expect((await stand('darf_ich', 'Notizen anlegen')).structuredContent.stand).toBe('erlaubt'); expect(create.mock.calls[1][0].data.decidedBy).toBeNull();
+  });
+  it('lässt ein Nie auch nach einem Ja im OS nicht durch', async () => { mit(mora); expect((await stand('bestaetigt', 'Ordner anlegen')).structuredContent.stand).toBe('verboten'); });
+  it('gibt das Bestätigen keinem anderen Helfer', async () => {
+    const create = mit({ ...m, kind: 'helfer' });
+    expect((await stand('bestaetigt', 'Einkaufen')).isError).toBe(true); expect(create).not.toHaveBeenCalled();
+    expect(JSON.stringify((await ruf({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).json)).not.toContain('bestaetigt');
+  });
+  it('nimmt nur ihre vier Dinge, jedes einmal', async () => {
+    const b = { helfer: 'MÔRA', gueltig: '2999-01-01', unterschrift: PFAD };
+    for (const regeln of [mora.rules.slice(1), [...mora.rules, { tat: 'Einkaufen', art: 'allein' }], [mora.rules[0], mora.rules[0], mora.rules[1], mora.rules[2]]]) await expect(schreibe('o@example.com', null, { ...b, regeln }, 'mora')).rejects.toThrow('genau einmal');
+  });
+});
+
 describe('Nur der Mensch entscheidet', () => {
   it('erlaubt nur mit Unterschrift und nur, was ihm gehört und noch offen ist', async () => {
     await expect(entscheide('o@example.com', NR, true)).rejects.toThrow('Unterschrift');

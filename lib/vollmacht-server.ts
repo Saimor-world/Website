@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { captureApiError } from '@/lib/analytics';
 import { schicke } from '@/lib/owner-mail';
 import { prisma } from '@/lib/prisma';
-import { FRIST_STUNDEN, cent, pruefe, schlageVor, stand, tag, uebernimm, type Regel, type Stand } from '@/lib/vollmacht';
+import { FRIST_STUNDEN, MORA_TATEN, cent, pruefe, schlageVor, stand, tag, uebernimm, type Regel, type Stand } from '@/lib/vollmacht';
 
 /** Fehler mit einem Satz, den ein Mensch oder ein Helfer lesen darf. */
 export class Nein extends Error {}
@@ -35,8 +35,16 @@ const giltJetzt = () => ({ revokedAt: null, validUntil: { gte: tag() } });
 const json = (x: unknown) => JSON.parse(JSON.stringify(x)) as Prisma.InputJsonValue; // wirft undefined heraus
 
 // ---------- Für den Menschen, immer mit seiner Mailadresse ----------
-export async function schreibe(ownerEmail: string, id: string | null, roh: unknown) {
+const ART = z.enum(['helfer', 'mora']);
+/** MÔRAs Blatt kennt genau das, was sie im OS tun kann, jedes einmal. Alles andere stünde nur zum Schein darauf. */
+function nurMora(regeln: Regel[]) {
+  if (regeln.length !== MORA_TATEN.length || !MORA_TATEN.every((t) => regeln.some((r) => r.tat === t))) throw new Nein('Auf MÔRAs Blatt gehört jedes der vier Dinge genau einmal.');
+  return regeln.map(({ tat, art }): Regel => ({ tat, art }));
+}
+export async function schreibe(ownerEmail: string, id: string | null, roh: unknown, fuer: unknown = 'helfer') {
   const b = lies(Blatt, roh);
+  const kind = id === null ? lies(ART, fuer) : (await vollmacht(ownerEmail, id))?.kind;
+  if (kind === 'mora') b.regeln = nurMora(b.regeln);
   const data = { helper: b.helfer, rules: json(b.regeln), validUntil: b.gueltig, signature: b.unterschrift, signedAt: new Date() };
   if (id !== null) {
     const { count } = istId(id) ? await prisma.mandate.updateMany({ where: { id, ownerEmail, revokedAt: null }, data }) : { count: 0 };
@@ -44,7 +52,7 @@ export async function schreibe(ownerEmail: string, id: string | null, roh: unkno
     return { id };
   }
   const schluessel = `vm_${randomBytes(32).toString('base64url')}`;
-  const m = await prisma.mandate.create({ data: { ...data, id: neueId(), ownerEmail, tokenHash: hash(schluessel) } });
+  const m = await prisma.mandate.create({ data: { ...data, kind, id: neueId(), ownerEmail, tokenHash: hash(schluessel) } });
   return { id: m.id, schluessel };
 }
 export async function neuerSchluessel(ownerEmail: string, id: string) {
@@ -106,13 +114,15 @@ const Fertig = z.object({ nummer: z.string().refine(istId, 'Diese Nummer gibt es
 export interface Antwort { nummer?: string; stand: Stand | 'beendet'; grund: string }
 const zeig = (r: MandateRequest): Antwort => ({ nummer: r.id, stand: stand(r), grund: r.rule });
 
-export async function darfIch(mandateId: string, roh: unknown): Promise<Antwort> {
+/** `imOs`: Der Inhaber hat in MÔRA schon Ja gesagt. Das darf nur MÔRAs eigenes Blatt melden, und ein Nie bleibt ein Nie. */
+export async function darfIch(mandateId: string, roh: unknown, imOs = false): Promise<Antwort> {
   const b = lies(Bitte, roh);
   const [antwort, melden] = await prisma.$transaction(async (tx): Promise<[Antwort, Mandate | null]> => {
     // Eine Frage nach der anderen, sonst könnten zwei gleichzeitige Käufe die Monatsgrenze überschreiten.
     await tx.$queryRaw`SELECT "id" FROM "Mandate" WHERE "id" = ${mandateId} FOR UPDATE`;
     const m = await tx.mandate.findUnique({ where: { id: mandateId } });
     if (!m || !gilt(m)) return [{ stand: 'beendet', grund: 'Die Vollmacht gilt nicht mehr.' }, null];
+    if (imOs && m.kind !== 'mora') throw new Nein('Dieses Werkzeug gibt es nicht.');
     const c = b.betrag_euro === undefined ? null : cent(b.betrag_euro);
     const offen = await tx.mandateRequest.findMany({ where: { mandateId, status: 'offen', createdAt: { gt: frist() } } });
     const schon = offen.find((r) => r.action === b.tat && r.what === b.was && r.cents === c && r.partner === (b.bei ?? null));
@@ -123,11 +133,14 @@ export async function darfIch(mandateId: string, roh: unknown): Promise<Antwort>
     const bisher = (await tx.mandateRequest.findMany({ where: { mandateId, status: 'erlaubt', decidedBy: null, createdAt: { gt: new Date(Date.now() - 32 * 86400e3) } } }))
       .filter((r) => tag(r.createdAt).startsWith(monat)).map((r) => ({ tat: r.action, bei: r.partner, cent: Math.max(r.cents ?? 0, r.resultCents ?? 0) }));
     const u = pruefe(regelnVon(m), { tat: b.tat, betrag: b.betrag_euro, bei: b.bei }, bisher);
+    if (m.kind === 'mora' && !imOs && u.antwort === 'fragen') return [{ stand: 'im_os_fragen', grund: u.grund }, null]; // sie fragt dort, wo der Inhaber gerade ist
+    const gefragt = imOs && u.antwort === 'fragen';
     const r = await tx.mandateRequest.create({ data: {
       id: neueId(), mandateId, action: b.tat, what: b.was, cents: c, partner: b.bei ?? null, reason: b.grund ?? null, rule: u.grund,
-      status: { ja: 'erlaubt', fragen: 'offen', nein: 'verboten' }[u.antwort], decidedAt: u.antwort === 'fragen' ? null : new Date(),
+      status: gefragt ? 'erlaubt' : { ja: 'erlaubt', fragen: 'offen', nein: 'verboten' }[u.antwort],
+      decidedBy: gefragt ? 'im-os' : null, decidedAt: u.antwort === 'fragen' && !gefragt ? null : new Date(),
     } });
-    return [zeig(r), u.antwort === 'fragen' ? m : null];
+    return [zeig(r), u.antwort === 'fragen' && !gefragt ? m : null];
   });
   if (melden) {
     // Ohne den Text des Helfers: In der Mail steht nur, dass etwas wartet. Eine kaputte Mail darf die Frage nicht scheitern lassen.

@@ -24,7 +24,7 @@ export default async function Uebersicht() {
       ))}</ul>}
       {vorschlaege.map(({ m, v }) => (
         <section className="lernen" key={m.id + v!.schluessel}>
-          <h2>„{v!.regel.tat}“ bei {v!.regel.nur}: {v!.mal}-mal erlaubt. Darf {m.helper} das künftig allein?</h2>
+          <h2>„{v!.regel.tat}“{v!.regel.nur && ` bei ${v!.regel.nur}`}: {v!.mal}-mal erlaubt. Darf {m.helper} das künftig allein?</h2>
           {v!.regel.monat !== undefined && <p>Höchstens {euro(v!.regel.monat * 100)} im Monat, so viel war es bisher auch.</p>}
           <Lernen id={m.id} schluessel={v!.schluessel} ja={v!.regel.bis === undefined ? 'Ja, ohne Frage' : `Ja, bis ${euro(v!.regel.bis * 100)} je Mal`} />
         </section>

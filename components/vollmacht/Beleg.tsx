@@ -1,7 +1,7 @@
 import { euro, type Stand } from '@/lib/vollmacht';
 
-export interface BelegDaten { id: string; helfer: string; was: string; bei: string | null; cent: number | null; bezahlt: number | null; ergebnis: string | null; ref: string | null; regel: string; stand: Stand; mensch: boolean; wann: string; entschieden: string | null }
-const WORT: Record<Stand, string> = { offen: 'wartet auf dich', erlaubt: 'erlaubt, noch nicht gemeldet', abgelehnt: 'abgelehnt', verboten: 'verboten', verfallen: 'Frist vorbei, nichts gemeldet', erledigt: 'erledigt' };
+export interface BelegDaten { id: string; helfer: string; was: string; bei: string | null; cent: number | null; bezahlt: number | null; ergebnis: string | null; ref: string | null; regel: string; stand: Stand; mensch: boolean; ort?: string; wann: string; entschieden: string | null }
+const WORT: Record<Stand, string> = { im_os_fragen: 'gefragt', offen: 'wartet auf dich', erlaubt: 'erlaubt, noch nicht gemeldet', abgelehnt: 'abgelehnt', verboten: 'verboten', verfallen: 'Frist vorbei, nichts gemeldet', erledigt: 'erledigt' };
 const istLink = (s: string) => /^https:\/\/[^\s]+$/.test(s);
 const kasse = (c: number) => (c / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, useGrouping: true });
 
@@ -22,7 +22,7 @@ export default function Beleg({ b }: { b: BelegDaten }) {
       <dl>
         {b.stand !== 'erledigt' && <><dt>Stand</dt><dd>{WORT[b.stand]}</dd></>}
         {b.bei && <><dt>Angefragt von</dt><dd>{b.helfer}</dd></>}
-        {b.entschieden && <><dt>{nein ? 'Abgelehnt von' : 'Erlaubt von'}</dt><dd>{b.mensch ? `dir, ${b.entschieden}` : 'deiner Vollmacht'}</dd></>}
+        {b.entschieden && <><dt>{nein ? 'Abgelehnt von' : 'Erlaubt von'}</dt><dd>{b.mensch ? `dir${b.ort ? ` ${b.ort}` : ''}, ${b.entschieden}` : 'deiner Vollmacht'}</dd></>}
         <dt>{b.mensch || b.stand === 'offen' ? 'Warum gefragt' : 'Regel'}</dt><dd>{b.regel}</dd>
       </dl>
       {nein && <strong className="stempel" aria-hidden="true">Nein</strong>}

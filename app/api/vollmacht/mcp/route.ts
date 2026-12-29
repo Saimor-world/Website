@@ -18,8 +18,11 @@ const WERKZEUGE = [
   { name: 'erledigt', description: 'Nach jeder erlaubten Handlung aufrufen. Daraus wird der Beleg.',
     inputSchema: { type: 'object', required: ['nummer', 'ergebnis'], properties: { nummer: T, ergebnis: { ...T, description: 'Was wirklich passiert ist' }, betrag_euro: { type: 'number', description: 'Tatsächlich bezahlt' }, beleg: { ...T, description: 'Rechnungsnummer oder Link' } } } },
 ];
+// Nur für MÔRA: Sie fragt im OS nach und meldet das Ja, damit es auf dem Beleg steht.
+const BESTAETIGT = { name: 'bestaetigt', description: 'Der Mensch hat im OS gerade zugestimmt. Aufrufen, bevor du handelst, danach „erledigt“.', inputSchema: WERKZEUGE[1].inputSchema };
 const WORTE: Record<Antwort['stand'], string> = {
   erlaubt: `JA. Mach genau das und nichts anderes. Das Ja gilt ${FRIST_STUNDEN} Stunden und einmal. Danach „erledigt“ aufrufen.`,
+  im_os_fragen: 'FRAGEN. Frag den Menschen im OS. Sagt er Ja, ruf „bestaetigt“ auf.',
   offen: 'WARTEN. Der Mensch ist gefragt. Tu es nicht, hol die Antwort später mit „antwort_abholen“ ab.',
   abgelehnt: 'NEIN. Der Mensch hat abgelehnt. Versuch es nicht auf anderem Weg.',
   verboten: 'NEIN. Das ist auf dem Blatt verboten.',
@@ -48,7 +51,7 @@ export async function POST(req: NextRequest) {
     instructions: 'Hier steht, was du für einen Menschen tun darfst. Lies zuerst vollmacht_lesen. Ruf vor jeder Handlung mit Wirkung nach außen darf_ich auf und handle nur bei JA. Danach immer erledigt.',
   });
   if (n.method === 'ping') return gut({});
-  if (n.method === 'tools/list') return gut({ tools: WERKZEUGE });
+  if (n.method === 'tools/list') return gut({ tools: m.kind === 'mora' ? [...WERKZEUGE, BESTAETIGT] : WERKZEUGE });
   if (n.method !== 'tools/call') return fehler(n.id, -32601, 'Das gibt es hier nicht.');
 
   const a = n.params?.arguments ?? {};
@@ -58,7 +61,7 @@ export async function POST(req: NextRequest) {
       const zeilen = (art: string) => regelnVon(m).filter((r) => r.art === art).map((r) => `- ${satz(r)}`).join('\n') || '- (nichts)';
       return sag(`Vollmacht für ${m.helper}, gilt bis ${lesbar(m.validUntil)}.\n\nAllein:\n${zeilen('allein')}\n\nErst fragen:\n${zeilen('fragen')}\n- alles, was hier nicht steht oder über einer Grenze liegt\n\nNie:\n${zeilen('nie')}`);
     }
-    const tun = { darf_ich: () => darfIch(m.id, a), antwort_abholen: () => wieStehtEs(m, a.nummer), erledigt: () => erledigt(m, a) }[n.params?.name ?? ''];
+    const tun = { darf_ich: () => darfIch(m.id, a), bestaetigt: () => darfIch(m.id, a, true), antwort_abholen: () => wieStehtEs(m, a.nummer), erledigt: () => erledigt(m, a) }[n.params?.name ?? ''];
     if (!tun) return fehler(n.id, -32602, 'Dieses Werkzeug gibt es nicht.');
     const r = await tun();
     return sag(`${WORTE[r.stand]}\n${r.grund}${r.nummer ? `\nNummer: ${r.nummer}` : ''}`, false, r);

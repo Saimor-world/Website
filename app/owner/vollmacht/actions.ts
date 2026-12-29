@@ -17,8 +17,8 @@ async function tun<T extends object>(was: (mail: string) => Promise<T | void>): 
     throw e;
   }
 }
-export async function schreibeAction(id: string | null, b: Inhalt & { unterschrift: string }) {
-  return tun(async (mail): Promise<{ id: string; schluessel?: string }> => schreibe(mail, id, b));
+export async function schreibeAction(id: string | null, b: Inhalt & { unterschrift: string }, fuer?: 'helfer' | 'mora') {
+  return tun(async (mail): Promise<{ id: string; schluessel?: string }> => schreibe(mail, id, b, fuer));
 }
 export async function schluesselAction(id: string) { return tun(async (mail) => ({ schluessel: await neuerSchluessel(mail, id) })); }
 export async function entscheideAction(id: string, ja: boolean, unterschrift?: string) { return tun((mail) => entscheide(mail, id, ja, unterschrift)); }

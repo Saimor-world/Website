@@ -18,7 +18,9 @@ function Zahl({ wert, onWert, leer, ...p }: { wert?: number; onWert: (n?: number
 }
 
 /** Das Blatt liest sich wie ein Brief. Was unterstrichen ist, lässt sich ändern. Ohne `speichern` ist es eine Probe. */
-export default function Blatt({ start, unterschrift, heute, speichern, onRegeln }: {
+export default function Blatt({ start, unterschrift, heute, speichern, onRegeln, fest }: {
+  /** Die Zeilen selbst stehen fest, nur ihr Platz lässt sich ändern: MÔRAs Blatt. */
+  fest?: boolean;
   start: Inhalt; unterschrift?: string; heute?: string;
   speichern?: (b: Inhalt & { unterschrift: string }) => Promise<{ fehler?: string }>; onRegeln?: (r: Regel[]) => void;
 }) {
@@ -49,10 +51,12 @@ export default function Blatt({ start, unterschrift, heute, speichern, onRegeln 
     setLaeuft(false);
   }
 
-  const zeile = (r: Zeile, titel: string, beispiel: string) => (auf === r.id ? (
+  const wohin = (r: Zeile) => <div className="wohin" role="group" aria-label={`Wohin gehört „${r.tat}“?`}>{TEILE.map(([art, titel]) => <button type="button" key={art} aria-pressed={r.art === art} onClick={() => { regel(r.id, { art }); if (fest) setAuf(null); }}>{titel}</button>)}</div>;
+  const zeile = (r: Zeile, titel: string, beispiel: string) => (auf === r.id ? (fest ? <div className="offen" key={r.id}><b>{r.tat}</b>{wohin(r)}</div> :
     <div className="offen" key={r.id}>
       <label>Was?<input autoFocus={!r.tat} placeholder={beispiel} maxLength={60} value={r.tat} onKeyDown={beiEnter(() => zu(r))} onChange={(e) => regel(r.id, { tat: e.target.value })} /></label>
       {r.art === 'allein' && <div className="paar"><label>Je Mal bis<span><Zahl leer placeholder="egal" wert={r.bis} onWert={(bis) => regel(r.id, { bis })} /> €</span></label><label>Im Monat bis<span><Zahl leer placeholder="egal" wert={r.monat} onWert={(monat) => regel(r.id, { monat })} /> €</span></label></div>}
+      {wohin(r)}
       <label>Nur bei<input placeholder="egal wem" maxLength={80} value={r.nur ?? ''} onKeyDown={beiEnter(() => zu(r))} onChange={(e) => regel(r.id, { nur: e.target.value || undefined })} /></label>
       <p><button type="button" className="klein" onClick={() => zu(r)}>Fertig</button><button type="button" className="still" onClick={() => raus(r.id)}>Streichen</button></p>
     </div>
@@ -67,7 +71,7 @@ export default function Blatt({ start, unterschrift, heute, speichern, onRegeln 
   const gilt = neu ? schrift : unterschrift;
   return (
     <form className="blatt" onSubmit={ab} noValidate>
-      <h2>Vollmacht für {auf === 'name'
+      <h2>Vollmacht für {fest ? b.helfer : auf === 'name'
         ? <input autoFocus aria-label="Name des Helfers" maxLength={40} size={Math.max(b.helfer.length, 4)} value={b.helfer} onChange={(e) => setz({ helfer: e.target.value })} onBlur={() => b.helfer.trim() && setAuf(null)} onKeyDown={beiEnter(() => b.helfer.trim() && setAuf(null))} />
         : <button type="button" className="wort" aria-label={`Name ${b.helfer} ändern`} onClick={() => setAuf('name')}>{b.helfer}</button>}</h2>
       {TEILE.map(([art, titel, beispiel]) => (
@@ -79,7 +83,7 @@ export default function Blatt({ start, unterschrift, heute, speichern, onRegeln 
             {art === 'fragen' && <p className="zeile fest">Alles, was hier nicht steht</p>}
             {art === 'nie' && <p className="zeile fest">Diese Vollmacht ändern</p>}
           </div>
-          {!b.regeln.some((r) => r.art === art && r.id === auf) && <button type="button" className="plus" aria-label={`${titel}: Zeile dazu`} title="Zeile dazu" onClick={() => dazu(art)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg></button>}
+          {!fest && !b.regeln.some((r) => r.art === art && r.id === auf) && <button type="button" className="plus" aria-label={`${titel}: Zeile dazu`} title="Zeile dazu" onClick={() => dazu(art)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg></button>}
         </section>
       ))}
       <div className="unten">
