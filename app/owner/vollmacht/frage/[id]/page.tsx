@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Beleg from '@/components/vollmacht/Beleg';
 import { Schrift } from '@/components/vollmacht/Unterschrift';
-import { euro, stand } from '@/lib/vollmacht';
+import { stand } from '@/lib/vollmacht';
 import { frage, gilt } from '@/lib/vollmacht-server';
 import { Antworten } from '../../Antworten';
 import Rahmen from '../../Rahmen';
@@ -20,13 +20,7 @@ export default async function Frage({ params }: { params: Promise<{ id: string }
   );
   return (
     <Rahmen farbe="blau">
-      <article className="frage">
-        <p>{f.mandate.helper} fragt</p>
-        <h1>{f.what}</h1>
-        {f.cents !== null && <p className="preis">{euro(f.cents)}</p>}
-        <dl>{f.partner && <><dt>Bei</dt><dd>{f.partner}</dd></>}<dt>Wofür</dt><dd>{f.action}</dd>{f.reason && <><dt>Grund laut {f.mandate.helper}</dt><dd>{f.reason}</dd></>}<dt>Warum du gefragt wirst</dt><dd>{f.rule}</dd></dl>
-        <Antworten id={f.id} />
-      </article>
+      <Antworten id={f.id} wer={f.mandate.helper} was={f.what} cent={f.cents} bei={f.partner} tat={f.action} grund={f.reason} regel={f.rule} />
     </Rahmen>
   );
 }
