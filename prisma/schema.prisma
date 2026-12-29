@@ -213,3 +213,48 @@ model DomainOffer {
   @@index([status, updatedAt])
   @@index([ipHash, createdAt])
 }
+
+// Vollmacht für einen KI-Helfer: ein Blatt mit Regeln, das ein Mensch unterschreibt.
+model Mandate {
+  id         String    @id
+  ownerEmail String
+  helper     String    // Name des Helfers, z. B. MÔRA
+  kind       String    @default("helfer") // helfer | mora (fragt im OS nach und meldet das Ja selbst)
+  rules      Json      // Regel[] aus lib/vollmacht.ts
+  validUntil String    // letzter gültiger Tag, YYYY-MM-DD in Berlin
+  signature  String    // „pfad:…“ gezeichnet oder „name:…“ getippt
+  signedAt   DateTime
+  tokenHash  String    @unique // der Schlüssel selbst wird nur einmal gezeigt
+  dismissed  Json      @default("{}") // weggelegte Vorschläge mit Zeitpunkt
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  requests   MandateRequest[]
+
+  @@index([ownerEmail])
+}
+
+// Eine Frage des Helfers. Wird sie erledigt, ist dieselbe Zeile der Beleg.
+model MandateRequest {
+  id           String    @id
+  mandateId    String
+  mandate      Mandate   @relation(fields: [mandateId], references: [id])
+  action       String    // Tat, wie sie auf dem Blatt steht
+  what         String
+  cents        Int?
+  partner      String?
+  reason       String?   // Begründung des Helfers
+  rule         String    // warum so geantwortet wurde, Wortlaut von damals
+  status       String    // offen | erlaubt | abgelehnt | verboten
+  decidedBy    String?   // leer: nach Vollmacht, „im-os“: in MÔRA bestätigt, sonst Mail des Menschen
+  signature    String?
+  decidedAt    DateTime?
+  result       String?
+  resultCents  Int?
+  resultRef    String?   // Rechnungsnummer oder Link
+  resultAt     DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([mandateId, createdAt])
+  @@index([mandateId, status, createdAt])
+}

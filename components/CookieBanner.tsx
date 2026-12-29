@@ -43,7 +43,7 @@ export default function CookieBanner() {
   const pathname = usePathname();
   // The staged encounter has no data-dependent features or analytics opt-in.
   // Keep the existing preference; visitors can choose on the public pages.
-  const isEncounter = pathname === '/mora/deep-view' || pathname === '/en/mora/deep-view' || pathname === '/markt' || Boolean(pathname?.startsWith('/markt/'));
+  const isEncounter = pathname === '/mora/deep-view' || pathname === '/en/mora/deep-view' || /^\/(?:markt|vollmacht|agentpolicy|cosigners|belege)(?:\/|$)/.test(pathname ?? '');
   const locale = usePublicLocale();
   const copy = COPY[locale];
 
