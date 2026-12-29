@@ -1,0 +1,27 @@
+@font-face{font-family:InterXyz;font-weight:100 900;font-display:swap;src:url(../../markt/inter-latin.woff2) format("woff2")}
+/* Nur für /owner/xyz. */
+.mxyz *{box-sizing:border-box}
+.mxyz{margin:0;background:#fff;color:#17131f;font:400 17px/1.45 InterXyz,system-ui,sans-serif}
+.mxyz a{color:inherit;text-underline-offset:4px}
+.mxyz :focus-visible{outline:3px solid #2743d9;outline-offset:3px}
+.mxyz h1{margin:0 0 12px;max-width:16ch;font-size:clamp(36px,5vw,64px);font-weight:650;line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.mxyz header p{margin:0;font-size:19px}.mxyz section{margin-top:52px}.mxyz h2{margin:0 0 6px;font-size:22px;font-weight:650;letter-spacing:-.02em}
+.mxyz ul{list-style:none;margin:0;padding:0}
+.mxyz li{display:grid;grid-template-columns:20px 230px 1fr auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-top:1px solid #dedbe4}
+.mxyz i{width:20px;height:20px;align-self:start;margin-top:3px}.mxyz h3{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}.mxyz h3 a{text-decoration:none}.mxyz h3 a:hover{text-decoration:underline}
+.mxyz li p{margin:0;max-width:60ch;text-wrap:pretty}.mxyz li span{font-size:15px;color:#5d5768}
+.mxyz .jetzt li{padding:22px 0;border-top:3px solid #17131f}.mxyz .jetzt h3{font-size:24px;letter-spacing:-.03em}.mxyz .jetzt i{width:28px;height:28px}.mxyz .jetzt li{grid-template-columns:28px 222px 1fr auto}.mxyz .jetzt li p{font-size:19px}
+.mxyz footer{margin-top:56px;font-size:15px;color:#5d5768;max-width:70ch}
+@media(max-width:720px){.mxyz li,.mxyz .jetzt li{grid-template-columns:28px 1fr auto}.mxyz li p{grid-column:2/-1;grid-row:2}}
+.mxyz .angebote li{grid-template-columns:150px 1fr auto;align-items:center;padding:20px 0;border-top:3px solid #17131f}.mxyz .angebote strong{font-size:28px;font-weight:650;letter-spacing:-.03em}.mxyz .angebote h3{font-size:22px}.mxyz .angebote p{overflow-wrap:anywhere}.mxyz .angebote .leise:empty{display:none}.mxyz .angebote .leise{color:#5d5768}
+.mxyz .tun{display:flex;flex-wrap:wrap;gap:8px}.mxyz button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#17131f;color:#fff;font:600 16px InterXyz,sans-serif;cursor:pointer}.mxyz button:hover{background:#2743d9}.mxyz button.hell{background:#eceaf0;color:#17131f}.mxyz button.hell:hover{background:#dedbe4}.mxyz button:disabled{opacity:.5;cursor:wait}.mxyz .fehler{font-weight:600}.mxyz .fehler:empty{display:none}
+@media(max-width:720px){.mxyz .angebote li{grid-template-columns:1fr}.mxyz .angebote li p{grid-column:auto;grid-row:auto}}
+
+.mxyz{min-height:100svh;padding:clamp(20px,4vw,56px) max(clamp(16px,4vw,40px),calc((100vw - 1000px)/2))}
+.mxyz li{grid-template-columns:20px 230px 1fr}.mxyz .jetzt li{grid-template-columns:28px 222px 1fr}.mxyz i{border-radius:5px}
+.mxyz .angebote li{grid-template-columns:150px 1fr auto}.mxyz .angebote li p{margin:3px 0}
+.mxyz .oben{margin:0 0 28px;font-size:16px}.mxyz .hinweis{margin:28px 0 0;padding:14px 18px;border-radius:6px;background:#f6c945;font-weight:600}
+.mxyz summary{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:23px;background:#eceaf0;font-weight:600;font-size:16px;cursor:pointer;list-style:none}.mxyz summary::-webkit-details-marker{display:none}.mxyz details[open] summary{display:none}
+@media(max-width:720px){.mxyz li,.mxyz .jetzt li{grid-template-columns:28px 1fr}.mxyz .angebote li{grid-template-columns:1fr}}
+html:has(.mxyz){background:#fff!important;scrollbar-color:#17131f55 transparent}body:has(.mxyz){background:none!important}
+.mxyz li p a,.mxyz footer a,.mxyz .oben a{text-decoration:underline}

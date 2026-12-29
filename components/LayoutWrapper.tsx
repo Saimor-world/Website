@@ -28,7 +28,9 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
   const isEncounter = pathname === '/mora/deep-view' || pathname === '/en/mora/deep-view';
   const editorial = /^(?:\/mora|\/studio|\/en\/(?:mora|studio|about|contact|trust|entry|legal)|\/de\/(?:ueber|kontakt|trust|einstieg|rechtliches))(?:\/|$)/.test(pathname ?? '') &&
     !(pathname ?? '').includes('/deep-view') && !(pathname ?? '').includes('/analog-affect') && !(pathname ?? '').includes('/leaderboard');
-  const isImmersive = isYori || isClientWorld || isOwnerSurface || isEncounter;
+  // Der Domain-Markt sieht aus wie das Schaufenster /xyz, ohne Kopf und Fuß der Website.
+  const isMarkt = pathname === '/markt' || Boolean(pathname?.startsWith('/markt/'));
+  const isImmersive = isMarkt || isYori || isClientWorld || isOwnerSurface || isEncounter;
   const isOsRoom = pathname === '/de/os' || pathname === '/en/os';
 
   useEffect(() => {

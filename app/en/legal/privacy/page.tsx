@@ -57,6 +57,17 @@ export default function Page() {
             at any time at contact@saimor.world.
           </p>
 
+          <h2 id="domain-markt" className="scroll-mt-28 text-2xl font-semibold mb-4 text-slate-800">Offers for .xyz domains</h2>
+          <p className="mb-6 text-slate-700">
+            If you make an offer for one of our .xyz domains at saimor.world/markt, we store your email address, the amount,
+            the status of the sale and your optional note in order to answer your offer and carry out the sale (Art. 6(1)(b)
+            GDPR). To prevent mass requests we store a value of your IP address hashed with a secret for one day, never the
+            plain IP (Art. 6(1)(f) GDPR). The data is kept in our database (Neon Postgres). If no sale takes place, we delete
+            the offer after 90 days. After a sale we keep it for as long as tax and commercial law requires. Payment is made
+            through the escrow provider Escrow.com, to which we pass your email address and the details of the sale. Its{' '}
+            <a href="https://www.escrow.com/escrow-101/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-yellow-600 hover:underline">privacy policy</a> applies.
+          </p>
+
           <h2 className="text-2xl font-semibold mb-4 text-slate-800">External Services</h2>
           <ul className="mb-6 text-slate-700 list-disc pl-6">
             <li><strong>Cal.com:</strong> For appointment bookings. <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer" className="text-yellow-600 hover:underline">Cal.com Privacy Policy</a></li>

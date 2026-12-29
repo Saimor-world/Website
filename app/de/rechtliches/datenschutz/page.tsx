@@ -73,6 +73,18 @@ export default function Page() {
             contact@saimor.world.
           </p>
 
+          <h2 id="domain-markt" className="scroll-mt-28 text-2xl font-semibold mb-4 text-slate-800">Angebote für .xyz-Adressen</h2>
+          <p className="mb-6 text-slate-700">
+            Bieten Sie unter saimor.world/markt auf eine unserer .xyz-Adressen, speichern wir Ihre E-Mail-Adresse, den
+            gebotenen Betrag, den Stand des Verkaufs und Ihren freiwilligen Text, um Ihr Angebot zu beantworten und den
+            Verkauf abzuwickeln (Art. 6 Abs. 1 lit. b DSGVO). Zum Schutz vor Massenanfragen speichern wir für einen Tag
+            einen mit einem Geheimnis gehashten Wert Ihrer IP-Adresse, keine Klar-IP (Art. 6 Abs. 1 lit. f DSGVO). Die Daten
+            liegen in unserer Datenbank (Neon Postgres). Kommt kein Verkauf zustande, löschen wir das Angebot nach 90 Tagen.
+            Nach einem Verkauf bewahren wir es so lange auf, wie es das Steuer- und Handelsrecht verlangt. Bezahlt wird
+            über den Treuhänder Escrow.com, dem wir dafür Ihre E-Mail-Adresse und die Angaben zum Verkauf nennen. Es gilt
+            dessen <a href="https://www.escrow.com/escrow-101/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-yellow-600 hover:underline">Datenschutzerklärung</a>.
+          </p>
+
           <h2 className="text-2xl font-semibold mb-4 text-slate-800">Externe Dienste</h2>
           <ul className="mb-6 text-slate-700 list-disc pl-6">
             <li><strong>Cal.com:</strong> Für Terminbuchungen. <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer" className="text-yellow-600 hover:underline">Datenschutzerklärung von Cal.com</a></li>
