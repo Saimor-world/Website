@@ -1,0 +1,43 @@
+@font-face{font-family:InterXyz;font-weight:100 900;font-display:swap;src:url(./inter-latin.woff2) format("woff2")}
+/* Nur für /markt. Die Farben sind dieselben wie im Schaufenster saimor.world/xyz. */
+.markt *{box-sizing:border-box}
+.markt{--grund:#fff;--schrift:#17131f;margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--grund);color:var(--schrift);font:400 18px/1.45 InterXyz,system-ui,sans-serif;transition:background-color .5s ease,color .3s ease}
+.markt a{color:inherit;text-underline-offset:4px}.markt :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.markt header{display:flex;justify-content:space-between;padding:10px clamp(16px,3vw,44px)}.markt header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}.markt header a:hover{text-decoration:underline}
+.markt .buehne{flex:1;padding:clamp(12px,3svh,40px) clamp(16px,3vw,44px) 48px}
+.markt h1{margin:0;font-size:clamp(38px,7.4vw,118px);font-weight:650;line-height:.98;letter-spacing:-.045em;overflow-wrap:anywhere}.markt h1 i{font-style:normal;opacity:.6}
+.markt .lang{font-size:clamp(29px,6.2vw,100px)}
+.markt .satz{margin:14px 0 0;font-size:clamp(19px,1.8vw,27px);max-width:34ch;text-wrap:balance}
+
+.markt.belege,.markt .belege{--grund:#f6c945;--schrift:#1d1a12}.markt.agentpolicy,.markt .agentpolicy{--grund:#ff7a59;--schrift:#2a0f08}.markt.cosigners,.markt .cosigners{--grund:#2743d9;--schrift:#fff}.markt.agentaccount,.markt .agentaccount{--grund:#8fe0b8;--schrift:#0c3b2a}.markt.foerdermittel,.markt .foerdermittel{--grund:#f9b4cd;--schrift:#4a1029}
+.markt.vollmacht,.markt .vollmacht{--grund:#cfc6f7;--schrift:#2a2150}.markt.pflegeplatz,.markt .pflegeplatz{--grund:#2b1b47;--schrift:#f1eaff}.markt.contentlicensing,.markt .contentlicensing{--grund:#ffa552;--schrift:#3a1c00}.markt.digitalinheritance,.markt .digitalinheritance{--grund:#0f4d3f;--schrift:#eefbe8}.markt.remittances,.markt .remittances{--grund:#a8d1ff;--schrift:#143a66}
+
+.markt .wahl{list-style:none;margin:clamp(24px,4svh,44px) 0 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(2,1fr)}
+.markt .wahl a,.markt .wahl span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:clamp(64px,9svh,92px);padding:8px 24px;border-radius:6px;background:var(--grund);color:var(--schrift);text-decoration:none;font-size:clamp(20px,2.1vw,32px);font-weight:600;letter-spacing:-.03em}
+.markt .wahl a:hover{text-decoration:underline;text-decoration-thickness:2px}.markt .wahl span{background:#eceaf0;color:#5d5768}.markt .wahl small{font-size:16px;font-weight:450;letter-spacing:0}
+
+.markt form,.markt .weg{margin-top:clamp(28px,6svh,64px);max-width:640px}
+.markt label{display:block;font-weight:600;font-size:20px}.markt label small{font-weight:400;font-size:17px}
+.markt .preis{display:flex;align-items:baseline;gap:14px;margin:4px 0 30px;border-bottom:3px solid currentColor}
+.markt .preis input{width:100%;min-width:0;padding:0;border:0;outline:0;background:none;color:inherit;font:650 clamp(64px,9vw,120px)/1.1 InterXyz,sans-serif;letter-spacing:-.05em;appearance:textfield;-moz-appearance:textfield}
+.markt .preis input::-webkit-inner-spin-button{display:none}.markt .preis input::placeholder{color:inherit;opacity:.28}.markt .preis:focus-within{box-shadow:0 3px 0 currentColor}
+.markt .preis span{font-size:28px;font-weight:600}
+.markt .dazu{margin:-18px 0 30px;font-size:17px}.markt .zeile{display:block;width:100%;min-height:52px;margin:8px 0 26px;padding:0 16px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;font:inherit}
+.markt textarea{display:block;width:100%;margin:8px 0 24px;padding:14px 16px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;font:inherit;resize:vertical}
+.markt button{min-height:56px;padding:0 28px;border:0;border-radius:28px;background:var(--schrift);color:var(--grund);font:600 19px InterXyz,sans-serif;cursor:pointer}.markt button:hover{opacity:.86}.markt button:disabled{opacity:.55;cursor:wait}
+.markt .fehler{margin:16px 0 0;font-weight:600}.markt .fehler:empty{display:none}
+
+.markt .weg{list-style:none;padding:0;margin-bottom:32px}
+.markt .weg li{position:relative;padding:0 0 22px 44px;opacity:.6}.markt .weg li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border:3px solid currentColor;border-radius:50%}
+.markt .weg li:not(:last-child)::after{content:"";position:absolute;left:9.5px;top:27px;bottom:-1px;width:3px;background:currentColor}
+.markt .weg .da,.markt .weg .jetzt{opacity:1}.markt .weg .da::before{background:currentColor}.markt .weg b{display:block;font-weight:600;font-size:21px}.markt .weg .jetzt b{font-size:25px;letter-spacing:-.02em}
+.markt .klein{font-size:16px;max-width:56ch}
+@media(max-width:640px){.markt .wahl{grid-template-columns:1fr}.markt .wahl a,.markt .wahl span{min-height:58px;padding:8px 18px}.markt button{width:100%}}
+@media(prefers-reduced-motion:reduce){.markt *{transition:none!important}}
+
+.markt .falle{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.markt footer{display:flex;gap:24px;padding:12px clamp(16px,3vw,44px) 20px;font-size:16px}.markt footer a{display:inline-flex;align-items:center;min-height:44px}
+.markt .weg li,.markt p{text-wrap:pretty}
+html:has(.markt){background:#fff!important;scrollbar-color:#17131f55 transparent}body:has(.markt){background:none!important}
+.markt p a,.markt .weg a{text-decoration:underline}
+.markt form .klein{margin-top:16px}

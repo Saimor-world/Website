@@ -195,3 +195,21 @@ model MoraCatch {
   @@index([status, caughtAt])
   @@index([ipHash, caughtAt])
 }
+
+// Verkauf der .xyz-Domains in Euro. Bezahlt wird bei Escrow.com, hier steht nur der Stand.
+// Zusätzlich in der Migration: höchstens eine laufende Zusage je Domain (Teilindex, den Prisma nicht abbilden kann).
+model DomainOffer {
+  id        String   @id // 128 Bit Zufall, der Link ist der Zugang des Käufers
+  domain    String
+  price     Int      // ganze Euro
+  fee       Int      // Gebühr des Treuhänders beim Bieten
+  email     String
+  idea      String?
+  status    String   @default("offen") // offen | abgelehnt | zugesagt | bezahlt | uebergeben | fertig | abgebrochen
+  ipHash    String?  // nur gegen Massenanfragen, wird nach einem Tag gelöscht
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, updatedAt])
+  @@index([ipHash, createdAt])
+}
